@@ -89,11 +89,12 @@ typedef void(^JL_BIGFILE_RT)(JL_BigFileResult result, float progress);
 ///短文件名：GBK  CFStringConvertEncodingToNSStringEncoding(kCFStringEncodingGB_18030_2000)
 ///长文件名：Unicode16L （NSUTF16LittleEndianStringEncoding）
 ///Other: true
-///需要设置encodeType属性的值，默认为Unicode16L
+///❕❕❕ 需要设置encodeType属性的值，默认为Unicode16L （NSUTF16LittleEndianStringEncoding）❕❕❕
 @property(nonatomic,assign)BOOL isOtherEncode;
 
 /// 大文件名使用的编码
 /// default :NSUTF16LittleEndianStringEncoding
+///❕❕❕ 需要设置isOtherEncode属性的值为true，否则encodeType属性的值无效 ❕❕❕❕
 @property(nonatomic,assign)NSStringEncoding encodeType;
 
 /// 停止超时计算
@@ -109,6 +110,17 @@ typedef void(^JL_BIGFILE_RT)(JL_BigFileResult result, float progress);
 ///   - result: 回调操作结果
 -(void)cmdBrowseModel:(JLModel_File*)model
                Number:(uint8_t)number
+               Result:(JL_CMD_RESPOND __nullable)result;
+
+/// 发起文件目录浏览（支持增量刷新）
+/// - Parameters:
+///   - model: 文件Model
+///   - number: 读取的数量 单次请求建议 ＜ 20 条
+///   - refresh: YES 时保留已缓存目录内容，仅向设备请求新增条目；NO 时按普通浏览处理
+///   - result: 回调操作结果
+-(void)cmdBrowseModel:(JLModel_File*)model
+               Number:(uint8_t)number
+              Refresh:(BOOL)refresh
                Result:(JL_CMD_RESPOND __nullable)result;
 
 /// 监听目录数据回调
@@ -148,6 +160,10 @@ typedef void(^JL_BIGFILE_RT)(JL_BigFileResult result, float progress);
 /// 清除设备音乐缓存记录
 /// @param type 卡的类型
 -(void)cmdCleanCacheType:(JL_CardType)type;
+
+/// 清除指定目录的缓存
+/// @param model 目录模型（与浏览时使用的 fileHandle/fileClus/pathData 保持一致）
+-(void)cmdCleanCacheWithModel:(JLModel_File *)model;
 
 
 //MARK: - 通讯文件句柄相关

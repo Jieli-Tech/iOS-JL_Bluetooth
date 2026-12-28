@@ -1,0 +1,188 @@
+# 2.3 设备音乐控制
+
+## 2.3.1 功能描述
+
+当设备处于播放SD卡或U盘/TF卡时，手机端进行控制时用到
+
+## 2.3.2 示例代码
+
+```objc
+JL_EntityM *entity = [[JL_RunSDK sharedMe] mBleEntityM];
+[entity.mCmdManager.mMusicControlManager cmdFastPlay:JL_FCmdMusicFastBack
+                                            Second:(uint16_t)fabsf((pg * f_tott - f_curt))
+                                            Result:^(JL_CMDStatus status, uint8_t sn, NSData * _Nullable data)  {
+    //progress_sec = (int)(f_tott*pg);
+    //NSLog(@"---------------> To Progress Second: %d",progress_sec);
+
+    if (sv_tott > 60*60) {
+        [JL_Tools delay:0.6 Task:^{
+            NSLog(@"----> delay get music progess 0");
+            [self getDeviceMusicProgress];
+        }];
+    }else{
+        [self getDeviceMusicProgress];
+    }
+}];
+```
+
+## 2.3.3 相关接口
+
+```objc
+typedef NS_ENUM(UInt8, JL_FCmdMusic) {
+    JL_FCmdMusicPP                  = 0x01, //PP按钮
+    JL_FCmdMusicPREV                = 0x02, //上一曲
+    JL_FCmdMusicNEXT                = 0x03, //下一曲
+    JL_FCmdMusicMODE                = 0x04, //切换播放模式
+    JL_FCmdMusicEQ                  = 0x05, //EQ
+    JL_FCmdMusicFastBack            = 0x06, //快退
+    JL_FCmdMusicFastPlay            = 0x07, //快进
+};
+
+
+NS_ASSUME_NONNULL_BEGIN
+
+@interface JL_MusicControlManager : JL_FunctionBaseManager
+
+#pragma mark ---> 设置播放模式
+/**
+ @param mode 模式
+ 0x01:全部循环; 0x02:设备循环; 0x03:单曲循环; 0x04:随机播放; 0x05:文件夹循环
+ */
+-(void)cmdSetSystemPlayMode:(JL_MusicMode)mode; // 该接口已废弃
+
+#pragma mark ---> 快进快退
+/**
+ @param cmd 快进或者快退枚举
+ @param sec 时间
+ @param result 返回结果
+ */
+-(void)cmdFastPlay:(JL_FCmdMusic)cmd
+               Second:(uint16_t)sec
+               Result:(JL_CMD_RESPOND __nullable)result; // 该接口已废弃
+
+@end
+```
+
+为推行更方便使用的API，当前类将会被废弃，使用新的类：**JLDevPlayerCtrl** 来接替；
+区别在于当前类是存在于 `JL_ManagerM` 类初始化生成而，`JLDevPlayerCtrl` 则是基于实例类，在开发者有需要时即时生成。
+
+```objc
+/// 播放器回调
+@protocol JLDevPlayerCtrlDelegate<NSObject>
+
+/// 播放状态
+/// - Parameters:
+///   - ctrl: 播放器
+///   - playMode: 播放模式
+-(void)jlDevPlayerCtrl:(JLDevPlayerCtrl *)ctrl playMode:(uint8_t)playMode;
+
+/// 播放状态回调
+/// - Parameters:
+///   - ctrl: 播放器
+///   - status: 播放状态
+///   - card: 当前播放的设备
+///   - time: 当前播放的时间
+///   - total: 总时长
+-(void)jlDevPlayerCtrl:(JLDevPlayerCtrl *)ctrl playStatus:(uint8_t)status currentCard:(uint8_t)card currentTime:(uint32_t)time tolalTime:(uint32_t)total;
+
+/// 播放文件回调
+/// - Parameters:
+///   - ctrl: 播放器
+///   - name: 文件名
+///   - clus: 文件簇号
+-(void)jlDevPlayerCtrl:(JLDevPlayerCtrl *)ctrl fileName:(NSString *)name currentClus:(uint32_t)clus;
+
+@end
+
+
+/// 设备播放器管理类
+@interface JLDevPlayerCtrl : JLCmdBasic
+
+/// 播放状态
+@property(nonatomic,assign)uint8_t playStatus;
+
+/// 当前播放的设备
+/// 0x00 : USB
+/// 0x01 : SD_0
+/// 0x02 : SD_1
+/// 0x03 : FLASH
+/// 0x04 : LineIn
+/// 0x05 : FLASH2
+@property(nonatomic,assign)uint8_t currentCard;
+
+/// 当前播放时间
+@property(nonatomic,assign)uint32_t currentTime;
+
+/// 歌曲总时长
+@property(nonatomic,assign)uint32_t tolalTime;
+
+/// 当前播放文件名
+@property(nonatomic,strong)NSString *fileName;
+
+/// 当前播放文件的簇号
+@property(nonatomic,assign)uint32_t currentClus;
+
+/// 当前播放模式
+///  0x01:全部循环;
+///  0x02:设备循环;
+///  0x03:单曲循环;
+///  0x04:随机播放;
+///  0x05:文件夹循环
+@property (nonatomic,assign)uint8_t playMode;
+
+/// 代理
+@property(nonatomic,weak)id<JLDevPlayerCtrlDelegate> delegate;
+
+/// 操控设备播放器设置
+/// - Parameters:
+///   - cmd: 操作命令
+///    0x01：PP按钮
+///    0x02：上一曲
+///    0x03：下一曲
+///    0x04：切换播放模式(当前播放模式：不可指定，设备播放模式自增）
+///    0x05：EQ
+///    0x06：快退
+///    0x07：快进
+///   - sec: 时间（当快进/快退时需要，其他功能时值为0）
+///   - manager: 设备对象
+///   - result: 返回结果
+-(void)cmdPlayerCtrl:(uint8_t)cmd
+                Second:(uint16_t)sec
+                Manager:(JL_ManagerM *)manager
+                Result:(JL_CMD_RESPOND __nullable)result;
+```
+
+### 2.3.3.1 使用范例
+
+```objc
+@objcMembers class MediasFuncsView: JLDevPlayerCtrlDelegate {
+   private var devCtrl = JLDevPlayerCtrl()
+   devCtrl.delegate = self
+
+   func jlDevPlayerCtrl(_ ctrl: JLDevPlayerCtrl, playMode: UInt8) {
+      print("playMode:\(playMode)")
+   }
+
+   func jlDevPlayerCtrl(_ ctrl: JLDevPlayerCtrl, playStatus status: UInt8, currentCard card: UInt8, currentTime time: UInt32, tolalTime total: UInt32) {
+    guard let model = JL_RunSDK.sharedMe().mBleEntityM?.mCmdManager.getDeviceModel() else{return}
+    self.updateWith(model: model)
+  }
+
+  func jlDevPlayerCtrl(_ ctrl: JLDevPlayerCtrl, fileName name: String, currentClus clus: UInt32) {
+     print("fileName:\(fileName)")
+     print("currentClus:\(currentClus)")
+  }
+ }
+
+ //设备播放器管理类的属性，都是通过固件的更新的命令，获取相应更新的值。
+ JLDevPlayerCtrl *devPlayer = [[JLDevPlayerCtrl alloc] init];
+ - (IBAction)actionMode:(id)sender {
+  JL_EntityM *entity = [[JL_RunSDK sharedMe] mBleEntityM];
+  JLModel_Device *model = [entity.mCmdManager getDeviceModel];
+  if(model.currentFunc == JL_FunctionCodeMUSIC){
+    JL_RunSDK *bleSDK = [JL_RunSDK sharedMe];
+    [devPlayer cmdPlayerCtrl:0x04 Second:0 Manager:bleSDK.mBleEntityM.mCmdManager Result:^(JL_CMDStatus status, uint8_t sn, NSData * _Nullable data) {
+    }];
+  }
+}
+```

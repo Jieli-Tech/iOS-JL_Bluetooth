@@ -1,0 +1,516 @@
+# 2.4 均衡器调试功能
+
+## 2.4.1 功能描述
+
+均衡器调试功能用于对设备的 EQ（均衡器）进行设置和调节。支持多种预设 EQ 模式，也支持自定义 EQ 参数。
+
+## 2.4.2 数据结构
+
+### JL_SystemEQ 属性
+
+| 属性名 | 类型 | 说明 |
+|--------|------|------|
+| `eqMode` | JL_EQMode | 当前 EQ 模式 |
+| `eqType` | JL_EQType | EQ 段数类型 |
+| `eqArray` | NSArray | EQ 参数值数组（仅 CUSTOM 模式有效） |
+| `eqCustomArray` | NSArray | 自定义 EQ 数组 |
+| `eqFrequencyArray` | NSArray | EQ 频率数组 |
+| `eqDefaultArray` | NSArray<JLModel_EQ*> | EQ 预设值数组 |
+| `delegate` | id<JL_SystemEQDelegate> | 代理，用于监听 EQ 数据更新（推荐方式） |
+
+### JL_EQMode 枚举
+
+```objc
+typedef NS_ENUM(UInt8, JL_EQMode) {
+    JL_EQModeNORMAL     = 0,    // 自然
+    JL_EQModeROCK       = 1,    // 摇滚
+    JL_EQModePOP        = 2,    // 流行
+    JL_EQModeCLASSIC    = 3,    // 古典
+    JL_EQModeJAZZ       = 4,    // 爵士
+    JL_EQModeCOUNTRY    = 5,    // 乡村
+    JL_EQModeCUSTOM     = 6,    // 自定义
+    JL_EQModeLATIN      = 7,    // 拉丁
+    JL_EQModeDANCE      = 8,    // 舞曲
+};
+```
+
+### JL_SystemEQDelegate 协议
+
+```objc
+@protocol JL_SystemEQDelegate <NSObject>
+@optional
+/// EQ 模式发生变更
+-(void)jlSystemEQ:(JL_SystemEQ *)systemEQ didChangeMode:(JL_EQMode)mode;
+/// EQ 参数值发生变更
+-(void)jlSystemEQ:(JL_SystemEQ *)systemEQ didChangeArray:(NSArray *)eqArray;
+/// EQ 段数类型发生变更
+-(void)jlSystemEQ:(JL_SystemEQ *)systemEQ didChangeType:(JL_EQType)type;
+/// EQ 频率数组发生变更
+-(void)jlSystemEQ:(JL_SystemEQ *)systemEQ didChangeFrequencyArray:(NSArray *)freqArray;
+/// EQ 预设值数组发生变更
+-(void)jlSystemEQ:(JL_SystemEQ *)systemEQ didChangeDefaultArray:(NSArray<JLModel_EQ *> *)defaultArray;
+/// 综合更新回调（任何以上变更都会额外触发，便于简单场景一次性处理）
+-(void)jlSystemEQDidUpdate:(JL_SystemEQ *)systemEQ;
+@end
+```
+
+| 回调方法 | 触发时机 |
+|----------|----------|
+| `jlSystemEQ:didChangeMode:` | EQ 模式切换时 |
+| `jlSystemEQ:didChangeArray:` | EQ 参数值变化时 |
+| `jlSystemEQ:didChangeType:` | EQ 段数类型变化时 |
+| `jlSystemEQ:didChangeFrequencyArray:` | EQ 频率数组变化时 |
+| `jlSystemEQ:didChangeDefaultArray:` | EQ 预设值数组变化时 |
+| `jlSystemEQDidUpdate:` | 任何以上变更时额外触发（聚合回调） |
+
+## 2.4.3 API 接口
+
+### 设置系统 EQ
+
+```objc
+/// 设置系统 EQ
+/// - Parameters:
+///   - eqMode: EQ 模式
+///   - params: EQ 参数数组（仅 CUSTOM 模式需要传入）
+-(void)cmdSetSystemEQ:(JL_EQMode)eqMode Params:(NSArray* __nullable)params;
+```
+
+### 查询系统 EQ
+
+```objc
+/// 查询系统 EQ 内容
+/// - Parameter result: 回调结果
+-(void)cmdGetSystemEQ:(JLSystemEQResult)result;
+```
+
+## 2.4.4 使用示例
+
+### Objective-C 示例
+
+```objc
+// 获取 SystemEQ 管理器
+JL_SystemEQ *systemEQ = bleSDK.mBleEntityM.mCmdManager.mSystemEQ;
+
+// 查询当前 EQ 设置
+[systemEQ cmdGetSystemEQ:^(JL_CMDStatus status, JL_SystemEQ * _Nullable model) {
+    if (status == JL_CMDStatusSuccess) {
+        NSLog(@"当前 EQ 模式: %d", model.eqMode);
+        NSLog(@"EQ 参数: %@", model.eqArray);
+        NSLog(@"EQ 频率: %@", model.eqFrequencyArray);
+    }
+}];
+
+// 设置预设 EQ 模式（以摇滚为例）
+[systemEQ cmdSetSystemEQ:JL_EQModeROCK Params:nil];
+
+// 设置自定义 EQ（传入 EQ 参数数组）
+NSArray *customEQ = @[@(2), @(3), @(2), @(2), @(8), @(0), @(4)];
+[systemEQ cmdSetSystemEQ:JL_EQModeCUSTOM Params:customEQ];
+```
+
+### Swift 示例
+
+```swift
+// 获取 SystemEQ 管理器
+guard let systemEQ = BleManager.shared.currentCmdMgr?.mSystemEQ else { return }
+
+// 查询当前 EQ 设置
+systemEQ.cmdGet { status, model in
+    if status == .success, let model = model {
+        print("当前 EQ 模式: \(model.eqMode)")
+        print("EQ 参数: \(model.eqArray)")
+        print("EQ 频率: \(model.eqFrequencyArray)")
+    }
+}
+
+// 设置预设 EQ 模式
+systemEQ.cmdSetSystemEQ(.ROCK, params: nil)
+
+// 设置自定义 EQ
+let customEQ = [2, 3, 2, 2, 8, 0, 4].map { NSNumber(value: $0) }
+systemEQ.cmdSetSystemEQ(.CUSTOM, params: customEQ)
+```
+
+## 2.4.5 动态 EQ Slider 实现
+
+根据设备返回的 EQ 参数动态生成 Slider，避免固定数量造成的显示问题。
+
+### 核心实现思路
+
+1. **获取 EQ 数据**：通过 `cmdGetSystemEQ` 获取设备的 EQ 参数和频率信息
+2. **动态创建 Slider**：根据 `eqArray.count` 动态创建对应数量的 Slider
+3. **显示频率值**：将 `eqFrequencyArray` 的值显示在对应 Slider 旁边
+4. **调整布局**：根据 Slider 数量动态调整模式按钮的位置
+
+### 示例日志
+
+```
+JL[INFO] --->EQ Param(M): -2 2 4 -2 -2 0 4
+JL[INFO] --->EQ Frequency(M): 31 125 250 500 1000 4000 16000
+JL[INFO] --->EQ Default Count(M): 7
+```
+
+根据上述日志，界面应生成 **7 个 Slider**，分别对应 7 个频率值。
+
+### 动态布局关键代码
+
+```swift
+// 根据设备返回的数据设置 Slider
+func setupSliders(count: Int, frequencies: [String]) {
+    // 清除旧的 Slider
+    clearSliders()
+    
+    // 动态创建 Slider
+    for i in 0..<count {
+        let slider = UISlider()
+        slider.minimumValue = -8
+        slider.maximumValue = 8
+        // ... 配置 Slider
+        
+        // 显示频率值
+        let freqLabel = UILabel()
+        freqLabel.text = frequencies[i]
+        // ... 配置标签
+    }
+    
+    // 调整按钮位置
+    updateModeButtonsPosition(sliderCount: count)
+}
+```
+
+## 2.4.6 监听 EQ 变化
+
+当设备端 EQ 设置发生变化时（如通过其他 APP 或物理按键修改），需要监听这些变化并更新 UI。
+
+### 推荐方式：Delegate 监听
+
+`JL_SystemEQ` 提供 `JL_SystemEQDelegate` 协议，通过设置 `delegate` 属性即可监听 EQ 数据更新，无需手动管理 KVO。
+
+**Swift 示例：**
+
+```swift
+class EQViewController: UIViewController, JL_SystemEQDelegate {
+    private var systemEQ: JL_SystemEQ?
+    private var sliders: [UISlider] = []
+    private var eqLabels: [UILabel] = []
+    private var freqLabels: [UILabel] = []
+
+    override func viewDidLoad() {
+        super.viewDidLoad()
+        setupEQDelegate()
+    }
+
+    // MARK: - 设置 EQ Delegate 监听
+    private func setupEQDelegate() {
+        guard let entity = JL_RunSDK.sharedMe().mBleEntityM else { return }
+        systemEQ = entity.mCmdManager.mSystemEQ
+        systemEQ?.delegate = self
+    }
+
+    // MARK: - JL_SystemEQDelegate
+    func jlSystemEQ(_ systemEQ: JL_SystemEQ, didChangeMode mode: JL_EQMode) {
+        print("EQ 模式变化：\(mode.rawValue)")
+        updateEQModeUI(mode: mode)
+    }
+
+    func jlSystemEQ(_ systemEQ: JL_SystemEQ, didChangeArray eqArray: [Any]) {
+        print("EQ 参数变化：\(eqArray)")
+        if let values = eqArray as? [NSNumber] {
+            updateEQSliders(values: values)
+        }
+    }
+
+    func jlSystemEQ(_ systemEQ: JL_SystemEQ, didChangeFrequencyArray freqArray: [Any]) {
+        print("EQ 频率变化：\(freqArray)")
+        if let freqs = freqArray as? [NSNumber] {
+            updateEQFrequencies(frequencies: freqs)
+        }
+    }
+
+    func jlSystemEQDidUpdate(_ systemEQ: JL_SystemEQ) {
+        // 综合更新回调，任何变更都会触发
+        print("EQ 数据已更新")
+    }
+
+    // MARK: - 更新 UI 方法
+    private func updateEQModeUI(mode: JL_EQMode) {
+        DispatchQueue.main.async {
+            // 根据模式更新界面显示
+        }
+    }
+
+    private func updateEQSliders(values: [NSNumber]) {
+        DispatchQueue.main.async {
+            for (index, value) in values.enumerated() {
+                guard index < self.sliders.count else { break }
+                self.sliders[index].value = value.floatValue
+                self.eqLabels[index].text = String(format: "%.0f", value.floatValue)
+            }
+        }
+    }
+
+    private func updateEQFrequencies(frequencies: [NSNumber]) {
+        DispatchQueue.main.async {
+            for (index, freq) in frequencies.enumerated() {
+                guard index < self.freqLabels.count else { break }
+                self.freqLabels[index].text = "\(freq)"
+            }
+        }
+    }
+}
+```
+
+**Objective-C 示例：**
+
+```objc
+@interface EQViewController () <JL_SystemEQDelegate>
+@property (nonatomic, strong) JL_SystemEQ *systemEQ;
+@end
+
+@implementation EQViewController
+
+- (void)viewDidLoad {
+    [super viewDidLoad];
+    [self setupEQDelegate];
+}
+
+- (void)setupEQDelegate {
+    JL_RunSDK *bleSDK = [JL_RunSDK sharedMe];
+    self.systemEQ = bleSDK.mBleEntityM.mCmdManager.mSystemEQ;
+    self.systemEQ.delegate = self;
+}
+
+#pragma mark - JL_SystemEQDelegate
+
+- (void)jlSystemEQ:(JL_SystemEQ *)systemEQ didChangeMode:(JL_EQMode)mode {
+    NSLog(@"EQ 模式变化：%d", mode);
+    dispatch_async(dispatch_get_main_queue(), ^{
+        [self updateEQModeUI:mode];
+    });
+}
+
+- (void)jlSystemEQ:(JL_SystemEQ *)systemEQ didChangeArray:(NSArray *)eqArray {
+    NSLog(@"EQ 参数变化：%@", eqArray);
+    dispatch_async(dispatch_get_main_queue(), ^{
+        [self updateEQSliders:eqArray];
+    });
+}
+
+- (void)jlSystemEQ:(JL_SystemEQ *)systemEQ didChangeFrequencyArray:(NSArray *)freqArray {
+    NSLog(@"EQ 频率变化：%@", freqArray);
+    dispatch_async(dispatch_get_main_queue(), ^{
+        [self updateEQFrequencies:freqArray];
+    });
+}
+
+- (void)jlSystemEQDidUpdate:(JL_SystemEQ *)systemEQ {
+    NSLog(@"EQ 数据已更新");
+}
+
+@end
+```
+
+### Delegate 回调说明
+
+| 回调方法 | 说明 |
+|----------|------|
+| `jlSystemEQ:didChangeMode:` | EQ 模式变更（如切换到 ROCK、CUSTOM 等） |
+| `jlSystemEQ:didChangeArray:` | EQ 参数值数组变更 |
+| `jlSystemEQ:didChangeType:` | EQ 段数类型变更 |
+| `jlSystemEQ:didChangeFrequencyArray:` | EQ 频率数组变更 |
+| `jlSystemEQ:didChangeDefaultArray:` | EQ 预设值数组变更 |
+| `jlSystemEQDidUpdate:` | 综合回调，任何以上变更都会额外触发 |
+
+> **注意：** 推荐使用 Delegate 方式监听 EQ 变化，避免手动管理 KVO 的添加/移除。如需兼容旧版本，KVO 方式仍可使用，详见下方。
+
+### 备选方式：KVO 监听（兼容旧版本）
+
+```swift
+class EQViewController: UIViewController {
+    private var systemEQ: JL_SystemEQ?
+    private var sliders: [UISlider] = []
+    private var eqLabels: [UILabel] = []
+    private var freqLabels: [UILabel] = []
+    
+    override func viewDidLoad() {
+        super.viewDidLoad()
+        setupEQObserver()
+    }
+    
+    // MARK: - 设置 EQ 监听
+    private func setupEQObserver() {
+        guard let entity = JL_RunSDK.sharedMe().mBleEntityM else { return }
+        systemEQ = entity.mCmdManager.mSystemEQ
+        
+        // 使用系统 KVO 监听属性变化
+        systemEQ?.addObserver(self, forKeyPath: "eqMode", options: .new, context: nil)
+        systemEQ?.addObserver(self, forKeyPath: "eqArray", options: .new, context: nil)
+        systemEQ?.addObserver(self, forKeyPath: "eqFrequencyArray", options: .new, context: nil)
+    }
+    
+    // MARK: - KVO 回调方法
+    override func observeValue(forKeyPath keyPath: String?, of object: Any?, change: [NSKeyValueChangeKey : Any]?, context: UnsafeMutableRawPointer?) {
+
+        if keyPath == "eqMode" {
+            if let newModeValue = change?[.newKey] as? UInt8 {
+                print("EQ 模式变化：\(newModeValue)")
+                updateEQModeUI(mode: JL_EQMode(rawValue: newModeValue) ?? .NORMAL)
+            }
+        }
+        else if keyPath == "eqArray" {
+            if let newEQArray = change?[.newKey] as? [NSNumber] {
+                print("EQ 参数变化：\(newEQArray)")
+                updateEQSliders(values: newEQArray)
+            }
+        }
+        else if keyPath == "eqFrequencyArray" {
+            if let newFreqArray = change?[.newKey] as? [NSNumber] {
+                print("EQ 频率变化：\(newFreqArray)")
+                updateEQFrequencies(frequencies: newFreqArray)
+            }
+        }
+    }
+    
+    // MARK: - 更新 UI 方法
+    private func updateEQModeUI(mode: JL_EQMode) {
+        DispatchQueue.main.async {
+            // 根据模式更新界面显示
+            // 更新模式按钮选中状态
+            // 更新 EQ 名称显示
+        }
+    }
+    
+    private func updateEQSliders(values: [NSNumber]) {
+        DispatchQueue.main.async {
+            // 更新 Slider 值
+            for (index, value) in values.enumerated() {
+                guard index < self.sliders.count else { break }
+                self.sliders[index].value = value.floatValue
+                self.eqLabels[index].text = String(format: "%.0f", value.floatValue)
+            }
+        }
+    }
+    
+    private func updateEQFrequencies(frequencies: [NSNumber]) {
+        DispatchQueue.main.async {
+            // 更新频率标签
+            for (index, freq) in frequencies.enumerated() {
+                guard index < self.freqLabels.count else { break }
+                self.freqLabels[index].text = "\(freq)"
+            }
+        }
+    }
+    
+    deinit {
+        // 移除监听
+        systemEQ?.removeObserver(self, forKeyPath: "eqMode")
+        systemEQ?.removeObserver(self, forKeyPath: "eqArray")
+        systemEQ?.removeObserver(self, forKeyPath: "eqFrequencyArray")
+    }
+}
+```
+
+### 可监听的属性（KVO 方式）
+
+| 属性名 | 类型 | 说明 |
+|--------|------|------|
+| `eqMode` | JL_EQMode | 当前 EQ 模式变化 |
+| `eqArray` | NSArray | EQ 参数值数组变化 |
+| `eqFrequencyArray` | NSArray | EQ 频率数组变化 |
+| `eqType` | JL_EQType | EQ 段数类型变化 |
+| `eqCustomArray` | NSArray | 自定义 EQ 数组变化 |
+| `eqDefaultArray` | NSArray | EQ 预设值数组变化 |
+
+### 变化检测逻辑
+
+为了避免不必要的 UI 刷新，可以在更新前对比数据：
+
+```swift
+private var currentEQMode: JL_EQMode = .NORMAL
+private var currentEQValues: [Float] = []
+
+private func updateEQUIIfNeeded(with systemEQ: JL_SystemEQ) {
+    // 检测模式是否变化
+    if systemEQ.eqMode != currentEQMode {
+        currentEQMode = systemEQ.eqMode
+        updateEQModeUI(mode: systemEQ.eqMode)
+    }
+    
+    // 检测 EQ 值是否变化
+    let newValues = systemEQ.eqArray.compactMap { Float(truncating: $0 as! NSNumber) }
+    if newValues != currentEQValues {
+        currentEQValues = newValues
+        updateEQSliders(values: newValues)
+    }
+}
+```
+
+## 2.4.7 混响/限幅设置（可选）
+
+部分设备支持混响和限幅器功能，需要先判断设备是否支持。
+
+### 判断设备支持情况
+
+```objc
+JLModel_Device *model = [bleSDK.mBleEntityM.mCmdManager outputDeviceModel];
+int type = -1; // 0:支持混响和限幅器 1：只支持混响 2：只支持限幅器
+
+if (model.reverberationTypes.count == 2 && 
+    [model.reverberationTypes containsObject:@(JL_ReverberationAndDynamicType)] &&
+    [model.reverberationTypes containsObject:@(1)]) {
+    type = 0; // 支持混响和限幅器
+}
+
+if (model.reverberationTypes.count == 1 && 
+    [model.reverberationTypes containsObject:@(JL_OnlyReverberationType)]) {
+    type = 1; // 只支持混响
+}
+
+if (model.reverberationTypes.count == 1 && 
+    [model.reverberationTypes containsObject:@(JL_OnlyDynamicLimiterType)]) {
+    type = 2; // 只支持限幅器
+}
+```
+
+### 设置混响值
+
+```objc
+/// 设置混响值
+/// @param depthValue 深度 0-100
+/// @param intensityValue 强度 0-100
+/// @param dynamicLimiterValue 动态限幅值 -60 - 0
+/// @param reverOn 是否开启
+/// @param type 混响类型
+-(void)cmdSetReverberation:(int)depthValue
+            IntensityValue:(int)intensityValue
+       DynamicLimiterValue:(int)dynamicLimiterValue
+        SwtichReverState:(int)reverOn
+                 FunType:(JL_ReverberationFunType)type;
+```
+
+### 混响设置示例
+
+```objc
+JL_RunSDK *bleSDK = [JL_RunSDK sharedMe];
+int depthValue = 50;              // 范围 0-100
+int intensityValue = 70;          // 范围 0-100
+int dynamicLimiterValue = -30;    // 范围 -60 到 0
+bool switchState = NO;            // 混响开关
+int type = JL_OnlyReverberationType;
+
+[bleSDK.mBleEntityM.mCmdManager.mChargingBinManager 
+    cmdSetReverberation:depthValue
+           IntensityValue:intensityValue
+      DynamicLimiterValue:dynamicLimiterValue
+         SwtichReverState:switchState
+                  FunType:type];
+```
+
+## 2.4.8 注意事项
+
+1. **EQ 参数范围**：自定义 EQ 参数值通常在 -8 到 8 之间
+2. **CUSTOM 模式**：只有在 CUSTOM 模式下才能调节单个 EQ 参数
+3. **预设模式**：切换到预设模式（如 ROCK、POP 等）时，设备会自动应用对应的 EQ 参数
+4. **动态数量**：不同设备的 EQ 段数可能不同（常见有 7 段、10 段等），应根据实际返回的数据动态显示
+5. **线程安全**：UI 更新需要在主线程执行
+6. **监听变化**：使用 KVO 方式监听 `JL_SystemEQ` 的属性变化，记得在 `dealloc` 或 `deinit` 中移除监听

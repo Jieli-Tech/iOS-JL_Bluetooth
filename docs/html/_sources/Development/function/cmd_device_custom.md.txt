@@ -1,0 +1,461 @@
+# 2.13 用户自定义命令功能
+
+## 2.13.1 功能描述
+
+`JL_CustomManager` 是杰理 BLEKit 框架中的自定义数据管理类，用于处理设备与 APP 之间的自定义数据通信。该类继承自 `JL_FunctionBaseManager`，提供了发送自定义数据、接收设备回复和设备主动请求的功能。
+
+主要功能包括：
+- 发送用户自定义数据到设备
+- 接收设备返回的自定义数据
+- 处理设备主动发送的数据请求
+- 支持是否需要回复的设置
+
+## 2.13.2 数据模型
+
+### 2.13.2.1 通知常量
+
+```objectivec
+/// 设备返回的自定义数据通知
+extern NSString *kJL_MANAGER_CUSTOM_DATA;
+
+/// 设备返回的自定义数据（回复包）通知
+extern NSString *kJL_MANAGER_CUSTOM_DATA_RSP;
+```
+
+### 2.13.2.2 JLCustomCmdPtl - 自定义命令协议
+
+```objectivec
+@protocol JLCustomCmdPtl <NSObject>
+
+/// 设备回复自定义数据内容
+/// - Parameters:
+///   - manager: 设备管理器实例
+///   - status: 状态码
+///   - data: 回复的数据内容
+-(void)customCmdResponse:(JL_ManagerM *)manager Status:(uint8_t)status WithData:(NSData *)data;
+
+/// 设备主动请求
+/// - Parameters:
+///   - manager: 设备管理器实例
+///   - data: 请求的数据内容
+///   - isNeedResponse: 是否需要 APP 回复
+///   - sn: 请求序号
+-(void)customCmdRequire:(JL_ManagerM *)manager WithData:(NSData *)data isNeedResponse:(BOOL)isNeedResponse SN:(uint8_t)sn;
+
+@end
+```
+
+### 2.13.2.3 JL_CustomManager - 自定义命令管理器
+
+```objectivec
+/// 用户自定义数据
+@interface JL_CustomManager : JL_FunctionBaseManager
+
+/// 数据回调委托，遵循 JLCustomCmdPtl 协议
+@property(nonatomic,weak)id<JLCustomCmdPtl> delegate;
+
+/// 超时时间，默认 3 秒
+@property(nonatomic,assign)NSInteger maxTime;
+
+@end
+```
+
+## 2.13.3 API 接口
+
+### 2.13.3.1 发送自定义数据（已弃用）
+
+```objectivec
+/// 用户自定义数据（已弃用，建议使用 cmdCustomData:isNeedResponse:Result:）
+/// @param data 数据内容
+/// @param result 回复
+-(void)cmdCustomData:(NSData* __nullable)data
+              Result:(JL_CMD_RESPOND __nullable)result
+  __attribute__((deprecated("use cmdCustomData:isNeedResponse:Result:")));
+```
+
+### 2.13.3.2 发送自定义数据（推荐）
+
+```objectivec
+/// 用户自定义数据
+/// @param data 数据内容
+/// @param isNeedResponse 是否需要回复
+/// @param result 回复
+-(void)cmdCustomData:(NSData *)data 
+      isNeedResponse:(BOOL)isNeedResponse 
+              Result:(JL_CMD_RESPOND __nullable)result;
+```
+
+### 2.13.3.3 回复设备请求
+
+```objectivec
+/// 用户自定义数据回复
+/// @param sn 序号（设备发过来的序号）
+/// @param data 回复的数据内容
+-(void)cmdCustomResponse:(uint8_t)sn
+                    Data:(NSData* __nullable)data;
+```
+
+## 2.13.4 使用示例
+
+### 2.13.4.1 设置代理
+
+```objectivec
+/**
+ 类级注释：示例片段展示 JL_CustomManager 获取与代理设置流程。
+ */
+
+// 不可使用以下方法自行创建对象⚠️
+// JL_CustomManager *customManager = [JL_CustomManager new];
+
+// 参考 JLBLEKitDoc 中的初始化方法获取到的 manager
+// 这里的 BleManager.shared.currentCmdMgr 是指 JL_ManagerM 类的实例
+@interface MyViewController () <JLCustomCmdPtl>
+@end
+
+@implementation MyViewController
+
+- (void)viewDidLoad {
+    [super viewDidLoad];
+    
+    // 获取自定义管理器并设置代理
+    JL_CustomManager *customManager = [JL_RunSDK sharedMe].mBleEntityM.mCmdManager.mCustomManager;
+    customManager.delegate = self;
+}
+
+#pragma mark - JLCustomCmdPtl
+
+- (void)customCmdResponse:(JL_ManagerM *)manager Status:(uint8_t)status WithData:(NSData *)data {
+    // 处理设备回复
+}
+
+- (void)customCmdRequire:(JL_ManagerM *)manager WithData:(NSData *)data isNeedResponse:(BOOL)isNeedResponse SN:(uint8_t)sn {
+    // 处理设备主动请求
+}
+
+@end
+```
+
+### 2.13.4.2 发送自定义数据
+
+```objectivec
+/**
+ 类级注释：示例片段展示发送自定义数据并处理回调。
+ */
+
+// 获取自定义管理器
+JL_CustomManager *customManager = [JL_RunSDK sharedMe].mBleEntityM.mCmdManager.mCustomManager;
+
+// 准备自定义数据
+NSData *customData = [@"Hello Device" dataUsingEncoding:NSUTF8StringEncoding];
+
+// 发送数据（需要回复）
+[customManager cmdCustomData:customData
+              isNeedResponse:YES
+                      Result:^(JL_CMDStatus status, uint8_t sn, NSData * _Nullable data) {
+    if (status == JL_CMDStatusSuccess) {
+        NSLog(@"自定义数据发送成功");
+        
+        // 处理返回的数据
+        if (data) {
+            NSString *response = [[NSString alloc] initWithData:data encoding:NSUTF8StringEncoding];
+            NSLog(@"设备回复: %@", response);
+        }
+    } else {
+        NSLog(@"自定义数据发送失败，状态: %d", status);
+    }
+}];
+
+// 发送数据（不需要回复）
+[customManager cmdCustomData:customData
+              isNeedResponse:NO
+                      Result:^(JL_CMDStatus status, uint8_t sn, NSData * _Nullable data) {
+    if (status == JL_CMDStatusSuccess) {
+        NSLog(@"数据发送成功");
+    }
+}];
+```
+
+### 2.13.4.3 实现协议方法
+
+```objectivec
+/**
+ 类级注释：示例片段展示 JLCustomCmdPtl 协议的实现。
+ */
+
+#pragma mark - JLCustomCmdPtl
+
+/// 设备回复自定义数据内容的回调方法
+- (void)customCmdResponse:(JL_ManagerM *)manager
+                      Status:(uint8_t)status
+                   WithData:(NSData *)data {
+    // 处理设备回复
+    NSString *response = [[NSString alloc] initWithData:data encoding:NSUTF8StringEncoding];
+    NSLog(@"设备回复: %@", response);
+    
+    // 根据状态码处理不同情况
+    switch (status) {
+        case 0x00:
+            NSLog(@"操作成功");
+            break;
+        case 0x01:
+            NSLog(@"操作失败");
+            break;
+        default:
+            NSLog(@"未知状态: %d", status);
+            break;
+    }
+}
+
+/// 设备主动请求数据的回调方法
+- (void)customCmdRequire:(JL_ManagerM *)manager
+                   WithData:(NSData *)data
+            isNeedResponse:(BOOL)isNeedResponse
+                       SN:(uint8_t)sn {
+    // 处理设备主动请求
+    NSString *request = [[NSString alloc] initWithData:data encoding:NSUTF8StringEncoding];
+    NSLog(@"设备请求: %@", request);
+    
+    if (isNeedResponse) {
+        // 需要回复设备
+        // 这里回复的内容是自定义的，如果不需要回复具体有效数据，可以填 nil
+        NSData *responseData = [@"ACK" dataUsingEncoding:NSUTF8StringEncoding];
+        [manager.mCustomManager cmdCustomResponse:sn Data:responseData];
+        NSLog(@"已回复设备");
+    }
+}
+```
+
+### 2.13.4.4 完整示例代码
+
+```objectivec
+#import <JL_BLEKit/JL_BLEKit.h>
+
+@interface CustomCommandViewController () <JLCustomCmdPtl>
+@property (nonatomic, strong) JL_CustomManager *customManager;
+@property (nonatomic, strong) UITextView *logTextView;
+@end
+
+@implementation CustomCommandViewController
+
+- (void)viewDidLoad {
+    [super viewDidLoad];
+    
+    self.title = @"自定义命令";
+    
+    // 获取自定义管理器
+    self.customManager = [JL_RunSDK sharedMe].mBleEntityM.mCmdManager.mCustomManager;
+    self.customManager.delegate = self;
+    
+    // 设置超时时间（可选，默认3秒）
+    self.customManager.maxTime = 5;
+    
+    // 添加通知监听
+    [[NSNotificationCenter defaultCenter] addObserver:self
+                                             selector:@selector(handleCustomData:)
+                                                 name:kJL_MANAGER_CUSTOM_DATA
+                                               object:nil];
+    
+    [[NSNotificationCenter defaultCenter] addObserver:self
+                                             selector:@selector(handleCustomDataRsp:)
+                                                 name:kJL_MANAGER_CUSTOM_DATA_RSP
+                                               object:nil];
+}
+
+#pragma mark - 发送命令
+
+// 发送文本命令
+- (IBAction)sendTextCommand:(id)sender {
+    NSString *command = @"GET_DEVICE_INFO";
+    NSData *data = [command dataUsingEncoding:NSUTF8StringEncoding];
+    
+    [self.customManager cmdCustomData:data
+                       isNeedResponse:YES
+                               Result:^(JL_CMDStatus status, uint8_t sn, NSData * _Nullable data) {
+        [self log:@"发送文本命令结果:"];
+        if (status == JL_CMDStatusSuccess) {
+            [self log:@"成功"];
+        } else {
+            [self log:[NSString stringWithFormat:@"失败，状态: %d", status]];
+        }
+    }];
+}
+
+// 发送十六进制命令
+- (IBAction)sendHexCommand:(id)sender {
+    // 发送十六进制数据 0x01 0x02 0x03
+    uint8_t bytes[] = {0x01, 0x02, 0x03};
+    NSData *data = [NSData dataWithBytes:bytes length:sizeof(bytes)];
+    
+    [self.customManager cmdCustomData:data
+                       isNeedResponse:YES
+                               Result:^(JL_CMDStatus status, uint8_t sn, NSData * _Nullable data) {
+        [self log:@"发送十六进制命令结果:"];
+        if (status == JL_CMDStatusSuccess) {
+            [self log:@"成功"];
+        } else {
+            [self log:[NSString stringWithFormat:@"失败，状态: %d", status]];
+        }
+    }];
+}
+
+// 发送 JSON 命令
+- (IBAction)sendJSONCommand:(id)sender {
+    NSDictionary *dict = @{
+        @"cmd": @"set_volume",
+        @"value": @(80)
+    };
+    
+    NSError *error;
+    NSData *data = [NSJSONSerialization dataWithJSONObject:dict options:0 error:&error];
+    
+    if (!error) {
+        [self.customManager cmdCustomData:data
+                           isNeedResponse:YES
+                                   Result:^(JL_CMDStatus status, uint8_t sn, NSData * _Nullable data) {
+            [self log:@"发送 JSON 命令结果:"];
+            if (status == JL_CMDStatusSuccess) {
+                [self log:@"成功"];
+            } else {
+                [self log:[NSString stringWithFormat:@"失败，状态: %d", status]];
+            }
+        }];
+    }
+}
+
+#pragma mark - JLCustomCmdPtl
+
+- (void)customCmdResponse:(JL_ManagerM *)manager
+                      Status:(uint8_t)status
+                   WithData:(NSData *)data {
+    [self log:@"收到设备回复:"];
+    [self log:[NSString stringWithFormat:@"状态码: %d", status]];
+    
+    // 尝试解析为字符串
+    NSString *response = [[NSString alloc] initWithData:data encoding:NSUTF8StringEncoding];
+    if (response) {
+        [self log:[NSString stringWithFormat:@"数据(字符串): %@", response]];
+    }
+    
+    // 显示十六进制数据
+    NSMutableString *hexString = [NSMutableString string];
+    const uint8_t *bytes = data.bytes;
+    for (NSUInteger i = 0; i < data.length; i++) {
+        [hexString appendFormat:@"%02X ", bytes[i]];
+    }
+    [self log:[NSString stringWithFormat:@"数据(十六进制): %@", hexString]];
+}
+
+- (void)customCmdRequire:(JL_ManagerM *)manager
+                   WithData:(NSData *)data
+            isNeedResponse:(BOOL)isNeedResponse
+                       SN:(uint8_t)sn {
+    [self log:@"收到设备主动请求:"];
+    [self log:[NSString stringWithFormat:@"是否需要回复: %@", isNeedResponse ? @"是" : @"否"]];
+    [self log:[NSString stringWithFormat:@"序号: %d", sn]];
+    
+    // 尝试解析为字符串
+    NSString *request = [[NSString alloc] initWithData:data encoding:NSUTF8StringEncoding];
+    if (request) {
+        [self log:[NSString stringWithFormat:@"请求数据: %@", request]];
+    }
+    
+    if (isNeedResponse) {
+        // 回复设备
+        NSData *responseData = [@"{\"status\":\"ok\"}" dataUsingEncoding:NSUTF8StringEncoding];
+        [manager.mCustomManager cmdCustomResponse:sn Data:responseData];
+        [self log:@"已回复设备"];
+    }
+}
+
+#pragma mark - 通知处理
+
+- (void)handleCustomData:(NSNotification *)notification {
+    [self log:@"收到 kJL_MANAGER_CUSTOM_DATA 通知"];
+    // 处理通知数据
+}
+
+- (void)handleCustomDataRsp:(NSNotification *)notification {
+    [self log:@"收到 kJL_MANAGER_CUSTOM_DATA_RSP 通知"];
+    // 处理通知数据
+}
+
+#pragma mark - 日志
+
+- (void)log:(NSString *)message {
+    NSLog(@"%@", message);
+    dispatch_async(dispatch_get_main_queue(), ^{
+        self.logTextView.text = [self.logTextView.text stringByAppendingFormat:@"%@\n", message];
+    });
+}
+
+- (void)dealloc {
+    [[NSNotificationCenter defaultCenter] removeObserver:self];
+}
+
+@end
+```
+
+### 2.13.4.5 使用通知监听自定义数据
+
+```objectivec
+// 添加通知监听
+[[NSNotificationCenter defaultCenter] addObserver:self
+                                         selector:@selector(handleCustomData:)
+                                             name:kJL_MANAGER_CUSTOM_DATA
+                                           object:nil];
+
+[[NSNotificationCenter defaultCenter] addObserver:self
+                                         selector:@selector(handleCustomDataRsp:)
+                                             name:kJL_MANAGER_CUSTOM_DATA_RSP
+                                           object:nil];
+
+// 处理自定义数据通知
+- (void)handleCustomData:(NSNotification *)notification {
+    NSDictionary *dict = notification.object;
+    NSLog(@"收到自定义数据: %@", dict);
+    
+    // 解析数据
+    NSData *data = dict[@"data"];
+    uint8_t sn = [dict[@"sn"] unsignedIntValue];
+    
+    // 处理数据...
+}
+
+// 处理自定义数据回复通知
+- (void)handleCustomDataRsp:(NSNotification *)notification {
+    NSDictionary *dict = notification.object;
+    NSLog(@"收到自定义数据回复: %@", dict);
+}
+```
+
+## 2.13.5 注意事项
+
+1. **获取管理器**：
+   - 不可使用 `[JL_CustomManager new]` 自行创建对象
+   - 必须通过 `JL_RunSDK.sharedMe.mBleEntityM.mCmdManager.mCustomManager` 获取
+
+2. **数据格式**：
+   - 发送和接收的数据都是 `NSData` 类型
+   - 具体的数据格式需要与设备端约定一致
+   - 可以是文本、JSON、十六进制数据等
+
+3. **超时处理**：
+   - 可以通过设置 `maxTime` 属性调整超时时间
+   - 默认超时时间为 3 秒
+
+4. **线程安全**：
+   - 所有回调方法都在主线程执行
+   - 可直接在回调中更新 UI
+
+5. **内存管理**：
+   - 注意避免循环引用
+   - `delegate` 使用 `weak` 引用
+
+6. **回复设备**：
+   - 当设备主动请求且 `isNeedResponse` 为 `YES` 时，必须调用 `cmdCustomResponse:Data:` 回复
+   - 回复时需要使用设备发来的序号 `sn`
+   - 如果不需要回复具体有效数据，可以传 `nil`
+
+7. **接口选择**：
+   - `cmdCustomData:Result:` 已弃用，建议使用 `cmdCustomData:isNeedResponse:Result:`
+   - 新接口可以明确指定是否需要设备回复

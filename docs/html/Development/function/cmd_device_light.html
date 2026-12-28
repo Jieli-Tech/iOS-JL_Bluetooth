@@ -1,0 +1,619 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="zh-CN" data-content_root="../../">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>2.8 灯光控制功能 &mdash; 杰理之家开发文档(iOS) 1.16.0 文档</title>
+      <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="../../_static/css/theme.css?v=9edc463e" />
+      <link rel="stylesheet" type="text/css" href="../../_static/graphviz.css?v=4ae1632d" />
+      <link rel="stylesheet" type="text/css" href="https://doc.zh-jieli.com/Apps/static/css/custom.css" />
+
+  
+      <script src="../../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../../_static/documentation_options.js?v=ba97674d"></script>
+      <script src="../../_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="../../_static/sphinx_highlight.js?v=6ffebe34"></script>
+      <script src="../../_static/translations.js?v=540d3cec"></script>
+      <script src="https://doc.zh-jieli.com/Apps/static/js/custom.js"></script>
+    <script src="../../_static/js/theme.js"></script>
+    <link rel="index" title="索引" href="../../genindex.html" />
+    <link rel="search" title="搜索" href="../../search.html" />
+    <link rel="next" title="2.9 ID3 信息控制功能" href="cmd_device_id3.html" />
+    <link rel="prev" title="2.7 FM 控制功能" href="cmd_device_fm.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../../index.html">
+            
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../../search.html" method="get">
+    <input type="text" name="q" placeholder="搜索文档" aria-label="搜索文档" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="导航菜单">
+              <p class="caption" role="heading"><span class="caption-text">开发框架</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../Framework/framework.html">SDK架构</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">开发说明</span></p>
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="../import_desc.html">1. 接入流程</a></li>
+<li class="toctree-l1"><a class="reference internal" href="index.html">2.功能模块开发说明</a></li>
+<li class="toctree-l1"><a class="reference internal" href="cmd_system_device_info.html">2.1. 设备信息与系统信息</a></li>
+<li class="toctree-l1"><a class="reference internal" href="cmd_device_volume.html">2.2. 音量控制功能</a></li>
+<li class="toctree-l1"><a class="reference internal" href="cmd_device_media_controller.html">2.3 设备音乐控制</a></li>
+<li class="toctree-l1"><a class="reference internal" href="cmd_device_eq.html">2.4 均衡器调试功能</a></li>
+<li class="toctree-l1"><a class="reference internal" href="cmd_device_alarm.html">2.5 闹钟功能</a></li>
+<li class="toctree-l1"><a class="reference internal" href="cmd_device_linein.html">2.6 外接设备控制功能（LineIn）</a></li>
+<li class="toctree-l1"><a class="reference internal" href="cmd_device_fm.html">2.7 FM 控制功能</a></li>
+<li class="toctree-l1 current"><a class="current reference internal" href="#">2.8 灯光控制功能</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="#id2">2.8.1 功能描述</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#id3">2.8.2 数据模型</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#jl-lightstate">JL_LightState 灯光状态枚举</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#jl-lightmode">JL_LightMode 灯光模式枚举</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#jl-lightflashmodeindex">JL_LightFlashModeIndex 闪烁模式索引枚举</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#jl-lightflashmodefrequency">JL_LightFlashModeFrequency 闪烁频率枚举</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#jl-lightscenemode">JL_LightSceneMode 情景模式枚举</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="#api">2.8.3 API 接口</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#jl-lightmanager">JL_LightManager 管理器</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="#id4">2.8.4 使用示例</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#id5">打开灯光（彩色模式）</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#id6">关闭灯光</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#id7">闪烁模式</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#id8">情景模式</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#hsl">HSL 颜色模式</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#hsl-rgb">完整示例：HSL 转 RGB</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#swift">Swift 示例</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="#id9">2.8.5 参数说明</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#id10">2.8.6 注意事项</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="cmd_device_id3.html">2.9 ID3 信息控制功能</a></li>
+<li class="toctree-l1"><a class="reference internal" href="cmd_device_tws.html">2.10 TWS 耳机功能</a></li>
+<li class="toctree-l1"><a class="reference internal" href="cmd_device_soundcard.html">2.11 声卡功能配置</a></li>
+<li class="toctree-l1"><a class="reference internal" href="cmd_device_find.html">2.12 查找设备功能</a></li>
+<li class="toctree-l1"><a class="reference internal" href="cmd_device_custom.html">2.13 用户自定义命令功能</a></li>
+<li class="toctree-l1"><a class="reference internal" href="cmd_device_ota.html">2.14 OTA 升级功能</a></li>
+<li class="toctree-l1"><a class="reference internal" href="cmd_device_tips_voice.html">2.15 设备提示音替换</a></li>
+<li class="toctree-l1"><a class="reference internal" href="cmd_device_screen.html">2.16 彩屏充电仓功能</a></li>
+<li class="toctree-l1"><a class="reference internal" href="cmd_device_spdif.html">2.17 SPDIF/PC 模式</a></li>
+<li class="toctree-l1"><a class="reference internal" href="cmd_device_pc_server.html">2.18 PC 从机模式</a></li>
+<li class="toctree-l1"><a class="reference internal" href="cmd_device_record.html">2.19 设备录音传输</a></li>
+<li class="toctree-l1"><a class="reference internal" href="cmd_device_file_transport.html">2.20 普通文件传输</a></li>
+<li class="toctree-l1"><a class="reference internal" href="cmd_device_dial_transport.html">2.21  表盘文件（资源文件）传输</a></li>
+<li class="toctree-l1"><a class="reference internal" href="cmd_device_popup.html">2.22 弹窗逻辑接口使用</a></li>
+<li class="toctree-l1"><a class="reference internal" href="cmd_device_pid_vid.html">2.23 PID/VID 设备产品图与配置接口</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../browse_desc.html">3. 目录浏览</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../translation_desc.html">4. 翻译传输功能使用</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../auracast_desc.html">5. Auracast 设备广播与发射设置交互</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../gatt_over_edr_desc.html">6. GATT Over Edr 连接</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../JLStreamTransfer.html">7. 流媒体传输</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../av_control_desc.html">8. 音视频控制（拍照 / 录像 / 录音）</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">工程介绍</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../resource/index.html">1. SDK开发包介绍</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../resource/index.html#id1">2. 功能实现参考</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../resource/JLBmpConvertKit.html">3. 资源处理框架 (JLBmpConvertKit)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../resource/JLVideoTool.html">4. 图片处理与视频编码工具库 (JLVideoTool)</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">其他</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../Other/debug.html">测试调试</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../Other/faq.html">常见问题（FAQ）</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../Other/AccessorySetupKit.html">AccessorySetupKit 接入指南(<span class="xref std std-ref">🌟BETA🌟</span>)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../Other/version.html">发布记录</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../Other/openSourceCommunity.html">开源社区</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="移动版导航菜单" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../../index.html">杰理之家开发文档(iOS)</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="页面导航">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../../index.html" class="icon icon-home" aria-label="Home"></a></li>
+      <li class="breadcrumb-item active">2.8 灯光控制功能</li>
+      <li class="wy-breadcrumbs-aside">
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section class="tex2jax_ignore mathjax_ignore" id="id1">
+<h1>2.8 灯光控制功能<a class="headerlink" href="#id1" title="链接到此标题。"></a></h1>
+<section id="id2">
+<h2>2.8.1 功能描述<a class="headerlink" href="#id2" title="链接到此标题。"></a></h2>
+<p>灯光控制功能用于设置设备的灯光效果，包括彩色模式、闪烁模式、情景模式等，支持自定义颜色、亮度、饱和度等参数。</p>
+</section>
+<section id="id3">
+<h2>2.8.2 数据模型<a class="headerlink" href="#id3" title="链接到此标题。"></a></h2>
+<section id="jl-lightstate">
+<h3>JL_LightState 灯光状态枚举<a class="headerlink" href="#jl-lightstate" title="链接到此标题。"></a></h3>
+<div class="highlight-objc notranslate"><div class="highlight"><pre><span></span><span class="k">typedef</span><span class="w"> </span><span class="n">NS_ENUM</span><span class="p">(</span><span class="kt">UInt8</span><span class="p">,</span><span class="w"> </span><span class="n">JL_LightState</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="n">JL_LightStateClose</span><span class="w">          </span><span class="o">=</span><span class="w"> </span><span class="mh">0x00</span><span class="p">,</span><span class="w"> </span><span class="c1">//关闭</span>
+<span class="w">    </span><span class="n">JL_LightStateOpen</span><span class="w">           </span><span class="o">=</span><span class="w"> </span><span class="mh">0x01</span><span class="p">,</span><span class="w"> </span><span class="c1">//开启</span>
+<span class="w">    </span><span class="n">JL_LightStateSetting</span><span class="w">        </span><span class="o">=</span><span class="w"> </span><span class="mh">0x02</span><span class="p">,</span><span class="w"> </span><span class="c1">//设置模式</span>
+<span class="p">};</span>
+</pre></div>
+</div>
+</section>
+<section id="jl-lightmode">
+<h3>JL_LightMode 灯光模式枚举<a class="headerlink" href="#jl-lightmode" title="链接到此标题。"></a></h3>
+<div class="highlight-objc notranslate"><div class="highlight"><pre><span></span><span class="k">typedef</span><span class="w"> </span><span class="n">NS_ENUM</span><span class="p">(</span><span class="kt">UInt8</span><span class="p">,</span><span class="w"> </span><span class="n">JL_LightMode</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="n">JL_LightModeNormal</span><span class="w">          </span><span class="o">=</span><span class="w"> </span><span class="mh">0x00</span><span class="p">,</span><span class="w"> </span><span class="c1">//彩色模式</span>
+<span class="w">    </span><span class="n">JL_LightModeFlash</span><span class="w">           </span><span class="o">=</span><span class="w"> </span><span class="mh">0x01</span><span class="p">,</span><span class="w"> </span><span class="c1">//闪烁模式</span>
+<span class="w">    </span><span class="n">JL_LightModeScene</span><span class="w">           </span><span class="o">=</span><span class="w"> </span><span class="mh">0x02</span><span class="p">,</span><span class="w"> </span><span class="c1">//情景模式</span>
+<span class="p">};</span>
+</pre></div>
+</div>
+</section>
+<section id="jl-lightflashmodeindex">
+<h3>JL_LightFlashModeIndex 闪烁模式索引枚举<a class="headerlink" href="#jl-lightflashmodeindex" title="链接到此标题。"></a></h3>
+<div class="highlight-objc notranslate"><div class="highlight"><pre><span></span><span class="k">typedef</span><span class="w"> </span><span class="n">NS_ENUM</span><span class="p">(</span><span class="kt">UInt8</span><span class="p">,</span><span class="w"> </span><span class="n">JL_LightFlashModeIndex</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="n">JL_LightModeIndexColorfulFlash</span><span class="w">          </span><span class="o">=</span><span class="w"> </span><span class="mh">0x00</span><span class="p">,</span><span class="w"> </span><span class="c1">//七彩闪烁</span>
+<span class="w">    </span><span class="n">JL_LightModeIndexRedFlash</span><span class="w">               </span><span class="o">=</span><span class="w"> </span><span class="mh">0x01</span><span class="p">,</span><span class="w"> </span><span class="c1">//红色闪烁</span>
+<span class="w">    </span><span class="n">JL_LightModeIndexOrangeFlash</span><span class="w">            </span><span class="o">=</span><span class="w"> </span><span class="mh">0x02</span><span class="p">,</span><span class="w"> </span><span class="c1">//橙色闪烁</span>
+<span class="w">    </span><span class="n">JL_LightModeIndexYeallowFlash</span><span class="w">           </span><span class="o">=</span><span class="w"> </span><span class="mh">0x03</span><span class="p">,</span><span class="w"> </span><span class="c1">//黄色闪烁</span>
+<span class="w">    </span><span class="n">JL_LightModeIndexGreenFlash</span><span class="w">             </span><span class="o">=</span><span class="w"> </span><span class="mh">0x04</span><span class="p">,</span><span class="w"> </span><span class="c1">//绿色闪烁</span>
+<span class="w">    </span><span class="n">JL_LightModeIndexCyanFlash</span><span class="w">              </span><span class="o">=</span><span class="w"> </span><span class="mh">0x05</span><span class="p">,</span><span class="w"> </span><span class="c1">//青色闪烁</span>
+<span class="w">    </span><span class="n">JL_LightModeIndexBlueFlash</span><span class="w">              </span><span class="o">=</span><span class="w"> </span><span class="mh">0x06</span><span class="p">,</span><span class="w"> </span><span class="c1">//蓝色闪烁</span>
+<span class="w">    </span><span class="n">JL_LightModeIndexPurpleFlash</span><span class="w">            </span><span class="o">=</span><span class="w"> </span><span class="mh">0x07</span><span class="p">,</span><span class="w"> </span><span class="c1">//紫色闪烁</span>
+<span class="p">};</span>
+</pre></div>
+</div>
+</section>
+<section id="jl-lightflashmodefrequency">
+<h3>JL_LightFlashModeFrequency 闪烁频率枚举<a class="headerlink" href="#jl-lightflashmodefrequency" title="链接到此标题。"></a></h3>
+<div class="highlight-objc notranslate"><div class="highlight"><pre><span></span><span class="k">typedef</span><span class="w"> </span><span class="n">NS_ENUM</span><span class="p">(</span><span class="kt">UInt8</span><span class="p">,</span><span class="w"> </span><span class="n">JL_LightFlashModeFrequency</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="n">JL_LightFlashModeFrequencyFast</span><span class="w">          </span><span class="o">=</span><span class="w"> </span><span class="mh">0x00</span><span class="p">,</span><span class="w"> </span><span class="c1">//快闪</span>
+<span class="w">    </span><span class="n">JL_LightFlashModeFrequencySlow</span><span class="w">          </span><span class="o">=</span><span class="w"> </span><span class="mh">0x01</span><span class="p">,</span><span class="w"> </span><span class="c1">//慢闪</span>
+<span class="w">    </span><span class="n">JL_LightFlashModeFrequencyNormal</span><span class="w">        </span><span class="o">=</span><span class="w"> </span><span class="mh">0x02</span><span class="p">,</span><span class="w"> </span><span class="c1">//缓闪</span>
+<span class="w">    </span><span class="n">JL_LightFlashModeFrequencyMusic</span><span class="w">         </span><span class="o">=</span><span class="w"> </span><span class="mh">0x03</span><span class="p">,</span><span class="w"> </span><span class="c1">//音乐闪烁</span>
+<span class="p">};</span>
+</pre></div>
+</div>
+</section>
+<section id="jl-lightscenemode">
+<h3>JL_LightSceneMode 情景模式枚举<a class="headerlink" href="#jl-lightscenemode" title="链接到此标题。"></a></h3>
+<div class="highlight-objc notranslate"><div class="highlight"><pre><span></span><span class="k">typedef</span><span class="w"> </span><span class="n">NS_ENUM</span><span class="p">(</span><span class="kt">UInt8</span><span class="p">,</span><span class="w"> </span><span class="n">JL_LightSceneMode</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="n">JL_LightSceneModeRainbow</span><span class="w">                </span><span class="o">=</span><span class="w"> </span><span class="mh">0x00</span><span class="p">,</span><span class="w"> </span><span class="c1">//彩虹</span>
+<span class="w">    </span><span class="n">JL_LightSceneModeHeartbeat</span><span class="w">              </span><span class="o">=</span><span class="w"> </span><span class="mh">0x01</span><span class="p">,</span><span class="w"> </span><span class="c1">//心跳</span>
+<span class="w">    </span><span class="n">JL_LightSceneModeCandlelight</span><span class="w">            </span><span class="o">=</span><span class="w"> </span><span class="mh">0x02</span><span class="p">,</span><span class="w"> </span><span class="c1">//烛火</span>
+<span class="w">    </span><span class="n">JL_LightSceneModeNightLight</span><span class="w">             </span><span class="o">=</span><span class="w"> </span><span class="mh">0x03</span><span class="p">,</span><span class="w"> </span><span class="c1">//夜灯</span>
+<span class="w">    </span><span class="n">JL_LightSceneModeStage</span><span class="w">                  </span><span class="o">=</span><span class="w"> </span><span class="mh">0x04</span><span class="p">,</span><span class="w"> </span><span class="c1">//舞台</span>
+<span class="w">    </span><span class="n">JL_LightSceneModeDiffuseColourBreathing</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mh">0x05</span><span class="p">,</span><span class="w"> </span><span class="c1">//漫彩呼吸</span>
+<span class="w">    </span><span class="n">JL_LightSceneModeDiffuseRedBreathing</span><span class="w">    </span><span class="o">=</span><span class="w"> </span><span class="mh">0x06</span><span class="p">,</span><span class="w"> </span><span class="c1">//漫红呼吸</span>
+<span class="w">    </span><span class="n">JL_LightSceneModeDiffuseGreenBreathing</span><span class="w">  </span><span class="o">=</span><span class="w"> </span><span class="mh">0x07</span><span class="p">,</span><span class="w"> </span><span class="c1">//漫绿呼吸</span>
+<span class="w">    </span><span class="n">JL_LightSceneModeDiffuseBlueBreathing</span><span class="w">   </span><span class="o">=</span><span class="w"> </span><span class="mh">0x08</span><span class="p">,</span><span class="w"> </span><span class="c1">//漫蓝呼吸</span>
+<span class="w">    </span><span class="n">JL_LightSceneModeGreenMood</span><span class="w">              </span><span class="o">=</span><span class="w"> </span><span class="mh">0x09</span><span class="p">,</span><span class="w"> </span><span class="c1">//绿色心情</span>
+<span class="w">    </span><span class="n">JL_LightSceneModeSettingSunView</span><span class="w">         </span><span class="o">=</span><span class="w"> </span><span class="mh">0x10</span><span class="p">,</span><span class="w"> </span><span class="c1">//夕阳美景</span>
+<span class="w">    </span><span class="n">JL_LightSceneModeMusicRhythm</span><span class="w">            </span><span class="o">=</span><span class="w"> </span><span class="mh">0x11</span><span class="p">,</span><span class="w"> </span><span class="c1">//音乐律动</span>
+<span class="p">};</span>
+</pre></div>
+</div>
+</section>
+</section>
+<section id="api">
+<h2>2.8.3 API 接口<a class="headerlink" href="#api" title="链接到此标题。"></a></h2>
+<section id="jl-lightmanager">
+<h3>JL_LightManager 管理器<a class="headerlink" href="#jl-lightmanager" title="链接到此标题。"></a></h3>
+<div class="highlight-objc notranslate"><div class="highlight"><pre><span></span><span class="k">@interface</span> <span class="nc">JL_LightManager</span> : <span class="nc">JL_FunctionBaseManager</span>
+
+<span class="cp">#pragma mark - 设置灯光</span>
+<span class="cm">/**</span>
+<span class="cm"> *  设置灯光</span>
+<span class="cm"> *  @param lightState 灯光状态</span>
+<span class="cm"> *  @param lightMode 灯光模式</span>
+<span class="cm"> *  @param red 红色色值 (0-255)</span>
+<span class="cm"> *  @param green 绿色色值 (0-255)</span>
+<span class="cm"> *  @param blue 蓝色色值 (0-255)</span>
+<span class="cm"> *  @param flashIndex 闪烁模式索引</span>
+<span class="cm"> *  @param flashFreqIndex 闪烁频率</span>
+<span class="cm"> *  @param sceneIndex 情景模式</span>
+<span class="cm"> *  @param hue 色调 (0-360)</span>
+<span class="cm"> *  @param saturation 饱和度 (0-100)</span>
+<span class="cm"> *  @param lightness 亮度 (0-100)</span>
+<span class="cm"> */</span>
+<span class="p">-(</span><span class="kt">void</span><span class="p">)</span><span class="nf">cmdSetState:</span><span class="p">(</span><span class="n">JL_LightState</span><span class="p">)</span><span class="nv">lightState</span>
+<span class="w">              </span><span class="nl">Mode</span><span class="p">:(</span><span class="n">JL_LightMode</span><span class="p">)</span><span class="nv">lightMode</span>
+<span class="w">               </span><span class="nl">Red</span><span class="p">:(</span><span class="kt">uint8_t</span><span class="p">)</span><span class="nv">red</span>
+<span class="w">             </span><span class="nl">Green</span><span class="p">:(</span><span class="kt">uint8_t</span><span class="p">)</span><span class="nv">green</span>
+<span class="w">              </span><span class="nl">Blue</span><span class="p">:(</span><span class="kt">uint8_t</span><span class="p">)</span><span class="nv">blue</span>
+<span class="w">         </span><span class="nl">FlashInex</span><span class="p">:(</span><span class="n">JL_LightFlashModeIndex</span><span class="p">)</span><span class="nv">flashIndex</span>
+<span class="w">         </span><span class="nl">FlashFreq</span><span class="p">:(</span><span class="n">JL_LightFlashModeFrequency</span><span class="p">)</span><span class="nv">flashFreqIndex</span>
+<span class="w">        </span><span class="nl">SceneIndex</span><span class="p">:(</span><span class="n">JL_LightSceneMode</span><span class="p">)</span><span class="nv">sceneIndex</span>
+<span class="w">               </span><span class="nl">Hue</span><span class="p">:(</span><span class="kt">uint16_t</span><span class="p">)</span><span class="nv">hue</span>
+<span class="w">        </span><span class="nl">Saturation</span><span class="p">:(</span><span class="kt">uint8_t</span><span class="p">)</span><span class="nv">saturation</span>
+<span class="w">         </span><span class="nl">Lightness</span><span class="p">:(</span><span class="kt">uint8_t</span><span class="p">)</span><span class="nv">lightness</span><span class="p">;</span>
+
+<span class="k">@end</span>
+</pre></div>
+</div>
+</section>
+</section>
+<section id="id4">
+<h2>2.8.4 使用示例<a class="headerlink" href="#id4" title="链接到此标题。"></a></h2>
+<section id="id5">
+<h3>打开灯光（彩色模式）<a class="headerlink" href="#id5" title="链接到此标题。"></a></h3>
+<div class="highlight-objc notranslate"><div class="highlight"><pre><span></span><span class="n">JL_RunSDK</span><span class="w"> </span><span class="o">*</span><span class="n">bleSDK</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">[</span><span class="n">JL_RunSDK</span><span class="w"> </span><span class="n">sharedMe</span><span class="p">];</span>
+
+<span class="c1">// 设置红色灯光</span>
+<span class="p">[</span><span class="n">bleSDK</span><span class="p">.</span><span class="n">mBleEntityM</span><span class="p">.</span><span class="n">mCmdManager</span><span class="p">.</span><span class="n">mLightManager</span><span class="w"> </span><span class="n">cmdSetState</span><span class="o">:</span><span class="n">JL_LightStateOpen</span>
+<span class="w">                                                      </span><span class="nl">Mode</span><span class="p">:</span><span class="n">JL_LightModeNormal</span>
+<span class="w">                                                       </span><span class="nl">Red</span><span class="p">:</span><span class="mi">255</span>
+<span class="w">                                                     </span><span class="nl">Green</span><span class="p">:</span><span class="mi">0</span>
+<span class="w">                                                      </span><span class="nl">Blue</span><span class="p">:</span><span class="mi">0</span>
+<span class="w">                                                 </span><span class="nl">FlashInex</span><span class="p">:</span><span class="mi">0</span>
+<span class="w">                                                 </span><span class="nl">FlashFreq</span><span class="p">:</span><span class="mi">0</span>
+<span class="w">                                                </span><span class="nl">SceneIndex</span><span class="p">:</span><span class="mi">0</span>
+<span class="w">                                                       </span><span class="nl">Hue</span><span class="p">:</span><span class="mi">0</span>
+<span class="w">                                                </span><span class="nl">Saturation</span><span class="p">:</span><span class="mi">100</span>
+<span class="w">                                                 </span><span class="nl">Lightness</span><span class="p">:</span><span class="mi">50</span><span class="p">];</span>
+</pre></div>
+</div>
+</section>
+<section id="id6">
+<h3>关闭灯光<a class="headerlink" href="#id6" title="链接到此标题。"></a></h3>
+<div class="highlight-objc notranslate"><div class="highlight"><pre><span></span><span class="p">[</span><span class="n">bleSDK</span><span class="p">.</span><span class="n">mBleEntityM</span><span class="p">.</span><span class="n">mCmdManager</span><span class="p">.</span><span class="n">mLightManager</span><span class="w"> </span><span class="n">cmdSetState</span><span class="o">:</span><span class="n">JL_LightStateClose</span>
+<span class="w">                                                      </span><span class="nl">Mode</span><span class="p">:</span><span class="n">JL_LightModeNormal</span>
+<span class="w">                                                       </span><span class="nl">Red</span><span class="p">:</span><span class="mi">0</span>
+<span class="w">                                                     </span><span class="nl">Green</span><span class="p">:</span><span class="mi">0</span>
+<span class="w">                                                      </span><span class="nl">Blue</span><span class="p">:</span><span class="mi">0</span>
+<span class="w">                                                 </span><span class="nl">FlashInex</span><span class="p">:</span><span class="mi">0</span>
+<span class="w">                                                 </span><span class="nl">FlashFreq</span><span class="p">:</span><span class="mi">0</span>
+<span class="w">                                                </span><span class="nl">SceneIndex</span><span class="p">:</span><span class="mi">0</span>
+<span class="w">                                                       </span><span class="nl">Hue</span><span class="p">:</span><span class="mi">0</span>
+<span class="w">                                                </span><span class="nl">Saturation</span><span class="p">:</span><span class="mi">0</span>
+<span class="w">                                                 </span><span class="nl">Lightness</span><span class="p">:</span><span class="mi">0</span><span class="p">];</span>
+</pre></div>
+</div>
+</section>
+<section id="id7">
+<h3>闪烁模式<a class="headerlink" href="#id7" title="链接到此标题。"></a></h3>
+<div class="highlight-objc notranslate"><div class="highlight"><pre><span></span><span class="c1">// 七彩快闪</span>
+<span class="p">[</span><span class="n">bleSDK</span><span class="p">.</span><span class="n">mBleEntityM</span><span class="p">.</span><span class="n">mCmdManager</span><span class="p">.</span><span class="n">mLightManager</span><span class="w"> </span><span class="n">cmdSetState</span><span class="o">:</span><span class="n">JL_LightStateOpen</span>
+<span class="w">                                                      </span><span class="nl">Mode</span><span class="p">:</span><span class="n">JL_LightModeFlash</span>
+<span class="w">                                                       </span><span class="nl">Red</span><span class="p">:</span><span class="mi">0</span>
+<span class="w">                                                     </span><span class="nl">Green</span><span class="p">:</span><span class="mi">0</span>
+<span class="w">                                                      </span><span class="nl">Blue</span><span class="p">:</span><span class="mi">0</span>
+<span class="w">                                                 </span><span class="nl">FlashInex</span><span class="p">:</span><span class="n">JL_LightModeIndexColorfulFlash</span>
+<span class="w">                                                 </span><span class="nl">FlashFreq</span><span class="p">:</span><span class="n">JL_LightFlashModeFrequencyFast</span>
+<span class="w">                                                </span><span class="nl">SceneIndex</span><span class="p">:</span><span class="mi">0</span>
+<span class="w">                                                       </span><span class="nl">Hue</span><span class="p">:</span><span class="mi">0</span>
+<span class="w">                                                </span><span class="nl">Saturation</span><span class="p">:</span><span class="mi">0</span>
+<span class="w">                                                 </span><span class="nl">Lightness</span><span class="p">:</span><span class="mi">0</span><span class="p">];</span>
+
+<span class="c1">// 红色慢闪</span>
+<span class="p">[</span><span class="n">bleSDK</span><span class="p">.</span><span class="n">mBleEntityM</span><span class="p">.</span><span class="n">mCmdManager</span><span class="p">.</span><span class="n">mLightManager</span><span class="w"> </span><span class="n">cmdSetState</span><span class="o">:</span><span class="n">JL_LightStateOpen</span>
+<span class="w">                                                      </span><span class="nl">Mode</span><span class="p">:</span><span class="n">JL_LightModeFlash</span>
+<span class="w">                                                       </span><span class="nl">Red</span><span class="p">:</span><span class="mi">255</span>
+<span class="w">                                                     </span><span class="nl">Green</span><span class="p">:</span><span class="mi">0</span>
+<span class="w">                                                      </span><span class="nl">Blue</span><span class="p">:</span><span class="mi">0</span>
+<span class="w">                                                 </span><span class="nl">FlashInex</span><span class="p">:</span><span class="n">JL_LightModeIndexRedFlash</span>
+<span class="w">                                                 </span><span class="nl">FlashFreq</span><span class="p">:</span><span class="n">JL_LightFlashModeFrequencySlow</span>
+<span class="w">                                                </span><span class="nl">SceneIndex</span><span class="p">:</span><span class="mi">0</span>
+<span class="w">                                                       </span><span class="nl">Hue</span><span class="p">:</span><span class="mi">0</span>
+<span class="w">                                                </span><span class="nl">Saturation</span><span class="p">:</span><span class="mi">100</span>
+<span class="w">                                                 </span><span class="nl">Lightness</span><span class="p">:</span><span class="mi">50</span><span class="p">];</span>
+</pre></div>
+</div>
+</section>
+<section id="id8">
+<h3>情景模式<a class="headerlink" href="#id8" title="链接到此标题。"></a></h3>
+<div class="highlight-objc notranslate"><div class="highlight"><pre><span></span><span class="c1">// 彩虹模式</span>
+<span class="p">[</span><span class="n">bleSDK</span><span class="p">.</span><span class="n">mBleEntityM</span><span class="p">.</span><span class="n">mCmdManager</span><span class="p">.</span><span class="n">mLightManager</span><span class="w"> </span><span class="n">cmdSetState</span><span class="o">:</span><span class="n">JL_LightStateOpen</span>
+<span class="w">                                                      </span><span class="nl">Mode</span><span class="p">:</span><span class="n">JL_LightModeScene</span>
+<span class="w">                                                       </span><span class="nl">Red</span><span class="p">:</span><span class="mi">0</span>
+<span class="w">                                                     </span><span class="nl">Green</span><span class="p">:</span><span class="mi">0</span>
+<span class="w">                                                      </span><span class="nl">Blue</span><span class="p">:</span><span class="mi">0</span>
+<span class="w">                                                 </span><span class="nl">FlashInex</span><span class="p">:</span><span class="mi">0</span>
+<span class="w">                                                 </span><span class="nl">FlashFreq</span><span class="p">:</span><span class="mi">0</span>
+<span class="w">                                                </span><span class="nl">SceneIndex</span><span class="p">:</span><span class="n">JL_LightSceneModeRainbow</span>
+<span class="w">                                                       </span><span class="nl">Hue</span><span class="p">:</span><span class="mi">0</span>
+<span class="w">                                                </span><span class="nl">Saturation</span><span class="p">:</span><span class="mi">0</span>
+<span class="w">                                                 </span><span class="nl">Lightness</span><span class="p">:</span><span class="mi">0</span><span class="p">];</span>
+
+<span class="c1">// 烛火模式</span>
+<span class="p">[</span><span class="n">bleSDK</span><span class="p">.</span><span class="n">mBleEntityM</span><span class="p">.</span><span class="n">mCmdManager</span><span class="p">.</span><span class="n">mLightManager</span><span class="w"> </span><span class="n">cmdSetState</span><span class="o">:</span><span class="n">JL_LightStateOpen</span>
+<span class="w">                                                      </span><span class="nl">Mode</span><span class="p">:</span><span class="n">JL_LightModeScene</span>
+<span class="w">                                                       </span><span class="nl">Red</span><span class="p">:</span><span class="mi">0</span>
+<span class="w">                                                     </span><span class="nl">Green</span><span class="p">:</span><span class="mi">0</span>
+<span class="w">                                                      </span><span class="nl">Blue</span><span class="p">:</span><span class="mi">0</span>
+<span class="w">                                                 </span><span class="nl">FlashInex</span><span class="p">:</span><span class="mi">0</span>
+<span class="w">                                                 </span><span class="nl">FlashFreq</span><span class="p">:</span><span class="mi">0</span>
+<span class="w">                                                </span><span class="nl">SceneIndex</span><span class="p">:</span><span class="n">JL_LightSceneModeCandlelight</span>
+<span class="w">                                                       </span><span class="nl">Hue</span><span class="p">:</span><span class="mi">0</span>
+<span class="w">                                                </span><span class="nl">Saturation</span><span class="p">:</span><span class="mi">0</span>
+<span class="w">                                                 </span><span class="nl">Lightness</span><span class="p">:</span><span class="mi">0</span><span class="p">];</span>
+
+<span class="c1">// 音乐律动模式</span>
+<span class="p">[</span><span class="n">bleSDK</span><span class="p">.</span><span class="n">mBleEntityM</span><span class="p">.</span><span class="n">mCmdManager</span><span class="p">.</span><span class="n">mLightManager</span><span class="w"> </span><span class="n">cmdSetState</span><span class="o">:</span><span class="n">JL_LightStateOpen</span>
+<span class="w">                                                      </span><span class="nl">Mode</span><span class="p">:</span><span class="n">JL_LightModeScene</span>
+<span class="w">                                                       </span><span class="nl">Red</span><span class="p">:</span><span class="mi">0</span>
+<span class="w">                                                     </span><span class="nl">Green</span><span class="p">:</span><span class="mi">0</span>
+<span class="w">                                                      </span><span class="nl">Blue</span><span class="p">:</span><span class="mi">0</span>
+<span class="w">                                                 </span><span class="nl">FlashInex</span><span class="p">:</span><span class="mi">0</span>
+<span class="w">                                                 </span><span class="nl">FlashFreq</span><span class="p">:</span><span class="mi">0</span>
+<span class="w">                                                </span><span class="nl">SceneIndex</span><span class="p">:</span><span class="n">JL_LightSceneModeMusicRhythm</span>
+<span class="w">                                                       </span><span class="nl">Hue</span><span class="p">:</span><span class="mi">0</span>
+<span class="w">                                                </span><span class="nl">Saturation</span><span class="p">:</span><span class="mi">0</span>
+<span class="w">                                                 </span><span class="nl">Lightness</span><span class="p">:</span><span class="mi">0</span><span class="p">];</span>
+</pre></div>
+</div>
+</section>
+<section id="hsl">
+<h3>HSL 颜色模式<a class="headerlink" href="#hsl" title="链接到此标题。"></a></h3>
+<div class="highlight-objc notranslate"><div class="highlight"><pre><span></span><span class="c1">// 使用 HSL 设置颜色</span>
+<span class="c1">// H: 色调 0-360 (0=红色, 120=绿色, 240=蓝色)</span>
+<span class="c1">// S: 饱和度 0-100</span>
+<span class="c1">// L: 亮度 0-100</span>
+
+<span class="c1">// 橙色 (H:30, S:100, L:50)</span>
+<span class="p">[</span><span class="n">bleSDK</span><span class="p">.</span><span class="n">mBleEntityM</span><span class="p">.</span><span class="n">mCmdManager</span><span class="p">.</span><span class="n">mLightManager</span><span class="w"> </span><span class="n">cmdSetState</span><span class="o">:</span><span class="n">JL_LightStateOpen</span>
+<span class="w">                                                      </span><span class="nl">Mode</span><span class="p">:</span><span class="n">JL_LightModeNormal</span>
+<span class="w">                                                       </span><span class="nl">Red</span><span class="p">:</span><span class="mi">0</span>
+<span class="w">                                                     </span><span class="nl">Green</span><span class="p">:</span><span class="mi">0</span>
+<span class="w">                                                      </span><span class="nl">Blue</span><span class="p">:</span><span class="mi">0</span>
+<span class="w">                                                 </span><span class="nl">FlashInex</span><span class="p">:</span><span class="mi">0</span>
+<span class="w">                                                 </span><span class="nl">FlashFreq</span><span class="p">:</span><span class="mi">0</span>
+<span class="w">                                                </span><span class="nl">SceneIndex</span><span class="p">:</span><span class="mi">0</span>
+<span class="w">                                                       </span><span class="nl">Hue</span><span class="p">:</span><span class="mi">30</span>
+<span class="w">                                                </span><span class="nl">Saturation</span><span class="p">:</span><span class="mi">100</span>
+<span class="w">                                                 </span><span class="nl">Lightness</span><span class="p">:</span><span class="mi">50</span><span class="p">];</span>
+
+<span class="c1">// 紫色 (H:270, S:100, L:50)</span>
+<span class="p">[</span><span class="n">bleSDK</span><span class="p">.</span><span class="n">mBleEntityM</span><span class="p">.</span><span class="n">mCmdManager</span><span class="p">.</span><span class="n">mLightManager</span><span class="w"> </span><span class="n">cmdSetState</span><span class="o">:</span><span class="n">JL_LightStateOpen</span>
+<span class="w">                                                      </span><span class="nl">Mode</span><span class="p">:</span><span class="n">JL_LightModeNormal</span>
+<span class="w">                                                       </span><span class="nl">Red</span><span class="p">:</span><span class="mi">0</span>
+<span class="w">                                                     </span><span class="nl">Green</span><span class="p">:</span><span class="mi">0</span>
+<span class="w">                                                      </span><span class="nl">Blue</span><span class="p">:</span><span class="mi">0</span>
+<span class="w">                                                 </span><span class="nl">FlashInex</span><span class="p">:</span><span class="mi">0</span>
+<span class="w">                                                 </span><span class="nl">FlashFreq</span><span class="p">:</span><span class="mi">0</span>
+<span class="w">                                                </span><span class="nl">SceneIndex</span><span class="p">:</span><span class="mi">0</span>
+<span class="w">                                                       </span><span class="nl">Hue</span><span class="p">:</span><span class="mi">270</span>
+<span class="w">                                                </span><span class="nl">Saturation</span><span class="p">:</span><span class="mi">100</span>
+<span class="w">                                                 </span><span class="nl">Lightness</span><span class="p">:</span><span class="mi">50</span><span class="p">];</span>
+</pre></div>
+</div>
+</section>
+<section id="hsl-rgb">
+<h3>完整示例：HSL 转 RGB<a class="headerlink" href="#hsl-rgb" title="链接到此标题。"></a></h3>
+<div class="highlight-objc notranslate"><div class="highlight"><pre><span></span><span class="cp">#pragma mark - 发送命令给固件</span>
+<span class="p">-(</span><span class="kt">void</span><span class="p">)</span><span class="nf">sendMessageLightState:</span><span class="p">(</span><span class="kt">int</span><span class="p">)</span><span class="nv">lightState</span><span class="w"> </span><span class="nf">withLightMode:</span><span class="p">(</span><span class="kt">int</span><span class="p">)</span><span class="nv">lightMode</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span>
+<span class="w">    </span><span class="c1">// HSL 值 (0-1 范围)</span>
+<span class="w">    </span><span class="kt">float</span><span class="w"> </span><span class="n">hue</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">sliderSewen_0</span><span class="p">.</span><span class="n">value</span><span class="p">;</span><span class="w">        </span><span class="c1">// 色调 0-1</span>
+<span class="w">    </span><span class="kt">float</span><span class="w"> </span><span class="n">saturation</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">sliderSewen_1</span><span class="p">.</span><span class="n">value</span><span class="p">;</span><span class="w"> </span><span class="c1">// 饱和度 0-1</span>
+<span class="w">    </span><span class="kt">float</span><span class="w"> </span><span class="n">lightness</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">sliderSewen_2</span><span class="p">.</span><span class="n">value</span><span class="p">;</span><span class="w">  </span><span class="c1">// 亮度 0-1</span>
+<span class="w">    </span>
+<span class="w">    </span><span class="c1">// HSL 转 RGB</span>
+<span class="w">    </span><span class="n">COLOR_HSL</span><span class="w"> </span><span class="n">hsl</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="mi">360</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">hue</span><span class="p">,</span><span class="w"> </span><span class="mi">100</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">saturation</span><span class="p">,</span><span class="w"> </span><span class="mi">100</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">lightness</span><span class="p">};</span>
+<span class="w">    </span><span class="n">COLOR_RGB</span><span class="w"> </span><span class="n">rgb</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="mi">0</span><span class="p">,</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span><span class="w"> </span><span class="mi">0</span><span class="p">};</span>
+<span class="w">    </span><span class="n">HSLtoRGB</span><span class="p">(</span><span class="o">&amp;</span><span class="n">hsl</span><span class="p">,</span><span class="w"> </span><span class="o">&amp;</span><span class="n">rgb</span><span class="p">);</span>
+<span class="w">    </span>
+<span class="w">    </span><span class="c1">// 更新按钮颜色</span>
+<span class="w">    </span><span class="n">btnColor</span><span class="p">.</span><span class="n">backgroundColor</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">[</span><span class="bp">UIColor</span><span class="w"> </span><span class="n">colorWithRed</span><span class="o">:</span><span class="n">rgb</span><span class="p">.</span><span class="n">red</span><span class="o">/</span><span class="mf">255.0</span>
+<span class="w">                                               </span><span class="nl">green</span><span class="p">:</span><span class="n">rgb</span><span class="p">.</span><span class="n">green</span><span class="o">/</span><span class="mf">255.0</span>
+<span class="w">                                                </span><span class="nl">blue</span><span class="p">:</span><span class="n">rgb</span><span class="p">.</span><span class="n">blue</span><span class="o">/</span><span class="mf">255.0</span>
+<span class="w">                                               </span><span class="nl">alpha</span><span class="p">:</span><span class="mf">1.0</span><span class="p">];</span>
+<span class="w">    </span>
+<span class="w">    </span><span class="c1">// 发送灯光命令</span>
+<span class="w">    </span><span class="n">JL_RunSDK</span><span class="w"> </span><span class="o">*</span><span class="n">bleSDK</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">[</span><span class="n">JL_RunSDK</span><span class="w"> </span><span class="n">sharedMe</span><span class="p">];</span>
+<span class="w">    </span><span class="p">[</span><span class="n">bleSDK</span><span class="p">.</span><span class="n">mBleEntityM</span><span class="p">.</span><span class="n">mCmdManager</span><span class="p">.</span><span class="n">mLightManager</span><span class="w"> </span><span class="n">cmdSetState</span><span class="o">:</span><span class="n">lightState</span>
+<span class="w">                                                          </span><span class="nl">Mode</span><span class="p">:</span><span class="n">lightMode</span>
+<span class="w">                                                           </span><span class="nl">Red</span><span class="p">:</span><span class="n">rgb</span><span class="p">.</span><span class="n">red</span>
+<span class="w">                                                         </span><span class="nl">Green</span><span class="p">:</span><span class="n">rgb</span><span class="p">.</span><span class="n">green</span>
+<span class="w">                                                          </span><span class="nl">Blue</span><span class="p">:</span><span class="n">rgb</span><span class="p">.</span><span class="n">blue</span>
+<span class="w">                                                     </span><span class="nl">FlashInex</span><span class="p">:</span><span class="n">flashIndex</span>
+<span class="w">                                                     </span><span class="nl">FlashFreq</span><span class="p">:</span><span class="n">freqenyIndex</span>
+<span class="w">                                                    </span><span class="nl">SceneIndex</span><span class="p">:</span><span class="n">sceneIndex</span>
+<span class="w">                                                           </span><span class="nl">Hue</span><span class="p">:</span><span class="n">hsl</span><span class="p">.</span><span class="n">hue</span>
+<span class="w">                                                    </span><span class="nl">Saturation</span><span class="p">:</span><span class="n">hsl</span><span class="p">.</span><span class="n">saturation</span>
+<span class="w">                                                     </span><span class="nl">Lightness</span><span class="p">:</span><span class="n">hsl</span><span class="p">.</span><span class="n">lightness</span><span class="p">];</span>
+<span class="p">}</span>
+</pre></div>
+</div>
+</section>
+<section id="swift">
+<h3>Swift 示例<a class="headerlink" href="#swift" title="链接到此标题。"></a></h3>
+<div class="highlight-swift notranslate"><div class="highlight"><pre><span></span><span class="c1">// 打开红色灯光</span>
+<span class="n">BleManager</span><span class="p">.</span><span class="n">shared</span><span class="p">.</span><span class="n">currentCmdMgr</span><span class="p">?.</span><span class="n">mLightManager</span><span class="p">.</span><span class="n">cmdSetState</span><span class="p">(.</span><span class="n">open</span><span class="p">,</span>
+<span class="w">                                                          </span><span class="n">mode</span><span class="p">:</span><span class="w"> </span><span class="p">.</span><span class="n">normal</span><span class="p">,</span>
+<span class="w">                                                          </span><span class="n">red</span><span class="p">:</span><span class="w"> </span><span class="mi">255</span><span class="p">,</span>
+<span class="w">                                                          </span><span class="n">green</span><span class="p">:</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span>
+<span class="w">                                                          </span><span class="n">blue</span><span class="p">:</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span>
+<span class="w">                                                          </span><span class="n">flashInex</span><span class="p">:</span><span class="w"> </span><span class="p">.</span><span class="kd">init</span><span class="p">(</span><span class="mi">0</span><span class="p">),</span>
+<span class="w">                                                          </span><span class="n">flashFreq</span><span class="p">:</span><span class="w"> </span><span class="p">.</span><span class="kd">init</span><span class="p">(</span><span class="mi">0</span><span class="p">),</span>
+<span class="w">                                                          </span><span class="n">sceneIndex</span><span class="p">:</span><span class="w"> </span><span class="p">.</span><span class="kd">init</span><span class="p">(</span><span class="mi">0</span><span class="p">),</span>
+<span class="w">                                                          </span><span class="n">hue</span><span class="p">:</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span>
+<span class="w">                                                          </span><span class="n">saturation</span><span class="p">:</span><span class="w"> </span><span class="mi">100</span><span class="p">,</span>
+<span class="w">                                                          </span><span class="n">lightness</span><span class="p">:</span><span class="w"> </span><span class="mi">50</span><span class="p">)</span>
+
+<span class="c1">// 彩虹情景模式</span>
+<span class="n">BleManager</span><span class="p">.</span><span class="n">shared</span><span class="p">.</span><span class="n">currentCmdMgr</span><span class="p">?.</span><span class="n">mLightManager</span><span class="p">.</span><span class="n">cmdSetState</span><span class="p">(.</span><span class="n">open</span><span class="p">,</span>
+<span class="w">                                                          </span><span class="n">mode</span><span class="p">:</span><span class="w"> </span><span class="p">.</span><span class="n">scene</span><span class="p">,</span>
+<span class="w">                                                          </span><span class="n">red</span><span class="p">:</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span>
+<span class="w">                                                          </span><span class="n">green</span><span class="p">:</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span>
+<span class="w">                                                          </span><span class="n">blue</span><span class="p">:</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span>
+<span class="w">                                                          </span><span class="n">flashInex</span><span class="p">:</span><span class="w"> </span><span class="p">.</span><span class="kd">init</span><span class="p">(</span><span class="mi">0</span><span class="p">),</span>
+<span class="w">                                                          </span><span class="n">flashFreq</span><span class="p">:</span><span class="w"> </span><span class="p">.</span><span class="kd">init</span><span class="p">(</span><span class="mi">0</span><span class="p">),</span>
+<span class="w">                                                          </span><span class="n">sceneIndex</span><span class="p">:</span><span class="w"> </span><span class="p">.</span><span class="n">rainbow</span><span class="p">,</span>
+<span class="w">                                                          </span><span class="n">hue</span><span class="p">:</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span>
+<span class="w">                                                          </span><span class="n">saturation</span><span class="p">:</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span>
+<span class="w">                                                          </span><span class="n">lightness</span><span class="p">:</span><span class="w"> </span><span class="mi">0</span><span class="p">)</span>
+
+<span class="c1">// 七彩快闪</span>
+<span class="n">BleManager</span><span class="p">.</span><span class="n">shared</span><span class="p">.</span><span class="n">currentCmdMgr</span><span class="p">?.</span><span class="n">mLightManager</span><span class="p">.</span><span class="n">cmdSetState</span><span class="p">(.</span><span class="n">open</span><span class="p">,</span>
+<span class="w">                                                          </span><span class="n">mode</span><span class="p">:</span><span class="w"> </span><span class="p">.</span><span class="n">flash</span><span class="p">,</span>
+<span class="w">                                                          </span><span class="n">red</span><span class="p">:</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span>
+<span class="w">                                                          </span><span class="n">green</span><span class="p">:</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span>
+<span class="w">                                                          </span><span class="n">blue</span><span class="p">:</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span>
+<span class="w">                                                          </span><span class="n">flashInex</span><span class="p">:</span><span class="w"> </span><span class="p">.</span><span class="n">colorfulFlash</span><span class="p">,</span>
+<span class="w">                                                          </span><span class="n">flashFreq</span><span class="p">:</span><span class="w"> </span><span class="p">.</span><span class="n">fast</span><span class="p">,</span>
+<span class="w">                                                          </span><span class="n">sceneIndex</span><span class="p">:</span><span class="w"> </span><span class="p">.</span><span class="kd">init</span><span class="p">(</span><span class="mi">0</span><span class="p">),</span>
+<span class="w">                                                          </span><span class="n">hue</span><span class="p">:</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span>
+<span class="w">                                                          </span><span class="n">saturation</span><span class="p">:</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span>
+<span class="w">                                                          </span><span class="n">lightness</span><span class="p">:</span><span class="w"> </span><span class="mi">0</span><span class="p">)</span>
+</pre></div>
+</div>
+</section>
+</section>
+<section id="id9">
+<h2>2.8.5 参数说明<a class="headerlink" href="#id9" title="链接到此标题。"></a></h2>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>参数</p></th>
+<th class="head"><p>范围</p></th>
+<th class="head"><p>说明</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">lightState</span></code></p></td>
+<td><p>0-2</p></td>
+<td><p>0:关闭, 1:开启, 2:设置模式</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">lightMode</span></code></p></td>
+<td><p>0-2</p></td>
+<td><p>0:彩色模式, 1:闪烁模式, 2:情景模式</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">red</span></code></p></td>
+<td><p>0-255</p></td>
+<td><p>红色分量（RGB模式）</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">green</span></code></p></td>
+<td><p>0-255</p></td>
+<td><p>绿色分量（RGB模式）</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">blue</span></code></p></td>
+<td><p>0-255</p></td>
+<td><p>蓝色分量（RGB模式）</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">flashIndex</span></code></p></td>
+<td><p>0-7</p></td>
+<td><p>闪烁颜色索引</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">flashFreqIndex</span></code></p></td>
+<td><p>0-3</p></td>
+<td><p>0:快闪, 1:慢闪, 2:缓闪, 3:音乐闪烁</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">sceneIndex</span></code></p></td>
+<td><p>0-17</p></td>
+<td><p>情景模式索引</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">hue</span></code></p></td>
+<td><p>0-360</p></td>
+<td><p>色调（HSL模式）</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">saturation</span></code></p></td>
+<td><p>0-100</p></td>
+<td><p>饱和度（HSL模式）</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">lightness</span></code></p></td>
+<td><p>0-100</p></td>
+<td><p>亮度（HSL模式）</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="id10">
+<h2>2.8.6 注意事项<a class="headerlink" href="#id10" title="链接到此标题。"></a></h2>
+<ol class="arabic simple">
+<li><p><strong>模式选择</strong>：</p>
+<ul class="simple">
+<li><p><strong>彩色模式</strong>：使用 RGB 或 HSL 参数设置固定颜色</p></li>
+<li><p><strong>闪烁模式</strong>：使用 <code class="docutils literal notranslate"><span class="pre">flashIndex</span></code> 和 <code class="docutils literal notranslate"><span class="pre">flashFreqIndex</span></code> 设置闪烁效果</p></li>
+<li><p><strong>情景模式</strong>：使用 <code class="docutils literal notranslate"><span class="pre">sceneIndex</span></code> 选择预设情景</p></li>
+</ul>
+</li>
+<li><p><strong>颜色设置</strong>：</p>
+<ul class="simple">
+<li><p>RGB 模式：直接设置 R、G、B 值（0-255）</p></li>
+<li><p>HSL 模式：设置 Hue（0-360）、Saturation（0-100）、Lightness（0-100）</p></li>
+<li><p>两种模式不能同时使用，根据需求选择</p></li>
+</ul>
+</li>
+<li><p><strong>闪烁模式</strong>：</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">flashIndex</span></code> 控制闪烁颜色（七彩或单色）</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">flashFreqIndex</span></code> 控制闪烁频率</p></li>
+</ul>
+</li>
+<li><p><strong>情景模式</strong>：</p>
+<ul class="simple">
+<li><p>预设了多种情景效果，如彩虹、心跳、烛火等</p></li>
+<li><p>选择情景模式后，其他颜色参数通常设为 0</p></li>
+</ul>
+</li>
+<li><p><strong>设备支持</strong>：部分设备可能不支持灯光功能，建议先检查设备功能支持情况</p>
+<ul class="simple">
+<li><p>音箱：读取 <code class="docutils literal notranslate"><span class="pre">JLDeviceConfigSoundBox</span></code> 的 <code class="docutils literal notranslate"><span class="pre">0xD9</span></code> LTV <code class="docutils literal notranslate"><span class="pre">0x04</span></code> 能力位——<code class="docutils literal notranslate"><span class="pre">isSupportLightSceneMode</span></code>（情景模式灯效）、<code class="docutils literal notranslate"><span class="pre">isSupportLightFlashMode</span></code>（闪烁灯效）、<code class="docutils literal notranslate"><span class="pre">isSupportColorLightWorkModeReport</span></code>（彩灯工作模式上报）</p></li>
+<li><p>其他形态：读取 <code class="docutils literal notranslate"><span class="pre">JL_LightManager.isSupportLight</span></code>（来自 <code class="docutils literal notranslate"><span class="pre">0x03</span></code> 设备功能位）</p></li>
+<li><p>能力位为 NO 时不要展示对应灯效入口</p></li>
+</ul>
+</li>
+</ol>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="页脚">
+        <a href="cmd_device_fm.html" class="btn btn-neutral float-left" title="2.7 FM 控制功能" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> 上一页</a>
+        <a href="cmd_device_id3.html" class="btn btn-neutral float-right" title="2.9 ID3 信息控制功能" accesskey="n" rel="next">下一页 <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; 版权所有 2026, 珠海市杰理科技股份有限公司。
+      <span class="lastupdated">最后更新于 12月 28, 2026.
+      </span></p>
+  </div>
+
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

@@ -1,0 +1,1300 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="zh-CN" data-content_root="../../">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>2.14 OTA 升级功能 &mdash; 杰理之家开发文档(iOS) 1.16.0 文档</title>
+      <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="../../_static/css/theme.css?v=9edc463e" />
+      <link rel="stylesheet" type="text/css" href="../../_static/graphviz.css?v=4ae1632d" />
+      <link rel="stylesheet" type="text/css" href="https://doc.zh-jieli.com/Apps/static/css/custom.css" />
+
+  
+      <script src="../../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../../_static/documentation_options.js?v=ba97674d"></script>
+      <script src="../../_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="../../_static/sphinx_highlight.js?v=6ffebe34"></script>
+      <script src="../../_static/translations.js?v=540d3cec"></script>
+      <script src="https://doc.zh-jieli.com/Apps/static/js/custom.js"></script>
+    <script src="../../_static/js/theme.js"></script>
+    <link rel="index" title="索引" href="../../genindex.html" />
+    <link rel="search" title="搜索" href="../../search.html" />
+    <link rel="next" title="2.15 设备提示音替换" href="cmd_device_tips_voice.html" />
+    <link rel="prev" title="2.13 用户自定义命令功能" href="cmd_device_custom.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../../index.html">
+            
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../../search.html" method="get">
+    <input type="text" name="q" placeholder="搜索文档" aria-label="搜索文档" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="导航菜单">
+              <p class="caption" role="heading"><span class="caption-text">开发框架</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../Framework/framework.html">SDK架构</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">开发说明</span></p>
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="../import_desc.html">1. 接入流程</a></li>
+<li class="toctree-l1"><a class="reference internal" href="index.html">2.功能模块开发说明</a></li>
+<li class="toctree-l1"><a class="reference internal" href="cmd_system_device_info.html">2.1. 设备信息与系统信息</a></li>
+<li class="toctree-l1"><a class="reference internal" href="cmd_device_volume.html">2.2. 音量控制功能</a></li>
+<li class="toctree-l1"><a class="reference internal" href="cmd_device_media_controller.html">2.3 设备音乐控制</a></li>
+<li class="toctree-l1"><a class="reference internal" href="cmd_device_eq.html">2.4 均衡器调试功能</a></li>
+<li class="toctree-l1"><a class="reference internal" href="cmd_device_alarm.html">2.5 闹钟功能</a></li>
+<li class="toctree-l1"><a class="reference internal" href="cmd_device_linein.html">2.6 外接设备控制功能（LineIn）</a></li>
+<li class="toctree-l1"><a class="reference internal" href="cmd_device_fm.html">2.7 FM 控制功能</a></li>
+<li class="toctree-l1"><a class="reference internal" href="cmd_device_light.html">2.8 灯光控制功能</a></li>
+<li class="toctree-l1"><a class="reference internal" href="cmd_device_id3.html">2.9 ID3 信息控制功能</a></li>
+<li class="toctree-l1"><a class="reference internal" href="cmd_device_tws.html">2.10 TWS 耳机功能</a></li>
+<li class="toctree-l1"><a class="reference internal" href="cmd_device_soundcard.html">2.11 声卡功能配置</a></li>
+<li class="toctree-l1"><a class="reference internal" href="cmd_device_find.html">2.12 查找设备功能</a></li>
+<li class="toctree-l1"><a class="reference internal" href="cmd_device_custom.html">2.13 用户自定义命令功能</a></li>
+<li class="toctree-l1 current"><a class="current reference internal" href="#">2.14 OTA 升级功能</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="#id1">2.14.1 功能描述</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#id2">⚠️ 重要提醒：OTA 升级前置条件</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#cmdtargetfeature">必须执行 <code class="docutils literal notranslate"><span class="pre">cmdTargetFeature</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#id3">为什么必须先执行 <code class="docutils literal notranslate"><span class="pre">cmdTargetFeature</span></code>？</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="#id4">2.14.2 核心组件</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#jl-otamanager-ota">2.14.2.1 JL_OTAManager - OTA 升级管理器</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#id5">主要属性</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="#id6">2.14.3 枚举类型</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#ota-jl-otastatus">2.14.3.1 OTA 升级状态 (JL_OtaStatus)</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#jl-partition">2.14.3.2 备份类型 (JL_Partition)</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#jlotasourcesextendmode">2.14.3.3 资源升级模式 (JLOtaSourcesExtendMode)</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#jl-otareconnecttype">2.14.3.4 回连方式 (JL_OTAReconnectType)</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#jl-otatransporttype">2.14.3.5 传输通道类型 (JL_OTATransportType)</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="#id7">2.14.4 OTA 返回结果</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#id8">2.14.4.1 结果码速查</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="#api">2.14.5 API 接口</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#id9">2.14.5.1 获取管理器实例</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#id10">2.14.5.2 设备连接状态通知</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#id11">2.14.5.3 配置参数</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#id12">2.14.5.4 查询设备信息</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#id13">2.14.5.5 OTA 升级方法</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#id14">2.14.5.6 数据接收</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#jl-otamanagerdelegate">2.14.5.7 代理协议 (JL_OTAManagerDelegate)</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="#id15">2.14.6 OTA 升级文件下载</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#jl-otaurlresult">2.14.6.1 下载结果枚举 (JL_OTAUrlResult)</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#id16">2.14.6.2 API 接口</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#id17">2.14.6.3 回调类型</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="#id18">2.14.7 使用示例</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#id19">2.14.7.1 基本使用流程</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#id20">2.14.7.2 版本校对并获取升级文件</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#id21">2.14.7.3 执行 OTA 升级</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="#id22">2.14.8 单备份回连详解</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#id23">2.14.8.1 单备份升级流程</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#id24">2.14.8.2 回连方式选择</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#id25">2.14.8.3 回连后继续升级</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#id26">2.14.8.4 单备份为什么必须回连（很多人不知道）</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#id27">2.14.8.5 回连常见问题</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="#id28">2.14.9 OTA 失败原因分析</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#id29">2.14.9.1 升级前失败</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#id30">2.14.9.2 升级中失败</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#id31">2.14.9.3 升级后失败</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#id32">2.14.9.4 日志分析示例</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="#id33">2.14.10 调试技巧</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#id34">2.14.10.1 开启详细日志</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#id35">2.14.10.2 常见问题与技术支持</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="#id36">2.14.11 相关链接</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="cmd_device_tips_voice.html">2.15 设备提示音替换</a></li>
+<li class="toctree-l1"><a class="reference internal" href="cmd_device_screen.html">2.16 彩屏充电仓功能</a></li>
+<li class="toctree-l1"><a class="reference internal" href="cmd_device_spdif.html">2.17 SPDIF/PC 模式</a></li>
+<li class="toctree-l1"><a class="reference internal" href="cmd_device_pc_server.html">2.18 PC 从机模式</a></li>
+<li class="toctree-l1"><a class="reference internal" href="cmd_device_record.html">2.19 设备录音传输</a></li>
+<li class="toctree-l1"><a class="reference internal" href="cmd_device_file_transport.html">2.20 普通文件传输</a></li>
+<li class="toctree-l1"><a class="reference internal" href="cmd_device_dial_transport.html">2.21  表盘文件（资源文件）传输</a></li>
+<li class="toctree-l1"><a class="reference internal" href="cmd_device_popup.html">2.22 弹窗逻辑接口使用</a></li>
+<li class="toctree-l1"><a class="reference internal" href="cmd_device_pid_vid.html">2.23 PID/VID 设备产品图与配置接口</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../browse_desc.html">3. 目录浏览</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../translation_desc.html">4. 翻译传输功能使用</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../auracast_desc.html">5. Auracast 设备广播与发射设置交互</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../gatt_over_edr_desc.html">6. GATT Over Edr 连接</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../JLStreamTransfer.html">7. 流媒体传输</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../av_control_desc.html">8. 音视频控制（拍照 / 录像 / 录音）</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">工程介绍</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../resource/index.html">1. SDK开发包介绍</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../resource/index.html#id1">2. 功能实现参考</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../resource/JLBmpConvertKit.html">3. 资源处理框架 (JLBmpConvertKit)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../resource/JLVideoTool.html">4. 图片处理与视频编码工具库 (JLVideoTool)</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">其他</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../Other/debug.html">测试调试</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../Other/faq.html">常见问题（FAQ）</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../Other/AccessorySetupKit.html">AccessorySetupKit 接入指南(<span class="xref std std-ref">🌟BETA🌟</span>)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../Other/version.html">发布记录</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../Other/openSourceCommunity.html">开源社区</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="移动版导航菜单" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../../index.html">杰理之家开发文档(iOS)</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="页面导航">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../../index.html" class="icon icon-home" aria-label="Home"></a></li>
+      <li class="breadcrumb-item active">2.14 OTA 升级功能</li>
+      <li class="wy-breadcrumbs-aside">
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section class="tex2jax_ignore mathjax_ignore" id="ota">
+<h1>2.14 OTA 升级功能<a class="headerlink" href="#ota" title="链接到此标题。"></a></h1>
+<section id="id1">
+<h2>2.14.1 功能描述<a class="headerlink" href="#id1" title="链接到此标题。"></a></h2>
+<p>对设备进行 OTA（Over-The-Air）固件升级。详细文档请参考：<a class="reference external" href="https://doc.zh-jieli.com/Apps/iOS/ota/zh-cn/master/index.html">杰理 OTA 升级(iOS)开发说明</a></p>
+</section>
+<hr class="docutils" />
+<section id="id2">
+<h2>⚠️ 重要提醒：OTA 升级前置条件<a class="headerlink" href="#id2" title="链接到此标题。"></a></h2>
+<section id="cmdtargetfeature">
+<h3>必须执行 <code class="docutils literal notranslate"><span class="pre">cmdTargetFeature</span></code><a class="headerlink" href="#cmdtargetfeature" title="链接到此标题。"></a></h3>
+<p><strong>在任何情况下，开始 OTA 升级前必须先调用 <code class="docutils literal notranslate"><span class="pre">cmdTargetFeature</span></code> 查询设备信息，并等待回调完成！</strong></p>
+<div class="highlight-objectivec notranslate"><div class="highlight"><pre><span></span><span class="c1">// ❌ 错误做法：直接开始升级</span>
+<span class="p">[</span><span class="n">otaManager</span><span class="w"> </span><span class="n">cmdOTAData</span><span class="o">:</span><span class="n">otaData</span><span class="w"> </span><span class="n">Result</span><span class="o">:^</span><span class="p">(</span><span class="n">JL_OTAResult</span><span class="w"> </span><span class="n">result</span><span class="p">,</span><span class="w"> </span><span class="kt">float</span><span class="w"> </span><span class="n">progress</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="c1">// 升级回调</span>
+<span class="p">}];</span>
+
+<span class="c1">// ✅ 正确做法：先查询设备信息</span>
+<span class="p">[</span><span class="n">otaManager</span><span class="w"> </span><span class="n">cmdTargetFeature</span><span class="p">];</span>
+
+<span class="c1">// 等待 otaFeatureResult 代理回调或通知</span>
+<span class="p">-</span> <span class="p">(</span><span class="kt">void</span><span class="p">)</span><span class="nf">otaFeatureResult:</span><span class="p">(</span><span class="n">JL_OTAManager</span><span class="w"> </span><span class="o">*</span><span class="p">)</span><span class="nv">manager</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="c1">// 确认获取到设备信息后，再开始升级</span>
+<span class="w">    </span><span class="n">NSLog</span><span class="p">(</span><span class="s">@&quot;设备版本: %d, 备份类型: %d&quot;</span><span class="p">,</span><span class="w"> </span><span class="n">manager</span><span class="p">.</span><span class="n">version</span><span class="p">,</span><span class="w"> </span><span class="n">manager</span><span class="p">.</span><span class="n">otaPartition</span><span class="p">);</span>
+<span class="w">    </span>
+<span class="w">    </span><span class="c1">// 现在可以安全地开始升级</span>
+<span class="w">    </span><span class="p">[</span><span class="n">otaManager</span><span class="w"> </span><span class="n">cmdOTAData</span><span class="o">:</span><span class="n">otaData</span><span class="w"> </span><span class="n">Result</span><span class="o">:^</span><span class="p">(</span><span class="n">JL_OTAResult</span><span class="w"> </span><span class="n">result</span><span class="p">,</span><span class="w"> </span><span class="kt">float</span><span class="w"> </span><span class="n">progress</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="c1">// 升级回调</span>
+<span class="w">    </span><span class="p">}];</span>
+<span class="p">}</span>
+</pre></div>
+</div>
+</section>
+<section id="id3">
+<h3>为什么必须先执行 <code class="docutils literal notranslate"><span class="pre">cmdTargetFeature</span></code>？<a class="headerlink" href="#id3" title="链接到此标题。"></a></h3>
+<ol class="arabic simple">
+<li><p><strong>获取设备备份类型</strong>：单备份/双备份决定是否需要回连</p></li>
+<li><p><strong>获取设备版本</strong>：检查是否需要强制升级</p></li>
+<li><p><strong>获取设备能力</strong>：是否支持复用空间 OTA、资源升级等</p></li>
+<li><p><strong>初始化设备状态</strong>：设备需要知道即将进行 OTA 升级</p></li>
+</ol>
+</section>
+</section>
+<hr class="docutils" />
+<section id="id4">
+<h2>2.14.2 核心组件<a class="headerlink" href="#id4" title="链接到此标题。"></a></h2>
+<section id="jl-otamanager-ota">
+<h3>2.14.2.1 JL_OTAManager - OTA 升级管理器<a class="headerlink" href="#jl-otamanager-ota" title="链接到此标题。"></a></h3>
+<p>OTA 升级的核心管理类，负责处理升级流程、状态回调和设备通信。</p>
+<div class="highlight-objectivec notranslate"><div class="highlight"><pre><span></span><span class="cp">#import &lt;JL_OTALib/JL_OTAManager.h&gt;</span>
+</pre></div>
+</div>
+<section id="id5">
+<h4>主要属性<a class="headerlink" href="#id5" title="链接到此标题。"></a></h4>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>属性</p></th>
+<th class="head"><p>类型</p></th>
+<th class="head"><p>说明</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">mBLE_UUID</span></code></p></td>
+<td><p>NSString*</p></td>
+<td><p>设备 UUID（需要开发者填入）</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">mBLE_NAME</span></code></p></td>
+<td><p>NSString*</p></td>
+<td><p>设备名称（需要开发者填入）</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">bleAddr</span></code></p></td>
+<td><p>NSString*</p></td>
+<td><p>BLE 蓝牙地址</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">version</span></code></p></td>
+<td><p>uint16_t</p></td>
+<td><p>设备版本号</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">versionFirmware</span></code></p></td>
+<td><p>NSString*</p></td>
+<td><p>设备版本信息字符串</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">otaStatus</span></code></p></td>
+<td><p>JL_OtaStatus</p></td>
+<td><p>设备 OTA 状态（正常/强制升级）</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">otaHeadset</span></code></p></td>
+<td><p>JL_OtaHeadset</p></td>
+<td><p>耳机单备份是否需要强制升级</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">otaPartition</span></code></p></td>
+<td><p>JL_Partition</p></td>
+<td><p>单备份/双备份</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">otaSourceMode</span></code></p></td>
+<td><p>JLOtaSourcesExtendMode</p></td>
+<td><p>资源升级模式</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">otaReconnectType</span></code></p></td>
+<td><p>JL_OTAReconnectType</p></td>
+<td><p>OTA升级回连方式（UUID/MAC地址）</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">bootloaderType</span></code></p></td>
+<td><p>JL_BootLoader</p></td>
+<td><p>是否需要下载BootLoader</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">isSupportReuseSpaceOTA</span></code></p></td>
+<td><p>BOOL</p></td>
+<td><p>是否支持复用空间进行 OTA</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">isSupportExpand</span></code></p></td>
+<td><p>BOOL</p></td>
+<td><p>是否支持 OTA 拓展功能</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">otaLength</span></code></p></td>
+<td><p>int64_t</p></td>
+<td><p>OTA升级内容大小（设备通知的，只读）</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">otaSent</span></code></p></td>
+<td><p>uint32_t</p></td>
+<td><p>已传输的数据大小（只读）</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">delegate</span></code></p></td>
+<td><p>id&lt;JL_OTAManagerDelegate&gt;</p></td>
+<td><p>回调代理</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+</section>
+</section>
+<hr class="docutils" />
+<section id="id6">
+<h2>2.14.3 枚举类型<a class="headerlink" href="#id6" title="链接到此标题。"></a></h2>
+<section id="ota-jl-otastatus">
+<h3>2.14.3.1 OTA 升级状态 (JL_OtaStatus)<a class="headerlink" href="#ota-jl-otastatus" title="链接到此标题。"></a></h3>
+<div class="highlight-objectivec notranslate"><div class="highlight"><pre><span></span><span class="k">typedef</span><span class="w"> </span><span class="n">NS_ENUM</span><span class="p">(</span><span class="kt">UInt8</span><span class="p">,</span><span class="w"> </span><span class="n">JL_OtaStatus</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="n">JL_OtaStatusNormal</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span><span class="w">    </span><span class="c1">// 正常升级</span>
+<span class="w">    </span><span class="n">JL_OtaStatusForce</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span><span class="w">     </span><span class="c1">// 强制升级</span>
+<span class="p">};</span>
+</pre></div>
+</div>
+</section>
+<section id="jl-partition">
+<h3>2.14.3.2 备份类型 (JL_Partition)<a class="headerlink" href="#jl-partition" title="链接到此标题。"></a></h3>
+<div class="highlight-objectivec notranslate"><div class="highlight"><pre><span></span><span class="k">typedef</span><span class="w"> </span><span class="n">NS_ENUM</span><span class="p">(</span><span class="kt">UInt8</span><span class="p">,</span><span class="w"> </span><span class="n">JL_Partition</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="n">JL_PartitionSingle</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span><span class="w">    </span><span class="c1">// 固件单备份</span>
+<span class="w">    </span><span class="n">JL_PartitionDouble</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span><span class="w">    </span><span class="c1">// 固件双备份</span>
+<span class="p">};</span>
+</pre></div>
+</div>
+</section>
+<section id="jlotasourcesextendmode">
+<h3>2.14.3.3 资源升级模式 (JLOtaSourcesExtendMode)<a class="headerlink" href="#jlotasourcesextendmode" title="链接到此标题。"></a></h3>
+<div class="highlight-objectivec notranslate"><div class="highlight"><pre><span></span><span class="k">typedef</span><span class="w"> </span><span class="n">NS_ENUM</span><span class="p">(</span><span class="kt">UInt8</span><span class="p">,</span><span class="w"> </span><span class="n">JLOtaSourcesExtendMode</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="n">JLSourcesExtendModeDisable</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span><span class="w">        </span><span class="c1">// 不启用</span>
+<span class="w">    </span><span class="n">JLSourcesExtendModeNormal</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span><span class="w">         </span><span class="c1">// 启用普通资源升级模式</span>
+<span class="w">    </span><span class="n">JLSourcesExtendModeSourceOnly</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">2</span><span class="p">,</span><span class="w">     </span><span class="c1">// 启用只升级资源的模式</span>
+<span class="w">    </span><span class="n">JLSourcesExtendModeFirmwareOnly</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">3</span><span class="p">,</span><span class="w">   </span><span class="c1">// 启用只升级固件程序的模式</span>
+<span class="p">};</span>
+</pre></div>
+</div>
+</section>
+<section id="jl-otareconnecttype">
+<h3>2.14.3.4 回连方式 (JL_OTAReconnectType)<a class="headerlink" href="#jl-otareconnecttype" title="链接到此标题。"></a></h3>
+<div class="highlight-objectivec notranslate"><div class="highlight"><pre><span></span><span class="k">typedef</span><span class="w"> </span><span class="n">NS_ENUM</span><span class="p">(</span><span class="kt">UInt8</span><span class="p">,</span><span class="w"> </span><span class="n">JL_OTAReconnectType</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="n">JL_OTAReconnectTypeUUID</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mh">0x00</span><span class="p">,</span><span class="w">    </span><span class="c1">// OTA升级回连使用uuid</span>
+<span class="w">    </span><span class="n">JL_OTAReconnectTypeMACAddr</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mh">0x01</span><span class="p">,</span><span class="w"> </span><span class="c1">// OTA升级回连使用mac地址</span>
+<span class="p">};</span>
+</pre></div>
+</div>
+</section>
+<section id="jl-otatransporttype">
+<h3>2.14.3.5 传输通道类型 (JL_OTATransportType)<a class="headerlink" href="#jl-otatransporttype" title="链接到此标题。"></a></h3>
+<p>AC693x特殊场景（0xE1返回 seek:0 len:0）下，0xE2命令携带的通道标识。</p>
+<div class="highlight-objectivec notranslate"><div class="highlight"><pre><span></span><span class="k">typedef</span><span class="w"> </span><span class="n">NS_ENUM</span><span class="p">(</span><span class="kt">UInt8</span><span class="p">,</span><span class="w"> </span><span class="n">JL_OTATransportType</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="n">JL_OTATransportTypeBLE</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mh">0x00</span><span class="p">,</span><span class="w"> </span><span class="c1">// BLE通道（默认）</span>
+<span class="w">    </span><span class="n">JL_OTATransportTypeSPP</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mh">0x01</span><span class="p">,</span><span class="w"> </span><span class="c1">// SPP通道</span>
+<span class="w">    </span><span class="n">JL_OTATransportTypeHID</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mh">0x02</span><span class="p">,</span><span class="w"> </span><span class="c1">// HID通道</span>
+<span class="p">};</span>
+</pre></div>
+</div>
+<p>对应配置属性：</p>
+<div class="highlight-objectivec notranslate"><div class="highlight"><pre><span></span><span class="c1">/// 是否仅仅支持 BLE（设备仅支持 BLE 通道时置 YES）</span>
+<span class="k">@property</span><span class="w"> </span><span class="p">(</span><span class="k">assign</span><span class="p">,</span><span class="w"> </span><span class="k">nonatomic</span><span class="p">)</span><span class="w"> </span><span class="kt">BOOL</span><span class="w"> </span><span class="n">bleOnly</span><span class="p">;</span>
+
+<span class="c1">/// OTA升级传输通道类型（默认 BLE）</span>
+<span class="k">@property</span><span class="w"> </span><span class="p">(</span><span class="k">assign</span><span class="p">,</span><span class="w"> </span><span class="k">nonatomic</span><span class="p">)</span><span class="w"> </span><span class="n">JL_OTATransportType</span><span class="w"> </span><span class="n">otaTransportType</span><span class="p">;</span>
+</pre></div>
+</div>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>属性</p></th>
+<th class="head"><p>默认值</p></th>
+<th class="head"><p>说明</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">otaTransportType</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">JL_OTATransportTypeBLE</span></code></p></td>
+<td><p>决定命令携带的通道标识；HID 方式升级时置为 <code class="docutils literal notranslate"><span class="pre">JL_OTATransportTypeHID</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">bleOnly</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">NO</span></code></p></td>
+<td><p>设备仅支持 BLE 通道时置 <code class="docutils literal notranslate"><span class="pre">YES</span></code>，SDK 不再尝试按其它通道回连</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+</section>
+<hr class="docutils" />
+<section id="id7">
+<h2>2.14.4 OTA 返回结果<a class="headerlink" href="#id7" title="链接到此标题。"></a></h2>
+<div class="highlight-objectivec notranslate"><div class="highlight"><pre><span></span><span class="c1">/// OTA升级成功</span>
+<span class="n">JL_OTAResultSuccess</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mh">0x00</span><span class="p">,</span>
+<span class="c1">/// OTA升级失败</span>
+<span class="n">JL_OTAResultFail</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mh">0x01</span><span class="p">,</span>
+<span class="c1">/// OTA升级数据为空</span>
+<span class="n">JL_OTAResultDataIsNull</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mh">0x02</span><span class="p">,</span>
+<span class="c1">/// OTA指令失败</span>
+<span class="n">JL_OTAResultCommandFail</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mh">0x03</span><span class="p">,</span>
+<span class="c1">/// OTA标示偏移查找失败</span>
+<span class="n">JL_OTAResultSeekFail</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mh">0x04</span><span class="p">,</span>
+<span class="c1">/// OTA升级固件信息错误</span>
+<span class="n">JL_OTAResultInfoFail</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mh">0x05</span><span class="p">,</span>
+<span class="c1">/// OTA升级设备电压低</span>
+<span class="n">JL_OTAResultLowPower</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mh">0x06</span><span class="p">,</span>
+<span class="c1">/// 未能进入OTA升级模式</span>
+<span class="n">JL_OTAResultEnterFail</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mh">0x07</span><span class="p">,</span>
+<span class="c1">/// OTA升级中</span>
+<span class="n">JL_OTAResultUpgrading</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mh">0x08</span><span class="p">,</span>
+<span class="c1">/// OTA需重连设备(uuid方式)</span>
+<span class="n">JL_OTAResultReconnect</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mh">0x09</span><span class="p">,</span>
+<span class="c1">/// OTA需设备重启</span>
+<span class="n">JL_OTAResultReboot</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mh">0x0a</span><span class="p">,</span>
+<span class="c1">/// OTA准备中</span>
+<span class="n">JL_OTAResultPreparing</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mh">0x0b</span><span class="p">,</span>
+<span class="c1">/// OTA准备完成</span>
+<span class="n">JL_OTAResultPrepared</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mh">0x0f</span><span class="p">,</span>
+<span class="c1">/// 设备已在升级中</span>
+<span class="n">JL_OTAResultStatusIsUpdating</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mh">0x10</span><span class="p">,</span>
+<span class="c1">/// 当前固件多台设备连接，请手动断开另一个设备连接</span>
+<span class="n">JL_OTAResultFailedConnectMore</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mh">0x11</span><span class="p">,</span>
+<span class="c1">/// 升级数据校验失败，SN 多次重复</span>
+<span class="n">JL_OTAResultFailSameSN</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mh">0xe0</span><span class="p">,</span>
+<span class="c1">/// 升级取消</span>
+<span class="n">JL_OTAResultCancel</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mh">0xe1</span><span class="p">,</span>
+<span class="c1">/// 升级数据校验失败</span>
+<span class="n">JL_OTAResultFailVerification</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mh">0xf1</span><span class="p">,</span>
+<span class="c1">/// 升级失败</span>
+<span class="n">JL_OTAResultFailCompletely</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mh">0xf2</span><span class="p">,</span>
+<span class="c1">/// 升级数据校验失败，加密Key不对</span>
+<span class="n">JL_OTAResultFailKey</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mh">0xf3</span><span class="p">,</span>
+<span class="c1">/// 升级文件出错</span>
+<span class="n">JL_OTAResultFailErrorFile</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mh">0xf4</span><span class="p">,</span>
+<span class="c1">/// uboot不匹配</span>
+<span class="n">JL_OTAResultFailUboot</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mh">0xf5</span><span class="p">,</span>
+<span class="c1">/// 升级过程长度出错</span>
+<span class="n">JL_OTAResultFailLenght</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mh">0xf6</span><span class="p">,</span>
+<span class="c1">/// 升级过程flash读写失败</span>
+<span class="n">JL_OTAResultFailFlash</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mh">0xf7</span><span class="p">,</span>
+<span class="c1">/// 升级过程指令超时</span>
+<span class="n">JL_OTAResultFailCmdTimeout</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mh">0xf8</span><span class="p">,</span>
+<span class="c1">/// 相同版本</span>
+<span class="n">JL_OTAResultFailSameVersion</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mh">0xf9</span><span class="p">,</span>
+<span class="c1">/// TWS耳机未连接</span>
+<span class="n">JL_OTAResultFailTWSDisconnect</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mh">0xfa</span><span class="p">,</span>
+<span class="c1">/// 耳机未在充电仓</span>
+<span class="n">JL_OTAResultFailNotInBin</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mh">0xfb</span><span class="p">,</span>
+<span class="c1">/// OTA需重连设备(mac方式)</span>
+<span class="n">JL_OTAResultReconnectWithMacAddr</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mh">0xfc</span><span class="p">,</span>
+<span class="c1">/// OTA设备断开</span>
+<span class="n">JL_OTAResultDisconnect</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mh">0xfd</span><span class="p">,</span>
+<span class="c1">/// OTA需重连设备(更新资源)</span>
+<span class="n">JL_OTAResultReconnectUpdateSource</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mh">0xfe</span><span class="p">,</span>
+<span class="c1">/// OTA未知错误</span>
+<span class="n">JL_OTAResultUnknown</span>
+</pre></div>
+</div>
+<section id="id8">
+<h3>2.14.4.1 结果码速查<a class="headerlink" href="#id8" title="链接到此标题。"></a></h3>
+<p>完整的「十进制 / 十六进制 / 枚举符号」对照表与分类速查，统一维护在
+《<a class="reference internal" href="../../Other/faq.html"><span class="std std-doc">常见问题（FAQ）</span></a>》的 5.3 节。</p>
+<blockquote>
+<div><p>日志里打印的是<strong>十进制</strong>（如 241），头文件里写的是<strong>十六进制</strong>（如 0xF1），
+两边对不上时直接查对照表。常用的几个：9 = 0x09 需 UUID 回连；
+252 = 0xFC 需 MAC 回连；254 = 0xFE 资源更新需回连；241 = 0xF1 数据校验失败；225 = 0xE1 用户取消。</p>
+</div></blockquote>
+<blockquote>
+<div><p><strong>最容易踩的坑</strong>：日志里出现 <strong>9</strong>、<strong>252</strong>、<strong>254</strong> 不是失败，
+而是设备在等你回连，处理方式见 2.14.8。</p>
+</div></blockquote>
+</section>
+</section>
+<hr class="docutils" />
+<section id="api">
+<h2>2.14.5 API 接口<a class="headerlink" href="#api" title="链接到此标题。"></a></h2>
+<section id="id9">
+<h3>2.14.5.1 获取管理器实例<a class="headerlink" href="#id9" title="链接到此标题。"></a></h3>
+<div class="highlight-objectivec notranslate"><div class="highlight"><pre><span></span><span class="c1">// 获取 OTA 升级对象（推荐）</span>
+<span class="p">+</span> <span class="p">(</span><span class="n">JL_OTAManager</span><span class="w"> </span><span class="o">*</span><span class="p">)</span><span class="nf">getOTAManager</span><span class="p">;</span>
+
+<span class="c1">// 打印OTA SDK版本</span>
+<span class="p">+</span> <span class="p">(</span><span class="bp">NSString</span><span class="w"> </span><span class="o">*</span><span class="p">)</span><span class="nf">logSDKVersion</span><span class="p">;</span>
+</pre></div>
+</div>
+</section>
+<section id="id10">
+<h3>2.14.5.2 设备连接状态通知<a class="headerlink" href="#id10" title="链接到此标题。"></a></h3>
+<div class="highlight-objectivec notranslate"><div class="highlight"><pre><span></span><span class="c1">// 当BLE连接上时告知SDK</span>
+<span class="p">-</span> <span class="p">(</span><span class="kt">void</span><span class="p">)</span><span class="nf">noteEntityConnected</span><span class="p">;</span>
+
+<span class="c1">// 当BLE断开时告知SDK</span>
+<span class="p">-</span> <span class="p">(</span><span class="kt">void</span><span class="p">)</span><span class="nf">noteEntityDisconnected</span><span class="p">;</span>
+</pre></div>
+</div>
+</section>
+<section id="id11">
+<h3>2.14.5.3 配置参数<a class="headerlink" href="#id11" title="链接到此标题。"></a></h3>
+<div class="highlight-objectivec notranslate"><div class="highlight"><pre><span></span><span class="c1">// 打印OTA发送的数据内容</span>
+<span class="p">-</span> <span class="p">(</span><span class="kt">void</span><span class="p">)</span><span class="nf">logSendData:</span><span class="p">(</span><span class="kt">BOOL</span><span class="p">)</span><span class="nv">status</span><span class="p">;</span>
+
+<span class="c1">// 设置最大丢包次数，默认: 10</span>
+<span class="p">-</span> <span class="p">(</span><span class="kt">void</span><span class="p">)</span><span class="nf">maxLostCount:</span><span class="p">(</span><span class="kt">int</span><span class="p">)</span><span class="nv">count</span><span class="p">;</span>
+
+<span class="c1">// 设置超时时间，默认: 5秒</span>
+<span class="p">-</span> <span class="p">(</span><span class="kt">void</span><span class="p">)</span><span class="nf">cmdTimeOut:</span><span class="p">(</span><span class="kt">int</span><span class="p">)</span><span class="nv">timeOut</span><span class="p">;</span>
+
+<span class="c1">// ⚠️ 已废弃：仅供内部状态机使用，业务侧请勿调用</span>
+<span class="p">-</span> <span class="p">(</span><span class="kt">void</span><span class="p">)</span><span class="nf">setOTARelink:</span><span class="p">(</span><span class="kt">BOOL</span><span class="p">)</span><span class="nv">isReLink</span><span class="w"> </span><span class="bp">__attribute__</span><span class="p">((</span><span class="n">deprecated</span><span class="p">(</span><span class="s">&quot;Can&#39;t be used externally.&quot;</span><span class="p">)));</span>
+
+<span class="c1">// 属性：SN 值（命令序号，内部维护）</span>
+<span class="k">@property</span><span class="p">(</span><span class="k">assign</span><span class="p">,</span><span class="w"> </span><span class="k">nonatomic</span><span class="p">)</span><span class="w"> </span><span class="kt">uint8_t</span><span class="w"> </span><span class="n">mCmdSN</span><span class="p">;</span>
+
+<span class="c1">// 属性：是否仅支持 BLE / OTA 传输通道类型（见 2.14.3.5）</span>
+<span class="k">@property</span><span class="p">(</span><span class="k">assign</span><span class="p">,</span><span class="w"> </span><span class="k">nonatomic</span><span class="p">)</span><span class="w"> </span><span class="kt">BOOL</span><span class="w"> </span><span class="n">bleOnly</span><span class="p">;</span>
+<span class="k">@property</span><span class="p">(</span><span class="k">assign</span><span class="p">,</span><span class="w"> </span><span class="k">nonatomic</span><span class="p">)</span><span class="w"> </span><span class="n">JL_OTATransportType</span><span class="w"> </span><span class="n">otaTransportType</span><span class="p">;</span>
+</pre></div>
+</div>
+<blockquote>
+<div><p><strong>HID 方式升级</strong>：设备通过 HID 通道回连升级时，需要在发起升级前把 <code class="docutils literal notranslate"><span class="pre">otaTransportType</span></code>
+置为 <code class="docutils literal notranslate"><span class="pre">JL_OTATransportTypeHID</span></code>，SDK 会在命令中携带对应通道标识；其余流程与 BLE 方式一致。</p>
+</div></blockquote>
+</section>
+<section id="id12">
+<h3>2.14.5.4 查询设备信息<a class="headerlink" href="#id12" title="链接到此标题。"></a></h3>
+<div class="highlight-objectivec notranslate"><div class="highlight"><pre><span></span><span class="c1">// 查询设备OTA信息</span>
+<span class="c1">// 所有情况下都需要执行，而且是在连上后（认证完成）第一步执行</span>
+<span class="p">-</span> <span class="p">(</span><span class="kt">void</span><span class="p">)</span><span class="nf">cmdTargetFeature</span><span class="p">;</span>
+
+<span class="c1">// 查询设备系统状态</span>
+<span class="c1">// 当设备需要挂载外置flash才能正常升级时需要执行，其他情况则无需执行</span>
+<span class="p">-</span> <span class="p">(</span><span class="kt">void</span><span class="p">)</span><span class="nf">cmdSystemFunction</span><span class="p">;</span>
+
+<span class="c1">// OTA单备份，是否正在回连</span>
+<span class="p">-</span> <span class="p">(</span><span class="kt">BOOL</span><span class="p">)</span><span class="nf">cmdOtaIsRelinking</span><span class="p">;</span>
+</pre></div>
+</div>
+</section>
+<section id="id13">
+<h3>2.14.5.5 OTA 升级方法<a class="headerlink" href="#id13" title="链接到此标题。"></a></h3>
+<div class="highlight-objectivec notranslate"><div class="highlight"><pre><span></span><span class="c1">// 开始OTA升级（基础接口）</span>
+<span class="p">-</span> <span class="p">(</span><span class="kt">void</span><span class="p">)</span><span class="nf">cmdOTAData:</span><span class="p">(</span><span class="bp">NSData</span><span class="w"> </span><span class="o">*</span><span class="p">)</span><span class="nv">data</span>
+<span class="w">            </span><span class="nl">Result</span><span class="p">:(</span><span class="n">JL_OTA_RT</span><span class="w"> </span><span class="n">__nullable</span><span class="p">)</span><span class="nv">result</span><span class="p">;</span>
+
+<span class="c1">// OTA升级II - 单备份升级特有</span>
+<span class="c1">// 此接口可用于 OTA 回连成功后，再次发起升级使用</span>
+<span class="p">-</span> <span class="p">(</span><span class="kt">void</span><span class="p">)</span><span class="nf">cmdOtaDataIIResult:</span><span class="p">(</span><span class="n">JL_OTA_RT</span><span class="w"> </span><span class="n">__nullable</span><span class="p">)</span><span class="nv">result</span><span class="p">;</span>
+
+<span class="c1">// OTA升级III - 单备份升级特有</span>
+<span class="c1">// 此接口免去了公版 OTA 的外边回连策略，内部实现回连</span>
+<span class="c1">// ⚠️使用此方法时不可使用 delegate 的回调信息，要使用 Result 的回调信息</span>
+<span class="p">-</span> <span class="p">(</span><span class="kt">void</span><span class="p">)</span><span class="nf">cmdUpgrade:</span><span class="p">(</span><span class="bp">NSData</span><span class="w"> </span><span class="o">*</span><span class="p">)</span><span class="nv">data</span><span class="w"> </span>
+<span class="w">            </span><span class="nl">Option</span><span class="p">:(</span><span class="n">JLOtaReConnectOption</span><span class="w"> </span><span class="o">*</span><span class="n">_Nullable</span><span class="p">)</span><span class="nv">option</span><span class="w"> </span>
+<span class="w">            </span><span class="nl">Result</span><span class="p">:(</span><span class="n">JL_OTA_RT</span><span class="w"> </span><span class="n">_Nonnull</span><span class="p">)</span><span class="nv">result</span><span class="p">;</span>
+
+<span class="c1">// OTA升级取消</span>
+<span class="p">-</span> <span class="p">(</span><span class="kt">void</span><span class="p">)</span><span class="nf">cmdOTACancelResult:</span><span class="p">(</span><span class="n">JL_OTA_RESULT</span><span class="w"> </span><span class="n">__nullable</span><span class="p">)</span><span class="nv">result</span><span class="p">;</span>
+
+<span class="c1">// 重启设备</span>
+<span class="p">-</span> <span class="p">(</span><span class="kt">void</span><span class="p">)</span><span class="nf">cmdRebootDevice</span><span class="p">;</span>
+
+<span class="c1">// 强制重启设备</span>
+<span class="p">-</span> <span class="p">(</span><span class="kt">void</span><span class="p">)</span><span class="nf">cmdRebootForceDevice</span><span class="p">;</span>
+
+<span class="c1">// 重置OTA manager</span>
+<span class="p">-</span> <span class="p">(</span><span class="kt">void</span><span class="p">)</span><span class="nf">resetOTAManager</span><span class="p">;</span>
+</pre></div>
+</div>
+</section>
+<section id="id14">
+<h3>2.14.5.6 数据接收<a class="headerlink" href="#id14" title="链接到此标题。"></a></h3>
+<div class="highlight-objectivec notranslate"><div class="highlight"><pre><span></span><span class="c1">// Receive data from rcsp 设备端过来的数据</span>
+<span class="p">-</span> <span class="p">(</span><span class="kt">void</span><span class="p">)</span><span class="nf">cmdOtaDataReceive:</span><span class="p">(</span><span class="bp">NSData</span><span class="w"> </span><span class="o">*</span><span class="p">)</span><span class="nv">data</span><span class="p">;</span>
+</pre></div>
+</div>
+</section>
+<section id="jl-otamanagerdelegate">
+<h3>2.14.5.7 代理协议 (JL_OTAManagerDelegate)<a class="headerlink" href="#jl-otamanagerdelegate" title="链接到此标题。"></a></h3>
+<div class="highlight-objectivec notranslate"><div class="highlight"><pre><span></span><span class="k">@protocol</span> <span class="nc">JL_OTAManagerDelegate</span> <span class="o">&lt;</span><span class="bp">NSObject</span><span class="o">&gt;</span>
+
+<span class="c1">/// 即将被发送的数据</span>
+<span class="c1">/// @param data 数据内容</span>
+<span class="o">-</span><span class="w"> </span><span class="p">(</span><span class="kt">void</span><span class="p">)</span><span class="n">otaDataSend</span><span class="o">:</span><span class="p">(</span><span class="bp">NSData</span><span class="w"> </span><span class="o">*</span><span class="n">_Nonnull</span><span class="p">)</span><span class="n">data</span><span class="p">;</span>
+
+<span class="k">@optional</span>
+<span class="c1">/// 回调设备状态信息</span>
+<span class="c1">/// @param manager 对象状态</span>
+<span class="o">-</span><span class="w"> </span><span class="p">(</span><span class="kt">void</span><span class="p">)</span><span class="n">otaFeatureResult</span><span class="o">:</span><span class="p">(</span><span class="n">JL_OTAManager</span><span class="w"> </span><span class="o">*</span><span class="n">_Nonnull</span><span class="p">)</span><span class="n">manager</span><span class="p">;</span>
+
+<span class="c1">/// 回调升级状态以及进度等</span>
+<span class="c1">/// @param result 状态以及进度信息</span>
+<span class="c1">/// @param progress 进度信息</span>
+<span class="p">-</span> <span class="p">(</span><span class="kt">void</span><span class="p">)</span><span class="nf">otaUpgradeResult:</span><span class="p">(</span><span class="n">JL_OTAResult</span><span class="p">)</span><span class="nv">result</span><span class="w"> </span><span class="nf">Progress:</span><span class="p">(</span><span class="kt">float</span><span class="p">)</span><span class="nv">progress</span><span class="p">;</span>
+
+<span class="c1">/// 取消OTA升级</span>
+<span class="p">-</span> <span class="p">(</span><span class="kt">void</span><span class="p">)</span><span class="nf">otaCancel</span><span class="p">;</span>
+
+<span class="k">@end</span>
+</pre></div>
+</div>
+</section>
+</section>
+<hr class="docutils" />
+<section id="id15">
+<h2>2.14.6 OTA 升级文件下载<a class="headerlink" href="#id15" title="链接到此标题。"></a></h2>
+<p>若使用杰理提供的服务器资源，则协商后可使用以下接口进行升级文件下载。</p>
+<section id="jl-otaurlresult">
+<h3>2.14.6.1 下载结果枚举 (JL_OTAUrlResult)<a class="headerlink" href="#jl-otaurlresult" title="链接到此标题。"></a></h3>
+<div class="highlight-objectivec notranslate"><div class="highlight"><pre><span></span><span class="k">typedef</span><span class="w"> </span><span class="n">NS_ENUM</span><span class="p">(</span><span class="kt">UInt8</span><span class="p">,</span><span class="w"> </span><span class="n">JL_OTAUrlResult</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="n">JL_OTAUrlResultSuccess</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mh">0x00</span><span class="p">,</span><span class="w">      </span><span class="c1">// OTA文件获取成功</span>
+<span class="w">    </span><span class="n">JL_OTAUrlResultFail</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mh">0x01</span><span class="p">,</span><span class="w">         </span><span class="c1">// OTA文件获取失败</span>
+<span class="w">    </span><span class="n">JL_OTAUrlResultDownloadFail</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mh">0x02</span><span class="p">,</span><span class="w"> </span><span class="c1">// OTA文件下载失败</span>
+<span class="p">};</span>
+</pre></div>
+</div>
+</section>
+<section id="id16">
+<h3>2.14.6.2 API 接口<a class="headerlink" href="#id16" title="链接到此标题。"></a></h3>
+<div class="highlight-objectivec notranslate"><div class="highlight"><pre><span></span><span class="cm">/**</span>
+<span class="cm"> OTA升级文件下载</span>
+<span class="cm"> @param key 授权key</span>
+<span class="cm"> @param code 授权code</span>
+<span class="cm"> @param result 回复</span>
+<span class="cm"> */</span>
+<span class="p">+(</span><span class="kt">void</span><span class="p">)</span><span class="nf">cmdGetOtaFileKey:</span><span class="p">(</span><span class="bp">NSString</span><span class="o">*</span><span class="p">)</span><span class="nv">key</span>
+<span class="w">                   </span><span class="nl">Code</span><span class="p">:(</span><span class="bp">NSString</span><span class="o">*</span><span class="p">)</span><span class="nv">code</span>
+<span class="w">                 </span><span class="nl">Result</span><span class="p">:(</span><span class="n">JL_OTA_URL</span><span class="w"> </span><span class="n">__nullable</span><span class="p">)</span><span class="nv">result</span><span class="p">;</span>
+
+<span class="cm">/**</span>
+<span class="cm"> OTA升级文件下载【MD5】</span>
+<span class="cm"> @param key 授权key</span>
+<span class="cm"> @param code 授权code</span>
+<span class="cm"> @param hash  MD5值</span>
+<span class="cm"> @param result 回复</span>
+<span class="cm"> */</span>
+<span class="p">+(</span><span class="kt">void</span><span class="p">)</span><span class="nf">cmdGetOtaFileKey:</span><span class="p">(</span><span class="bp">NSString</span><span class="o">*</span><span class="p">)</span><span class="nv">key</span>
+<span class="w">                   </span><span class="nl">Code</span><span class="p">:(</span><span class="bp">NSString</span><span class="o">*</span><span class="p">)</span><span class="nv">code</span>
+<span class="w">                   </span><span class="nl">hash</span><span class="p">:(</span><span class="bp">NSString</span><span class="o">*</span><span class="p">)</span><span class="nv">hash</span>
+<span class="w">                 </span><span class="nl">Result</span><span class="p">:(</span><span class="n">JL_OTA_URL</span><span class="w"> </span><span class="n">__nullable</span><span class="p">)</span><span class="nv">result</span><span class="p">;</span>
+</pre></div>
+</div>
+</section>
+<section id="id17">
+<h3>2.14.6.3 回调类型<a class="headerlink" href="#id17" title="链接到此标题。"></a></h3>
+<div class="highlight-objectivec notranslate"><div class="highlight"><pre><span></span><span class="k">typedef</span><span class="w"> </span><span class="kt">void</span><span class="p">(</span><span class="o">^</span><span class="n">JL_OTA_URL</span><span class="p">)(</span><span class="n">JL_OTAUrlResult</span><span class="w"> </span><span class="n">result</span><span class="p">,</span>
+<span class="w">                          </span><span class="bp">NSString</span><span class="o">*</span><span class="w"> </span><span class="n">__nullable</span><span class="w"> </span><span class="n">version</span><span class="p">,</span>
+<span class="w">                          </span><span class="bp">NSString</span><span class="o">*</span><span class="w"> </span><span class="n">__nullable</span><span class="w"> </span><span class="n">url</span><span class="p">,</span>
+<span class="w">                          </span><span class="bp">NSString</span><span class="o">*</span><span class="w"> </span><span class="n">__nullable</span><span class="w"> </span><span class="n">explain</span><span class="p">);</span>
+</pre></div>
+</div>
+</section>
+</section>
+<hr class="docutils" />
+<section id="id18">
+<h2>2.14.7 使用示例<a class="headerlink" href="#id18" title="链接到此标题。"></a></h2>
+<section id="id19">
+<h3>2.14.7.1 基本使用流程<a class="headerlink" href="#id19" title="链接到此标题。"></a></h3>
+<div class="highlight-objectivec notranslate"><div class="highlight"><pre><span></span><span class="c1">// 获取 OTA 管理器</span>
+<span class="n">JL_OTAManager</span><span class="w"> </span><span class="o">*</span><span class="n">otaManager</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">[</span><span class="n">JL_OTAManager</span><span class="w"> </span><span class="n">getOTAManager</span><span class="p">];</span>
+<span class="n">otaManager</span><span class="p">.</span><span class="n">delegate</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nb">self</span><span class="p">;</span>
+
+<span class="c1">// 设置设备信息</span>
+<span class="n">otaManager</span><span class="p">.</span><span class="n">mBLE_UUID</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">@&quot;XXXXXXXX-XXXX-XXXX-XXXX-XXXXXXXXXXXX&quot;</span><span class="p">;</span>
+<span class="n">otaManager</span><span class="p">.</span><span class="n">mBLE_NAME</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">@&quot;JL_Device&quot;</span><span class="p">;</span>
+
+<span class="c1">// 查询设备 OTA 信息</span>
+<span class="p">[</span><span class="n">otaManager</span><span class="w"> </span><span class="n">cmdTargetFeature</span><span class="p">];</span>
+
+<span class="c1">// 开始 OTA 升级</span>
+<span class="bp">NSData</span><span class="w"> </span><span class="o">*</span><span class="n">otaData</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">[</span><span class="bp">NSData</span><span class="w"> </span><span class="n">dataWithContentsOfFile</span><span class="o">:</span><span class="n">otaFilePath</span><span class="p">];</span>
+<span class="p">[</span><span class="n">otaManager</span><span class="w"> </span><span class="n">cmdOTAData</span><span class="o">:</span><span class="n">otaData</span><span class="w"> </span><span class="n">Result</span><span class="o">:^</span><span class="p">(</span><span class="n">JL_OTAResult</span><span class="w"> </span><span class="n">result</span><span class="p">,</span><span class="w"> </span><span class="kt">float</span><span class="w"> </span><span class="n">progress</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="k">switch</span><span class="w"> </span><span class="p">(</span><span class="n">result</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="k">case</span><span class="w"> </span><span class="no">JL_OTAResultUpgrading</span><span class="p">:</span>
+<span class="w">            </span><span class="n">NSLog</span><span class="p">(</span><span class="s">@&quot;升级中，进度: %.2f%%&quot;</span><span class="p">,</span><span class="w"> </span><span class="n">progress</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="mi">100</span><span class="p">);</span>
+<span class="w">            </span><span class="k">break</span><span class="p">;</span>
+<span class="w">        </span><span class="k">case</span><span class="w"> </span><span class="no">JL_OTAResultSuccess</span><span class="p">:</span>
+<span class="w">            </span><span class="n">NSLog</span><span class="p">(</span><span class="s">@&quot;升级成功&quot;</span><span class="p">);</span>
+<span class="w">            </span><span class="k">break</span><span class="p">;</span>
+<span class="w">        </span><span class="k">case</span><span class="w"> </span><span class="no">JL_OTAResultFail</span><span class="p">:</span>
+<span class="w">            </span><span class="n">NSLog</span><span class="p">(</span><span class="s">@&quot;升级失败&quot;</span><span class="p">);</span>
+<span class="w">            </span><span class="k">break</span><span class="p">;</span>
+<span class="w">        </span><span class="c1">// ... 处理其他状态</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="p">}];</span>
+</pre></div>
+</div>
+</section>
+<section id="id20">
+<h3>2.14.7.2 版本校对并获取升级文件<a class="headerlink" href="#id20" title="链接到此标题。"></a></h3>
+<div class="highlight-objectivec notranslate"><div class="highlight"><pre><span></span><span class="p">-(</span><span class="kt">void</span><span class="p">)</span><span class="nf">checkVersion</span><span class="p">{</span>
+
+<span class="cp">#if (LT==0)</span>
+<span class="w">       </span><span class="n">JLModel_Device</span><span class="w"> </span><span class="o">*</span><span class="n">model</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">[</span><span class="nb">self</span><span class="p">.</span><span class="n">otaEntity</span><span class="p">.</span><span class="n">mCmdManager</span><span class="w"> </span><span class="n">outputDeviceModel</span><span class="p">];</span>
+<span class="w">       </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">model</span><span class="p">.</span><span class="n">md5Type</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="nb">YES</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">           </span><span class="cm">/*---- OTA升级使用MD5校验 ----*/</span>
+<span class="w">           </span><span class="p">[</span><span class="nb">self</span><span class="p">.</span><span class="n">otaEntity</span><span class="p">.</span><span class="n">mCmdManager</span><span class="w"> </span><span class="n">cmdGetMD5_Result</span><span class="o">:^</span><span class="p">(</span><span class="bp">NSArray</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">_Nullable</span><span class="w"> </span><span class="n">array</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">               </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">array</span><span class="p">.</span><span class="n">count</span><span class="w"> </span><span class="o">&gt;=</span><span class="w"> </span><span class="mi">3</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">                   </span><span class="bp">NSData</span><span class="w"> </span><span class="o">*</span><span class="n">data_md5</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">array</span><span class="p">[</span><span class="mi">2</span><span class="p">];</span>
+<span class="w">                   </span><span class="bp">NSString</span><span class="w"> </span><span class="o">*</span><span class="n">str_md5</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">[[</span><span class="bp">NSString</span><span class="w"> </span><span class="n">alloc</span><span class="p">]</span><span class="w"> </span><span class="n">initWithData</span><span class="o">:</span><span class="n">data_md5</span><span class="w"> </span><span class="n">encoding</span><span class="o">:</span><span class="n">NSUTF8StringEncoding</span><span class="p">];</span>
+<span class="w">                   </span><span class="n">NSLog</span><span class="p">(</span><span class="s">@&quot;MD5 ----&gt; %@&quot;</span><span class="p">,</span><span class="n">str_md5</span><span class="p">);</span>
+<span class="w">                   </span><span class="p">[</span><span class="nb">self</span><span class="p">.</span><span class="n">otaEntity</span><span class="p">.</span><span class="n">mCmdManager</span><span class="w"> </span><span class="n">cmdGetOtaFileKey</span><span class="o">:</span><span class="n">model</span><span class="p">.</span><span class="n">authKey</span><span class="w"> </span><span class="n">Code</span><span class="o">:</span><span class="n">model</span><span class="p">.</span><span class="n">proCode</span><span class="w"> </span><span class="n">hash</span><span class="o">:</span><span class="n">str_md5</span>
+<span class="w">                                         </span><span class="nl">Result</span><span class="p">:</span><span class="o">^</span><span class="p">(</span><span class="n">JL_OTAUrlResult</span><span class="w"> </span><span class="n">result</span><span class="p">,</span>
+<span class="w">                                                  </span><span class="bp">NSString</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">_Nullable</span><span class="w"> </span><span class="n">version</span><span class="p">,</span>
+<span class="w">                                                  </span><span class="bp">NSString</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">_Nullable</span><span class="w"> </span><span class="n">url</span><span class="p">,</span>
+<span class="w">                                                  </span><span class="bp">NSString</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">_Nullable</span><span class="w"> </span><span class="n">explain</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">                       </span><span class="p">[</span><span class="nb">self</span><span class="w"> </span><span class="n">updateWithOTAResult</span><span class="o">:</span><span class="n">result</span><span class="w"> </span><span class="n">Version</span><span class="o">:</span><span class="n">version</span><span class="w"> </span><span class="n">Url</span><span class="o">:</span><span class="n">url</span><span class="w"> </span><span class="n">Explain</span><span class="o">:</span><span class="n">explain</span><span class="p">];</span>
+<span class="w">                   </span><span class="p">}];</span>
+<span class="w">               </span><span class="p">}</span>
+<span class="w">           </span><span class="p">}];</span>
+<span class="w">       </span><span class="p">}</span><span class="k">else</span><span class="p">{</span>
+<span class="w">           </span><span class="cm">/*--- 传统OTA升级 ---*/</span>
+<span class="w">           </span><span class="bp">NSString</span><span class="w"> </span><span class="o">*</span><span class="n">authKey</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">@&quot;&quot;</span><span class="p">;</span>
+<span class="w">           </span><span class="bp">NSString</span><span class="w"> </span><span class="o">*</span><span class="n">proCode</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">@&quot;&quot;</span><span class="p">;</span>
+<span class="w">           </span><span class="k">if</span><span class="w"> </span><span class="p">([</span><span class="n">model</span><span class="p">.</span><span class="n">authKey</span><span class="w"> </span><span class="n">isEqualToString</span><span class="o">:</span><span class="s">@&quot;&quot;</span><span class="p">]</span><span class="w"> </span><span class="o">||</span><span class="w"> </span><span class="p">[</span><span class="n">model</span><span class="p">.</span><span class="n">proCode</span><span class="w"> </span><span class="n">isEqualToString</span><span class="o">:</span><span class="s">@&quot;&quot;</span><span class="p">]</span><span class="w"> </span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+
+<span class="w">               </span><span class="n">DeviceModel</span><span class="w"> </span><span class="o">*</span><span class="n">m1</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">[[</span><span class="n">SqliteManager</span><span class="w"> </span><span class="n">sharedInstance</span><span class="p">]</span><span class="w"> </span><span class="n">checkoutDeviceModelBy</span><span class="o">:</span><span class="nb">self</span><span class="p">.</span><span class="n">otaEntity</span><span class="p">.</span><span class="n">mUUID</span><span class="p">];</span>
+<span class="w">               </span><span class="n">authKey</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">m1</span><span class="p">.</span><span class="n">authKey</span><span class="p">;</span>
+<span class="w">               </span><span class="n">proCode</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">m1</span><span class="p">.</span><span class="n">proCode</span><span class="p">;</span>
+<span class="w">           </span><span class="p">}</span><span class="k">else</span><span class="p">{</span>
+<span class="w">               </span><span class="n">authKey</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">model</span><span class="p">.</span><span class="n">authKey</span><span class="p">;</span>
+<span class="w">               </span><span class="n">proCode</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">model</span><span class="p">.</span><span class="n">proCode</span><span class="p">;</span>
+<span class="w">           </span><span class="p">}</span>
+<span class="w">           </span><span class="p">[</span><span class="nb">self</span><span class="p">.</span><span class="n">otaEntity</span><span class="p">.</span><span class="n">mCmdManager</span><span class="w"> </span><span class="n">cmdGetOtaFileKey</span><span class="o">:</span><span class="n">authKey</span><span class="w"> </span><span class="n">Code</span><span class="o">:</span><span class="n">proCode</span>
+<span class="w">                                 </span><span class="nl">Result</span><span class="p">:</span><span class="o">^</span><span class="p">(</span><span class="n">JL_OTAUrlResult</span><span class="w"> </span><span class="n">result</span><span class="p">,</span>
+<span class="w">                                          </span><span class="bp">NSString</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">_Nullable</span><span class="w"> </span><span class="n">version</span><span class="p">,</span>
+<span class="w">                                          </span><span class="bp">NSString</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">_Nullable</span><span class="w"> </span><span class="n">url</span><span class="p">,</span>
+<span class="w">                                          </span><span class="bp">NSString</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">_Nullable</span><span class="w"> </span><span class="n">explain</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">               </span><span class="p">[</span><span class="nb">self</span><span class="w"> </span><span class="n">updateWithOTAResult</span><span class="o">:</span><span class="n">result</span><span class="w"> </span><span class="n">Version</span><span class="o">:</span><span class="n">version</span><span class="w"> </span><span class="n">Url</span><span class="o">:</span><span class="n">url</span><span class="w"> </span><span class="n">Explain</span><span class="o">:</span><span class="n">explain</span><span class="p">];</span>
+<span class="w">           </span><span class="p">}];</span>
+<span class="w">       </span><span class="p">}</span>
+<span class="cp">#else</span>
+<span class="w">       </span><span class="n">JLModel_Device</span><span class="w"> </span><span class="o">*</span><span class="n">model</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">[</span><span class="nb">self</span><span class="p">.</span><span class="n">otaEntity</span><span class="p">.</span><span class="n">mCmdManager</span><span class="w"> </span><span class="n">outputDeviceModel</span><span class="p">];</span>
+<span class="w">       </span><span class="bp">NSString</span><span class="w"> </span><span class="o">*</span><span class="n">authKey</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">@&quot;&quot;</span><span class="p">;</span>
+<span class="w">       </span><span class="bp">NSString</span><span class="w"> </span><span class="o">*</span><span class="n">proCode</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">@&quot;&quot;</span><span class="p">;</span>
+<span class="w">       </span><span class="k">if</span><span class="w"> </span><span class="p">([</span><span class="n">model</span><span class="p">.</span><span class="n">authKey</span><span class="w"> </span><span class="n">isEqualToString</span><span class="o">:</span><span class="s">@&quot;&quot;</span><span class="p">]</span><span class="w"> </span><span class="o">||</span><span class="w"> </span><span class="p">[</span><span class="n">model</span><span class="p">.</span><span class="n">proCode</span><span class="w"> </span><span class="n">isEqualToString</span><span class="o">:</span><span class="s">@&quot;&quot;</span><span class="p">]</span><span class="w"> </span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+
+<span class="w">           </span><span class="n">DeviceModel</span><span class="w"> </span><span class="o">*</span><span class="n">m1</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">[[</span><span class="n">SqliteManager</span><span class="w"> </span><span class="n">sharedInstance</span><span class="p">]</span><span class="w"> </span><span class="n">checkoutDeviceModelBy</span><span class="o">:</span><span class="nb">self</span><span class="p">.</span><span class="n">otaEntity</span><span class="p">.</span><span class="n">mUUID</span><span class="p">];</span>
+<span class="w">           </span><span class="n">authKey</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">m1</span><span class="p">.</span><span class="n">authKey</span><span class="p">;</span>
+<span class="w">           </span><span class="n">proCode</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">m1</span><span class="p">.</span><span class="n">proCode</span><span class="p">;</span>
+<span class="w">       </span><span class="p">}</span><span class="k">else</span><span class="p">{</span>
+<span class="w">           </span><span class="n">authKey</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">model</span><span class="p">.</span><span class="n">authKey</span><span class="p">;</span>
+<span class="w">           </span><span class="n">proCode</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">model</span><span class="p">.</span><span class="n">proCode</span><span class="p">;</span>
+<span class="w">       </span><span class="p">}</span>
+<span class="w">       </span><span class="c1">//有新版本</span>
+<span class="w">       </span><span class="n">shouldUp</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nb">YES</span><span class="p">;</span>
+<span class="w">       </span><span class="bp">NSString</span><span class="w"> </span><span class="o">*</span><span class="n">path</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">[</span><span class="n">NSSearchPathForDirectoriesInDomains</span><span class="p">(</span><span class="n">NSDocumentDirectory</span><span class="p">,</span><span class="w"> </span><span class="n">NSUserDomainMask</span><span class="p">,</span><span class="w"> </span><span class="nb">YES</span><span class="p">)</span><span class="w"> </span><span class="n">firstObject</span><span class="p">];</span>
+<span class="w">       </span><span class="n">path</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">[</span><span class="n">path</span><span class="w"> </span><span class="n">stringByAppendingPathComponent</span><span class="o">:</span><span class="s">@&quot;update.ufw&quot;</span><span class="p">];</span>
+<span class="w">       </span><span class="n">savePath</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">path</span><span class="p">;</span>
+<span class="w">      </span>
+<span class="w">       </span><span class="p">[</span><span class="n">upgradeView</span><span class="w"> </span><span class="n">initWithNews</span><span class="o">:</span><span class="s">@&quot;Max&quot;</span><span class="w"> </span><span class="n">tips</span><span class="o">:</span><span class="s">@&quot;无限制升级&quot;</span><span class="p">];</span>
+<span class="w">       </span><span class="p">[</span><span class="nb">self</span><span class="p">.</span><span class="n">view</span><span class="w"> </span><span class="n">addSubview</span><span class="o">:</span><span class="n">upgradeView</span><span class="p">];</span>
+<span class="w">       </span>
+<span class="cp">#endif</span>
+<span class="w">       </span>
+<span class="p">}</span>
+</pre></div>
+</div>
+</section>
+<section id="id21">
+<h3>2.14.7.3 执行 OTA 升级<a class="headerlink" href="#id21" title="链接到此标题。"></a></h3>
+<div class="highlight-objectivec notranslate"><div class="highlight"><pre><span></span><span class="p">[</span><span class="nb">self</span><span class="p">.</span><span class="n">otaEntity</span><span class="p">.</span><span class="n">mCmdManager</span><span class="w"> </span><span class="n">cmdOTAData</span><span class="o">:</span><span class="n">data</span><span class="w"> </span><span class="n">Result</span><span class="o">:^</span><span class="p">(</span><span class="n">JL_OTAResult</span><span class="w"> </span><span class="n">result</span><span class="p">,</span><span class="w"> </span><span class="kt">float</span><span class="w"> </span><span class="n">progress</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">result</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="n">JL_OTAResultSuccess</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="p">[</span><span class="nb">self</span><span class="o">-&gt;</span><span class="n">transportView</span><span class="w"> </span><span class="n">update</span><span class="o">:</span><span class="mf">1.0</span><span class="w"> </span><span class="n">Text</span><span class="o">:</span><span class="nb">nil</span><span class="p">];</span>
+<span class="w">        </span><span class="nb">self</span><span class="o">-&gt;</span><span class="n">transportView</span><span class="p">.</span><span class="n">alpha</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">0.0</span><span class="p">;</span>
+<span class="w">        </span>
+<span class="w">        </span><span class="p">[[</span><span class="n">JLUI_Cache</span><span class="w"> </span><span class="n">sharedInstance</span><span class="p">]</span><span class="w"> </span><span class="n">setOtaUUID</span><span class="o">:</span><span class="nb">nil</span><span class="p">];</span>
+<span class="w">        </span>
+<span class="w">        </span><span class="p">[</span><span class="n">weakSelf</span><span class="w"> </span><span class="n">upgradeFinish</span><span class="p">];</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">result</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="n">JL_OTAResultFail</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="p">[</span><span class="n">weakSelf</span><span class="w"> </span><span class="n">failedWithAction</span><span class="o">:</span><span class="n">kJL_TXT</span><span class="p">(</span><span class="s">&quot;OTA升级失败&quot;</span><span class="p">)];</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">result</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="n">JL_OTAResultDataIsNull</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="p">[</span><span class="n">weakSelf</span><span class="w"> </span><span class="n">failedWithAction</span><span class="o">:</span><span class="n">kJL_TXT</span><span class="p">(</span><span class="s">&quot;OTA升级数据为空!&quot;</span><span class="p">)];</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">result</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="n">JL_OTAResultCommandFail</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="p">[</span><span class="n">weakSelf</span><span class="w"> </span><span class="n">failedWithAction</span><span class="o">:</span><span class="n">kJL_TXT</span><span class="p">(</span><span class="s">&quot;OTA指令失败!&quot;</span><span class="p">)];</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">result</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="n">JL_OTAResultSeekFail</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="p">[</span><span class="n">weakSelf</span><span class="w"> </span><span class="n">failedWithAction</span><span class="o">:</span><span class="n">kJL_TXT</span><span class="p">(</span><span class="s">&quot;OTA标示偏移查找失败!&quot;</span><span class="p">)];</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">result</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="n">JL_OTAResultInfoFail</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="p">[</span><span class="n">weakSelf</span><span class="w"> </span><span class="n">failedWithAction</span><span class="o">:</span><span class="n">kJL_TXT</span><span class="p">(</span><span class="s">&quot;OTA升级固件信息错误!&quot;</span><span class="p">)];</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">result</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="n">JL_OTAResultLowPower</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="p">[</span><span class="n">weakSelf</span><span class="w"> </span><span class="n">failedWithAction</span><span class="o">:</span><span class="n">kJL_TXT</span><span class="p">(</span><span class="s">&quot;OTA升级设备电压低!&quot;</span><span class="p">)];</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">result</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="n">JL_OTAResultEnterFail</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="p">[</span><span class="n">weakSelf</span><span class="w"> </span><span class="n">failedWithAction</span><span class="o">:</span><span class="n">kJL_TXT</span><span class="p">(</span><span class="s">&quot;未能进入OTA升级模式!&quot;</span><span class="p">)];</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">result</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="n">JL_OTAResultUnknown</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="p">[</span><span class="n">weakSelf</span><span class="w"> </span><span class="n">failedWithAction</span><span class="o">:</span><span class="n">kJL_TXT</span><span class="p">(</span><span class="s">&quot;OTA未知错误!&quot;</span><span class="p">)];</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">result</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="n">JL_OTAResultFailSameVersion</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="p">[</span><span class="n">weakSelf</span><span class="w"> </span><span class="n">failedWithAction</span><span class="o">:</span><span class="n">kJL_TXT</span><span class="p">(</span><span class="s">&quot;相同版本！&quot;</span><span class="p">)];</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">result</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="n">JL_OTAResultFailTWSDisconnect</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="p">[</span><span class="n">weakSelf</span><span class="w"> </span><span class="n">failedWithAction</span><span class="o">:</span><span class="n">kJL_TXT</span><span class="p">(</span><span class="s">&quot;TWS耳机未连接&quot;</span><span class="p">)];</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">result</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="n">JL_OTAResultFailNotInBin</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="p">[</span><span class="n">weakSelf</span><span class="w"> </span><span class="n">failedWithAction</span><span class="o">:</span><span class="n">kJL_TXT</span><span class="p">(</span><span class="s">&quot;耳机未在充电仓&quot;</span><span class="p">)];</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="w">    </span>
+<span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">result</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="n">JL_OTAResultPreparing</span><span class="w"> </span><span class="o">||</span>
+<span class="w">        </span><span class="n">result</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="n">JL_OTAResultUpgrading</span><span class="p">)</span>
+<span class="w">    </span><span class="p">{</span>
+<span class="w">        </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">result</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="n">JL_OTAResultUpgrading</span><span class="p">)</span><span class="w"> </span><span class="p">[</span><span class="nb">self</span><span class="o">-&gt;</span><span class="n">transportView</span><span class="w"> </span><span class="n">update</span><span class="o">:</span><span class="n">progress</span><span class="w"> </span><span class="n">Text</span><span class="o">:</span><span class="n">kJL_TXT</span><span class="p">(</span><span class="s">&quot;正在升级&quot;</span><span class="p">)];</span>
+<span class="w">        </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">result</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="n">JL_OTAResultPreparing</span><span class="p">)</span><span class="w"> </span><span class="p">[</span><span class="nb">self</span><span class="o">-&gt;</span><span class="n">transportView</span><span class="w"> </span><span class="n">update</span><span class="o">:</span><span class="n">progress</span><span class="w"> </span><span class="n">Text</span><span class="o">:</span><span class="s">@&quot;检验文件&quot;</span><span class="p">];</span>
+<span class="w">        </span><span class="p">[</span><span class="nb">self</span><span class="w"> </span><span class="n">otaTimeCheck</span><span class="p">];</span><span class="c1">//增加超时检测</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="w">    </span>
+<span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">result</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="n">JL_OTAResultPrepared</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="p">[</span><span class="nb">self</span><span class="w"> </span><span class="n">otaTimeCheck</span><span class="p">];</span><span class="c1">//增加超时检测</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">result</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="n">JL_OTAResultReconnect</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="p">[</span><span class="nb">self</span><span class="w"> </span><span class="n">otaTimeCheck</span><span class="p">];</span><span class="c1">//增加超时检测</span>
+<span class="w">        </span>
+<span class="w">        </span><span class="n">NSLog</span><span class="p">(</span><span class="s">@&quot;---&gt; OTA正在回连设备... %@&quot;</span><span class="p">,</span><span class="nb">self</span><span class="p">.</span><span class="n">otaEntity</span><span class="p">.</span><span class="n">mItem</span><span class="p">);</span>
+<span class="w">        </span><span class="p">[</span><span class="nb">self</span><span class="o">-&gt;</span><span class="n">bleSDK</span><span class="p">.</span><span class="n">mBleMultiple</span><span class="w"> </span><span class="n">connectEntity</span><span class="o">:</span><span class="nb">self</span><span class="p">.</span><span class="n">otaEntity</span><span class="w"> </span><span class="n">Result</span><span class="o">:^</span><span class="p">(</span><span class="n">JL_EntityM_Status</span><span class="w"> </span><span class="n">status</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">            </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">status</span><span class="w"> </span><span class="o">!=</span><span class="w"> </span><span class="n">JL_EntityM_StatusPaired</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">                </span><span class="p">[</span><span class="n">weakSelf</span><span class="w"> </span><span class="n">failedWithAction</span><span class="o">:</span><span class="n">kJL_TXT</span><span class="p">(</span><span class="s">&quot;OTA升级超时&quot;</span><span class="p">)];</span>
+<span class="w">            </span><span class="p">}</span>
+<span class="w">        </span><span class="p">}];</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="p">}];</span>
+</pre></div>
+</div>
+</section>
+</section>
+<hr class="docutils" />
+<section id="id22">
+<h2>2.14.8 单备份回连详解<a class="headerlink" href="#id22" title="链接到此标题。"></a></h2>
+<section id="id23">
+<h3>2.14.8.1 单备份升级流程<a class="headerlink" href="#id23" title="链接到此标题。"></a></h3>
+<p>单备份升级的特点是：升级过程中设备会<strong>主动断开蓝牙连接</strong>，需要 App 重新连接后才能继续。
+这一步没有做，升级就会卡住不动（详见 2.14.8.4）。</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span>[开始升级]
+    ↓
+[查询设备信息] ← cmdTargetFeature（必须在连接后第一步执行）
+    ↓
+[保存 UUID / MAC] ← 断开后就取不到了，务必提前存
+    ↓
+[发送升级请求] ← cmdOTAData / cmdUpgrade
+    ↓
+[设备断开连接] ← 单备份特性，预期行为，不是失败
+    ↓
+[回调 9 / 252 / 254] ← 设备在等 App 连回来
+    ↓
+[App 回连设备] ← 关键步骤（1～2 秒后发起）
+    ↓
+[重连成功 → cmdTargetFeature → 读 otaStatus]
+    ↓
+[otaStatus == Force → cmdOtaDataIIResult 续传]
+    ↓
+[继续升级/完成]
+</pre></div>
+</div>
+</section>
+<section id="id24">
+<h3>2.14.8.2 回连方式选择<a class="headerlink" href="#id24" title="链接到此标题。"></a></h3>
+<p><strong>方式一：UUID 回连（推荐）</strong></p>
+<div class="highlight-objectivec notranslate"><div class="highlight"><pre><span></span><span class="c1">// 设备断开时会收到 JL_OTAResultReconnect 回调</span>
+<span class="c1">// 使用保存的 UUID 重新连接</span>
+<span class="p">-</span> <span class="p">(</span><span class="kt">void</span><span class="p">)</span><span class="nf">handleOtaResult:</span><span class="p">(</span><span class="n">JL_OTAResult</span><span class="p">)</span><span class="nv">result</span><span class="w"> </span><span class="nf">progress:</span><span class="p">(</span><span class="kt">float</span><span class="p">)</span><span class="nv">progress</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">result</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="n">JL_OTAResultReconnect</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="c1">// 延迟2秒后使用 UUID 回连</span>
+<span class="w">        </span><span class="n">dispatch_after</span><span class="p">(</span><span class="n">dispatch_time</span><span class="p">(</span><span class="n">DISPATCH_TIME_NOW</span><span class="p">,</span><span class="w"> </span><span class="p">(</span><span class="kt">int64_t</span><span class="p">)(</span><span class="mi">2</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">NSEC_PER_SEC</span><span class="p">)),</span><span class="w"> </span>
+<span class="w">                       </span><span class="n">dispatch_get_global_queue</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span><span class="w"> </span><span class="mi">0</span><span class="p">),</span><span class="w"> </span><span class="o">^</span><span class="p">{</span>
+<span class="w">            </span><span class="p">[</span><span class="n">BleManager</span><span class="p">.</span><span class="n">shared</span><span class="w"> </span><span class="n">connectByUUID</span><span class="o">:</span><span class="nb">self</span><span class="p">.</span><span class="n">reconnectUUID</span><span class="p">];</span>
+<span class="w">        </span><span class="p">});</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="p">}</span>
+</pre></div>
+</div>
+<p><strong>方式二：MAC 地址回连</strong></p>
+<div class="highlight-objectivec notranslate"><div class="highlight"><pre><span></span><span class="c1">// 需要在升级前设置 bleAddr</span>
+<span class="n">otaManager</span><span class="p">.</span><span class="n">bleAddr</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">@&quot;AA:BB:CC:DD:EE:FF&quot;</span><span class="p">;</span>
+
+<span class="c1">// 设备断开时会收到 JL_OTAResultReconnectWithMacAddr 回调</span>
+<span class="p">-</span> <span class="p">(</span><span class="kt">void</span><span class="p">)</span><span class="nf">handleOtaResult:</span><span class="p">(</span><span class="n">JL_OTAResult</span><span class="p">)</span><span class="nv">result</span><span class="w"> </span><span class="nf">progress:</span><span class="p">(</span><span class="kt">float</span><span class="p">)</span><span class="nv">progress</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">result</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="n">JL_OTAResultReconnectWithMacAddr</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="p">[</span><span class="n">BleManager</span><span class="p">.</span><span class="n">shared</span><span class="w"> </span><span class="n">reConnectWithMac</span><span class="o">:</span><span class="n">otaManager</span><span class="p">.</span><span class="n">bleAddr</span><span class="p">];</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="p">}</span>
+</pre></div>
+</div>
+<p><strong>方式三：内部自动回连（最简单）</strong></p>
+<div class="highlight-objectivec notranslate"><div class="highlight"><pre><span></span><span class="c1">// 使用 cmdUpgrade:Option:Result: 接口</span>
+<span class="c1">// SDK 内部自动处理回连，无需外部干预</span>
+<span class="n">JLOtaReConnectOption</span><span class="w"> </span><span class="o">*</span><span class="n">option</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">[</span><span class="n">JLOtaReConnectOption</span><span class="w"> </span><span class="n">defaultOption</span><span class="p">];</span>
+<span class="p">[</span><span class="n">otaManager</span><span class="w"> </span><span class="n">cmdUpgrade</span><span class="o">:</span><span class="n">otaData</span><span class="w"> </span><span class="n">Option</span><span class="o">:</span><span class="n">option</span><span class="w"> </span><span class="n">Result</span><span class="o">:^</span><span class="p">(</span><span class="n">JL_OTAResult</span><span class="w"> </span><span class="n">result</span><span class="p">,</span><span class="w"> </span><span class="kt">float</span><span class="w"> </span><span class="n">progress</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="c1">// 处理结果，无需处理回连逻辑</span>
+<span class="p">}];</span>
+</pre></div>
+</div>
+</section>
+<section id="id25">
+<h3>2.14.8.3 回连后继续升级<a class="headerlink" href="#id25" title="链接到此标题。"></a></h3>
+<div class="highlight-objectivec notranslate"><div class="highlight"><pre><span></span><span class="c1">// 在连接状态通知中检查是否需要继续升级</span>
+<span class="p">-</span> <span class="p">(</span><span class="kt">void</span><span class="p">)</span><span class="nf">connectStatusChange:</span><span class="p">(</span><span class="bp">NSNotification</span><span class="w"> </span><span class="o">*</span><span class="p">)</span><span class="nv">notification</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">BleManager</span><span class="p">.</span><span class="n">shared</span><span class="p">.</span><span class="n">currentEntity</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="nb">self</span><span class="p">.</span><span class="n">otaManager</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">BleManager</span><span class="p">.</span><span class="n">shared</span><span class="p">.</span><span class="n">currentCmdMgr</span><span class="p">.</span><span class="n">mOTAManager</span><span class="p">;</span>
+<span class="w">        </span>
+<span class="w">        </span><span class="c1">// 检查是否为强制升级状态（回连后）</span>
+<span class="w">        </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="nb">self</span><span class="p">.</span><span class="n">otaManager</span><span class="p">.</span><span class="n">otaStatus</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="n">JL_OtaStatusForce</span><span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="nb">self</span><span class="p">.</span><span class="n">otaFilePath</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">            </span><span class="bp">NSData</span><span class="w"> </span><span class="o">*</span><span class="n">data</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">[</span><span class="bp">NSData</span><span class="w"> </span><span class="n">dataWithContentsOfFile</span><span class="o">:</span><span class="nb">self</span><span class="p">.</span><span class="n">otaFilePath</span><span class="p">];</span>
+<span class="w">            </span>
+<span class="w">            </span><span class="c1">// 方式1: 使用 cmdOTAData 继续升级</span>
+<span class="w">            </span><span class="p">[</span><span class="nb">self</span><span class="p">.</span><span class="n">otaManager</span><span class="w"> </span><span class="n">cmdOTAData</span><span class="o">:</span><span class="n">data</span><span class="w"> </span><span class="n">Result</span><span class="o">:^</span><span class="p">(</span><span class="n">JL_OTAResult</span><span class="w"> </span><span class="n">result</span><span class="p">,</span><span class="w"> </span><span class="kt">float</span><span class="w"> </span><span class="n">progress</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">                </span><span class="p">[</span><span class="nb">self</span><span class="w"> </span><span class="n">handleOtaResult</span><span class="o">:</span><span class="n">result</span><span class="w"> </span><span class="n">progress</span><span class="o">:</span><span class="n">progress</span><span class="p">];</span>
+<span class="w">            </span><span class="p">}];</span>
+<span class="w">            </span>
+<span class="w">            </span><span class="c1">// 方式2: 使用 cmdOtaDataIIResult（如果之前用的是 cmdOTAData）</span>
+<span class="w">            </span><span class="p">[</span><span class="nb">self</span><span class="p">.</span><span class="n">otaManager</span><span class="w"> </span><span class="n">cmdOtaDataIIResult</span><span class="o">:^</span><span class="p">(</span><span class="n">JL_OTAResult</span><span class="w"> </span><span class="n">result</span><span class="p">,</span><span class="w"> </span><span class="kt">float</span><span class="w"> </span><span class="n">progress</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">                </span><span class="p">[</span><span class="nb">self</span><span class="w"> </span><span class="n">handleOtaResult</span><span class="o">:</span><span class="n">result</span><span class="w"> </span><span class="n">progress</span><span class="o">:</span><span class="n">progress</span><span class="p">];</span>
+<span class="w">            </span><span class="p">}];</span>
+<span class="w">        </span><span class="p">}</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="p">}</span>
+</pre></div>
+</div>
+</section>
+<section id="id26">
+<h3>2.14.8.4 单备份为什么必须回连（很多人不知道）<a class="headerlink" href="#id26" title="链接到此标题。"></a></h3>
+<p>这是 OTA 接入里<strong>最容易漏掉的一步</strong>：单备份设备升级到一半会<strong>主动断开蓝牙</strong>，
+不是异常、不是失败，而是它在等 App 连回来继续。业务侧没有回连逻辑时，
+表现只是「进度卡住不动」，最后通常被当成超时。</p>
+<p><strong>关键结论（完整排查见 FAQ 5.4）</strong></p>
+<ul class="simple">
+<li><p>单备份没有 A/B 两份固件空间，升级中设备会重启蓝牙协议栈，链路必然断开；
+双备份设备不涉及断开，所以<strong>只有单备份需要回连</strong>（判断依据：<code class="docutils literal notranslate"><span class="pre">otaPartition</span> <span class="pre">==</span> <span class="pre">JL_PartitionSingle</span></code>）。</p></li>
+<li><p>断开时会收到 <code class="docutils literal notranslate"><span class="pre">JL_OTAResultReconnect</span></code>（十进制 <strong>9</strong>）、<code class="docutils literal notranslate"><span class="pre">JL_OTAResultReconnectWithMacAddr</span></code>（<strong>252</strong>）
+或 <code class="docutils literal notranslate"><span class="pre">JL_OTAResultReconnectUpdateSource</span></code>（<strong>254</strong>）。<strong>这三个码不是错误</strong>，弹「升级失败」是最常见误报。</p></li>
+<li><p>回连后固定按「<code class="docutils literal notranslate"><span class="pre">cmdTargetFeature</span></code> → 读 <code class="docutils literal notranslate"><span class="pre">otaStatus</span></code> → <code class="docutils literal notranslate"><span class="pre">==</span> <span class="pre">.force</span></code> 则 <code class="docutils literal notranslate"><span class="pre">cmdOtaDataIIResult:</span></code> 续传」执行。</p></li>
+</ul>
+<blockquote>
+<div><p>断开时序图、回连纪律与常见故障，见《<a class="reference internal" href="../../Other/faq.html"><span class="std std-doc">常见问题（FAQ）</span></a>》5.4、5.5；
+三种回连方式的代码示例见本章 2.14.8.2、2.14.8.3。</p>
+</div></blockquote>
+</section>
+<section id="id27">
+<h3>2.14.8.5 回连常见问题<a class="headerlink" href="#id27" title="链接到此标题。"></a></h3>
+<p>回连失败、<code class="docutils literal notranslate"><span class="pre">otaStatus</span></code> 判断不符预期、续传从头开始等问题的详细排查，统一收录在
+《<a class="reference internal" href="../../Other/faq.html"><span class="std std-doc">常见问题（FAQ）</span></a>》第 5 章「OTA」，这里只留结论：</p>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>问题</p></th>
+<th class="head"><p>一句话结论</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>MAC 回连失败</p></td>
+<td><p>升级前必须设置 <code class="docutils literal notranslate"><span class="pre">bleAddr</span></code>（或 <code class="docutils literal notranslate"><span class="pre">setOtaReconnectBleAddr:</span></code>），并确认已集成 <code class="docutils literal notranslate"><span class="pre">JL_AdvParse.xcframework</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p>回连后 <code class="docutils literal notranslate"><span class="pre">otaStatus</span></code> 不是 Force</p></td>
+<td><p>回连后先 <code class="docutils literal notranslate"><span class="pre">cmdTargetFeature</span></code>，等回调完成再读状态，读早了是旧值</p></td>
+</tr>
+<tr class="row-even"><td><p>回连后升级从头开始</p></td>
+<td><p>必须用 <code class="docutils literal notranslate"><span class="pre">cmdOtaDataIIResult:</span></code> 续传，不要重新调 <code class="docutils literal notranslate"><span class="pre">cmdOTAData:</span></code></p></td>
+</tr>
+</tbody>
+</table>
+</section>
+</section>
+<hr class="docutils" />
+<section id="id28">
+<h2>2.14.9 OTA 失败原因分析<a class="headerlink" href="#id28" title="链接到此标题。"></a></h2>
+<blockquote>
+<div><p>本节按<strong>升级阶段</strong>给出「错误码 → 可能原因 → 解决方案」。
+若手上只有日志里的<strong>十进制数字</strong>，先查 2.14.4.1 结果码速查；
+完整的排障流程（自查清单、日志样例、联系支持所需信息）见
+《<a class="reference internal" href="../../Other/faq.html"><span class="std std-doc">常见问题（FAQ）</span></a>》第 5 章「OTA」。</p>
+</div></blockquote>
+<section id="id29">
+<h3>2.14.9.1 升级前失败<a class="headerlink" href="#id29" title="链接到此标题。"></a></h3>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>错误码</p></th>
+<th class="head text-right"><p>十进制</p></th>
+<th class="head"><p>日志关键字</p></th>
+<th class="head"><p>可能原因</p></th>
+<th class="head"><p>解决方案</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">JL_OTAResultDataIsNull</span></code></p></td>
+<td class="text-right"><p>2</p></td>
+<td><p>data length 0</p></td>
+<td><p>OTA 数据为空</p></td>
+<td><p>检查文件路径和数据读取</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">JL_OTAResultCommandFail</span></code></p></td>
+<td class="text-right"><p>3</p></td>
+<td><p>0xE1 data error</p></td>
+<td><p>读取文件信息失败</p></td>
+<td><p>检查 OTA 文件是否完整</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">JL_OTAResultInfoFail</span></code></p></td>
+<td class="text-right"><p>5</p></td>
+<td><p>isOk == 0x02</p></td>
+<td><p>固件信息不匹配</p></td>
+<td><p>检查 OTA 文件与设备是否对应</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">JL_OTAResultLowPower</span></code></p></td>
+<td class="text-right"><p>6</p></td>
+<td><p>isOk == 0x01</p></td>
+<td><p>设备电量低</p></td>
+<td><p>提示用户充电后再升级</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">JL_OTAResultEnterFail</span></code></p></td>
+<td class="text-right"><p>7</p></td>
+<td><p>enter fail</p></td>
+<td><p>未能进入升级模式</p></td>
+<td><p>重新 <code class="docutils literal notranslate"><span class="pre">cmdTargetFeature</span></code> 后重发升级请求</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">JL_OTAResultFailSameVersion</span></code></p></td>
+<td class="text-right"><p>249</p></td>
+<td><p>isOk == 0x03</p></td>
+<td><p>版本相同</p></td>
+<td><p>提示用户已是最新版本</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">JL_OTAResultFailTWSDisconnect</span></code></p></td>
+<td class="text-right"><p>250</p></td>
+<td><p>isOk == 0x04</p></td>
+<td><p>TWS 耳机未全部连接</p></td>
+<td><p>提示用户连接另一只耳机</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">JL_OTAResultFailNotInBin</span></code></p></td>
+<td class="text-right"><p>251</p></td>
+<td><p>isOk == 0x05</p></td>
+<td><p>耳机未在充电仓</p></td>
+<td><p>提示用户将耳机放入充电仓</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">JL_OTAResultFailedConnectMore</span></code></p></td>
+<td class="text-right"><p>17</p></td>
+<td><p>-</p></td>
+<td><p>多台设备连接</p></td>
+<td><p>断开其他设备连接</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">JL_OTAResultStatusIsUpdating</span></code></p></td>
+<td class="text-right"><p>16</p></td>
+<td><p>-</p></td>
+<td><p>设备已在升级中</p></td>
+<td><p>等待当前升级完成</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="id30">
+<h3>2.14.9.2 升级中失败<a class="headerlink" href="#id30" title="链接到此标题。"></a></h3>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>错误码</p></th>
+<th class="head text-right"><p>十进制</p></th>
+<th class="head"><p>日志关键字</p></th>
+<th class="head"><p>可能原因</p></th>
+<th class="head"><p>解决方案</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">JL_OTAResultFailVerification</span></code></p></td>
+<td class="text-right"><p>241</p></td>
+<td><p>verify fail</p></td>
+<td><p>数据校验失败</p></td>
+<td><p>重新下载 OTA 文件</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">JL_OTAResultFailKey</span></code></p></td>
+<td class="text-right"><p>243</p></td>
+<td><p>key error</p></td>
+<td><p>加密密钥错误</p></td>
+<td><p>检查 OTA 文件是否匹配</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">JL_OTAResultFailErrorFile</span></code></p></td>
+<td class="text-right"><p>244</p></td>
+<td><p>file error</p></td>
+<td><p>文件格式错误</p></td>
+<td><p>检查 OTA 文件完整性</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">JL_OTAResultFailUboot</span></code></p></td>
+<td class="text-right"><p>245</p></td>
+<td><p>uboot mismatch</p></td>
+<td><p>uboot 不匹配</p></td>
+<td><p>使用正确的 uboot 版本</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">JL_OTAResultFailLenght</span></code></p></td>
+<td class="text-right"><p>246</p></td>
+<td><p>length error</p></td>
+<td><p>数据长度错误</p></td>
+<td><p>检查 OTA 文件是否完整</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">JL_OTAResultFailFlash</span></code></p></td>
+<td class="text-right"><p>247</p></td>
+<td><p>flash error</p></td>
+<td><p>Flash 读写失败</p></td>
+<td><p>检查设备 Flash 状态</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">JL_OTAResultFailCmdTimeout</span></code></p></td>
+<td class="text-right"><p>248</p></td>
+<td><p>timeout</p></td>
+<td><p>指令超时</p></td>
+<td><p>检查蓝牙连接稳定性</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">JL_OTAResultFailSameSN</span></code></p></td>
+<td class="text-right"><p>224</p></td>
+<td><p>SN duplicate</p></td>
+<td><p>SN 重复</p></td>
+<td><p>更换 OTA 文件重试</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="id31">
+<h3>2.14.9.3 升级后失败<a class="headerlink" href="#id31" title="链接到此标题。"></a></h3>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>错误码</p></th>
+<th class="head text-right"><p>十进制</p></th>
+<th class="head"><p>日志关键字</p></th>
+<th class="head"><p>可能原因</p></th>
+<th class="head"><p>解决方案</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">JL_OTAResultFailCompletely</span></code></p></td>
+<td class="text-right"><p>242</p></td>
+<td><p>fail completely</p></td>
+<td><p>升级完全失败</p></td>
+<td><p>重新尝试升级</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">JL_OTAResultDisconnect</span></code></p></td>
+<td class="text-right"><p>253</p></td>
+<td><p>disconnect</p></td>
+<td><p>设备断开连接</p></td>
+<td><p>检查回连逻辑</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">JL_OTAResultReconnect</span></code></p></td>
+<td class="text-right"><p>9</p></td>
+<td><p>reconnect</p></td>
+<td><p>需要 UUID 回连</p></td>
+<td><p>实现 UUID 回连逻辑（见 2.14.8）</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">JL_OTAResultReconnectWithMacAddr</span></code></p></td>
+<td class="text-right"><p>252</p></td>
+<td><p>reconnect mac</p></td>
+<td><p>需要 MAC 回连</p></td>
+<td><p>实现 MAC 回连逻辑（见 2.14.8）</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">JL_OTAResultReconnectUpdateSource</span></code></p></td>
+<td class="text-right"><p>254</p></td>
+<td><p>reconnect source</p></td>
+<td><p>资源更新需回连</p></td>
+<td><p>同 UUID 回连处理（见 2.14.8）</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="id32">
+<h3>2.14.9.4 日志分析示例<a class="headerlink" href="#id32" title="链接到此标题。"></a></h3>
+<p><strong>场景1：OTA 文件为空</strong></p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span>[JLOtaFlowProcessor] ---&gt; OTA data length: 0
+[JLOtaFlowProcessor] ---&gt; OTA data is null!
+</pre></div>
+</div>
+<p>→ 检查文件读取逻辑</p>
+<p><strong>场景2：固件信息不匹配</strong></p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span>[JLOtaFlowProcessor] ---&gt; OTA info check: isOk = 0x02
+[JLOtaFlowProcessor] ---&gt; OTA info error!
+</pre></div>
+</div>
+<p>→ 检查 OTA 文件是否与设备型号匹配</p>
+<p><strong>场景3：单备份升级需要回连</strong></p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="p">[</span><span class="n">JLOtaFlowProcessor</span><span class="p">]</span> <span class="o">---&gt;</span> <span class="n">OTA</span> <span class="n">partition</span><span class="p">:</span> <span class="n">single</span>
+<span class="p">[</span><span class="n">JLOtaFlowProcessor</span><span class="p">]</span> <span class="o">---&gt;</span> <span class="n">Device</span> <span class="n">disconnected</span><span class="p">,</span> <span class="n">waiting</span> <span class="k">for</span> <span class="n">reconnect</span><span class="o">...</span>
+<span class="p">[</span><span class="n">JLOtaFlowProcessor</span><span class="p">]</span> <span class="o">---&gt;</span> <span class="n">Result</span><span class="p">:</span> <span class="n">JL_OTAResultReconnect</span>
+</pre></div>
+</div>
+<p>→ 实现回连逻辑</p>
+<p><strong>场景4：升级成功</strong></p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span>[JLOtaFlowProcessor] ---&gt; OTA progress: 100.00%
+[JLOtaFlowProcessor] ---&gt; OTA success!
+[JLOtaFlowProcessor] ---&gt; Result: JL_OTAResultSuccess
+</pre></div>
+</div>
+<p>→ 升级完成，无需处理</p>
+</section>
+</section>
+<hr class="docutils" />
+<section id="id33">
+<h2>2.14.10 调试技巧<a class="headerlink" href="#id33" title="链接到此标题。"></a></h2>
+<blockquote>
+<div><p>本节的「自查清单」只覆盖 OTA 流程本身；与连接、通道类型、回连相关的<strong>跨模块问题</strong>
+统一收录在《<a class="reference internal" href="../../Other/faq.html"><span class="std std-doc">常见问题（FAQ）</span></a>》第 1 章与第 5 章。</p>
+</div></blockquote>
+<section id="id34">
+<h3>2.14.10.1 开启详细日志<a class="headerlink" href="#id34" title="链接到此标题。"></a></h3>
+<div class="highlight-objectivec notranslate"><div class="highlight"><pre><span></span><span class="c1">// 开启 OTA 数据发送日志</span>
+<span class="p">[</span><span class="n">otaManager</span><span class="w"> </span><span class="n">logSendData</span><span class="o">:</span><span class="nb">YES</span><span class="p">];</span>
+
+<span class="c1">// 设置日志级别</span>
+<span class="c1">// JLLOG_INFO / JLLOG_WARN / JLLOG_ERROR / JLLOG_DEBUG</span>
+<span class="n">kJLLog</span><span class="p">(</span><span class="n">JLLOG_DEBUG</span><span class="p">,</span><span class="w"> </span><span class="s">@&quot;OTA Debug Info&quot;</span><span class="p">);</span>
+</pre></div>
+</div>
+</section>
+<section id="id35">
+<h3>2.14.10.2 常见问题与技术支持<a class="headerlink" href="#id35" title="链接到此标题。"></a></h3>
+<p>升级前的自查清单、升级卡住/失败的分场景排查、以及联系技术支持需要提供的材料，
+均已收录到《<a class="reference internal" href="../../Other/faq.html"><span class="std std-doc">常见问题（FAQ）</span></a>》：</p>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>需要什么</p></th>
+<th class="head"><p>去哪里看</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>日志里出现数字但不认识（十进制 ↔ 十六进制）</p></td>
+<td><p>FAQ 5.3 结果码对照表</p></td>
+</tr>
+<tr class="row-odd"><td><p>升级前逐项自查（8 项）</p></td>
+<td><p>FAQ 5.7 升级前自查清单</p></td>
+</tr>
+<tr class="row-even"><td><p>进度卡住 / 一直不动</p></td>
+<td><p>FAQ 5.4 单备份为什么必须回连</p></td>
+</tr>
+<tr class="row-odd"><td><p>回连后没有继续升级 / 从头开始</p></td>
+<td><p>FAQ 5.5 回连后继续升级失败</p></td>
+</tr>
+<tr class="row-even"><td><p>MAC 方式回连不上</p></td>
+<td><p>FAQ 5.6 MAC 方式回连失败</p></td>
+</tr>
+<tr class="row-odd"><td><p>HID 通道升级异常 / 能否外部调 <code class="docutils literal notranslate"><span class="pre">setOTARelink:</span></code></p></td>
+<td><p>FAQ 5.9、5.8</p></td>
+</tr>
+<tr class="row-even"><td><p>提交问题要附什么材料</p></td>
+<td><p>FAQ 第 7 章 反馈问题需要提供什么</p></td>
+</tr>
+</tbody>
+</table>
+<blockquote>
+<div><p>以上条目统一在《<a class="reference internal" href="../../Other/faq.html"><span class="std std-doc">常见问题（FAQ）</span></a>》第 5 章「OTA」维护，
+遇到新问题请追加到该章末尾，本页不再重复展开。</p>
+</div></blockquote>
+</section>
+</section>
+<hr class="docutils" />
+<section id="id36">
+<h2>2.14.11 相关链接<a class="headerlink" href="#id36" title="链接到此标题。"></a></h2>
+<ul class="simple">
+<li><p><a class="reference external" href="https://doc.zh-jieli.com/Apps/iOS/ota/zh-cn/master/index.html">杰理 OTA 升级(iOS)开发说明</a></p></li>
+</ul>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="页脚">
+        <a href="cmd_device_custom.html" class="btn btn-neutral float-left" title="2.13 用户自定义命令功能" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> 上一页</a>
+        <a href="cmd_device_tips_voice.html" class="btn btn-neutral float-right" title="2.15 设备提示音替换" accesskey="n" rel="next">下一页 <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; 版权所有 2026, 珠海市杰理科技股份有限公司。
+      <span class="lastupdated">最后更新于 12月 28, 2026.
+      </span></p>
+  </div>
+
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

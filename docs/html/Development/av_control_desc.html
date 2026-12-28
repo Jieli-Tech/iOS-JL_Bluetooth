@@ -1,0 +1,990 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="zh-CN" data-content_root="../">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>8. 音视频控制（拍照 / 录像 / 录音） &mdash; 杰理之家开发文档(iOS) 1.16.0 文档</title>
+      <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="../_static/css/theme.css?v=9edc463e" />
+      <link rel="stylesheet" type="text/css" href="../_static/graphviz.css?v=4ae1632d" />
+      <link rel="stylesheet" type="text/css" href="https://doc.zh-jieli.com/Apps/static/css/custom.css" />
+
+  
+      <script src="../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../_static/documentation_options.js?v=ba97674d"></script>
+      <script src="../_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
+      <script src="../_static/translations.js?v=540d3cec"></script>
+      <script type="module">import mermaid from "https://cdn.jsdelivr.net/npm/mermaid@11.12.1/dist/mermaid.esm.min.mjs";
+
+
+
+
+
+const initStyles = () => {
+    const defaultStyle = document.createElement('style');
+    defaultStyle.textContent = "pre.mermaid {\n    /* Same as .mermaid-container > pre */\n    display: block;\n    width: 100%;\n}\n\npre.mermaid > svg {\n    /* Same as .mermaid-container > pre > svg */\n    height: 500px;\n    width: 100%;\n    max-width: 100% !important;\n}";
+    document.head.appendChild(defaultStyle);
+
+    const fullscreenStyle = document.createElement('style');
+    fullscreenStyle.textContent = ".mermaid-container {\n    position: relative;\n    display: flex;\n    flex-direction: row;\n    width: 100%;\n}\n\n.mermaid-container > pre {\n    display: block;\n    width: 100%;\n}\n\n.mermaid-container > pre > svg {\n    height: 500px;\n    width: 100%;\n    max-width: 100% !important;\n}\n\n.mermaid-fullscreen-btn {\n    position: absolute;\n    width: 28px;\n    height: 28px;\n    background: rgba(255, 255, 255, 0.95);\n    border: 1px solid rgba(0, 0, 0, 0.3);\n    border-radius: 4px;\n    cursor: pointer;\n    display: flex;\n    align-items: center;\n    justify-content: center;\n    transition: all 0.2s;\n    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.2);\n    font-size: 14px;\n    line-height: 1;\n    padding: 0;\n    color: #333;\n}\n\n.mermaid-fullscreen-btn:hover {\n    opacity: 100% !important;\n    background: rgba(255, 255, 255, 1);\n    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.3);\n    transform: scale(1.1);\n}\n\n.mermaid-fullscreen-btn.dark-theme {\n    background: rgba(50, 50, 50, 0.95);\n    border: 1px solid rgba(255, 255, 255, 0.3);\n    color: #e0e0e0;\n}\n\n.mermaid-fullscreen-btn.dark-theme:hover {\n    background: rgba(60, 60, 60, 1);\n    box-shadow: 0 3px 10px rgba(255, 255, 255, 0.2);\n}\n\n.mermaid-fullscreen-modal {\n    display: none;\n    position: fixed !important;\n    top: 0 !important;\n    left: 0 !important;\n    width: 95vw;\n    height: 100vh;\n    background: rgba(255, 255, 255, 0.98);\n    z-index: 9999;\n    padding: 20px;\n    overflow: auto;\n}\n\n.mermaid-fullscreen-modal.dark-theme {\n    background: rgba(0, 0, 0, 0.98);\n}\n\n.mermaid-fullscreen-modal.active {\n    display: flex;\n    align-items: center;\n    justify-content: center;\n}\n\n.mermaid-container-fullscreen {\n    position: relative;\n    width: 95vw;\n    height: 90vh;\n    max-width: 95vw;\n    max-height: 90vh;\n    background: white;\n    border-radius: 8px;\n    padding: 20px;\n    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.3);\n    overflow: auto;\n    display: flex;\n    align-items: center;\n    justify-content: center;\n}\n\n.mermaid-container-fullscreen.dark-theme {\n    background: #1a1a1a;\n    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.8);\n}\n\n.mermaid-container-fullscreen pre.mermaid {\n    width: 100%;\n    height: 100%;\n    display: flex;\n    align-items: center;\n    justify-content: center;\n}\n\n.mermaid-container-fullscreen .mermaid svg {\n    height: 100% !important;\n    width: 100% !important;\n    cursor: grab;\n}\n\n.mermaid-fullscreen-close {\n    position: fixed !important;\n    top: 20px !important;\n    right: 20px !important;\n    width: 40px;\n    height: 40px;\n    background: rgba(255, 255, 255, 0.95);\n    border: 1px solid rgba(0, 0, 0, 0.2);\n    border-radius: 50%;\n    cursor: pointer;\n    z-index: 10000;\n    display: flex;\n    align-items: center;\n    justify-content: center;\n    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);\n    transition: all 0.2s;\n    font-size: 24px;\n    line-height: 1;\n    color: #333;\n}\n\n.mermaid-fullscreen-close:hover {\n    background: white;\n    box-shadow: 0 6px 16px rgba(0, 0, 0, 0.4);\n    transform: scale(1.1);\n}\n\n.mermaid-fullscreen-close.dark-theme {\n    background: rgba(50, 50, 50, 0.95);\n    border: 1px solid rgba(255, 255, 255, 0.2);\n    color: #e0e0e0;\n}\n\n.mermaid-fullscreen-close.dark-theme:hover {\n    background: rgba(60, 60, 60, 1);\n    box-shadow: 0 6px 16px rgba(255, 255, 255, 0.2);\n}\n\n.mermaid-fullscreen-modal .mermaid-fullscreen-btn {\n    display: none !important;\n}";
+    document.head.appendChild(fullscreenStyle);
+}
+
+// Detect if page has dark background
+const isDarkTheme = () => {
+    // We use a set of heuristics:
+    // 1. Check for common dark mode classes or attributes
+    // 2. Check computed background color brightness
+    if (document.documentElement.classList.contains('dark') ||
+        document.documentElement.getAttribute('data-theme') === 'dark' ||
+        document.body.classList.contains('dark') ||
+        document.body.getAttribute('data-theme') === 'dark') {
+        // console.log("Dark theme detected via class/attribute");
+        return true;
+    }
+    if (document.documentElement.classList.contains('light') ||
+        document.documentElement.getAttribute('data-theme') === 'light' ||
+        document.body.classList.contains('light') ||
+        document.body.getAttribute('data-theme') === 'light') {
+        // console.log("Light theme detected via class/attribute");
+        return false;
+    }
+    if (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) {
+        // console.log("Dark theme detected via prefers-color-scheme");
+        return true;
+    }
+    const bgColor = window.getComputedStyle(document.body).backgroundColor;
+    const match = bgColor.match(/rgb\((\d+),\s*(\d+),\s*(\d+)/);
+    if (match) {
+        const r = parseInt(match[1]);
+        const g = parseInt(match[2]);
+        const b = parseInt(match[3]);
+        const brightness = (r * 299 + g * 587 + b * 114) / 1000;
+        // console.log("Background color brightness:", brightness);
+        return brightness < 128;
+    }
+    // console.log("No dark or light theme detected, defaulting to light theme");
+    return false;
+};
+
+let darkTheme = isDarkTheme();
+let modal = null;
+let modalContent = null;
+let previousScrollOffset = [window.scrollX, window.scrollY];
+let _lazyObserver = null;
+let _renderQueue = Promise.resolve();
+let closeModal = () => {};
+
+document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && modal?.classList.contains('active')) {
+        closeModal();
+    }
+});
+
+// Apply d3 zoom to each SVG. Idempotent: an SVG already wrapped is skipped,
+// so this is safe to call both for the initial batch and for diagrams that
+// render lazily once they become visible.
+const addZoomToSvgs = (svgs) => {
+    svgs.each(function() {
+        if (this.getAttribute('data-zoom-applied') === 'true') return;
+        var svg = d3.select(this);
+        svg.html("<g class='wrapper'>" + svg.html() + "</g>");
+        var inner = svg.select("g");
+        var zoom = d3.zoom().on("zoom", function(event) {
+            inner.attr("transform", event.transform);
+        });
+        svg.call(zoom);
+        this.setAttribute('data-zoom-applied', 'true');
+    });
+};
+
+const runMermaid = async (rerun) => {
+    console.log("Running mermaid diagrams, rerun =", rerun);
+    // clear all existing mermaid charts
+    let all_mermaids = document.querySelectorAll(".mermaid");
+
+    if (rerun) {
+        // Disconnect any previous lazy rendering observer
+        if (_lazyObserver) {
+            _lazyObserver.disconnect();
+            _lazyObserver = null;
+        }
+
+        all_mermaids.forEach((el) => {
+            el.removeAttribute('data-mermaid-deferred');
+            el.removeAttribute('data-mermaid-render-failed');
+            if(!el.hasAttribute("data-original-code")) {
+                // store original code
+                // console.log(`Storing original code for first run: `, el.innerHTML);
+                el.setAttribute('data-original-code', el.innerHTML);
+            }
+            if(el.getAttribute("data-processed") === "true") {
+                // remove and restore original
+                el.removeAttribute("data-processed");
+                // console.log(`Restoring original code for re-run: `, el.getAttribute('data-original-code'));
+                el.innerHTML = el.getAttribute('data-original-code');
+            } else {
+                // store original code
+                // console.log(`Storing original code for re-run: `, el.innerHTML);
+                el.setAttribute('data-original-code', el.innerHTML);
+            }
+        });
+
+        // Separate visible and hidden elements. Mermaid's layout engine measures
+        // text dimensions via the DOM, which fails for elements hidden by a parent
+        // (e.g., Reveal.js non-active slides, sphinx-design unopened tabs),
+        // producing broken SVGs. Render visible elements now, defer hidden ones.
+        const visible = [];
+        const hidden = [];
+        all_mermaids.forEach((el) => {
+            // offsetParent is null for display:none ancestors.
+            // getClientRects().length > 0 catches position:fixed elements
+            // (which also have null offsetParent but are still visible).
+            if (el.offsetParent !== null || el.getClientRects().length > 0) {
+                visible.push(el);
+            } else {
+                hidden.push(el);
+                el.setAttribute('data-mermaid-deferred', 'true');
+            }
+        });
+
+        if (visible.length > 0) {
+            try {
+                await mermaid.run({ nodes: visible });
+            } catch (e) {
+                console.error("Mermaid rendering failed:", e);
+            }
+        }
+
+        // Lazily render hidden elements when they become visible.
+        // Uses a promise chain (_renderQueue) to serialize rendering,
+        // since IntersectionObserver may report multiple entries at once
+        // and mermaid.run() is not safe to call concurrently.
+        if (hidden.length > 0) {
+            if (typeof IntersectionObserver === 'undefined') {
+                console.warn("IntersectionObserver not available; hidden mermaid diagrams will not render.");
+            } else {
+                _renderQueue = Promise.resolve();
+                _lazyObserver = new IntersectionObserver((entries) => {
+                    for (const entry of entries) {
+                        if (entry.isIntersecting && entry.target.getAttribute("data-processed") !== "true") {
+                            _lazyObserver.unobserve(entry.target);
+                            const el = entry.target;
+                            _renderQueue = _renderQueue.then(async () => {
+                                try {
+                                    await mermaid.run({ nodes: [el] });
+                                    el.removeAttribute('data-mermaid-deferred');
+                                    // Apply zoom to the now-rendered diagram, matching
+                                    // the decoration visible diagrams receive.
+                                    if (false) {
+                                        addZoomToSvgs(d3.selectAll("").select(function() {
+                                            return this.querySelector("svg");
+                                        }));
+                                    }
+                                } catch (e) {
+                                    console.error("Mermaid deferred rendering failed:", e);
+                                    el.removeAttribute('data-mermaid-deferred');
+                                    el.setAttribute('data-mermaid-render-failed', 'true');
+                                }
+                            });
+                        }
+                    }
+                });
+                hidden.forEach((el) => _lazyObserver.observe(el));
+            }
+        }
+    }
+
+    all_mermaids = document.querySelectorAll(".mermaid");
+    // Exclude deferred (hidden) and render-failed elements from completion checks
+    const mermaids_active = document.querySelectorAll(".mermaid:not([data-mermaid-deferred]):not([data-mermaid-render-failed])");
+    const mermaids_processed = document.querySelectorAll(".mermaid:not([data-mermaid-deferred]):not([data-mermaid-render-failed])[data-processed='true']");
+
+    if (false) {
+        const mermaids_to_add_zoom = 0 === -1 ? mermaids_active.length : 0;
+        if(mermaids_to_add_zoom > 0) {
+            var svgs = d3.selectAll("").select(function() {
+                return this.querySelector("svg");
+            });
+            // Wait until every active (visible) diagram has rendered. Deferred
+            // diagrams are excluded, so a fixed d3_node_count that counts a
+            // hidden diagram no longer loops forever waiting for its SVG.
+            if(mermaids_active.length !== mermaids_processed.length) {
+                setTimeout(() => runMermaid(false), 200);
+                return;
+            }
+            addZoomToSvgs(svgs);
+        }
+    } else if(mermaids_active.length !== mermaids_processed.length) {
+        // Wait for mermaid to process all diagrams
+        setTimeout(() => runMermaid(false), 200);
+        return;
+    }
+
+    // Stop here if not adding fullscreen capability
+    if (!true) return;
+
+    if (modal !== null ) {
+        // Destroy existing modal
+        modal.remove();
+        modal = null;
+        modalContent = null;
+    }
+
+    modal = document.createElement('div');
+    modal.className = 'mermaid-fullscreen-modal' + (darkTheme ? ' dark-theme' : '');
+    modal.setAttribute('role', 'dialog');
+    modal.setAttribute('aria-modal', 'true');
+    modal.setAttribute('aria-label', 'Fullscreen diagram viewer');
+    modal.innerHTML = `
+        <button class="mermaid-fullscreen-close${darkTheme ? ' dark-theme' : ''}" aria-label="Close fullscreen">✕</button>
+        <div class="mermaid-container-fullscreen${darkTheme ? ' dark-theme' : ''}"></div>
+    `;
+    document.body.appendChild(modal);
+
+    modalContent = modal.querySelector('.mermaid-container-fullscreen');
+    const closeBtn = modal.querySelector('.mermaid-fullscreen-close');
+
+    closeModal = () => {
+        modal.classList.remove('active');
+        modalContent.innerHTML = '';
+        document.body.style.overflow = ''
+        window.scrollTo({left: previousScrollOffset[0], top: previousScrollOffset[1], behavior: 'instant'});
+    };
+
+    closeBtn.addEventListener('click', closeModal);
+    modal.addEventListener('click', (e) => {
+        if (e.target === modal) closeModal();
+    });
+    document.querySelectorAll('.mermaid').forEach((mermaidDiv) => {
+        if (mermaidDiv.parentNode.classList.contains('mermaid-container') ||
+            mermaidDiv.closest('.mermaid-fullscreen-modal')) {
+            // Already processed, adjust button class if needed
+            const existingBtn = mermaidDiv.parentNode.querySelector('.mermaid-fullscreen-btn');
+            if (existingBtn) {
+                existingBtn.className = 'mermaid-fullscreen-btn' + (darkTheme ? ' dark-theme' : '');
+            }
+            return;
+        }
+
+        const container = document.createElement('div');
+        container.className = 'mermaid-container';
+        mermaidDiv.parentNode.insertBefore(container, mermaidDiv);
+        container.appendChild(mermaidDiv);
+
+        const fullscreenBtn = document.createElement('button');
+        fullscreenBtn.className = 'mermaid-fullscreen-btn' + (darkTheme ? ' dark-theme' : '');
+        fullscreenBtn.setAttribute('aria-label', 'View diagram in fullscreen');
+        fullscreenBtn.textContent = "\u26f6";
+        fullscreenBtn.style.opacity = "50%";
+
+        // Calculate dynamic position based on diagram's margin and padding
+        const diagramStyle = window.getComputedStyle(mermaidDiv);
+        const marginTop = parseFloat(diagramStyle.marginTop) || 0;
+        const marginRight = parseFloat(diagramStyle.marginRight) || 0;
+        const paddingTop = parseFloat(diagramStyle.paddingTop) || 0;
+        const paddingRight = parseFloat(diagramStyle.paddingRight) || 0;
+        fullscreenBtn.style.top = `${marginTop + paddingTop + 4}px`;
+        fullscreenBtn.style.right = `${marginRight + paddingRight + 4}px`;
+
+        fullscreenBtn.addEventListener('click', () => {
+            previousScrollOffset = [window.scrollX, window.scrollY];
+            const clone = mermaidDiv.cloneNode(true);
+            modalContent.innerHTML = '';
+            modalContent.appendChild(clone);
+
+            const svg = clone.querySelector('svg');
+            if (svg) {
+                svg.removeAttribute('width');
+                svg.removeAttribute('height');
+                svg.style.width = '100%';
+                svg.style.height = 'auto';
+                svg.style.maxWidth = '100%';
+                svg.style.display = 'block';
+
+                if (false) {
+                    setTimeout(() => {
+                        const g = svg.querySelector('g');
+                        if (g) {
+                            var svgD3 = d3.select(svg);
+                            svgD3.html("<g class='wrapper'>" + svgD3.html() + "</g>");
+                            var inner = svgD3.select("g");
+                            var zoom = d3.zoom().on("zoom", function(event) {
+                                inner.attr("transform", event.transform);
+                            });
+                            svgD3.call(zoom);
+                        }
+                    }, 100);
+                }
+            }
+
+            modal.classList.add('active');
+            document.body.style.overflow = 'hidden';
+        });
+        container.appendChild(fullscreenBtn);
+    });
+};
+
+
+
+const load = async () => {
+    initStyles();
+
+
+    await runMermaid(true);
+
+    const reRunIfThemeChanges = async () => {
+        const newDarkTheme = isDarkTheme();
+        if (newDarkTheme !== darkTheme) {
+            darkTheme = newDarkTheme;
+            console.log("Theme change detected, re-running mermaid with", darkTheme ? "dark" : "default", "theme");
+            await mermaid.initialize(
+                {...{"startOnLoad": false},
+                ...{ darkMode: darkTheme, theme: darkTheme ? "dark" : "default" },
+                }
+            );
+            await runMermaid(true);
+        }
+    };
+
+    // Update theme classes when theme changes
+    const themeObserver = new MutationObserver(reRunIfThemeChanges);
+    themeObserver.observe(document.documentElement, {
+        attributes: true,
+        attributeFilter: ['class', 'style', 'data-theme']
+    });
+    themeObserver.observe(document.body, {
+        attributes: true,
+        attributeFilter: ['class', 'style', 'data-theme']
+    });
+};
+
+
+
+
+
+console.log("Initializing mermaid with", darkTheme ? "dark" : "default", "theme");
+mermaid.initialize(
+    {...{"startOnLoad": false},
+    ...{ darkMode: darkTheme, theme: darkTheme ? "dark" : "default" },
+    }
+);
+
+window.addEventListener("load", load);
+window.runMermaid = runMermaid;</script>
+      <script src="https://doc.zh-jieli.com/Apps/static/js/custom.js"></script>
+    <script src="../_static/js/theme.js"></script>
+    <link rel="index" title="索引" href="../genindex.html" />
+    <link rel="search" title="搜索" href="../search.html" />
+    <link rel="next" title="1. SDK开发包介绍" href="../resource/index.html" />
+    <link rel="prev" title="7. 流媒体传输" href="JLStreamTransfer.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../index.html">
+            
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../search.html" method="get">
+    <input type="text" name="q" placeholder="搜索文档" aria-label="搜索文档" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="导航菜单">
+              <p class="caption" role="heading"><span class="caption-text">开发框架</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../Framework/framework.html">SDK架构</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">开发说明</span></p>
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="import_desc.html">1. 接入流程</a></li>
+<li class="toctree-l1"><a class="reference internal" href="function/index.html">2.功能模块开发说明</a></li>
+<li class="toctree-l1"><a class="reference internal" href="function/cmd_system_device_info.html">2.1. 设备信息与系统信息</a></li>
+<li class="toctree-l1"><a class="reference internal" href="function/cmd_device_volume.html">2.2. 音量控制功能</a></li>
+<li class="toctree-l1"><a class="reference internal" href="function/cmd_device_media_controller.html">2.3 设备音乐控制</a></li>
+<li class="toctree-l1"><a class="reference internal" href="function/cmd_device_eq.html">2.4 均衡器调试功能</a></li>
+<li class="toctree-l1"><a class="reference internal" href="function/cmd_device_alarm.html">2.5 闹钟功能</a></li>
+<li class="toctree-l1"><a class="reference internal" href="function/cmd_device_linein.html">2.6 外接设备控制功能（LineIn）</a></li>
+<li class="toctree-l1"><a class="reference internal" href="function/cmd_device_fm.html">2.7 FM 控制功能</a></li>
+<li class="toctree-l1"><a class="reference internal" href="function/cmd_device_light.html">2.8 灯光控制功能</a></li>
+<li class="toctree-l1"><a class="reference internal" href="function/cmd_device_id3.html">2.9 ID3 信息控制功能</a></li>
+<li class="toctree-l1"><a class="reference internal" href="function/cmd_device_tws.html">2.10 TWS 耳机功能</a></li>
+<li class="toctree-l1"><a class="reference internal" href="function/cmd_device_soundcard.html">2.11 声卡功能配置</a></li>
+<li class="toctree-l1"><a class="reference internal" href="function/cmd_device_find.html">2.12 查找设备功能</a></li>
+<li class="toctree-l1"><a class="reference internal" href="function/cmd_device_custom.html">2.13 用户自定义命令功能</a></li>
+<li class="toctree-l1"><a class="reference internal" href="function/cmd_device_ota.html">2.14 OTA 升级功能</a></li>
+<li class="toctree-l1"><a class="reference internal" href="function/cmd_device_tips_voice.html">2.15 设备提示音替换</a></li>
+<li class="toctree-l1"><a class="reference internal" href="function/cmd_device_screen.html">2.16 彩屏充电仓功能</a></li>
+<li class="toctree-l1"><a class="reference internal" href="function/cmd_device_spdif.html">2.17 SPDIF/PC 模式</a></li>
+<li class="toctree-l1"><a class="reference internal" href="function/cmd_device_pc_server.html">2.18 PC 从机模式</a></li>
+<li class="toctree-l1"><a class="reference internal" href="function/cmd_device_record.html">2.19 设备录音传输</a></li>
+<li class="toctree-l1"><a class="reference internal" href="function/cmd_device_file_transport.html">2.20 普通文件传输</a></li>
+<li class="toctree-l1"><a class="reference internal" href="function/cmd_device_dial_transport.html">2.21  表盘文件（资源文件）传输</a></li>
+<li class="toctree-l1"><a class="reference internal" href="function/cmd_device_popup.html">2.22 弹窗逻辑接口使用</a></li>
+<li class="toctree-l1"><a class="reference internal" href="function/cmd_device_pid_vid.html">2.23 PID/VID 设备产品图与配置接口</a></li>
+<li class="toctree-l1"><a class="reference internal" href="browse_desc.html">3. 目录浏览</a></li>
+<li class="toctree-l1"><a class="reference internal" href="translation_desc.html">4. 翻译传输功能使用</a></li>
+<li class="toctree-l1"><a class="reference internal" href="auracast_desc.html">5. Auracast 设备广播与发射设置交互</a></li>
+<li class="toctree-l1"><a class="reference internal" href="gatt_over_edr_desc.html">6. GATT Over Edr 连接</a></li>
+<li class="toctree-l1"><a class="reference internal" href="JLStreamTransfer.html">7. 流媒体传输</a></li>
+<li class="toctree-l1 current"><a class="current reference internal" href="#">8. 音视频控制（拍照 / 录像 / 录音）</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="#id2">8.1 功能描述</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#id3">8.1.1 涉及的核心类</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="#id4">8.2 初始化</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#id5">8.3 实现回调</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#id6">8.4 拍照</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#id7">8.5 录像</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#id8">8.5.1 配置</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#id9">8.5.2 控制</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#id10">8.5.3 状态同步</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="#id11">8.6 录音</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#id12">8.7 大文件回读</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#id13">8.8 数据模型</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#jlavcapturemodel">8.8.1 JLAVCaptureModel</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#jlavvideorecordconfig">8.8.2 JLAVVideoRecordConfig</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#jlavaudiorecordconfig">8.8.3 JLAVAudioRecordConfig</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#jlavrecordstatus">8.8.4 JLAVRecordStatus</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="#id14">8.9 多页面共享与操作去重</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#id15">8.10 注意事项</a></li>
+</ul>
+</li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">工程介绍</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../resource/index.html">1. SDK开发包介绍</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../resource/index.html#id1">2. 功能实现参考</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../resource/JLBmpConvertKit.html">3. 资源处理框架 (JLBmpConvertKit)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../resource/JLVideoTool.html">4. 图片处理与视频编码工具库 (JLVideoTool)</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">其他</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../Other/debug.html">测试调试</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Other/faq.html">常见问题（FAQ）</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Other/AccessorySetupKit.html">AccessorySetupKit 接入指南(<span class="xref std std-ref">🌟BETA🌟</span>)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Other/version.html">发布记录</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Other/openSourceCommunity.html">开源社区</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="移动版导航菜单" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../index.html">杰理之家开发文档(iOS)</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="页面导航">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../index.html" class="icon icon-home" aria-label="Home"></a></li>
+      <li class="breadcrumb-item active">8. 音视频控制（拍照 / 录像 / 录音）</li>
+      <li class="wy-breadcrumbs-aside">
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section class="tex2jax_ignore mathjax_ignore" id="id1">
+<h1>8. 音视频控制（拍照 / 录像 / 录音）<a class="headerlink" href="#id1" title="链接到此标题。"></a></h1>
+<section id="id2">
+<h2>8.1 功能描述<a class="headerlink" href="#id2" title="链接到此标题。"></a></h2>
+<p><code class="docutils literal notranslate"><span class="pre">JLAVControlManager</span></code> 提供设备端<strong>拍照、录像、录音</strong>三大功能的统一控制入口，并支持拍照/录像结束后通过簇号大文件回读。</p>
+<p><strong>主要能力：</strong></p>
+<ul class="simple">
+<li><p>拍照：SDK 主动拍照、回复设备主动拍照请求、接收资源信息</p></li>
+<li><p>录像：配置读写、开始 / 暂停 / 停止、状态同步与变化通知</p></li>
+<li><p>录音：配置读写、开始 / 停止、状态同步与变化通知</p></li>
+<li><p>大文件回读：资源信息 → 设置传输句柄 → 按簇号读取文件</p></li>
+</ul>
+<blockquote>
+<div><p><strong>与设备录音传输的区别</strong>：本文的「录音」指设备端录制并保存为文件的录音；如果需要接收设备实时上传的录音音频流（<code class="docutils literal notranslate"><span class="pre">JLDevAudioManager</span></code>），请参考 <a class="reference internal" href="function/cmd_device_record.html"><span class="std std-doc">设备录音传输</span></a>。</p>
+</div></blockquote>
+<section id="id3">
+<h3>8.1.1 涉及的核心类<a class="headerlink" href="#id3" title="链接到此标题。"></a></h3>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>类 / 协议</p></th>
+<th class="head"><p>说明</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">JLAVControlManager</span></code></p></td>
+<td><p>音视频控制管理器，对外唯一入口</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">JLAVControlProtocol</span></code></p></td>
+<td><p>回调协议（资源信息、状态变化、文件读回进度），所有方法均为 <code class="docutils literal notranslate"><span class="pre">&#64;optional</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">JLAVCaptureModel</span></code></p></td>
+<td><p>资源信息模型（文件路径、簇号、存储句柄等）</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">JLAVVideoRecordConfig</span></code></p></td>
+<td><p>录像配置（最短/最长时长、方向、位置）</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">JLAVAudioRecordConfig</span></code></p></td>
+<td><p>录音配置（最短/最长时长）</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">JLAVRecordStatus</span></code></p></td>
+<td><p>录像/录音状态（状态、已录制时长、停止原因）</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+</section>
+<hr class="docutils" />
+<section id="id4">
+<h2>8.2 初始化<a class="headerlink" href="#id4" title="链接到此标题。"></a></h2>
+<p>推荐使用共享实例：同一 <code class="docutils literal notranslate"><span class="pre">JL_ManagerM</span></code> 始终返回同一个 <code class="docutils literal notranslate"><span class="pre">JLAVControlManager</span></code>，多页面共用可避免重复处理设备通知。</p>
+<div class="highlight-objc notranslate"><div class="highlight"><pre><span></span><span class="c1">// 设备连接成功后获取管理器</span>
+<span class="n">JLAVControlManager</span><span class="w"> </span><span class="o">*</span><span class="n">av</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">[</span><span class="n">JLAVControlManager</span><span class="w"> </span><span class="n">sharedManagerWithManager</span><span class="o">:</span><span class="n">manager</span><span class="p">];</span>
+
+<span class="c1">// 添加订阅者（可添加多个，弱引用）</span>
+<span class="p">[</span><span class="n">av</span><span class="w"> </span><span class="n">addDelegate</span><span class="o">:</span><span class="nb">self</span><span class="p">];</span>
+
+<span class="c1">// 页面销毁时移除订阅者（弱引用对象释放后也会自动移除）</span>
+<span class="p">[</span><span class="n">av</span><span class="w"> </span><span class="n">removeDelegate</span><span class="o">:</span><span class="nb">self</span><span class="p">];</span>
+</pre></div>
+</div>
+<blockquote>
+<div><p>单页面场景仍可使用 <code class="docutils literal notranslate"><span class="pre">initWithManager:</span></code> + <code class="docutils literal notranslate"><span class="pre">delegate</span></code> 的旧写法。
+多页面共享同一设备时，统一使用 <code class="docutils literal notranslate"><span class="pre">sharedManagerWithManager:</span></code> + <code class="docutils literal notranslate"><span class="pre">addDelegate:</span></code> / <code class="docutils literal notranslate"><span class="pre">removeDelegate:</span></code>。</p>
+</div></blockquote>
+<p><strong>订阅规则：</strong></p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">sharedManagerWithManager:</span></code> 内部按 <code class="docutils literal notranslate"><span class="pre">JL_ManagerM</span></code> 实例绑定共享对象；设备管理器释放后，共享实例随之失效</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">addDelegate:</span></code> 使用弱引用保存订阅者，同一对象重复添加只保留一份</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">delegate</span></code> 属性与 <code class="docutils literal notranslate"><span class="pre">addDelegate:</span></code> 添加的订阅者会合并通知；同一对象不会收到重复回调</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">removeDelegate:</span></code> 只移除对应订阅者，不影响其他页面</p></li>
+<li><p>所有回调都会切到主线程派发</p></li>
+</ul>
+</section>
+<hr class="docutils" />
+<section id="id5">
+<h2>8.3 实现回调<a class="headerlink" href="#id5" title="链接到此标题。"></a></h2>
+<div class="highlight-objc notranslate"><div class="highlight"><pre><span></span><span class="k">@interface</span> <span class="nc">MyPage</span><span class="w"> </span><span class="p">()</span><span class="w"> </span><span class="o">&lt;</span><span class="n">JLAVControlProtocol</span><span class="o">&gt;</span>
+<span class="k">@end</span>
+
+<span class="k">@implementation</span> <span class="nc">MyPage</span>
+
+<span class="c1">// 收到拍照/录像完成后的资源信息</span>
+<span class="p">-</span> <span class="p">(</span><span class="kt">void</span><span class="p">)</span><span class="nf">avControlManager:</span><span class="p">(</span><span class="n">JLAVControlManager</span><span class="w"> </span><span class="o">*</span><span class="p">)</span><span class="nv">mgr</span><span class="w"> </span><span class="nf">didReceiveResourceInfo:</span><span class="p">(</span><span class="n">JLAVCaptureModel</span><span class="w"> </span><span class="o">*</span><span class="p">)</span><span class="nv">model</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="c1">// model.filePath / model.cluster / model.fileSize 可用于回读文件</span>
+<span class="w">    </span><span class="p">[</span><span class="n">mgr</span><span class="w"> </span><span class="n">readFileWithResourceInfo</span><span class="o">:</span><span class="n">model</span><span class="w"> </span><span class="n">result</span><span class="o">:^</span><span class="p">(</span><span class="n">JL_FileContentResult</span><span class="w"> </span><span class="n">r</span><span class="p">,</span><span class="w"> </span><span class="kt">uint32_t</span><span class="w"> </span><span class="n">size</span><span class="p">,</span><span class="w"> </span><span class="bp">NSData</span><span class="w"> </span><span class="o">*</span><span class="n">data</span><span class="p">,</span><span class="w"> </span><span class="kt">float</span><span class="w"> </span><span class="n">p</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="c1">// 文件读回进度</span>
+<span class="w">    </span><span class="p">}];</span>
+<span class="p">}</span>
+
+<span class="c1">// 设备主动请求拍照</span>
+<span class="p">-</span> <span class="p">(</span><span class="kt">void</span><span class="p">)</span><span class="nf">avControlManager:</span><span class="p">(</span><span class="n">JLAVControlManager</span><span class="w"> </span><span class="o">*</span><span class="p">)</span><span class="nv">mgr</span><span class="w"> </span><span class="nf">didReceiveCaptureRequestFromDevice:</span><span class="p">(</span><span class="kt">uint8_t</span><span class="p">)</span><span class="nv">opSN</span><span class="w"> </span><span class="nf">sessionId:</span><span class="p">(</span><span class="kt">uint8_t</span><span class="p">)</span><span class="nv">sessionId</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="c1">// 回复 0x00 表示接受请求</span>
+<span class="w">    </span><span class="p">[</span><span class="n">mgr</span><span class="w"> </span><span class="n">replyCaptureResponseWithOpSN</span><span class="o">:</span><span class="n">opSN</span><span class="w"> </span><span class="n">result</span><span class="o">:</span><span class="mh">0x00</span><span class="p">];</span>
+<span class="p">}</span>
+
+<span class="c1">// 录像状态变化</span>
+<span class="p">-</span> <span class="p">(</span><span class="kt">void</span><span class="p">)</span><span class="nf">avControlManager:</span><span class="p">(</span><span class="n">JLAVControlManager</span><span class="w"> </span><span class="o">*</span><span class="p">)</span><span class="nv">mgr</span><span class="w"> </span><span class="nf">videoRecordStatusChanged:</span><span class="p">(</span><span class="n">JLAVRecordStatus</span><span class="w"> </span><span class="o">*</span><span class="p">)</span><span class="nv">status</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="c1">// status.state / status.duration</span>
+<span class="p">}</span>
+
+<span class="c1">// 设备请求停止录像</span>
+<span class="p">-</span> <span class="p">(</span><span class="kt">void</span><span class="p">)</span><span class="nf">avControlManager:</span><span class="p">(</span><span class="n">JLAVControlManager</span><span class="w"> </span><span class="o">*</span><span class="p">)</span><span class="nv">mgr</span><span class="w"> </span><span class="nf">didReceiveVideoRecordStopRequest:</span><span class="p">(</span><span class="kt">uint8_t</span><span class="p">)</span><span class="nv">sessionId</span><span class="w"> </span><span class="nf">reason:</span><span class="p">(</span><span class="n">JLAVRecordStopReason</span><span class="p">)</span><span class="nv">reason</span><span class="w"> </span><span class="p">{</span>
+<span class="p">}</span>
+
+<span class="c1">// 录音状态变化</span>
+<span class="p">-</span> <span class="p">(</span><span class="kt">void</span><span class="p">)</span><span class="nf">avControlManager:</span><span class="p">(</span><span class="n">JLAVControlManager</span><span class="w"> </span><span class="o">*</span><span class="p">)</span><span class="nv">mgr</span><span class="w"> </span><span class="nf">audioRecordStatusChanged:</span><span class="p">(</span><span class="n">JLAVRecordStatus</span><span class="w"> </span><span class="o">*</span><span class="p">)</span><span class="nv">status</span><span class="w"> </span><span class="p">{</span>
+<span class="p">}</span>
+
+<span class="c1">// 设备请求停止录音</span>
+<span class="p">-</span> <span class="p">(</span><span class="kt">void</span><span class="p">)</span><span class="nf">avControlManager:</span><span class="p">(</span><span class="n">JLAVControlManager</span><span class="w"> </span><span class="o">*</span><span class="p">)</span><span class="nv">mgr</span><span class="w"> </span><span class="nf">didReceiveAudioRecordStopRequest:</span><span class="p">(</span><span class="kt">uint8_t</span><span class="p">)</span><span class="nv">sessionId</span><span class="w"> </span><span class="nf">reason:</span><span class="p">(</span><span class="n">JLAVRecordStopReason</span><span class="p">)</span><span class="nv">reason</span><span class="w"> </span><span class="p">{</span>
+<span class="p">}</span>
+
+<span class="c1">// 文件读回进度</span>
+<span class="p">-</span> <span class="p">(</span><span class="kt">void</span><span class="p">)</span><span class="nf">avControlManager:</span><span class="p">(</span><span class="n">JLAVControlManager</span><span class="w"> </span><span class="o">*</span><span class="p">)</span><span class="nv">mgr</span><span class="w"> </span><span class="nf">fileReadWithResourceInfo:</span><span class="p">(</span><span class="n">JLAVCaptureModel</span><span class="w"> </span><span class="o">*</span><span class="p">)</span><span class="nv">model</span>
+<span class="w">                  </span><span class="nl">result</span><span class="p">:(</span><span class="n">JL_FileContentResult</span><span class="p">)</span><span class="nv">result</span><span class="w"> </span><span class="nf">size:</span><span class="p">(</span><span class="kt">uint32_t</span><span class="p">)</span><span class="nv">size</span><span class="w"> </span><span class="nf">data:</span><span class="p">(</span><span class="bp">NSData</span><span class="w"> </span><span class="o">*</span><span class="p">)</span><span class="nv">data</span><span class="w"> </span><span class="nf">progress:</span><span class="p">(</span><span class="kt">float</span><span class="p">)</span><span class="nv">progress</span><span class="w"> </span><span class="p">{</span>
+<span class="p">}</span>
+<span class="k">@end</span>
+</pre></div>
+</div>
+</section>
+<hr class="docutils" />
+<section id="id6">
+<h2>8.4 拍照<a class="headerlink" href="#id6" title="链接到此标题。"></a></h2>
+<div class="highlight-objc notranslate"><div class="highlight"><pre><span></span><span class="c1">/// SDK 主动触发拍照</span>
+<span class="c1">/// @param sessionId    会话 ID（0~255），用于关联后续资源信息</span>
+<span class="c1">/// @param deviceNumber 摄像头编号（nil 表示不指定）</span>
+<span class="c1">/// @param callBack     命令发送结果；拍照结果通过 didReceiveResourceInfo: 获取</span>
+<span class="p">-</span> <span class="p">(</span><span class="kt">void</span><span class="p">)</span><span class="nf">capturePhotoWithSessionId:</span><span class="p">(</span><span class="kt">uint8_t</span><span class="p">)</span><span class="nv">sessionId</span>
+<span class="w">                     </span><span class="nl">deviceNumber</span><span class="p">:(</span><span class="n">nullable</span><span class="w"> </span><span class="bp">NSNumber</span><span class="w"> </span><span class="o">*</span><span class="p">)</span><span class="nv">deviceNumber</span>
+<span class="w">                         </span><span class="nl">callBack</span><span class="p">:(</span><span class="n">JL_CMD_RESPOND</span><span class="p">)</span><span class="nv">callBack</span><span class="p">;</span>
+
+<span class="c1">/// 回复设备主动发起的拍照请求</span>
+<span class="c1">/// @param opSN   设备请求中的命令序列号</span>
+<span class="c1">/// @param result 结果码，0x00 表示接受</span>
+<span class="p">-</span> <span class="p">(</span><span class="kt">void</span><span class="p">)</span><span class="nf">replyCaptureResponseWithOpSN:</span><span class="p">(</span><span class="kt">uint8_t</span><span class="p">)</span><span class="nv">opSN</span><span class="w"> </span><span class="nf">result:</span><span class="p">(</span><span class="kt">uint8_t</span><span class="p">)</span><span class="nv">result</span><span class="p">;</span>
+</pre></div>
+</div>
+<blockquote>
+<div><p>同一设备同一 <code class="docutils literal notranslate"><span class="pre">opSN</span></code> 的拍照回复只允许首个调用生效，5 秒内重复回复会被忽略，避免多个页面同时回复导致设备收到重复结果码。</p>
+</div></blockquote>
+</section>
+<hr class="docutils" />
+<section id="id7">
+<h2>8.5 录像<a class="headerlink" href="#id7" title="链接到此标题。"></a></h2>
+<section id="id8">
+<h3>8.5.1 配置<a class="headerlink" href="#id8" title="链接到此标题。"></a></h3>
+<div class="highlight-objc notranslate"><div class="highlight"><pre><span></span><span class="c1">// 读取录像配置</span>
+<span class="p">[</span><span class="n">av</span><span class="w"> </span><span class="n">getVideoRecordConfigWithCallBack</span><span class="o">:^</span><span class="p">(</span><span class="n">JL_CMDStatus</span><span class="w"> </span><span class="n">status</span><span class="p">,</span><span class="w"> </span><span class="kt">uint8_t</span><span class="w"> </span><span class="n">sn</span><span class="p">,</span><span class="w"> </span><span class="bp">NSData</span><span class="w"> </span><span class="o">*</span><span class="n">data</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="p">}];</span>
+
+<span class="c1">// 设置录像配置</span>
+<span class="n">JLAVVideoRecordConfig</span><span class="w"> </span><span class="o">*</span><span class="n">cfg</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">[[</span><span class="n">JLAVVideoRecordConfig</span><span class="w"> </span><span class="n">alloc</span><span class="p">]</span><span class="w"> </span><span class="n">init</span><span class="p">];</span>
+<span class="n">cfg</span><span class="p">.</span><span class="n">minDuration</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1</span><span class="p">;</span><span class="w">                              </span><span class="c1">// 最短 1 秒</span>
+<span class="n">cfg</span><span class="p">.</span><span class="n">maxDuration</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">60</span><span class="p">;</span><span class="w">                             </span><span class="c1">// 最长 60 秒，0 表示不限制</span>
+<span class="n">cfg</span><span class="p">.</span><span class="n">orientation</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">JLAVVideoOrientationLandscape</span><span class="p">;</span><span class="w">  </span><span class="c1">// 横向</span>
+<span class="n">cfg</span><span class="p">.</span><span class="n">locationEnabled</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nb">NO</span><span class="p">;</span><span class="w">                         </span><span class="c1">// 不记录位置</span>
+<span class="p">[</span><span class="n">av</span><span class="w"> </span><span class="n">setVideoRecordConfig</span><span class="o">:</span><span class="n">cfg</span><span class="w"> </span><span class="n">callBack</span><span class="o">:^</span><span class="p">(</span><span class="n">JL_CMDStatus</span><span class="w"> </span><span class="n">status</span><span class="p">,</span><span class="w"> </span><span class="kt">uint8_t</span><span class="w"> </span><span class="n">sn</span><span class="p">,</span><span class="w"> </span><span class="bp">NSData</span><span class="w"> </span><span class="o">*</span><span class="n">data</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="p">}];</span>
+</pre></div>
+</div>
+</section>
+<section id="id9">
+<h3>8.5.2 控制<a class="headerlink" href="#id9" title="链接到此标题。"></a></h3>
+<div class="highlight-objc notranslate"><div class="highlight"><pre><span></span><span class="c1">// 开始录像</span>
+<span class="p">[</span><span class="n">av</span><span class="w"> </span><span class="n">startVideoRecordWithSessionId</span><span class="o">:</span><span class="mi">1</span><span class="w"> </span><span class="n">deviceNumber</span><span class="o">:</span><span class="nb">nil</span><span class="w"> </span><span class="n">callBack</span><span class="o">:^</span><span class="p">(</span><span class="n">JL_CMDStatus</span><span class="w"> </span><span class="n">status</span><span class="p">,</span><span class="w"> </span><span class="kt">uint8_t</span><span class="w"> </span><span class="n">sn</span><span class="p">,</span><span class="w"> </span><span class="bp">NSData</span><span class="w"> </span><span class="o">*</span><span class="n">data</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="p">}];</span>
+
+<span class="c1">// 暂停录像</span>
+<span class="p">[</span><span class="n">av</span><span class="w"> </span><span class="n">pauseVideoRecordWithSessionId</span><span class="o">:</span><span class="mi">1</span><span class="w"> </span><span class="n">callBack</span><span class="o">:</span><span class="nb">nil</span><span class="p">];</span>
+
+<span class="c1">// 停止录像</span>
+<span class="p">[</span><span class="n">av</span><span class="w"> </span><span class="n">stopVideoRecordWithSessionId</span><span class="o">:</span><span class="mi">1</span><span class="w"> </span><span class="n">reason</span><span class="o">:</span><span class="n">JLAVRecordStopReasonManual</span><span class="w"> </span><span class="n">callBack</span><span class="o">:</span><span class="nb">nil</span><span class="p">];</span>
+</pre></div>
+</div>
+</section>
+<section id="id10">
+<h3>8.5.3 状态同步<a class="headerlink" href="#id10" title="链接到此标题。"></a></h3>
+<p>App 与设备连接后（或从后台恢复时），可主动查询设备当前是否正在录像：</p>
+<div class="highlight-objc notranslate"><div class="highlight"><pre><span></span><span class="p">[</span><span class="n">av</span><span class="w"> </span><span class="n">syncVideoRecordStatusWithCallBack</span><span class="o">:^</span><span class="p">(</span><span class="n">JL_CMDStatus</span><span class="w"> </span><span class="n">status</span><span class="p">,</span><span class="w"> </span><span class="n">JLAVRecordStatus</span><span class="w"> </span><span class="o">*</span><span class="n">recordStatus</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">status</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="n">JL_CMDStatusSuccess</span><span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="n">recordStatus</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="c1">// recordStatus.state / recordStatus.duration / recordStatus.stopReason</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="p">}];</span>
+</pre></div>
+</div>
+</section>
+</section>
+<hr class="docutils" />
+<section id="id11">
+<h2>8.6 录音<a class="headerlink" href="#id11" title="链接到此标题。"></a></h2>
+<div class="highlight-objc notranslate"><div class="highlight"><pre><span></span><span class="c1">// 读取 / 设置录音配置</span>
+<span class="p">[</span><span class="n">av</span><span class="w"> </span><span class="n">getAudioRecordConfigWithCallBack</span><span class="o">:</span><span class="nb">nil</span><span class="p">];</span>
+
+<span class="n">JLAVAudioRecordConfig</span><span class="w"> </span><span class="o">*</span><span class="n">cfg</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">[[</span><span class="n">JLAVAudioRecordConfig</span><span class="w"> </span><span class="n">alloc</span><span class="p">]</span><span class="w"> </span><span class="n">init</span><span class="p">];</span>
+<span class="n">cfg</span><span class="p">.</span><span class="n">minDuration</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1</span><span class="p">;</span><span class="w">   </span><span class="c1">// 最短 1 秒</span>
+<span class="n">cfg</span><span class="p">.</span><span class="n">maxDuration</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">60</span><span class="p">;</span><span class="w">  </span><span class="c1">// 最长 60 秒，0 表示不限制</span>
+<span class="p">[</span><span class="n">av</span><span class="w"> </span><span class="n">setAudioRecordConfig</span><span class="o">:</span><span class="n">cfg</span><span class="w"> </span><span class="n">callBack</span><span class="o">:^</span><span class="p">(</span><span class="n">JL_CMDStatus</span><span class="w"> </span><span class="n">status</span><span class="p">,</span><span class="w"> </span><span class="kt">uint8_t</span><span class="w"> </span><span class="n">sn</span><span class="p">,</span><span class="w"> </span><span class="bp">NSData</span><span class="w"> </span><span class="o">*</span><span class="n">data</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="p">}];</span>
+
+<span class="c1">// 开始 / 停止录音</span>
+<span class="p">[</span><span class="n">av</span><span class="w"> </span><span class="n">startAudioRecordWithSessionId</span><span class="o">:</span><span class="mi">1</span><span class="w"> </span><span class="n">deviceNumber</span><span class="o">:</span><span class="nb">nil</span><span class="w"> </span><span class="n">callBack</span><span class="o">:</span><span class="nb">nil</span><span class="p">];</span>
+<span class="p">[</span><span class="n">av</span><span class="w"> </span><span class="n">stopAudioRecordWithSessionId</span><span class="o">:</span><span class="mi">1</span><span class="w"> </span><span class="n">reason</span><span class="o">:</span><span class="n">JLAVRecordStopReasonManual</span><span class="w"> </span><span class="n">callBack</span><span class="o">:</span><span class="nb">nil</span><span class="p">];</span>
+
+<span class="c1">// 同步录音状态</span>
+<span class="p">[</span><span class="n">av</span><span class="w"> </span><span class="n">syncAudioRecordStatusWithCallBack</span><span class="o">:^</span><span class="p">(</span><span class="n">JL_CMDStatus</span><span class="w"> </span><span class="n">status</span><span class="p">,</span><span class="w"> </span><span class="n">JLAVRecordStatus</span><span class="w"> </span><span class="o">*</span><span class="n">recordStatus</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="p">}];</span>
+</pre></div>
+</div>
+</section>
+<hr class="docutils" />
+<section id="id12">
+<h2>8.7 大文件回读<a class="headerlink" href="#id12" title="链接到此标题。"></a></h2>
+<p>拍照/录像结束后，设备会推送资源信息（<code class="docutils literal notranslate"><span class="pre">didReceiveResourceInfo:</span></code>）。拿到 <code class="docutils literal notranslate"><span class="pre">JLAVCaptureModel</span></code> 后即可回读文件：</p>
+<div class="highlight-objc notranslate"><div class="highlight"><pre><span></span><span class="p">[</span><span class="n">av</span><span class="w"> </span><span class="n">readFileWithResourceInfo</span><span class="o">:</span><span class="n">model</span><span class="w"> </span><span class="n">result</span><span class="o">:^</span><span class="p">(</span><span class="n">JL_FileContentResult</span><span class="w"> </span><span class="n">result</span><span class="p">,</span>
+<span class="w">                                            </span><span class="kt">uint32_t</span><span class="w"> </span><span class="n">size</span><span class="p">,</span>
+<span class="w">                                            </span><span class="bp">NSData</span><span class="w"> </span><span class="o">*</span><span class="n">data</span><span class="p">,</span>
+<span class="w">                                            </span><span class="kt">float</span><span class="w"> </span><span class="n">progress</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="k">switch</span><span class="w"> </span><span class="p">(</span><span class="n">result</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="k">case</span><span class="w"> </span><span class="no">JL_FileContentResultStart</span><span class="p">:</span>
+<span class="w">            </span><span class="c1">// 开始读取</span>
+<span class="w">            </span><span class="k">break</span><span class="p">;</span>
+<span class="w">        </span><span class="k">case</span><span class="w"> </span><span class="no">JL_FileContentResultReading</span><span class="p">:</span>
+<span class="w">            </span><span class="c1">// 分块数据，progress 为 0.0 ~ 1.0</span>
+<span class="w">            </span><span class="k">break</span><span class="p">;</span>
+<span class="w">        </span><span class="k">case</span><span class="w"> </span><span class="no">JL_FileContentResultEnd</span><span class="p">:</span>
+<span class="w">            </span><span class="c1">// 读取完成，data 为完整文件数据</span>
+<span class="w">            </span><span class="k">break</span><span class="p">;</span>
+<span class="w">        </span><span class="k">default</span><span class="o">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">            </span><span class="c1">// fail / cancel / null / dataError / crcFail 等异常</span>
+<span class="w">            </span><span class="k">break</span><span class="p">;</span>
+<span class="w">        </span><span class="p">}</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="p">}];</span>
+
+<span class="c1">// 取消当前读取</span>
+<span class="p">[</span><span class="n">av</span><span class="w"> </span><span class="n">cancelFileRead</span><span class="p">];</span>
+</pre></div>
+</div>
+<p><strong>单任务保护：</strong></p>
+<ul class="simple">
+<li><p>同一管理器同一时间只允许一个文件回读任务</p></li>
+<li><p>上一次读取尚未结束时再次调用 <code class="docutils literal notranslate"><span class="pre">readFileWithResourceInfo:result:</span></code>，新任务会立即以 <code class="docutils literal notranslate"><span class="pre">JL_FileContentResultFail</span></code> 回调，不会向设备发送读取命令</p></li>
+<li><p>上次任务回调 <code class="docutils literal notranslate"><span class="pre">End</span></code> / <code class="docutils literal notranslate"><span class="pre">Fail</span></code> / <code class="docutils literal notranslate"><span class="pre">Cancel</span></code> 等结束状态后，才能发起下一次读取</p></li>
+</ul>
+</section>
+<hr class="docutils" />
+<section id="id13">
+<h2>8.8 数据模型<a class="headerlink" href="#id13" title="链接到此标题。"></a></h2>
+<section id="jlavcapturemodel">
+<h3>8.8.1 JLAVCaptureModel<a class="headerlink" href="#jlavcapturemodel" title="链接到此标题。"></a></h3>
+<p>拍照或录像完成后设备推送的资源信息：</p>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>属性</p></th>
+<th class="head"><p>类型</p></th>
+<th class="head"><p>说明</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">operation</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">uint8_t</span></code></p></td>
+<td><p>触发操作码</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">sessionId</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">uint8_t</span></code></p></td>
+<td><p>会话 ID</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">fileType</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">uint8_t</span></code></p></td>
+<td><p>文件类型</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">storageHandler</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">uint32_t</span></code></p></td>
+<td><p>存储句柄（4 字节）</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">cluster</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">uint32_t</span></code></p></td>
+<td><p>簇号（用于大文件回读）</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">fileSize</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">uint32_t</span></code></p></td>
+<td><p>文件大小（字节）</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">crc</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">uint16_t</span></code></p></td>
+<td><p>CRC 校验码</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">filePath</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">NSString</span> <span class="pre">*</span></code></p></td>
+<td><p>文件路径</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="jlavvideorecordconfig">
+<h3>8.8.2 JLAVVideoRecordConfig<a class="headerlink" href="#jlavvideorecordconfig" title="链接到此标题。"></a></h3>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>属性</p></th>
+<th class="head"><p>类型</p></th>
+<th class="head"><p>说明</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">minDuration</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">uint32_t</span></code></p></td>
+<td><p>最短录制时长（秒），低于此值不生成录像文件</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">maxDuration</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">uint32_t</span></code></p></td>
+<td><p>最长录制时长（秒），0 表示不限制</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">orientation</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">JLAVVideoOrientation</span></code></p></td>
+<td><p>视频方向：横向 / 纵向</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">locationEnabled</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">BOOL</span></code></p></td>
+<td><p>是否记录位置信息</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="jlavaudiorecordconfig">
+<h3>8.8.3 JLAVAudioRecordConfig<a class="headerlink" href="#jlavaudiorecordconfig" title="链接到此标题。"></a></h3>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>属性</p></th>
+<th class="head"><p>类型</p></th>
+<th class="head"><p>说明</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">minDuration</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">uint32_t</span></code></p></td>
+<td><p>最短录制时长（秒），低于此值不生成文件</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">maxDuration</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">uint32_t</span></code></p></td>
+<td><p>最长录制时长（秒），0 表示不限制</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="jlavrecordstatus">
+<h3>8.8.4 JLAVRecordStatus<a class="headerlink" href="#jlavrecordstatus" title="链接到此标题。"></a></h3>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>属性</p></th>
+<th class="head"><p>类型</p></th>
+<th class="head"><p>说明</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">sessionId</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">uint8_t</span></code></p></td>
+<td><p>会话 ID</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">state</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">JLAVRecordStatusState</span></code></p></td>
+<td><p>停止 / 录制中 / 暂停</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">duration</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">uint32_t</span></code></p></td>
+<td><p>已录制时长（秒）</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">stopReason</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">JLAVRecordStopReason</span></code></p></td>
+<td><p>停止原因（设备主动停止时有效）</p></td>
+</tr>
+</tbody>
+</table>
+<p><strong>相关枚举：</strong></p>
+<div class="highlight-objc notranslate"><div class="highlight"><pre><span></span><span class="k">typedef</span><span class="w"> </span><span class="n">NS_ENUM</span><span class="p">(</span><span class="kt">UInt8</span><span class="p">,</span><span class="w"> </span><span class="n">JLAVVideoOrientation</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="n">JLAVVideoOrientationLandscape</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="c1">///&lt; 横向</span>
+<span class="w">    </span><span class="n">JLAVVideoOrientationPortrait</span><span class="w">  </span><span class="o">=</span><span class="w"> </span><span class="mi">2</span><span class="p">,</span><span class="w"> </span><span class="c1">///&lt; 纵向</span>
+<span class="p">};</span>
+
+<span class="k">typedef</span><span class="w"> </span><span class="n">NS_ENUM</span><span class="p">(</span><span class="kt">UInt8</span><span class="p">,</span><span class="w"> </span><span class="n">JLAVRecordStatusState</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="n">JLAVRecordStatusStateStopped</span><span class="w">   </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span><span class="w"> </span><span class="c1">///&lt; 停止</span>
+<span class="w">    </span><span class="n">JLAVRecordStatusStateRecording</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="c1">///&lt; 录制中</span>
+<span class="w">    </span><span class="n">JLAVRecordStatusStatePaused</span><span class="w">    </span><span class="o">=</span><span class="w"> </span><span class="mi">2</span><span class="p">,</span><span class="w"> </span><span class="c1">///&lt; 暂停（仅录像）</span>
+<span class="p">};</span>
+
+<span class="k">typedef</span><span class="w"> </span><span class="n">NS_ENUM</span><span class="p">(</span><span class="kt">UInt8</span><span class="p">,</span><span class="w"> </span><span class="n">JLAVRecordStopReason</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="n">JLAVRecordStopReasonManual</span><span class="w">     </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span><span class="w"> </span><span class="c1">///&lt; 主动停止</span>
+<span class="w">    </span><span class="n">JLAVRecordStopReasonTimeout</span><span class="w">    </span><span class="o">=</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="c1">///&lt; 超时停止</span>
+<span class="w">    </span><span class="n">JLAVRecordStopReasonStorageOff</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">2</span><span class="p">,</span><span class="w"> </span><span class="c1">///&lt; 存储器下线</span>
+<span class="w">    </span><span class="n">JLAVRecordStopReasonIOError</span><span class="w">    </span><span class="o">=</span><span class="w"> </span><span class="mi">3</span><span class="p">,</span><span class="w"> </span><span class="c1">///&lt; IO 异常</span>
+<span class="p">};</span>
+</pre></div>
+</div>
+</section>
+</section>
+<hr class="docutils" />
+<section id="id14">
+<h2>8.9 多页面共享与操作去重<a class="headerlink" href="#id14" title="链接到此标题。"></a></h2>
+<p>多个页面同时使用音视频能力时，共享实例内部的设备通知只处理一次，再分发给全部订阅者：</p>
+<pre  class="mermaid">
+        flowchart TD
+    A[设备推送命令] --&gt; B[JLAVControlManager 共享实例]
+    B --&gt; C{是否为设备停止请求 / 拍照回复?}
+    C -- 是 --&gt; D{同设备同 opSN 已处理?}
+    D -- 是 --&gt; E[忽略重复操作]
+    D -- 否 --&gt; F[回复设备一次]
+    C -- 否 --&gt; G[直接分发]
+    F --&gt; G
+    G --&gt; H[通知所有订阅者]
+    </pre><p><strong>去重规则：</strong></p>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>操作</p></th>
+<th class="head"><p>去重键</p></th>
+<th class="head"><p>行为</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>设备请求停止录像（op=0x14）</p></td>
+<td><p>设备标识 + <code class="docutils literal notranslate"><span class="pre">opSN</span></code></p></td>
+<td><p>5 秒内只回复一次结果码，但所有订阅者仍会收到请求回调</p></td>
+</tr>
+<tr class="row-odd"><td><p>设备请求停止录音（op=0x23）</p></td>
+<td><p>设备标识 + <code class="docutils literal notranslate"><span class="pre">opSN</span></code></p></td>
+<td><p>同上</p></td>
+</tr>
+<tr class="row-even"><td><p>拍照回复 <code class="docutils literal notranslate"><span class="pre">replyCaptureResponseWithOpSN:result:</span></code></p></td>
+<td><p>设备标识 + <code class="docutils literal notranslate"><span class="pre">opSN</span></code></p></td>
+<td><p>首个调用生效，后续重复回复直接忽略</p></td>
+</tr>
+</tbody>
+</table>
+<blockquote>
+<div><p>设备标识优先取 <code class="docutils literal notranslate"><span class="pre">JL_ManagerM</span></code> 的蓝牙 UUID，缺失时回退为对象指针。</p>
+</div></blockquote>
+</section>
+<hr class="docutils" />
+<section id="id15">
+<h2>8.10 注意事项<a class="headerlink" href="#id15" title="链接到此标题。"></a></h2>
+<ol class="arabic simple">
+<li><p><strong>管理器生命周期</strong>：<code class="docutils literal notranslate"><span class="pre">initWithManager:</span></code> 创建后不可更换设备；切换设备请重新获取。共享实例随 <code class="docutils literal notranslate"><span class="pre">JL_ManagerM</span></code> 释放而失效。</p></li>
+<li><p><strong>多页面订阅</strong>：使用 <code class="docutils literal notranslate"><span class="pre">sharedManagerWithManager:</span></code> + <code class="docutils literal notranslate"><span class="pre">addDelegate:</span></code>，不要每个页面各自 <code class="docutils literal notranslate"><span class="pre">initWithManager:</span></code>，否则可能出现重复回包。</p></li>
+<li><p><strong>回调线程</strong>：所有协议回调均在主线程派发，可直接更新 UI。</p></li>
+<li><p><strong>拍照结果</strong>：<code class="docutils literal notranslate"><span class="pre">capturePhotoWithSessionId:</span></code> 的 <code class="docutils literal notranslate"><span class="pre">callBack</span></code> 只代表指令发送结果，照片资源信息需等待 <code class="docutils literal notranslate"><span class="pre">didReceiveResourceInfo:</span></code>。</p></li>
+<li><p><strong>设备主动请求</strong>：设备请求停止录像/录音时，SDK 已自动回复结果码；业务层只需处理回调，不要再次回复。</p></li>
+<li><p><strong>文件回读</strong>：同一时间只允许一个读取任务；读取前确保已收到对应 <code class="docutils literal notranslate"><span class="pre">JLAVCaptureModel</span></code>。</p></li>
+<li><p><strong>文件服务依赖</strong>：大文件回读依赖 <code class="docutils literal notranslate"><span class="pre">JL_FileManager</span></code>，读取过程可调用 <code class="docutils literal notranslate"><span class="pre">cancelFileRead</span></code> 取消。</p></li>
+</ol>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="页脚">
+        <a href="JLStreamTransfer.html" class="btn btn-neutral float-left" title="7. 流媒体传输" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> 上一页</a>
+        <a href="../resource/index.html" class="btn btn-neutral float-right" title="1. SDK开发包介绍" accesskey="n" rel="next">下一页 <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; 版权所有 2026, 珠海市杰理科技股份有限公司。
+      <span class="lastupdated">最后更新于 12月 28, 2026.
+      </span></p>
+  </div>
+
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

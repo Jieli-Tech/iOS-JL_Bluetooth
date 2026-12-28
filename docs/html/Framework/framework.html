@@ -6,7 +6,7 @@
   <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>SDK架构 &mdash; 杰理之家开发文档(IOS) 1.14.0 文档</title>
+  <title>SDK架构 &mdash; 杰理之家开发文档(iOS) 1.16.0 文档</title>
       <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=b86133f3" />
       <link rel="stylesheet" type="text/css" href="../_static/css/theme.css?v=9edc463e" />
       <link rel="stylesheet" type="text/css" href="../_static/graphviz.css?v=4ae1632d" />
@@ -15,7 +15,7 @@
   
       <script src="../_static/jquery.js?v=5d32c60e"></script>
       <script src="../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
-      <script src="../_static/documentation_options.js?v=5f634838"></script>
+      <script src="../_static/documentation_options.js?v=ba97674d"></script>
       <script src="../_static/doctools.js?v=fd6eb6e6"></script>
       <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
       <script src="../_static/translations.js?v=540d3cec"></script>
@@ -23,8 +23,8 @@
     <script src="../_static/js/theme.js"></script>
     <link rel="index" title="索引" href="../genindex.html" />
     <link rel="search" title="搜索" href="../search.html" />
-    <link rel="next" title="1.接入流程" href="../Development/import_desc.html" />
-    <link rel="prev" title="欢迎使用杰理之家SDK(IOS)开发说明" href="../index.html" /> 
+    <link rel="next" title="1. 接入流程" href="../Development/import_desc.html" />
+    <link rel="prev" title="欢迎使用杰理之家SDK(iOS)开发说明" href="../index.html" /> 
 </head>
 
 <body class="wy-body-for-nav"> 
@@ -49,28 +49,59 @@
               <p class="caption" role="heading"><span class="caption-text">开发框架</span></p>
 <ul class="current">
 <li class="toctree-l1 current"><a class="current reference internal" href="#">SDK架构</a><ul>
-<li class="toctree-l2"><a class="reference internal" href="#id1">1.SDK简介</a></li>
-<li class="toctree-l2"><a class="reference internal" href="#id2">2.SDK框架结构</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#id1">1. SDK简介</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#sdk-framework-structure">2. SDK Framework Structure</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#id2">3. 模块划分</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#jl-pihome">4. JL_PiHome 工程架构</a></li>
 </ul>
 </li>
 </ul>
 <p class="caption" role="heading"><span class="caption-text">开发说明</span></p>
 <ul>
-<li class="toctree-l1"><a class="reference internal" href="../Development/import_desc.html">1.接入流程</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../Development/function.html">2.功能模块说明</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../Development/browse_desc.html">3 目录浏览</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Development/import_desc.html">1. 接入流程</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Development/function/index.html">2.功能模块开发说明</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Development/function/cmd_system_device_info.html">2.1. 设备信息与系统信息</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Development/function/cmd_device_volume.html">2.2. 音量控制功能</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Development/function/cmd_device_media_controller.html">2.3 设备音乐控制</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Development/function/cmd_device_eq.html">2.4 均衡器调试功能</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Development/function/cmd_device_alarm.html">2.5 闹钟功能</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Development/function/cmd_device_linein.html">2.6 外接设备控制功能（LineIn）</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Development/function/cmd_device_fm.html">2.7 FM 控制功能</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Development/function/cmd_device_light.html">2.8 灯光控制功能</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Development/function/cmd_device_id3.html">2.9 ID3 信息控制功能</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Development/function/cmd_device_tws.html">2.10 TWS 耳机功能</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Development/function/cmd_device_soundcard.html">2.11 声卡功能配置</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Development/function/cmd_device_find.html">2.12 查找设备功能</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Development/function/cmd_device_custom.html">2.13 用户自定义命令功能</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Development/function/cmd_device_ota.html">2.14 OTA 升级功能</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Development/function/cmd_device_tips_voice.html">2.15 设备提示音替换</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Development/function/cmd_device_screen.html">2.16 彩屏充电仓功能</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Development/function/cmd_device_spdif.html">2.17 SPDIF/PC 模式</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Development/function/cmd_device_pc_server.html">2.18 PC 从机模式</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Development/function/cmd_device_record.html">2.19 设备录音传输</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Development/function/cmd_device_file_transport.html">2.20 普通文件传输</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Development/function/cmd_device_dial_transport.html">2.21  表盘文件（资源文件）传输</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Development/function/cmd_device_popup.html">2.22 弹窗逻辑接口使用</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Development/function/cmd_device_pid_vid.html">2.23 PID/VID 设备产品图与配置接口</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Development/browse_desc.html">3. 目录浏览</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../Development/translation_desc.html">4. 翻译传输功能使用</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../Development/auracast_desc.html">5. Auracast 设备广播与发射设置交互</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../Development/gatt_over_edr_desc.html">6. GATT Over Edr 连接</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Development/JLStreamTransfer.html">7. 流媒体传输</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Development/av_control_desc.html">8. 音视频控制（拍照 / 录像 / 录音）</a></li>
 </ul>
 <p class="caption" role="heading"><span class="caption-text">工程介绍</span></p>
 <ul>
 <li class="toctree-l1"><a class="reference internal" href="../resource/index.html">1. SDK开发包介绍</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../resource/index.html#id1">2. 功能实现参考</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../resource/JLBmpConvertKit.html">3. 资源处理框架 (JLBmpConvertKit)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../resource/JLVideoTool.html">4. 图片处理与视频编码工具库 (JLVideoTool)</a></li>
 </ul>
 <p class="caption" role="heading"><span class="caption-text">其他</span></p>
 <ul>
 <li class="toctree-l1"><a class="reference internal" href="../Other/debug.html">测试调试</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Other/faq.html">常见问题（FAQ）</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Other/AccessorySetupKit.html">AccessorySetupKit 接入指南(<span class="xref std std-ref">🌟BETA🌟</span>)</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../Other/version.html">发布记录</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../Other/openSourceCommunity.html">开源社区</a></li>
 </ul>
@@ -81,7 +112,7 @@
 
     <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="移动版导航菜单" >
           <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
-          <a href="../index.html">杰理之家开发文档(IOS)</a>
+          <a href="../index.html">杰理之家开发文档(iOS)</a>
       </nav>
 
       <div class="wy-nav-content">
@@ -98,18 +129,300 @@
           <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
            <div itemprop="articleBody">
              
-  <section id="sdk">
+  <section class="tex2jax_ignore mathjax_ignore" id="sdk">
 <h1>SDK架构<a class="headerlink" href="#sdk" title="链接到此标题。"></a></h1>
 <section id="id1">
-<h2>1.SDK简介<a class="headerlink" href="#id1" title="链接到此标题。"></a></h2>
-<p>本SDK是基于iOS CoreBluetooth框架开发的，可以通过iOS设备连接蓝牙设备，并通过iOS设备发送数据给蓝牙设备。当前SDK包含了基础的设备连接以及音乐控制、设备设置、文件浏览、功能设置和管理等等。本SDK是基于RCSP协议实现，配套AC69x系列的蓝牙芯片。本文档用于帮助客户基于SDK进行二次开发，加速实现自己的功能需求。但开发人员不可 在设备端软件里随意更改、增加或删减协议的功能，否则有可能会导致设备与手机客户端之间不兼容。如有需求需要修改或删减协议功能，请联系 杰理相关负责人进行评估。</p>
+<h2>1. SDK简介<a class="headerlink" href="#id1" title="链接到此标题。"></a></h2>
+<p>本 SDK 基于 iOS CoreBluetooth 框架开发，通过 iOS 设备连接杰理蓝牙设备并收发数据。SDK 基于 RCSP 协议实现，配套 AC69x 系列蓝牙芯片，覆盖基础连接、音乐控制、设备设置、文件浏览、功能管理、翻译、Auracast、流媒体与 AI 对话等能力。本文档面向 JL_PiHome（杰理之家）iOS 工程以及使用 JL_BLEKit 进行二次开发的接入方。</p>
+<p><strong>版本环境</strong></p>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>项目</p></th>
+<th class="head"><p>说明</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>文档版本</p></td>
+<td><p>V1.16.0</p></td>
+</tr>
+<tr class="row-odd"><td><p>JL_PiHome 版本</p></td>
+<td><p>App V1.7.0（Build 26）</p></td>
+</tr>
+<tr class="row-even"><td><p>SDK 版本</p></td>
+<td><p>JL_BLEKit 运行时 <code class="docutils literal notranslate"><span class="pre">1.16.0_20261224</span></code>（子模块 developer 分支）</p></td>
+</tr>
+<tr class="row-odd"><td><p>最低系统</p></td>
+<td><p>iOS 15.0（V1.16.0 起；V1.14.x 及更早为 iOS 10.0）</p></td>
+</tr>
+<tr class="row-even"><td><p>Xcode</p></td>
+<td><p>15.0 及以上</p></td>
+</tr>
+<tr class="row-odd"><td><p>连接方式</p></td>
+<td><p>BLE、SPP、GATT Over BR/EDR（CTKD）</p></td>
+</tr>
+</tbody>
+</table>
+<p><strong>JL_BLEKit 子模块框架版本（PiHome Release/Libs 实际打包）：</strong></p>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>框架</p></th>
+<th class="head"><p>版本</p></th>
+<th class="head"><p>说明</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">JL_BLEKit</span></code></p></td>
+<td><p>1.15.0</p></td>
+<td><p>蓝牙连接、RCSP 命令中心与业务 Manager</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">JL_OTALib</span></code></p></td>
+<td><p>2.6.0</p></td>
+<td><p>OTA 升级业务库</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">JL_AdvParse</span></code></p></td>
+<td><p>1.2.0</p></td>
+<td><p>杰理设备广播包解析</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">JL_HashPair</span></code></p></td>
+<td><p>1.0.3</p></td>
+<td><p>设备认证</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">JLLogHelper</span></code></p></td>
+<td><p>1.4.0</p></td>
+<td><p>日志管理</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">JLPackageResKit</span></code></p></td>
+<td><p>1.0</p></td>
+<td><p>提示音/资源打包</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">JLBmpConvertKit</span></code></p></td>
+<td><p>1.5.2</p></td>
+<td><p>PNG/GIF 图片转换（依赖 <code class="docutils literal notranslate"><span class="pre">IMGKit</span></code>、<code class="docutils literal notranslate"><span class="pre">libpng</span></code>）</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">JLDialUnit</span></code></p></td>
+<td><p>1.1.1</p></td>
+<td><p>屏幕/表盘文件操作</p></td>
+</tr>
+</tbody>
+</table>
+<blockquote>
+<div><p><code class="docutils literal notranslate"><span class="pre">JLVideoTool</span></code> 不在 PiHome 默认打包列表中；接入流媒体（JPEG 编解码、JPEG→H264、实时预览）或使用动图/视频格式转换时再按需引入。</p>
+</div></blockquote>
+</section>
+<section id="sdk-framework-structure">
+<h2>2. SDK Framework Structure<a class="headerlink" href="#sdk-framework-structure" title="链接到此标题。"></a></h2>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>+-----------------------------------------------------------------------------+
+|                         Application Layer                                   |
+|  +-------------+  +-------------+  +-------------+  +-------------+         |
+|  |Device Conn  |  |Music Control|  |File Browse  |  |Func Settings|         |
+|  +-------------+  +-------------+  +-------------+  +-------------+         |
++-----------------------------------------------------------------------------+
+                                       |
+                                       v
++-----------------------------------------------------------------------------+
+|                        SDK Core Layer (JL_BLEKit)                           |
+|  +------------------------------------------------------------------------+ |
+|  |                    JL_ManagerM (Command Center)                        | |
+|  +------------------------------------------------------------------------+ |
+|  |                    JL_EntityM (BLE Entity Manager)                     | |
+|  +------------------------------------------------------------------------+ |
+|  |                    JL_Assist (SDK Deployment)                          | |
+|  +------------------------------------------------------------------------+ |
++-----------------------------------------------------------------------------+
+                                       |
+                                       v
++-----------------------------------------------------------------------------+
+|                         Data Models Layer                                   |
+|  +------------+  +------------+  +------------+  +------------+  +--------+ |
+|  |JLModel_    |  |JLModel_    |  |JLModel_    |  |JLModel_    |  |JLModel_| |
+|  |Device      |  |Alarm       |  |FM          |  |ANC         |  |EQ      | |
+|  +------------+  +------------+  +------------+  +------------+  +--------+ |
+|  +------------+  +------------+  +------------+  +------------+  +--------+ |
+|  |JLModel_    |  |JLModel_    |  |JLModel_    |  |JLModel_    |  |  ...   | |
+|  |CardInfo    |  |DevFunc     |  |Flash       |  |Headset     |  |        | |
+|  +------------+  +------------+  +------------+  +------------+  +--------+ |
++-----------------------------------------------------------------------------+
+                                       |
+                                       v
++-----------------------------------------------------------------------------+
+|                      Function Managers Layer                                |
+|  +--------------+  +--------------+  +--------------+  +--------------+     |
+|  | TwsManager   |  | FmManager    |  | LightManager |  | AlarmManager |     |
+|  +--------------+  +--------------+  +--------------+  +--------------+     |
+|  +--------------+  +--------------+  +--------------+  +--------------+     |
+|  | EqManager    |  | ID3Manager   |  | LineInManager|  | DevPlayerCtrl|     |
+|  +--------------+  +--------------+  +--------------+  +--------------+     |
+|  +--------------+  +--------------+  +--------------+  +--------------+     |
+|  | OtaManager   |  | DevAudioMgr  |  | DialManager  |  |  ...         |     |
+|  +--------------+  +--------------+  +--------------+  +--------------+     |
++-----------------------------------------------------------------------------+
+                                       |
+                                       v
++-----------------------------------------------------------------------------+
+|                      Extension Libraries Layer                              |
+|  +------------------+  +------------------+  +------------------+           |
+|  | JL_OTALib        |  | JL_AdvParse      |  | JL_HashPair      |           |
+|  | (OTA Upgrade)    |  | (Adv Parse)      |  | (Device Auth)    |           |
+|  +------------------+  +------------------+  +------------------+           |
+|  +------------------+  +------------------+  +------------------+           |
+|  | JLPackageResKit  |  | JLBmpConvertKit  |  | JLDialUnit       |           |
+|  | (Res Package)    |  | (Image Convert)  |  | (Dial Operation) |           |
+|  +------------------+  +------------------+  +------------------+           |
+|  +------------------+                                                       |
+|  | JLLogHelper      |                                                       |
+|  | (Log Manager)    |                                                       |
+|  +------------------+                                                       |
++-----------------------------------------------------------------------------+
+                                       |
+                                       v
++-----------------------------------------------------------------------------+
+|                        iOS System Layer                                     |
+|  +------------------------------------------------------------------------+ |
+|  |                  CoreBluetooth (BLE Framework)                         | |
+|  +------------------------------------------------------------------------+ |
++-----------------------------------------------------------------------------+
+</pre></div>
+</div>
 </section>
 <section id="id2">
-<h2>2.SDK框架结构<a class="headerlink" href="#id2" title="链接到此标题。"></a></h2>
-<figure class="align-center">
-<a class="reference internal image-reference" href="../_images/framework.png"><img alt="../_images/framework.png" src="../_images/framework.png" style="width: 100%;" />
-</a>
-</figure>
+<h2>3. 模块划分<a class="headerlink" href="#id2" title="链接到此标题。"></a></h2>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>分层</p></th>
+<th class="head"><p>主要类 / 库</p></th>
+<th class="head"><p>职责</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>连接层</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">JL_BLEMultiple</span></code>、<code class="docutils literal notranslate"><span class="pre">JL_EntityM</span></code>、<code class="docutils literal notranslate"><span class="pre">JL_Assist</span></code></p></td>
+<td><p>扫描、连接、回连、认证、实体管理；支持 BLE / SPP / GATT Over BR/EDR</p></td>
+</tr>
+<tr class="row-odd"><td><p>命令中心</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">JL_ManagerM</span></code></p></td>
+<td><p>命令打包收发、超时重试、按 UUID 分发通知，是所有功能 Manager 的挂载点</p></td>
+</tr>
+<tr class="row-even"><td><p>功能 Manager</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">JL_FileManager</span></code>、<code class="docutils literal notranslate"><span class="pre">JL_TwsManager</span></code>、<code class="docutils literal notranslate"><span class="pre">JL_SystemVolume</span></code>、<code class="docutils literal notranslate"><span class="pre">JL_SystemEQ</span></code>、<code class="docutils literal notranslate"><span class="pre">JLPublicSetting</span></code>、<code class="docutils literal notranslate"><span class="pre">JLDeviceConfig</span></code>、<code class="docutils literal notranslate"><span class="pre">JL_BigDataManager</span></code></p></td>
+<td><p>按业务域封装 RCSP 命令</p></td>
+</tr>
+<tr class="row-odd"><td><p>专项能力</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">JLTranslationManager</span></code>、<code class="docutils literal notranslate"><span class="pre">JLAVControlManager</span></code>、<code class="docutils literal notranslate"><span class="pre">JLAIChatManager</span></code>、<code class="docutils literal notranslate"><span class="pre">JLStreamTransfer</span></code>、<code class="docutils literal notranslate"><span class="pre">JLAuracastManager</span></code>、<code class="docutils literal notranslate"><span class="pre">JLTwsHealthManager</span></code></p></td>
+<td><p>翻译、音视频控制、AI 对话、流媒体传输、Auracast、健康数据等独立业务</p></td>
+</tr>
+<tr class="row-even"><td><p>扩展框架</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">JL_OTALib</span></code>、<code class="docutils literal notranslate"><span class="pre">JL_AdvParse</span></code>、<code class="docutils literal notranslate"><span class="pre">JL_HashPair</span></code>、<code class="docutils literal notranslate"><span class="pre">JLLogHelper</span></code></p></td>
+<td><p>OTA、广播解析、认证、日志</p></td>
+</tr>
+<tr class="row-odd"><td><p>资源框架</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">JLBmpConvertKit</span></code>（依赖 <code class="docutils literal notranslate"><span class="pre">IMGKit</span></code>、<code class="docutils literal notranslate"><span class="pre">libpng</span></code>）、<code class="docutils literal notranslate"><span class="pre">JLPackageResKit</span></code>、<code class="docutils literal notranslate"><span class="pre">JLDialUnit</span></code>、<code class="docutils literal notranslate"><span class="pre">JLVideoTool</span></code>（可选）</p></td>
+<td><p>图片/提示音/表盘资源处理与 APP 侧编解码，覆盖 JPEG、视频解码与播放预览、动图格式转换</p></td>
+</tr>
+</tbody>
+</table>
+<blockquote>
+<div><p><strong>依赖关系</strong>：<code class="docutils literal notranslate"><span class="pre">JL_OTALib</span></code> / <code class="docutils literal notranslate"><span class="pre">JL_AdvParse</span></code> / <code class="docutils literal notranslate"><span class="pre">JL_HashPair</span></code> 依赖 <code class="docutils literal notranslate"><span class="pre">JLLogHelper</span></code>；<code class="docutils literal notranslate"><span class="pre">JL_BLEKit</span></code> 依赖三者；
+<code class="docutils literal notranslate"><span class="pre">JLDialUnit</span></code>、<code class="docutils literal notranslate"><span class="pre">JLPackageResKit</span></code> 为 <code class="docutils literal notranslate"><span class="pre">JL_BLEKit</span></code> 之上的可选能力库；<code class="docutils literal notranslate"><span class="pre">JLBmpConvertKit</span></code> 依赖 <code class="docutils literal notranslate"><span class="pre">IMGKit</span></code> 与 <code class="docutils literal notranslate"><span class="pre">libpng</span></code>；
+<code class="docutils literal notranslate"><span class="pre">JLVideoTool</span></code> 为 APP 侧独立工具库（配合《7. 流媒体传输》使用，PiHome 当前未内置）。</p>
+</div></blockquote>
+</section>
+<section id="jl-pihome">
+<h2>4. JL_PiHome 工程架构<a class="headerlink" href="#jl-pihome" title="链接到此标题。"></a></h2>
+<p>JL_PiHome 是面向杰理蓝牙设备（耳机、音箱、手表、充电仓、Dongle、智能眼镜）的 iOS 配套 App，ObjC + Swift 混编，最低 iOS 15.0。</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>AppDelegate / SceneDelegate
+  └─ NavViewController
+       └─ MainTabBarVC (UITabBarController)
+            ├─ DevicesViewController (Swift)   设备列表、搜索、连接
+            ├─ MultiMediaVC (ObjC)             音乐、FM、闹钟、健康、翻译等
+            ├─ EQSettingVC (ObjC)              均衡器、混响、音效
+            └─ AppSettingVC (ObjC)             设置、语言、关于、调试
+</pre></div>
+</div>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>路径</p></th>
+<th class="head"><p>职责</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">NewJieliZhiNeng/JL_RunSDK.h/.m</span></code></p></td>
+<td><p>中央 SDK 单例：BLE 生命周期、设备切换、当前 <code class="docutils literal notranslate"><span class="pre">JL_EntityM</span></code>、<code class="docutils literal notranslate"><span class="pre">JLDeviceConfigTws</span></code> 等</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">NewJieliZhiNeng/JLPreparation.h/.m</span></code></p></td>
+<td><p>连接后协议准备：设备信息、配置信息、功能 Manager 就绪</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">NewJieliZhiNeng/DevicesViewController/</span></code></p></td>
+<td><p>设备搜索/列表/连接、设备信息、按键设置、彩屏舱、Auracast 入口</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">NewJieliZhiNeng/MediasViewController/</span></code></p></td>
+<td><p>音乐、FM、闹钟、健康数据、灯效、声卡、TWS 翻译</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">NewJieliZhiNeng/EQViewController/</span></code></p></td>
+<td><p>均衡器、混响、音效增强</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">NewJieliZhiNeng/GlobalViews/</span></code></p></td>
+<td><p>设置、协议页、连接弹窗、启动动画</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">NewJieliZhiNeng/DataBase/</span></code></p></td>
+<td><p>FMDB SQLite 数据、健康数据库、默认配置</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">NewJieliZhiNeng/ToolsUtils/</span></code></p></td>
+<td><p>HTTP 接口、图片缓存、App 状态记录</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">JL_BLEKit/</span></code></p></td>
+<td><p>SDK 子模块（8 个可发布 xcframework 的源码工程）</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">JLAudioUnitKit.xcframework</span></code>、<code class="docutils literal notranslate"><span class="pre">JLAV2Lib.framework</span></code></p></td>
+<td><p>APP 侧音频采集/播放与编解码</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">AMap*Kit.framework</span></code>、<code class="docutils literal notranslate"><span class="pre">IJKMediaFrameworkWithSSL.framework</span></code></p></td>
+<td><p>高德地图/定位、视频播放</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">Sources/Theme.bundle</span></code></p></td>
+<td><p>两套主题（<code class="docutils literal notranslate"><span class="pre">kJL_UI_SERIES</span></code> 0/1）共用图片资源</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">Docs/Documents/source/</span></code></p></td>
+<td><p>本文档源码（Sphinx + MyST）</p></td>
+</tr>
+</tbody>
+</table>
+<p><strong>PiHome 当前功能接入情况：</strong></p>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>能力</p></th>
+<th class="head"><p>工程使用情况</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>设备配置 <code class="docutils literal notranslate"><span class="pre">JLDeviceConfig</span></code></p></td>
+<td><p>已接入；连接准备、设备信息页、Auracast/翻译/健康入口按能力位判断</p></td>
+</tr>
+<tr class="row-odd"><td><p>产品配置 <code class="docutils literal notranslate"><span class="pre">PRODUCT_MESSAGE</span></code></p></td>
+<td><p>已接入；<code class="docutils literal notranslate"><span class="pre">DeviceInfoVC</span></code> 拉取、校验、合并与本地兜底</p></td>
+</tr>
+<tr class="row-even"><td><p>彩屏舱资源</p></td>
+<td><p>已接入；本地 + 云端彩屏仓服务器（壁纸/开机动画/屏保）</p></td>
+</tr>
+<tr class="row-odd"><td><p>翻译 <code class="docutils literal notranslate"><span class="pre">JLTranslationManager</span></code></p></td>
+<td><p>已接入通话/面对面/同声三种模式（详见《4. 翻译传输功能使用》）</p></td>
+</tr>
+<tr class="row-even"><td><p>Auracast</p></td>
+<td><p>已接入 <code class="docutils literal notranslate"><span class="pre">JLAuracastManager</span></code> / <code class="docutils literal notranslate"><span class="pre">JLAuracastLancerManager</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p>穿戴/健康</p></td>
+<td><p>已接入 <code class="docutils literal notranslate"><span class="pre">JLWearable</span></code>、<code class="docutils literal notranslate"><span class="pre">JLWearSync</span></code>、<code class="docutils literal notranslate"><span class="pre">JLTwsHealthManager</span></code>、<code class="docutils literal notranslate"><span class="pre">JLDialUnitMgr</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p>公共设置/存储</p></td>
+<td><p>已接入 <code class="docutils literal notranslate"><span class="pre">JLPublicSetting</span></code>（亮度、手电筒、绑定状态、资源、提示音、存储格式化）</p></td>
+</tr>
+<tr class="row-odd"><td><p>测试/日志</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">JLLogManager</span></code> 全量接入；日志目录 <code class="docutils literal notranslate"><span class="pre">Documents/JLLog</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p>流媒体/AI 对话/大数据</p></td>
+<td><p>SDK 已提供，PiHome 当前未接入业务页面</p></td>
+</tr>
+</tbody>
+</table>
 </section>
 </section>
 
@@ -117,15 +430,15 @@
            </div>
           </div>
           <footer><div class="rst-footer-buttons" role="navigation" aria-label="页脚">
-        <a href="../index.html" class="btn btn-neutral float-left" title="欢迎使用杰理之家SDK(IOS)开发说明" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> 上一页</a>
-        <a href="../Development/import_desc.html" class="btn btn-neutral float-right" title="1.接入流程" accesskey="n" rel="next">下一页 <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+        <a href="../index.html" class="btn btn-neutral float-left" title="欢迎使用杰理之家SDK(iOS)开发说明" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> 上一页</a>
+        <a href="../Development/import_desc.html" class="btn btn-neutral float-right" title="1. 接入流程" accesskey="n" rel="next">下一页 <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
     </div>
 
   <hr/>
 
   <div role="contentinfo">
-    <p>&#169; 版权所有 2024, 珠海市杰理科技股份有限公司。
-      <span class="lastupdated">最后更新于 1月 27, 2026.
+    <p>&#169; 版权所有 2026, 珠海市杰理科技股份有限公司。
+      <span class="lastupdated">最后更新于 12月 28, 2026.
       </span></p>
   </div>
 

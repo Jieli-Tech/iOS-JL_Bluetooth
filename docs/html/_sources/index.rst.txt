@@ -9,7 +9,7 @@
     :figclass: align-right
     :width: 70%
     
-欢迎使用杰理之家SDK(IOS)开发说明
+欢迎使用杰理之家SDK(iOS)开发说明
 =======================================================
 
 .. note:: 
@@ -22,28 +22,57 @@
    Framework/framework
 
 .. toctree::
-   :maxdepth: 1
+   :maxdepth: 2
    :caption: 开发说明
 
    Development/import_desc
-   Development/function
+   Development/function/index
+   Development/function/cmd_system_device_info
+   Development/function/cmd_device_volume
+   Development/function/cmd_device_media_controller
+   Development/function/cmd_device_eq
+   Development/function/cmd_device_alarm
+   Development/function/cmd_device_linein
+   Development/function/cmd_device_fm
+   Development/function/cmd_device_light
+   Development/function/cmd_device_id3
+   Development/function/cmd_device_tws
+   Development/function/cmd_device_soundcard
+   Development/function/cmd_device_find
+   Development/function/cmd_device_custom
+   Development/function/cmd_device_ota
+   Development/function/cmd_device_tips_voice
+   Development/function/cmd_device_screen
+   Development/function/cmd_device_spdif
+   Development/function/cmd_device_pc_server
+   Development/function/cmd_device_record
+   Development/function/cmd_device_file_transport
+   Development/function/cmd_device_dial_transport
+   Development/function/cmd_device_popup
+   Development/function/cmd_device_pid_vid
    Development/browse_desc
    Development/translation_desc
    Development/auracast_desc
    Development/gatt_over_edr_desc
+   Development/JLStreamTransfer
+   Development/av_control_desc
 
 
 .. toctree::
-   :maxdepth: 1
+   :maxdepth: 2
    :caption: 工程介绍
 
    resource/index
-   
+   resource/JLBmpConvertKit
+   resource/JLVideoTool
+
 .. toctree::
    :maxdepth: 1
    :caption: 其他
 
    Other/debug
+   Other/faq
+   Other/AccessorySetupKit
    Other/version
    Other/openSourceCommunity
 

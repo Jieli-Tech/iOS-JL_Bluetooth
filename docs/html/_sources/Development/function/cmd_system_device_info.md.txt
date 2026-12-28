@@ -1,0 +1,1204 @@
+# 2.1. 设备信息与系统信息
+
+## 2.1.1 概述
+
+SDK提供了丰富的数据模型用于获取和管理设备信息。本文档详细介绍各类数据模型的结构和使用方法。
+
+> **注意**：
+> 1. 下列中的数据模型可以通过SDK查看
+> 2. 本文档只展示部分重要数据模型
+
+---
+
+## 2.1.2 核心数据模型
+
+### 2.1.2.1 系统信息模型 (JLModel_Device)
+
+**JLModel_Device** 是SDK中最重要的数据模型，系统信息变更/状态获取都通过该模型获取。
+
+#### 基础信息
+
+| 属性名 | 类型 | 说明 |
+|--------|------|------|
+| `mBLE_UUID` | NSString | 设备UUID，唯一标识连接的设备 |
+| `versionProtocol` | NSString | 协议版本，SDK与设备通信协议版本号 |
+| `versionFirmware` | NSString | 固件版本，设备当前运行的固件版本 |
+| `versionUBoot` | NSString | uboot版本，设备引导程序版本 |
+| `sdkType` | JL_SDKType | SDK类型，标识设备所属SDK平台 |
+| `battery` | NSUInteger | 电量(0~9)，设备当前电量等级 |
+| `isBatteryCharging` | BOOL | 设备是否正在充电 |
+| `currentVol` | NSUInteger | 当前音量，设备当前音量值 |
+| `mediaVol` | NSUInteger | 媒体音量（仅多通道音量设备有效） |
+| `callVol` | NSUInteger | 通话音量（仅多通道音量设备有效） |
+| `maxVol` | NSUInteger | 最大音量，设备支持的最大音量值 |
+| `btAddr` | NSString | 经典蓝牙地址（EDR地址） |
+| `bleAddr` | NSString | BLE蓝牙地址，低功耗蓝牙地址 |
+| `pidvid` | NSString | 厂商ID，设备厂商标识 |
+| `license` | NSString | 平台序列号，授权平台序列号 |
+| `platform` | JL_DevicePlatform | 平台类型（图灵Turing、Deepbrain） |
+| `lowBattery` | NSInteger | 最低允许升级资源/OTA电量，低于此电量禁止升级 |
+| `typeSupport` | NSString | 目录浏览文件类型（设备所支持解码的音频格式） |
+| `customizeInfo` | NSData | 自定义版本信息（设备上报的原始扩展数据） |
+| `isSupportMultiChannelVolume` | BOOL | 是否支持多通道音量（媒体音量 + 通话音量） |
+| `isSupportGOE` | BOOL | 设备是否支持 GATT Over BR/EDR |
+| `isUseGOE` | BOOL | 是否优先使用 GATT Over BR/EDR 通信 |
+| `usbVid` | uint16_t | USB VID（设备支持 PC 从机模式时由扩展区上报） |
+| `usbPid` | uint16_t | USB PID（设备支持 PC 从机模式时由扩展区上报） |
+| `pcSlaveUSBOnline` | BOOL | PC 从机模式的 USB 在线状态（V1.15.0 新增） |
+
+#### SDK类型枚举 (JL_SDKType)
+
+```objc
+typedef NS_ENUM(UInt8, JL_SDKType) {
+    JL_SDKTypeAI                    = 0x0,    //AI SDK  AC692x
+    JL_SDKTypeST                    = 0x1,    //标准 SDK AC692x
+    JL_SDKType693xTWS               = 0x2,    //TWS
+    JL_SDKType695xSDK               = 0x3,    //
+    JL_SDKType697xTWS               = 0x4,    //TWS
+    JL_SDKType696xSB                = 0x5,    //696x_soundbox
+    JL_SDKType696xTWS               = 0x6,    //TWS
+    JL_SDKType695xSC                = 0x7,    //695x_sound_card
+    JL_SDKType695xWATCH             = 0x8,    //BR23 Watch
+    JL_SDKType701xWATCH             = 0x9,    //BR28 Watch
+    JL_SDKTypeManifestEarphone      = 0x0A,   //ManifestEarphone
+    JL_SDKTypeManifestSoundbox      = 0x0B,   //ManifestSoundbox
+    JL_SDKTypeChargingCase          = 0x0C,   //ChargingCase 彩屏充电仓
+    JL_SDKType707nWATCH             = 0x0D,   //707N Watch
+    JL_SDKTypeDongle                = 0x0E,   //Dongle
+    JL_SDKTypeCommon                = 0x0F,   //通用
+    JL_SDKTypeUnknown,
+};
+```
+
+#### 功能模式枚举 (JL_FunctionCode)
+
+```objc
+typedef NS_ENUM(UInt8, JL_FunctionCode) {
+    JL_FunctionCodeBT               = 0,    //BT
+    JL_FunctionCodeMUSIC            = 1,    //音乐
+    JL_FunctionCodeRTC              = 2,    //闹钟
+    JL_FunctionCodeLINEIN           = 3,    //LineIn
+    JL_FunctionCodeFM               = 4,    //FM
+    JL_FunctionCodeLIGHT            = 5,    //LIGHT
+    JL_FunctionCodeFMTX             = 6,    //发射频点
+    JL_FunctionCodeEQ               = 7,    //EQ
+    JL_FunctionCodeSPDIF            = 8,    //SPDIF
+    JL_FunctionCodePCServer         = 9,    //PCServer
+    JL_FunctionCodeCOMMON           = 0xff, //通用
+};
+```
+
+#### 平台类型枚举 (JL_DevicePlatform)
+
+```objc
+typedef NS_ENUM(UInt8, JL_DevicePlatform) {
+    JL_DevicePlatformTuring         = 0,    //适用于【图灵】
+    JL_DevicePlatformDeepbrain      = 1,    //适用于【Deepbrain】
+    JL_DevicePlatformUnknown,
+};
+```
+
+#### 功能支持标志枚举
+
+**BLE Only 枚举 (JL_BLEOnly)**
+```objc
+typedef NS_ENUM(UInt8, JL_BLEOnly) {
+    JL_BLEOnlyNO                    = 0,    //否
+    JL_BLEOnlyYES                   = 1,    //是
+};
+```
+
+**发射模式枚举 (JL_FasheEnable / JL_FasheType)**
+```objc
+typedef NS_ENUM(UInt8, JL_FasheEnable) {    //是否支持发射模式
+    JL_FasheEnableNO                = 0,    //否
+    JL_FasheEnableYES               = 1,    //是
+};
+
+typedef NS_ENUM(UInt8, JL_FasheType) {      //当前是否为发射模式
+    JL_FasheTypeNO                  = 0,    //否
+    JL_FasheTypeYES                 = 1,    //是
+};
+```
+
+**MD5校验枚举 (JL_MD5Type)**
+```objc
+typedef NS_ENUM(UInt8, JL_MD5Type) {        //是否支持MD5校验
+    JL_MD5TypeNO                    = 0,    //否
+    JL_MD5TypeYES                   = 1,    //是
+};
+```
+
+**游戏模式枚举 (JL_GameType)**
+```objc
+typedef NS_ENUM(UInt8, JL_GameType) {       //是否为游戏模式
+    JL_GameTypeNO                   = 0,    //否
+    JL_GameTypeYES                  = 1,    //是
+};
+```
+
+**查找设备枚举 (JL_SearchType)**
+```objc
+typedef NS_ENUM(UInt8, JL_SearchType) {     //是否支持查找设备
+    JL_SearchTypeNO                 = 0,    //否
+    JL_SearchTypeYES                = 1,    //是
+};
+```
+
+**卡拉OK枚举 (JL_KaraokeType / JL_KaraokeEQType)**
+```objc
+typedef NS_ENUM(UInt8, JL_KaraokeType) {    //是否支持卡拉OK
+    JL_KaraokeTypeNO                = 0,    //否
+    JL_KaraokeTypeYES               = 1,    //是
+};
+
+typedef NS_ENUM(UInt8, JL_KaraokeEQType) {  //是否禁止app调节设备音效
+    JL_KaraokeEQTypeNO              = 0,    //不禁止
+    JL_KaraokeEQTypeYES             = 1,    //禁止
+};
+```
+
+**Flash支持枚举 (JL_FlashType)**
+```objc
+typedef NS_ENUM(UInt8, JL_FlashType) {      //是否支持外挂Flash
+    JL_FlashTypeNO                  = 0,    //不支持
+    JL_FlashTypeYES                 = 1,    //支持
+};
+```
+
+**ANC支持枚举 (JL_AncType)**
+```objc
+typedef NS_ENUM(UInt8, JL_AncType) {        //是否支持ANC
+    JL_AncTypeNO                    = 0,    //不支持
+    JL_AncTypeYES                   = 1,    //支持
+};
+```
+
+**音频文件传输枚举 (JL_AudioFileType)**
+```objc
+typedef NS_ENUM(UInt8, JL_AudioFileType) {  //是否支持音频文件传输
+    JL_AudioFileTypeNO              = 0,    //否
+    JL_AudioFileTypeYES             = 1,    //是
+};
+```
+
+**OTA BLE连接枚举 (JL_OtaBleAllowConnect)**
+```objc
+typedef NS_ENUM(UInt8, JL_OtaBleAllowConnect) {
+    JL_OtaBleAllowConnectYES        = 0,    //OTA 允许BLE连接
+    JL_OtaBleAllowConnectNO         = 1,    //OTA 禁止BLE连接
+    JL_OtaBleAllowConnectUnknow     = 2,    //未定义
+};
+```
+
+#### 设备状态信息
+
+| 属性名 | 类型 | 说明 |
+|--------|------|------|
+| `currentFunc` | JL_FunctionCode | 当前处于的模式（BT/MUSIC/RTC/LINEIN/FM等） |
+| `btStatus` | JL_DeviceBTStatus | 经典蓝牙状态，标识EDR连接状态 |
+| `deviceFuncs` | JLModelDevFunc | 设备功能模式支持，查询设备支持的功能列表 |
+| `funcOnlineStatus` | uint8_t | USB,SD,LineIn,网络电台是否在线的状态位 |
+| `mCallType` | JL_CALLType | 通话状态（0:空闲, 1:通话中） |
+| `errReason` | NSString | 错误原因描述，设备返回的错误信息 |
+
+#### MTU信息
+
+| 属性名 | 类型 | 说明 |
+|--------|------|------|
+| `getMtu` | NSInteger | 单包固件最大发送值，APP单次能收到最大的值（固件→APP） |
+| `sendMtu` | NSInteger | 单包固件最大接收值（MaxMtu），APP单次可发送最大值（APP→固件） |
+
+#### 功能支持标志
+
+(issyncvoice)=
+
+##### isSyncVoice
+
+| 属性名 | 类型 | 说明 |
+|--------|------|------|
+| `isSyncVoice` | BOOL | 是否支持音量同步，开启后APP与设备音量同步 |
+| `bleOnly` | JL_BLEOnly | 是否仅仅支持BLE（0:否, 1:是），标识是否仅BLE模式 |
+| `fasheEnable` | JL_FasheEnable | 是否支持发射模式（0:否, 1:是） |
+| `fasheType` | JL_FasheType | 当前是否为发射模式（0:否, 1:是） |
+| `md5Type` | JL_MD5Type | 是否支持MD5固件校验（0:否, 1:是） |
+| `gameType` | JL_GameType | 是否为游戏模式（0:否, 1:是） |
+| `isSupportGameModel` | BOOL | 是否支持游戏模式功能 |
+| `searchType` | JL_SearchType | 是否支持查找设备功能（0:否, 1:是） |
+| `karaokeType` | JL_KaraokeType | 是否支持卡拉OK功能（0:否, 1:是） |
+| `karaokeEQType` | JL_KaraokeEQType | 是否禁止app调节设备音效（0:不禁止, 1:禁止） |
+| `flashType` | JL_FlashType | 是否支持外挂Flash（0:不支持, 1:支持） |
+| `ancType` | JL_AncType | 是否支持ANC主动降噪（0:不支持, 1:支持） |
+| `audioFileType` | JL_AudioFileType | 是否支持音频文件传输功能（0:否, 1:是） |
+| `isSupportLog` | BOOL | 是否支持日志获取功能 |
+| `isSupportDhaFitting` | BOOL | 是否支持辅听设置（数字助听器验配） |
+| `isSupportDevConfigInfo` | BOOL | 是否支持获取设备配置信息 |
+| `isSupportAutoANC` | BOOL | 是否支持自适应ANC降噪 |
+| `otaBleAllowConnect` | JL_OtaBleAllowConnect | OTA时是否允许BLE连接（0:允许, 1:禁止） |
+
+#### 授权与配置信息
+
+| 属性名 | 类型 | 说明 |
+|--------|------|------|
+| `authKey` | NSString | 授权Key，设备授权密钥 |
+| `proCode` | NSString | 授权Code，设备授权码 |
+| `bootLoaderType` | JL_BootLoader | 是否下载BootLoader，OTA时是否需要下载引导程序 |
+
+#### TWS相关信息
+
+| 属性名 | 类型 | 说明 |
+|--------|------|------|
+| `mTWS_Mode` | uint8_t | TWS模式（0x00:普通模式, 0x01:发射模式） |
+| `mTWS_Status` | uint8_t | TWS连接状态（0x00:未连接, 0x01:已连接） |
+| `mTWS_Addr` | NSString | 发射模式中，连接的外设地址（手机EDR地址） |
+
+#### ANC降噪信息
+
+| 属性名 | 类型 | 说明 |
+|--------|------|------|
+| `mAncModeCurrent` | JLModel_ANC | 当前ANC的模式（普通/降噪/通透） |
+| `mAncModeArray` | NSMutableArray | ANC模式数组，设备支持的所有降噪模式列表 |
+
+#### 混响信息
+
+| 属性名 | 类型 | 说明 |
+|--------|------|------|
+| `reverberationTypes` | NSArray | 混响所支持的类型数组（0:混响, 1:限幅器） |
+| `reverberationSwitchState` | int | 混响的开关状态（0:关闭, 1:开启） |
+| `depthValue` | int | 混响深度值，范围0-100 |
+| `intensityValue` | int | 混响强度值，范围0-100 |
+| `dynamicLimiterValue` | int | 动态限幅值，范围-60到0 |
+| `pitchLow` | int | 低音调节值 |
+| `pitchHigh` | int | 高音调节值 |
+
+**混响类型枚举：**
+```objc
+typedef NS_ENUM(UInt8, JL_ReverberationType) {
+    JL_ReverberationTypeNormal      = 0,     //混响
+    JL_ReverberationTypeDynamic     = 1,     //限幅器
+};
+```
+
+#### 音乐控制相关枚举
+
+**音乐播放模式 (JL_MusicMode)**
+```objc
+typedef NS_ENUM(UInt8, JL_MusicMode) {
+    JL_MusicModeLoopAll             = 0x01, //全部循环
+    JL_MusicModeLoopDevice          = 0x02, //单设备循环
+    JL_MusicModeLoopOne             = 0x03, //单曲循环
+    JL_MusicModeRandomDevice        = 0x04, //单设备随机
+    JL_MusicModeLoopFolder          = 0x05, //文件夹循环
+};
+```
+
+**音乐播放状态 (JL_MusicStatus)**
+```objc
+typedef NS_ENUM(UInt8, JL_MusicStatus) {
+    JL_MusicStatusPlay              = 0x01, //播放
+    JL_MusicStatusPause             = 0x00, //暂停
+};
+```
+
+**音乐控制命令 (JL_FCmdMusic)**
+```objc
+typedef NS_ENUM(UInt8, JL_FCmdMusic) {
+    JL_FCmdMusicPP                  = 0x01, //PP按钮
+    JL_FCmdMusicPREV                = 0x02, //上一曲
+    JL_FCmdMusicNEXT                = 0x03, //下一曲
+    JL_FCmdMusicMODE                = 0x04, //切换播放模式
+    JL_FCmdMusicEQ                  = 0x05, //EQ
+    JL_FCmdMusicFastBack            = 0x06, //快退
+    JL_FCmdMusicFastPlay            = 0x07, //快进
+};
+```
+
+#### 存储信息
+
+| 属性名 | 类型 | 说明 |
+|--------|------|------|
+| `cardInfo` | JLModelCardInfo | 设备存储信息（卡信息），包含所有存储介质状态 |
+| `currentFileHandleType` | JL_FileHandleType | 当前文件传输句柄类型 |
+| `currentCardType` | JL_CardType | 当前文件所存放的位置（只读） |
+| `devPinMultiplex` | BOOL | 外部SD卡/U盘引脚是否被复用 |
+| `fmtxPoint` | uint16_t | 发射频点值，FMTX模式使用 |
+| `flashInfo` | JLModel_Flash | 外挂flash信息，包含Flash大小、系统类型、版本等详细信息 |
+
+#### 文件传输相关
+
+| 属性名 | 类型 | 说明 |
+|--------|------|------|
+| `fileSubcontractTransferCrc16Type` | JL_FileSubcontractTransferCrc16Type | 文件分包传输是否支持crc16校验（0:不支持, 1:支持） |
+| `readFileInNewWayType` | JL_ReadFileInNewWayType | 是否以新的方式读取固件文件（0:不支持, 1:支持） |
+| `smallFileWayType` | JL_SmallFileWayType | 是否支持小文件方式传输（0:不支持, 1:支持） |
+
+**文件传输相关枚举：**
+
+```objc
+// 文件分包传输CRC16支持
+typedef NS_ENUM(UInt8, JL_FileSubcontractTransferCrc16Type) {
+    JL_FileSubcontractTransferCrc16TypeNO      = 0,    //不支持
+    JL_FileSubcontractTransferCrc16TypeYES     = 1,    //支持
+};
+
+// 新方式读取固件文件
+typedef NS_ENUM(UInt8, JL_ReadFileInNewWayType) {
+    JL_ReadFileInNewWayTypeNO                  = 0,    //不支持
+    JL_ReadFileInNewWayTypeYES                 = 1,    //支持
+};
+
+// 小文件传输方式
+typedef NS_ENUM(UInt8, JL_SmallFileWayType) {
+    JL_SmallFileWayTypeNO                      = 0,    //不支持
+    JL_SmallFileWayTypeYES                     = 1,    //支持
+};
+
+// 文件句柄类型
+typedef NS_ENUM(UInt8, JL_FileHandleType) {
+    JL_FileHandleTypeSD_0                 = 0,    //SD_0
+    JL_FileHandleTypeSD_1                 = 1,    //SD_1
+    JL_FileHandleTypeFLASH                = 2,    //FLASH
+    JL_FileHandleTypeUSB                  = 3,    //USB
+    JL_FileHandleTypeLineIn               = 4,    //LineIn
+    JL_FileHandleTypeFLASH2               = 5,    //FLASH2
+    JL_FileHandleTypeFLASH3               = 6,    //FLASH3
+    JL_FileHandleTypeReservedArea         = 7,    //ReservedArea
+};
+```
+
+#### 辅听设置信息（数字助听器）
+
+| 属性名 | 类型 | 说明 |
+|--------|------|------|
+| `dhaFitInfo` | DhaFittingInfo | 验配信息交互：版本、通道数、通道频率 |
+| `dhaFitSwitch` | DhaFittingSwitch | 验配中断/开启的对象，仅限于监听状态变化 |
+| `dhaFittingList` | NSArray<NSNumber *> | 通道增益值数组，先左耳后右耳，个数和验配信息中返回的一致 |
+
+#### ID3信息
+
+| 属性名 | 类型 | 说明 |
+|--------|------|------|
+| `ID3_Title` | NSString | 歌曲标题 |
+| `ID3_Artist` | NSString | 艺术家 |
+| `ID3_AlBum` | NSString | 专辑 |
+| `ID3_Number` | uint8_t | 序号 |
+| `ID3_Total` | uint16_t | 总数 |
+| `ID3_Genre` | NSString | 流派 |
+| `ID3_Time` | uint32_t | 时长 |
+| `ID3_Status` | uint8_t | 0x01:播放 0x00:暂停 |
+| `ID3_CurrentTime` | uint32_t | 当前播放时间 |
+
+#### 通话状态
+
+| 属性名 | 类型 | 说明 |
+|--------|------|------|
+| `mCallType` | JL_CALLType | 通话状态 |
+
+```objc
+typedef NS_ENUM(UInt8,JL_CALLType) {
+    JL_CALLType_OFF                 = 0,    //空闲
+    JL_CALLType_ON                  = 1,    //通话中
+};
+```
+
+---
+
+### 2.1.1.2 设备功能模式模型 (JLModelDevFunc)
+
+用于查询设备支持的功能模式。
+
+| 属性名 | 类型 | 说明 |
+|--------|------|------|
+| `currentModel` | uint8_t | 当前模式(0x16代表低功耗模式) |
+| `isSupportEDR` | BOOL | 设备是否支持蓝牙（EDR） |
+| `isSupportDevMusic` | BOOL | 设备是否支持音乐模式 |
+| `isSupportDevRTC` | BOOL | 设备是否支持RTC |
+| `isSupportDevLineIn` | BOOL | 设备是否支持LineIn |
+| `isSupportDevFm` | BOOL | 设备是否支持FM |
+| `isSupportDevLight` | BOOL | 设备是否支持氛围灯 |
+| `isSupportDevFMTX` | BOOL | 设备是否支持FMTX |
+| `isSupportDevEQ` | BOOL | 设备是否支持EQ |
+| `isSupportSPDIF` | BOOL | 设备是否支持SPDIF |
+| `isSupportPCServer` | BOOL | 设备是否支持PC Server |
+| `isShowOfflineFunc` | BOOL | 是否显示不在线的usb、sd、linein功能 |
+| `isSupportUSB` | BOOL | 设备是否持有USB |
+| `isSupportSD0` | BOOL | 设备是否持有SD0 |
+| `isSupportSD1` | BOOL | 设备是否持有SD1 |
+| `isSupportNetRadio` | BOOL | 设备是否支持网络电台 |
+
+---
+
+### 2.1.1.3 闹钟相关模型
+
+#### JLModel_RTC - 闹钟RTC模型
+
+| 属性名 | 类型 | 说明 |
+|--------|------|------|
+| `rtcYear` | uint16_t | 年 |
+| `rtcMonth` | uint8_t | 月 |
+| `rtcDay` | uint8_t | 日 |
+| `rtcHour` | uint8_t | 时 |
+| `rtcMin` | uint8_t | 分 |
+| `rtcSec` | uint8_t | 秒 |
+| `rtcEnable` | BOOL | RTC使能 |
+| `rtcMode` | uint8_t | RTC循环模式 |
+| `rtcIndex` | uint8_t | RTC索引 |
+| `rtcName` | NSString | 名称 |
+| `ringInfo` | RTC_RingInfo | 自定义闹铃内容 |
+| `RingData` | NSData | 闹铃数据 |
+
+**rtcMode 循环模式说明：**
+- mode: 值为 0 时只响一次
+- bit0: 每天
+- bit1: 周一
+- bit2: 周二
+- bit3: 周三
+- bit4: 周四
+- bit5: 周五
+- bit6: 周六
+- bit7: 周日
+
+#### JLModel_Ring - 闹钟铃声模型
+
+| 属性名 | 类型 | 说明 |
+|--------|------|------|
+| `index` | uint8_t | 默认铃声序号 |
+| `name` | NSString | 默认铃声名称 |
+
+#### JLModel_AlarmSetting - 闹钟设置模型
+
+| 属性名 | 类型 | 说明 |
+|--------|------|------|
+| `index` | uint8_t | 闹钟索引 |
+| `isCount` | uint8_t | 是否可以设置【闹铃次数】 |
+| `count` | uint8_t | 闹铃次数 |
+| `isInterval` | uint8_t | 是否可以设置【时间间隔】 |
+| `interval` | uint8_t | 时间间隔 |
+| `isTime` | uint8_t | 是否可以设置【时间长度】 |
+| `time` | uint8_t | 时间长度 |
+
+#### RTC_RingInfo - 闹钟铃声详情模型
+
+> 部分设备不支持，需要考虑固件实际版本
+
+| 属性名 | 类型 | 说明 |
+|--------|------|------|
+| `type` | uint8_t | 铃声类型(0x00设备默认, 0x01多媒体选取) |
+| `dev` | uint8_t | 设备索引 |
+| `clust` | uint32_t | 闹铃文件簇号 |
+| `len` | uint8_t | 铃声名称长度 |
+| `data` | NSData | 铃声名称 |
+
+---
+
+### 2.1.1.4 设备文件模型 (JLModel_File)
+
+用于文件浏览/播放等一系列的文件操作相关功能。
+
+| 属性名 | 类型 | 说明 |
+|--------|------|------|
+| `fileType` | JL_BrowseType | 文件类型(文件夹/文件) |
+| `cardType` | JL_CardType | 卡类型 |
+| `fileClus` | uint32_t | 文件簇号 |
+| `fileIndex` | uint16_t | 文件索引 |
+| `fileHandle` | NSString | 文件句柄 |
+| `fileName` | NSString | 文件名 |
+| `folderName` | NSString | 文件夹名 |
+| `pathData` | NSData | 路径数据 |
+
+**文件类型枚举：**
+```objc
+typedef NS_ENUM(UInt8, JL_BrowseType) {
+    JL_BrowseTypeFolder             = 0,    //文件夹
+    JL_BrowseTypeFile               = 1,    //文件
+};
+```
+
+**卡类型枚举：**
+```objc
+typedef NS_ENUM(UInt8, JL_CardType) {
+    JL_CardTypeUSB                  = 0,    //USB
+    JL_CardTypeSD_0                 = 1,    //SD_0
+    JL_CardTypeSD_1                 = 2,    //SD_1
+    JL_CardTypeFLASH                = 3,    //FLASH
+    JL_CardTypeLineIn               = 4,    //LineIn
+    JL_CardTypeFLASH2               = 5,    //FLASH2
+    JL_CardTypeFLASH3               = 6,    //FLASH3
+    JL_CardTypeReservedArea         = 7,    //ReservedArea
+};
+```
+
+---
+
+### 2.1.1.5 设备FM模型 (JLModel_FM)
+
+| 属性名 | 类型 | 说明 |
+|--------|------|------|
+| `fmChannel` | uint8_t | FM频道 |
+| `fmFrequency` | uint16_t | FM频率 |
+
+---
+
+### 2.1.1.6 TWS耳机参数模型 (JLModel_Headset)
+
+| 属性名 | 类型 | 说明 |
+|--------|------|------|
+| `mCharging_L` | BOOL | 左耳是否充电中 |
+| `mCharging_R` | BOOL | 右耳是否充电中 |
+| `mCharging_C` | BOOL | 充电仓是否充电中 |
+| `mPower` | uint8_t | 总电量 |
+| `mPower_L` | uint8_t | 左耳电量 |
+| `mPower_R` | uint8_t | 右耳电量 |
+| `mPower_C` | uint8_t | 充电仓电量 |
+| `mLedScene` | uint8_t | LED场景 |
+| `mLedEffect` | uint8_t | LED效果 |
+| `mKeyLR` | uint8_t | 按键左右 |
+| `mKeyAction` | uint8_t | 按键动作 |
+| `mKeyFunction` | uint8_t | 按键功能 |
+| `mMicMode` | uint8_t | 麦克风模式 |
+| `mWorkMode` | uint8_t | 工作模式 |
+| `mEdr` | NSString | EDR地址 |
+
+---
+
+### 2.1.2.7 蓝牙相关参数模型 (JLModel_BT)
+
+| 属性名 | 类型 | 说明 |
+|--------|------|------|
+| `mBtType` | uint32_t | 蓝牙类型 |
+| `mBtAddress` | NSData | 蓝牙地址 |
+| `mBtRssi` | uint8_t | 信号强度 |
+| `mBtName` | NSString | 蓝牙名称 |
+
+---
+
+### 2.1.2.8 均衡调试器模型 (JLModel_EQ)
+
+| 属性名 | 类型 | 说明 |
+|--------|------|------|
+| `mMode` | JL_EQMode | EQ模式 |
+| `mEqArray` | NSArray | EQ参数数组 |
+
+**EQ模式枚举：**
+```objc
+typedef NS_ENUM(UInt8, JL_EQMode) {
+    JL_EQModeNORMAL                 = 0,    //自然
+    JL_EQModeROCK                   = 1,    //摇滚
+    JL_EQModePOP                    = 2,    //流行
+    JL_EQModeCLASSIC                = 3,    //经典
+    JL_EQModeJAZZ                   = 4,    //爵士
+    JL_EQModeCOUNTRY                = 5,    //乡村
+    JL_EQModeCUSTOM                 = 6,    //用户自定义
+    JL_EQModeLATIN                  = 7,    //拉丁
+    JL_EQModeDANCE                  = 8,    //舞蹈
+};
+```
+
+**EQ段数类型：**
+```objc
+typedef NS_ENUM(UInt8, JL_EQType) {
+    JL_EQType10                     = 0,    //固定10段式
+    JL_EQTypeMutable                = 1,    //动态EQ段
+};
+```
+
+---
+
+### 2.1.2.9 设备降噪模型 (JLModel_ANC)
+
+| 属性名 | 类型 | 说明 |
+|--------|------|------|
+| `mAncMode` | JL_AncMode | 耳机降噪模式 |
+| `mAncMax_L` | uint16_t | 左耳最大增益 |
+| `mAncCurrent_L` | uint16_t | 左耳当前增益 |
+| `mAncMax_R` | uint16_t | 右耳最大增益 |
+| `mAncCurrent_R` | uint16_t | 右耳当前增益 |
+
+**ANC模式枚举：**
+```objc
+typedef NS_ENUM(UInt8,JL_AncMode) {
+    JL_AncMode_Normal               = 0,    //普通模式
+    JL_AncMode_NoiseReduction       = 1,    //降噪模式
+    JL_AncMode_Transparent          = 2,    //通透模式
+};
+```
+
+---
+
+### 2.1.2.10 设备Flash操作模型 (JLModel_Flash)
+
+| 属性名 | 类型 | 说明 |
+|--------|------|------|
+| `mFlashSize` | uint32_t | flash大小 |
+| `mFatfsSize` | uint32_t | FAT系统大小 |
+| `mFlashType` | JL_FlashSystemType | 系统类型(0:FATFS, 1:RCSP) |
+| `mFlashStatus` | uint8_t | 系统当前状态(0x00正常, 0x01异常) |
+| `mFlashVersion` | uint16_t | Flash版本 |
+| `mFlashReadMtu` | uint16_t | 读数MTU |
+| `mFlashCluster` | uint16_t | 扇区大小 |
+| `mFlashMatchVersion` | NSString | 手表兼容列表 |
+| `mFlashWriteMtu` | uint16_t | 写数MTU |
+| `mScreenWidth` | uint16_t | 屏幕宽度 |
+| `mScreenHeight` | uint16_t | 屏幕高度 |
+
+---
+
+### 2.1.2.11 存储管理模型 (JLModelCardInfo)
+
+#### JLCardInfo - 存储卡信息
+
+| 属性名 | 类型 | 说明 |
+|--------|------|------|
+| `type` | uint8_t | 存储类型(0x00 USB, 0x01 SD0, 0x02 SD1, 0x03 flash...) |
+| `isOnline` | BOOL | 是否在线 |
+| `handle` | NSData | 文件句柄 |
+
+#### JLModelCardInfo - 存储卡管理
+
+| 属性名 | 类型 | 说明 |
+|--------|------|------|
+| `version` | uint8_t | 版本信息 |
+| `usbOnline` | BOOL | USB在线状态 |
+| `sd0Online` | BOOL | SD0在线状态 |
+| `sd1Online` | BOOL | SD1在线状态 |
+| `lineInOnline` | BOOL | lineIn在线状态 |
+| `flashOnline` | BOOL | flash在线状态 |
+| `flash2Online` | BOOL | flash2在线状态 |
+| `flash3Online` | BOOL | flash3在线状态 |
+| `reservedAreaOnline` | BOOL | ReservedArea在线状态 |
+| `isComplex` | BOOL | 是否处于设备复用状态 |
+| `usbHandle` | NSData | USB句柄 |
+| `sd0Handle` | NSData | SD0句柄 |
+| `sd1Handle` | NSData | SD1句柄 |
+| `flashHandle` | NSData | flash句柄 |
+| `flash2Handle` | NSData | flash2句柄 |
+| `flash3Handle` | NSData | flash3句柄 |
+| `reservedAreaHandle` | NSData | ReservedArea句柄 |
+| `cardInfos` | NSArray<JLCardInfo *> | 卡在线数组信息 |
+
+---
+
+### 2.1.2.12 设备Speex模型 (JLModel_SPEEX)
+
+| 属性名 | 类型 | 说明 |
+|--------|------|------|
+| `mSpeakType` | JL_SpeakType | 录音类型 |
+| `mDataType` | JL_SpeakDataType | 数据类型 |
+| `mDownReason` | JLSpeakDownReason | 结束原因 |
+| `mSampleRate` | uint8_t | 采样率(0x08=8k, 0x10=16k) |
+| `mVad` | uint8_t | 断句方(0:固件, 1:APP) |
+
+**录音类型枚举：**
+```objc
+typedef NS_ENUM(UInt8, JL_SpeakType) {
+    JL_SpeakTypeDo                  = 0,    //开始录音
+    JL_SpeakTypeDone                = 1,    //结束录音
+    JL_SpeakTypeDoing               = 2,    //正在录音
+    JL_SpeakTypeDoneFail            = 0x0f, //结束失败
+};
+```
+
+**数据类型枚举：**
+```objc
+typedef NS_ENUM(UInt8, JL_SpeakDataType) {
+    JL_SpeakDataTypePCM             = 0x00,    //PCM数据
+    JL_SpeakDataTypeSPEEX           = 0x01,    //SPEEX数据
+    JL_SpeakDataTypeOPUS            = 0x02,    //OPUS数据
+    JL_SpeakDataTypeMSBC            = 0x03,    //MSBC数据
+    JL_SpeakDataTypeJLA_V2          = 0x04,    //JLA_V2
+};
+```
+
+---
+
+### 2.1.2.13 智能免摘耳机管理模型 (JLModelSmartPickFree)
+
+| 属性名 | 类型 | 说明 |
+|--------|------|------|
+| `version` | uint8_t | 版本号 |
+| `funcType` | uint8_t | 功能类型 |
+| `funcStatus` | BOOL | 功能开关 |
+| `senivitiy` | uint8_t | 灵敏度(0x00高, 0x01低) |
+| `autoInterval` | uint8_t | 启动后关闭时间 |
+
+**功能类型：**
+- 0x00: 仅设置开关
+- 0x01: 仅设置灵敏度
+- 0x02: 仅设置启动后关闭时间
+- 0xff: 仅获取全部参数
+
+**自动关闭时间：**
+- 0x00: 不自动关闭
+- 0x01: 短(5s)
+- 0x02: 标准(15s)
+- 0x03: 长(30s)
+
+---
+
+### 2.1.2.14 TWS场景降噪模型 (JLModelSceneNoiseReduction)
+
+用于TWS耳机的场景降噪功能管理。
+
+---
+
+### 2.1.2.15 TWS风噪检测模型 (JLModelNoiseDetection)
+
+用于TWS耳机的风噪检测功能管理。
+
+---
+
+### 2.1.2.16 TWS人声增强模型 (JLModelVocalBoost)
+
+用于TWS耳机的人声增强功能管理。
+
+---
+
+### 2.1.2.17 文件结构模型 (JLModelFileStruct)
+
+用于管理设备文件结构信息。
+
+---
+
+### 2.1.2.18 Spdif模型 (JLModelSpdif)
+
+用于SPDIF功能管理。
+
+---
+
+### 2.1.2.19 PC模式模型 (JLModelPCServer)
+
+用于PC Server功能管理。
+
+---
+
+## 2.1.3 设备灯光相关枚举
+
+### 2.1.3.1 灯光状态 (JL_LightState)
+
+```objc
+typedef NS_ENUM(UInt8, JL_LightState) {
+    JL_LightStateClose          = 0x00, //关闭
+    JL_LightStateOpen           = 0x01, //开启
+    JL_LightStateSetting        = 0x02, //设置模式
+};
+```
+
+### 2.1.3.2 灯光模式 (JL_LightMode)
+
+```objc
+typedef NS_ENUM(UInt8, JL_LightMode) {
+    JL_LightModeNormal          = 0x00, //彩色模式
+    JL_LightModeFlash           = 0x01, //闪烁模式
+    JL_LightModeScene           = 0x02, //情景模式
+};
+```
+
+### 2.1.3.3 闪烁模式索引 (JL_LightFlashModeIndex)
+
+```objc
+typedef NS_ENUM(UInt8, JL_LightFlashModeIndex) {
+    JL_LightModeIndexColorfulFlash          = 0x00, //七彩闪烁
+    JL_LightModeIndexRedFlash               = 0x01, //红色闪烁
+    JL_LightModeIndexOrangeFlash            = 0x02, //橙色闪烁
+    JL_LightModeIndexYeallowFlash           = 0x03, //黄色闪烁
+    JL_LightModeIndexGreenFlash             = 0x04, //绿色闪烁
+    JL_LightModeIndexCyanFlash              = 0x05, //青色闪烁
+    JL_LightModeIndexBlueFlash              = 0x06, //蓝色闪烁
+    JL_LightModeIndexPurpleFlash            = 0x07, //紫色闪烁
+};
+```
+
+### 2.1.3.4 闪烁频率 (JL_LightFlashModeFrequency)
+
+```objc
+typedef NS_ENUM(UInt8, JL_LightFlashModeFrequency) {
+    JL_LightFlashModeFrequencyFast          = 0x00, //快闪
+    JL_LightFlashModeFrequencySlow          = 0x01, //慢闪
+    JL_LightFlashModeFrequencyNormal        = 0x02, //缓闪
+    JL_LightFlashModeFrequencyMusic         = 0x03, //音乐闪烁
+};
+```
+
+### 2.1.3.5 情景模式 (JL_LightSceneMode)
+
+```objc
+typedef NS_ENUM(UInt8, JL_LightSceneMode) {
+    JL_LightSceneModeRainbow                = 0x00, //彩虹
+    JL_LightSceneModeHeartbeat              = 0x01, //心跳
+    JL_LightSceneModeCandlelight            = 0x02, //烛火
+    JL_LightSceneModeNightLight             = 0x03, //夜灯
+    JL_LightSceneModeStage                  = 0x04, //舞台
+    JL_LightSceneModeDiffuseColourBreathing = 0x05, //漫彩呼吸
+    JL_LightSceneModeDiffuseRedBreathing    = 0x06, //漫红呼吸
+    JL_LightSceneModeDiffuseGreenBreathing  = 0x07, //漫绿呼吸
+    JL_LightSceneModeDiffuseBlueBreathing   = 0x08, //漫蓝呼吸
+    JL_LightSceneModeGreenMood              = 0x09, //绿色心情
+    JL_LightSceneModeSettingSunView         = 0x10, //夕阳美景
+    JL_LightSceneModeMusicRhythm            = 0x11, //音乐律动
+};
+```
+
+---
+
+## 2.1.4 常用接口示例
+
+### 2.1.4.1 请求设备信息
+
+获取设备的基础信息，包括设备电量、设备各个模块状态、所处模式等。
+
+```objc
+/*--- 获取设备信息 ---*/
+[self.mBleEntityM.mCmdManager cmdTargetFeatureResult:^(JL_CMDStatus status, uint8_t sn, NSData * _Nullable data) {
+    JL_CMDStatus st = status;
+    if (st == JL_CMDStatusSuccess) {
+        JLModel_Device *device = [self.mBleEntityM.mCmdManager outputDeviceModel];
+        NSLog(@"设备信息：%@", device);
+        
+        // 获取具体信息
+        NSLog(@"固件版本：%@", device.versionFirmware);
+        NSLog(@"当前电量：%lu", (unsigned long)device.battery);
+        NSLog(@"当前音量：%lu/%lu", (unsigned long)device.currentVol, (unsigned long)device.maxVol);
+        NSLog(@"当前模式：%d", device.currentFunc);
+    }
+}];
+```
+
+### 2.1.4.2 查询设备系统信息
+
+获取设备系统的信息内容，为后续操作提供基础信息。
+
+```objc
+/*--- 查询设备系统信息 ---*/
+[self.mBleEntityM.mCmdManager cmdGetSystemInfo:JL_FunctionCodeCOMMON
+                                         Result:^(JL_CMDStatus status, uint8_t sn, NSData * _Nullable data) 
+ {
+    JL_CMDStatus st = status;
+    if (st == JL_CMDStatusSuccess) {
+        JLModel_SystemInfo *systemInfo = [self.mBleEntityM.mCmdManager outputSystemInfoModel];
+        NSLog(@"设备系统信息：%@", systemInfo);
+    }
+}];
+```
+
+### 2.1.4.3 监听设备状态信息
+
+对于设备的状态信息变化，可通过系统的 KVO 方式监听设备模型的属性变化。
+
+```objc
+@interface MyViewController ()
+@property (nonatomic, strong) JLModel_Device *deviceModel;
+@end
+
+@implementation MyViewController
+
+-(void)viewDidLoad {
+    [super viewDidLoad];
+    [self setupDeviceModelObserver];
+}
+
+/*--- 设置设备模型监听 ---*/
+-(void)setupDeviceModelObserver {
+    // 获取设备模型
+    JL_EntityM *entity = [[JL_RunSDK sharedMe] mBleEntityM];
+    self.deviceModel = [entity.mCmdManager getDeviceModel];
+    
+    // 使用系统 KVO 监听属性变化
+    [self.deviceModel addObserver:self
+                       forKeyPath:@"currentFunc"
+                          options:NSKeyValueObservingOptionNew
+                          context:nil];
+    
+    [self.deviceModel addObserver:self
+                       forKeyPath:@"battery"
+                          options:NSKeyValueObservingOptionNew
+                          context:nil];
+    
+    [self.deviceModel addObserver:self
+                       forKeyPath:@"currentVol"
+                          options:NSKeyValueObservingOptionNew
+                          context:nil];
+}
+
+/*--- KVO 回调方法 ---*/
+-(void)observeValueForKeyPath:(NSString *)keyPath
+                     ofObject:(id)object
+                       change:(NSDictionary<NSKeyValueChangeKey,id> *)change
+                      context:(void *)context {
+    
+    if ([keyPath isEqualToString:@"currentFunc"]) {
+        JL_FunctionCode newFunc = [change[NSKeyValueChangeNewKey] unsignedIntegerValue];
+        [self handleFunctionChange:newFunc];
+    }
+    else if ([keyPath isEqualToString:@"battery"]) {
+        NSUInteger newBattery = [change[NSKeyValueChangeNewKey] unsignedIntegerValue];
+        NSLog(@"电量变化：%lu", (unsigned long)newBattery);
+    }
+    else if ([keyPath isEqualToString:@"currentVol"]) {
+        NSUInteger newVolume = [change[NSKeyValueChangeNewKey] unsignedIntegerValue];
+        NSLog(@"音量变化：%lu", (unsigned long)newVolume);
+    }
+}
+
+/*--- 处理模式变化 ---*/
+-(void)handleFunctionChange:(JL_FunctionCode)func {
+    switch (func) {
+        case JL_FunctionCodeBT:
+            NSLog(@"当前模式：蓝牙模式");
+            break;
+        case JL_FunctionCodeMUSIC:
+            NSLog(@"当前模式：音乐模式");
+            break;
+        case JL_FunctionCodeRTC:
+            NSLog(@"当前模式：闹钟模式");
+            break;
+        case JL_FunctionCodeFM:
+            NSLog(@"当前模式：FM模式");
+            break;
+        case JL_FunctionCodeLINEIN:
+            NSLog(@"当前模式：LineIn模式");
+            break;
+        case JL_FunctionCodeLIGHT:
+            NSLog(@"当前模式：灯光模式");
+            break;
+        default:
+            NSLog(@"其他模式或关闭状态");
+            break;
+    }
+}
+
+/*--- 移除监听 ---*/
+-(void)dealloc {
+    [self.deviceModel removeObserver:self forKeyPath:@"currentFunc"];
+    [self.deviceModel removeObserver:self forKeyPath:@"battery"];
+    [self.deviceModel removeObserver:self forKeyPath:@"currentVol"];
+}
+
+@end
+```
+
+
+### 2.1.4.4 切换设备模式
+
+```objc
+/*--- 切换设备模式 ---*/
+-(void)changeDeviceMode:(JL_FunctionCode)code{
+    JL_EntityM *entity = [[JL_RunSDK sharedMe] mBleEntityM];
+    [entity.mCmdManager cmdFunction:JL_FunctionCodeCOMMON Command:code Extend:0x00 Result:^(JL_CMDStatus status, uint8_t sn, NSData * _Nullable data) {
+        
+        if (code == JL_FunctionCodeBT) {
+            // 切换到蓝牙模式
+            NSLog(@"已切换到蓝牙模式");
+        }
+        if (code == JL_FunctionCodeFM) {
+            // 切换到FM模式，获取FM信息
+            [entity.mCmdManager cmdGetSystemInfo:JL_FunctionCodeFM Result:nil];
+        }
+        if (code == JL_FunctionCodeFMTX) {
+            // 切换到FMTX模式
+            [entity.mCmdManager cmdGetSystemInfo:JL_FunctionCodeFMTX Result:nil];
+        }
+    }];
+}
+```
+
+### 2.1.4.5 获取设备功能支持情况
+
+```objc
+JL_EntityM *entity = [[JL_RunSDK sharedMe] mBleEntityM];
+JLModel_Device *device = [entity.mCmdManager outputDeviceModel];
+JLModelDevFunc *devFuncs = device.deviceFuncs;
+
+NSLog(@"支持EDR：%@", devFuncs.isSupportEDR ? @"是" : @"否");
+NSLog(@"支持音乐：%@", devFuncs.isSupportDevMusic ? @"是" : @"否");
+NSLog(@"支持RTC：%@", devFuncs.isSupportDevRTC ? @"是" : @"否");
+NSLog(@"支持LineIn：%@", devFuncs.isSupportDevLineIn ? @"是" : @"否");
+NSLog(@"支持FM：%@", devFuncs.isSupportDevFm ? @"是" : @"否");
+NSLog(@"支持灯光：%@", devFuncs.isSupportDevLight ? @"是" : @"否");
+NSLog(@"支持EQ：%@", devFuncs.isSupportDevEQ ? @"是" : @"否");
+```
+
+### 2.1.4.6 获取存储卡信息
+
+```objc
+JL_EntityM *entity = [[JL_RunSDK sharedMe] mBleEntityM];
+JLModel_Device *device = [entity.mCmdManager outputDeviceModel];
+JLModelCardInfo *cardInfo = device.cardInfo;
+
+NSLog(@"USB在线：%@", cardInfo.usbOnline ? @"是" : @"否");
+NSLog(@"SD0在线：%@", cardInfo.sd0Online ? @"是" : @"否");
+NSLog(@"SD1在线：%@", cardInfo.sd1Online ? @"是" : @"否");
+NSLog(@"Flash在线：%@", cardInfo.flashOnline ? @"是" : @"否");
+
+// 获取所有在线存储卡
+for (JLCardInfo *info in cardInfo.cardInfos) {
+    NSLog(@"存储类型：%d, 在线状态：%@", info.type, info.isOnline ? @"在线" : @"离线");
+}
+```
+
+---
+
+### 2.1.4.7 设备配置信息（能力开关来源）
+
+设备支持哪些功能（翻译、Auracast、健康、AI 能力位等）由**设备配置信息**描述，统一入口是单例 `JLDeviceConfig`。
+连接设备后应先取配置，再按配置决定展示哪些入口。
+
+```objc
+// 按设备形态查询（以智能眼镜为例，其余形态同理）
+[[JLDeviceConfig share] deviceAIGlassesGetConfig:manager
+                                          result:^(JL_CMDStatus status, uint8_t sn, JLDeviceConfigAIGlasses *config) {
+    if (status == JL_CMDStatusSuccess && config) {
+        // 按能力位渲染功能入口
+    }
+}];
+```
+
+**按 UUID 取缓存（多设备场景）**
+
+```objc
+// 指定设备、指定类型是否已成功获取到真实配置（区分「真实配置」与「占位空对象/默认兜底」）
+BOOL has = [[JLDeviceConfig share] deviceHasConfigWithUUID:uuidStr type:JLDeviceConfigTypeAIGlasses];
+
+// 按设备类型获取已缓存的真实配置；未获取到返回 nil（不做默认兜底）
+JLDeviceConfigBasic *config = [[JLDeviceConfig share] deviceGetConfigWithUUID:uuidStr type:JLDeviceConfigTypeAIGlasses];
+```
+
+```objc
+/// 设备配置类型（与 JLDeviceConfigBasic.deviceType 取值一致）
+typedef NS_ENUM(uint8_t, JLDeviceConfigType) {
+    JLDeviceConfigTypeWatch    = 0,   // 手表
+    JLDeviceConfigTypeTws      = 1,   // TWS 耳机
+    JLDeviceConfigTypeSoundBox = 2,   // SoundBox
+    JLDeviceConfigTypeDongle   = 3,   // Dongle
+    JLDeviceConfigTypeAIGlasses= 4,   // 智能眼镜
+};
+```
+
+| 接口 | 说明 |
+|------|------|
+| `+ (instancetype)share` | 配置管理单例，统一查询入口 |
+| `- (void)deviceConfigGet:(JL_ManagerM *)manager` | 获取设备配置信息（通用入口） |
+| `- (void)deviceGetConfig:result:` | 手表配置查询 |
+| `- (void)deviceTwsGetConfig:result:` | TWS 配置查询 |
+| `- (void)deviceDongleGetConfig:result:` | Dongle 配置查询 |
+| `- (void)deviceSoundBoxGetConfig:result:` | SoundBox 配置查询 |
+| `- (void)deviceAIGlassesGetConfig:result:` | 智能眼镜配置查询 |
+| `- (BOOL)deviceHasConfigWithUUID:type:` | 是否已成功获取到真实配置（V1.15.0 新增） |
+| `- (JLDeviceConfigBasic *)deviceGetConfigWithUUID:type:` | 按类型取真实配置，未获取到返回 nil（V1.15.0 新增） |
+| `- (JLDeviceConfigBasic *)deviceGet*ConfigWithUUID:` | 按形态取对应配置对象（Tws/Dongle/SoundBox/AIGlasses） |
+
+> **注意**：`deviceHasConfigWithUUID:type:` 与 `deviceGetConfigWithUUID:type:` 用于区分
+> 「真实配置」与「占位空对象/默认兜底」——两者都不做默认兜底，未获取到配置时返回 `NO` / `nil`，
+> 业务侧据此决定是等待配置还是展示降级 UI。
+
+**TWS 能力位（耳机 / 智能眼镜）**
+
+TWS 耳机通过 `JLDeviceConfigTws` 的属性读取，智能眼镜通过 `JLDeviceConfigAIGlasses.twsFunc`（`JLGlassesTwsFunc`）读取；智能眼镜的 `twsFunc` 为可选节点，使用前需判空。
+
+| 能力 | TWS 耳机属性 | 智能眼镜属性 | 说明 |
+|------|-------------|-------------|------|
+| 支持 TWS 设备功能 | `isSupportTwsFunc` | `twsFunc.supported` | 前置条件，其余 TWS 能力需它为 YES |
+| 支持修改设备名 | `isSupportRename` | `twsFunc.supportRename` | 不能单独开启 |
+| 支持恢复出厂设置 | `isSupportFactoryReset` | `twsFunc.supportFactoryReset` | 不能单独开启 |
+
+```objc
+// 耳机：恢复出厂设置入口
+BOOL canResetTws = twsConfig.isSupportTwsFunc && twsConfig.isSupportFactoryReset;
+
+// 智能眼镜：恢复出厂设置入口
+BOOL canResetGlasses = glassesConfig.twsFunc.supported && glassesConfig.twsFunc.supportFactoryReset;
+
+if (canResetTws || canResetGlasses) {
+    [manager cmdDeviceFactoryResetResult:^(JL_CMDStatus status, uint8_t sn, NSData * _Nullable data) {
+        // status 为命令收发结果；设备随后会重启，需等待重连
+    }];
+}
+```
+
+> 恢复出厂设置会清空设备端用户数据并触发设备重启，建议做二次确认，并在回调后按「设备重启」流程等待重连。
+
+**SoundBox 能力位（音箱）**
+
+音箱通过 `JLDeviceConfigSoundBox` 读取，`0xD9` 产品标识为 `0x02`。能力位来自 LTV 数据组：
+
+| LTV | 能力 | 属性 | 说明 |
+|-----|------|------|------|
+| `0x03` | 支持翻译 | `isSupportTranslate` | Bit0；为 YES 才可初始化翻译流程 |
+| `0x03` | 使用 A2DP 播报 | `isUseA2DP` | Bit1；APP 播放译文时走 A2DP，而非下发音频数据 |
+| `0x03` | 通话翻译 OPUS 立体声 | `isSupportOpusStereo` | Bit2；本期设备端不支持，使用前需判空/判位 |
+| `0x03` | 音视频翻译由 APP 播报 | `isAudioVideoTranslatePlayedByApp` | Bit3；为 YES 时设备不下发播报音频 |
+| `0x04` | 情景模式灯效 | `isSupportLightSceneMode` | Bit0 |
+| `0x04` | 闪烁灯效 | `isSupportLightFlashMode` | Bit1 |
+| `0x04` | 彩灯工作模式上报 | `isSupportColorLightWorkModeReport` | Bit2；表示设备支持主动上报当前彩灯工作模式 |
+
+```objc
+// 音箱：先确认已取到真实配置，再读能力位
+BOOL hasConfig = [[JLDeviceConfig share] deviceHasConfigWithUUID:uuidStr type:JLDeviceConfigTypeSoundBox];
+if (hasConfig) {
+    JLDeviceConfigSoundBox *box = [[JLDeviceConfig share] deviceGetSoundBoxConfigWithUUID:uuidStr];
+    BOOL showTranslate = box.isSupportTranslate;
+    BOOL showFlashLight = box.isSupportLightFlashMode;
+}
+```
+
+> 原始配置值可通过 `translationCfgValue` / `lightCfgValue` 获取；保留位后续扩展时按位判断，不要按整字节等值比较。
+
+### 2.1.4.8 读取与清理接口
+
+| 方法 | 说明 |
+|------|------|
+| `- (void)deviceInfoData:(NSData *)infoData` | 用设备上报的原始数据刷新基础信息（命令中心内部调用，业务侧一般不需要直接使用） |
+| `- (void)deviceModeInfoData:(NSData *)infoData` | 用设备上报的原始数据刷新各功能模式信息 |
+| `- (void)cleanMe` | 清空模型内全部字段，切换设备或断开重连时使用，避免上一台设备的信息残留 |
+
+```objc
+// 断开/切换设备时清理，避免旧设备信息残留（如电量、名称、能力位）
+[[manager outputDeviceModel] cleanMe];
+```
+
+> **注意**：`observeModelProperty:Action:Own:` 与 `removeModelProperty:Own:` 已废弃，
+> 请直接使用系统 KVO 监听 `JLModel_Device` 的属性变化。
+
+> **从哪里取模型**：设备模型通过命令中心获取，即 `[[manager outputDeviceModel] ...]`；
+> 同一 `JL_ManagerM` 始终返回同一份模型实例，跨设备不可混用。
+
+## 2.1.5 已废弃属性说明
+
+以下属性已标记为废弃，建议使用新的替代方案：
+
+| 属性名 | 类型 | 说明 | 替代方案 |
+|--------|------|------|----------|
+| `function` | uint32_t | 设备功能位图（BIT0:BT, BIT1:MUSIC, BIT2:RTC） | 使用 `deviceFuncs` 替代 |
+| `partitionType` | JL_Partition | 设备单、双备份类型 | 使用 `JL_OTAManager` 替代 |
+| `isSupportReuseSpaceOTA` | BOOL | 是否支持复用空间进行OTA | 使用 `JL_OTAManager` 替代 |
+| `otaStatus` | JL_OtaStatus | OTA状态 | 使用 `JL_OTAManager` 替代 |
+| `otaHeadset` | JL_OtaHeadset | 耳机单备份是否需要强制升级 | 使用 `JL_OTAManager` 替代 |
+| `otaWatch` | JL_OtaWatch | 手表资源是否需要强制升级 | 使用 `JL_OTAManager` 替代 |
+| `otaSourceMode` | JLOtaSourcesExtendMode | 资源是否需要强制升级 | 使用 `JL_OTAManager` 替代 |
+| `cardArray` | NSArray | 卡的数组 | 使用 `JLModelCardInfo.cardInfos` 替代 |
+| `handleUSB` | NSString | USB句柄 | 使用 `JLModelCardInfo.usbHandle` 替代 |
+| `handleSD_0` | NSString | SD_0句柄 | 使用 `JLModelCardInfo.sd0Handle` 替代 |
+| `handleSD_1` | NSString | SD_1句柄 | 使用 `JLModelCardInfo.sd1Handle` 替代 |
+| `handleFlash` | NSString | Flash句柄 | 使用 `JLModelCardInfo.flashHandle` 替代 |
+| `handleFlash2` | NSString | Flash2句柄 | 使用 `JLModelCardInfo.flash2Handle` 替代 |
+| `handleFlash3` | NSString | Flash3句柄 | 使用 `JLModelCardInfo.flash3Handle` 替代 |
+| `handleUSBData` | NSData | USB句柄数据 | 使用 `JLModelCardInfo.usbHandle` 替代 |
+| `handleSD_0Data` | NSData | SD_0句柄数据 | 使用 `JLModelCardInfo.sd0Handle` 替代 |
+| `handleSD_1Data` | NSData | SD_1句柄数据 | 使用 `JLModelCardInfo.sd1Handle` 替代 |
+| `handleFlashData` | NSData | Flash句柄数据 | 使用 `JLModelCardInfo.flashHandle` 替代 |
+| `handleFlash2Data` | NSData | Flash2句柄数据 | 使用 `JLModelCardInfo.flash2Handle` 替代 |
+| `handleFlash3Data` | NSData | Flash3句柄数据 | 使用 `JLModelCardInfo.flash3Handle` 替代 |
+
+---
+
+## 2.1.6 注意事项
+
+1. **数据模型更新**：设备信息通过蓝牙通信实时更新，建议通过KVO或通知机制监听变化。
+
+2. **版本兼容性**：部分功能（如RTC_RingInfo）需要固件支持，使用前请检查设备版本。
+
+3. **废弃属性**：部分属性已标记为废弃，请使用推荐的新属性替代。
+
+4. **线程安全**：数据模型在多线程环境下访问时需注意线程安全问题。
+
+5. **内存管理**：部分模型包含大量数据，使用时注意内存管理，避免循环引用。
+

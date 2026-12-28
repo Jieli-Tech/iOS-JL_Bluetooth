@@ -1,0 +1,659 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="zh-CN" data-content_root="../../">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>2.16 彩屏充电仓功能 &mdash; 杰理之家开发文档(iOS) 1.16.0 文档</title>
+      <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="../../_static/css/theme.css?v=9edc463e" />
+      <link rel="stylesheet" type="text/css" href="../../_static/graphviz.css?v=4ae1632d" />
+      <link rel="stylesheet" type="text/css" href="https://doc.zh-jieli.com/Apps/static/css/custom.css" />
+
+  
+      <script src="../../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../../_static/documentation_options.js?v=ba97674d"></script>
+      <script src="../../_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="../../_static/sphinx_highlight.js?v=6ffebe34"></script>
+      <script src="../../_static/translations.js?v=540d3cec"></script>
+      <script src="https://doc.zh-jieli.com/Apps/static/js/custom.js"></script>
+    <script src="../../_static/js/theme.js"></script>
+    <link rel="index" title="索引" href="../../genindex.html" />
+    <link rel="search" title="搜索" href="../../search.html" />
+    <link rel="next" title="2.17 SPDIF/PC 模式" href="cmd_device_spdif.html" />
+    <link rel="prev" title="2.15 设备提示音替换" href="cmd_device_tips_voice.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../../index.html">
+            
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../../search.html" method="get">
+    <input type="text" name="q" placeholder="搜索文档" aria-label="搜索文档" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="导航菜单">
+              <p class="caption" role="heading"><span class="caption-text">开发框架</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../Framework/framework.html">SDK架构</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">开发说明</span></p>
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="../import_desc.html">1. 接入流程</a></li>
+<li class="toctree-l1"><a class="reference internal" href="index.html">2.功能模块开发说明</a></li>
+<li class="toctree-l1"><a class="reference internal" href="cmd_system_device_info.html">2.1. 设备信息与系统信息</a></li>
+<li class="toctree-l1"><a class="reference internal" href="cmd_device_volume.html">2.2. 音量控制功能</a></li>
+<li class="toctree-l1"><a class="reference internal" href="cmd_device_media_controller.html">2.3 设备音乐控制</a></li>
+<li class="toctree-l1"><a class="reference internal" href="cmd_device_eq.html">2.4 均衡器调试功能</a></li>
+<li class="toctree-l1"><a class="reference internal" href="cmd_device_alarm.html">2.5 闹钟功能</a></li>
+<li class="toctree-l1"><a class="reference internal" href="cmd_device_linein.html">2.6 外接设备控制功能（LineIn）</a></li>
+<li class="toctree-l1"><a class="reference internal" href="cmd_device_fm.html">2.7 FM 控制功能</a></li>
+<li class="toctree-l1"><a class="reference internal" href="cmd_device_light.html">2.8 灯光控制功能</a></li>
+<li class="toctree-l1"><a class="reference internal" href="cmd_device_id3.html">2.9 ID3 信息控制功能</a></li>
+<li class="toctree-l1"><a class="reference internal" href="cmd_device_tws.html">2.10 TWS 耳机功能</a></li>
+<li class="toctree-l1"><a class="reference internal" href="cmd_device_soundcard.html">2.11 声卡功能配置</a></li>
+<li class="toctree-l1"><a class="reference internal" href="cmd_device_find.html">2.12 查找设备功能</a></li>
+<li class="toctree-l1"><a class="reference internal" href="cmd_device_custom.html">2.13 用户自定义命令功能</a></li>
+<li class="toctree-l1"><a class="reference internal" href="cmd_device_ota.html">2.14 OTA 升级功能</a></li>
+<li class="toctree-l1"><a class="reference internal" href="cmd_device_tips_voice.html">2.15 设备提示音替换</a></li>
+<li class="toctree-l1 current"><a class="current reference internal" href="#">2.16 彩屏充电仓功能</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="#id2">2.16.1 功能描述</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#id3">2.16.2 屏幕亮度设置/获取</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#id4">2.16.2.1 接口说明</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#id5">2.16.2.2 代码示例</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="#id6">2.16.3 手电筒设置/获取</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#id7">2.16.3.1 接口说明</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="#id8">2.16.4 当前设备使用的屏显信息获取</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#id9">2.16.4.1 获取功能使用资源设置</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#id10">2.16.4.2 屏幕参数扩展内容获取</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#sdk">2.16.4.3 设备 SDK 信息获取</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#id11">2.16.4.4 队列加载示例</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="#id12">2.16.5 屏幕保护程序背景获取</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#id13">2.16.5.1 获取芯片型号</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#ac701n">2.16.5.2 AC701N 系列芯片</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#ac707n">2.16.5.3 AC707N 系列芯片</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="#id14">2.16.6 屏幕图片设置</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#id15">2.16.6.1 AC701N 系列芯片</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#id16">2.16.6.1.1 静态图片设置</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#gif">2.16.6.1.2 GIF 图片设置</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="#id17">2.16.6.2 AC707N 系列芯片</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="#id18">2.16.7 同步天气到设备</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#id19">2.16.8 芯片型号对照表</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#id20">2.16.9 注意事项</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="cmd_device_spdif.html">2.17 SPDIF/PC 模式</a></li>
+<li class="toctree-l1"><a class="reference internal" href="cmd_device_pc_server.html">2.18 PC 从机模式</a></li>
+<li class="toctree-l1"><a class="reference internal" href="cmd_device_record.html">2.19 设备录音传输</a></li>
+<li class="toctree-l1"><a class="reference internal" href="cmd_device_file_transport.html">2.20 普通文件传输</a></li>
+<li class="toctree-l1"><a class="reference internal" href="cmd_device_dial_transport.html">2.21  表盘文件（资源文件）传输</a></li>
+<li class="toctree-l1"><a class="reference internal" href="cmd_device_popup.html">2.22 弹窗逻辑接口使用</a></li>
+<li class="toctree-l1"><a class="reference internal" href="cmd_device_pid_vid.html">2.23 PID/VID 设备产品图与配置接口</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../browse_desc.html">3. 目录浏览</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../translation_desc.html">4. 翻译传输功能使用</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../auracast_desc.html">5. Auracast 设备广播与发射设置交互</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../gatt_over_edr_desc.html">6. GATT Over Edr 连接</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../JLStreamTransfer.html">7. 流媒体传输</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../av_control_desc.html">8. 音视频控制（拍照 / 录像 / 录音）</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">工程介绍</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../resource/index.html">1. SDK开发包介绍</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../resource/index.html#id1">2. 功能实现参考</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../resource/JLBmpConvertKit.html">3. 资源处理框架 (JLBmpConvertKit)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../resource/JLVideoTool.html">4. 图片处理与视频编码工具库 (JLVideoTool)</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">其他</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../Other/debug.html">测试调试</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../Other/faq.html">常见问题（FAQ）</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../Other/AccessorySetupKit.html">AccessorySetupKit 接入指南(<span class="xref std std-ref">🌟BETA🌟</span>)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../Other/version.html">发布记录</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../Other/openSourceCommunity.html">开源社区</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="移动版导航菜单" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../../index.html">杰理之家开发文档(iOS)</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="页面导航">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../../index.html" class="icon icon-home" aria-label="Home"></a></li>
+      <li class="breadcrumb-item active">2.16 彩屏充电仓功能</li>
+      <li class="wy-breadcrumbs-aside">
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section class="tex2jax_ignore mathjax_ignore" id="id1">
+<h1>2.16 彩屏充电仓功能<a class="headerlink" href="#id1" title="链接到此标题。"></a></h1>
+<section id="id2">
+<h2>2.16.1 功能描述<a class="headerlink" href="#id2" title="链接到此标题。"></a></h2>
+<p>如果开发者所使用设备为带屏设备，并支持 RCSP 协议，则可以使用以下的相关接口内容。</p>
+<p>当前带屏幕设备设置功能主要包含了：</p>
+<ol class="arabic simple">
+<li><p>静态图片设置到设备以及动态图片设置到设备作为屏保</p></li>
+<li><p>屏幕亮度设置/获取</p></li>
+<li><p>手电筒开关设置/获取</p></li>
+</ol>
+</section>
+<hr class="docutils" />
+<section id="id3">
+<h2>2.16.2 屏幕亮度设置/获取<a class="headerlink" href="#id3" title="链接到此标题。"></a></h2>
+<p>此类属于公共属性设置类，开发者可以在 <strong>JLPublicSetting</strong> 中进行获取和设置。</p>
+<section id="id4">
+<h3>2.16.2.1 接口说明<a class="headerlink" href="#id4" title="链接到此标题。"></a></h3>
+<div class="highlight-objectivec notranslate"><div class="highlight"><pre><span></span><span class="c1">/// 读取设备当前屏幕亮度</span>
+<span class="c1">/// - Parameters:</span>
+<span class="c1">///   - manager: 设备</span>
+<span class="c1">///   - block: 回调</span>
+<span class="p">-</span> <span class="p">(</span><span class="kt">void</span><span class="p">)</span><span class="nf">cmdScreenLightGet:</span><span class="p">(</span><span class="n">JL_ManagerM</span><span class="w"> </span><span class="o">*</span><span class="p">)</span><span class="nv">manager</span><span class="w"> </span><span class="nf">result:</span><span class="p">(</span><span class="n">JLPSScreenLightCbk</span><span class="p">)</span><span class="nv">block</span><span class="p">;</span>
+
+<span class="c1">/// 设置设备的屏幕亮度</span>
+<span class="c1">/// - Parameters:</span>
+<span class="c1">///   - manager: 设备</span>
+<span class="c1">///   - value: 亮度值 0～100</span>
+<span class="c1">///   - block: 回调</span>
+<span class="p">-</span> <span class="p">(</span><span class="kt">void</span><span class="p">)</span><span class="nf">cmdScreenLightSet:</span><span class="p">(</span><span class="n">JL_ManagerM</span><span class="w"> </span><span class="o">*</span><span class="p">)</span><span class="nv">manager</span><span class="w"> </span><span class="nf">Value:</span><span class="p">(</span><span class="kt">uint8_t</span><span class="p">)</span><span class="nv">value</span><span class="w"> </span><span class="nf">result:</span><span class="p">(</span><span class="n">JLPSScreenLightCbk</span><span class="p">)</span><span class="nv">block</span><span class="p">;</span>
+</pre></div>
+</div>
+</section>
+<section id="id5">
+<h3>2.16.2.2 代码示例<a class="headerlink" href="#id5" title="链接到此标题。"></a></h3>
+<div class="highlight-objectivec notranslate"><div class="highlight"><pre><span></span><span class="n">JL_ManagerM</span><span class="w"> </span><span class="o">*</span><span class="n">cmdMgr</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">[[</span><span class="n">JL_RunSDK</span><span class="w"> </span><span class="n">sharedMe</span><span class="p">]</span><span class="w"> </span><span class="n">mBleEntityM</span><span class="p">].</span><span class="n">mCmdManager</span><span class="p">;</span>
+<span class="k">__weak</span><span class="w"> </span><span class="nf">typeof</span><span class="p">(</span><span class="nb">self</span><span class="p">)</span><span class="w"> </span><span class="n">weakSelf</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nb">self</span><span class="p">;</span>
+
+<span class="c1">// 获取屏幕亮度</span>
+<span class="p">[</span><span class="n">publicSetting</span><span class="w"> </span><span class="n">cmdScreenLightGet</span><span class="o">:</span><span class="n">cmdMgr</span><span class="w"> </span><span class="n">result</span><span class="o">:^</span><span class="p">(</span><span class="n">JL_CMDStatus</span><span class="w"> </span><span class="n">status</span><span class="p">,</span><span class="w"> </span><span class="kt">uint8_t</span><span class="w"> </span><span class="n">value</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="k">__strong</span><span class="w"> </span><span class="nf">typeof</span><span class="p">(</span><span class="n">weakSelf</span><span class="p">)</span><span class="w"> </span><span class="n">strongSelf</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">weakSelf</span><span class="p">;</span>
+<span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">strongSelf</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="p">[</span><span class="n">strongSelf</span><span class="o">-&gt;</span><span class="n">lightSetView</span><span class="w"> </span><span class="n">setLightValue</span><span class="o">:</span><span class="n">value</span><span class="p">];</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="p">}];</span>
+
+<span class="c1">// 设置屏幕亮度</span>
+<span class="p">[</span><span class="n">publicSetting</span><span class="w"> </span><span class="n">cmdScreenLightSet</span><span class="o">:</span><span class="n">cmdMgr</span><span class="w"> </span><span class="n">Value</span><span class="o">:</span><span class="mi">20</span><span class="w"> </span><span class="n">result</span><span class="o">:^</span><span class="p">(</span><span class="n">JL_CMDStatus</span><span class="w"> </span><span class="n">status</span><span class="p">,</span><span class="w"> </span><span class="kt">uint8_t</span><span class="w"> </span><span class="n">value</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="c1">// 处理设置结果</span>
+<span class="p">}];</span>
+</pre></div>
+</div>
+</section>
+</section>
+<hr class="docutils" />
+<section id="id6">
+<h2>2.16.3 手电筒设置/获取<a class="headerlink" href="#id6" title="链接到此标题。"></a></h2>
+<p>此类属于公共属性设置类，开发者可以在 <strong>JLPublicSetting</strong> 中进行获取和设置。</p>
+<section id="id7">
+<h3>2.16.3.1 接口说明<a class="headerlink" href="#id7" title="链接到此标题。"></a></h3>
+<div class="highlight-objectivec notranslate"><div class="highlight"><pre><span></span><span class="c1">/// 读取手电筒开关</span>
+<span class="c1">/// - Parameters:</span>
+<span class="c1">///   - manager: 设备</span>
+<span class="c1">///   - block: 回调</span>
+<span class="p">-</span> <span class="p">(</span><span class="kt">void</span><span class="p">)</span><span class="nf">cmdFlashLightGet:</span><span class="p">(</span><span class="n">JL_ManagerM</span><span class="w"> </span><span class="o">*</span><span class="p">)</span><span class="nv">manager</span><span class="w"> </span><span class="nf">result:</span><span class="p">(</span><span class="n">JLPSFlashLightCbk</span><span class="p">)</span><span class="nv">block</span><span class="p">;</span>
+
+<span class="c1">/// 设置手电筒开关</span>
+<span class="c1">/// - Parameters:</span>
+<span class="c1">///   - manager: 设备</span>
+<span class="c1">///   - isOn: 开关</span>
+<span class="c1">///   - block: 回调</span>
+<span class="p">-</span> <span class="p">(</span><span class="kt">void</span><span class="p">)</span><span class="nf">cmdFlashLightSet:</span><span class="p">(</span><span class="n">JL_ManagerM</span><span class="w"> </span><span class="o">*</span><span class="p">)</span><span class="nv">manager</span><span class="w"> </span><span class="nf">Status:</span><span class="p">(</span><span class="kt">BOOL</span><span class="p">)</span><span class="nv">isOn</span><span class="w"> </span><span class="nf">result:</span><span class="p">(</span><span class="n">JLPSFlashLightCbk</span><span class="p">)</span><span class="nv">block</span><span class="p">;</span>
+</pre></div>
+</div>
+</section>
+</section>
+<hr class="docutils" />
+<section id="id8">
+<h2>2.16.4 当前设备使用的屏显信息获取<a class="headerlink" href="#id8" title="链接到此标题。"></a></h2>
+<p>此类属于公共属性设置类，开发者可以在 <strong>JLPublicSetting</strong> 中进行获取。</p>
+<section id="id9">
+<h3>2.16.4.1 获取功能使用资源设置<a class="headerlink" href="#id9" title="链接到此标题。"></a></h3>
+<p>以下方法是用于获取当前设备所使用的资源信息：</p>
+<div class="highlight-objectivec notranslate"><div class="highlight"><pre><span></span><span class="c1">/// 获取功能使用资源设置（彩屏舱）</span>
+<span class="c1">/// - Parameters:</span>
+<span class="c1">///   - manager: 设备</span>
+<span class="c1">///   - funcType: 功能码</span>
+<span class="c1">///     0x01 屏幕保护程序</span>
+<span class="c1">///     0x02 开机动画</span>
+<span class="c1">///   - block: 回调</span>
+<span class="p">-</span> <span class="p">(</span><span class="kt">void</span><span class="p">)</span><span class="nf">cmdDeviceFuncUsedSourceGet:</span><span class="p">(</span><span class="n">JL_ManagerM</span><span class="w"> </span><span class="o">*</span><span class="p">)</span><span class="nv">manager</span>
+<span class="w">                              </span><span class="nl">Type</span><span class="p">:(</span><span class="kt">uint8_t</span><span class="p">)</span><span class="nv">funcType</span>
+<span class="w">                            </span><span class="nl">result</span><span class="p">:(</span><span class="n">JLPSSourceInfoCbk</span><span class="p">)</span><span class="nv">block</span><span class="p">;</span>
+</pre></div>
+</div>
+</section>
+<section id="id10">
+<h3>2.16.4.2 屏幕参数扩展内容获取<a class="headerlink" href="#id10" title="链接到此标题。"></a></h3>
+<p>屏幕的参数扩展内容获取，需要通过 <strong>JLDialInfoExtentManager</strong> 获取设备屏幕信息：</p>
+<div class="highlight-objectivec notranslate"><div class="highlight"><pre><span></span><span class="c1">// 屏幕参数扩展内容获取</span>
+<span class="p">[[</span><span class="n">JLDialInfoExtentManager</span><span class="w"> </span><span class="n">share</span><span class="p">]</span><span class="w"> </span><span class="n">getDialInfoExtented</span><span class="o">:</span><span class="n">entity</span><span class="p">.</span><span class="n">mCmdManager</span>
+<span class="w">                                              </span><span class="nl">result</span><span class="p">:</span><span class="o">^</span><span class="p">(</span><span class="n">JL_CMDStatus</span><span class="w"> </span><span class="n">status</span><span class="p">,</span><span class="w"> </span><span class="n">JLDialInfoExtentedModel</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">_Nullable</span><span class="w"> </span><span class="n">op</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">status</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="n">JL_CMDStatusSuccess</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="p">[[</span><span class="n">JL_RunSDK</span><span class="w"> </span><span class="n">sharedMe</span><span class="p">]</span><span class="w"> </span><span class="n">setDialInfoExtentedModel</span><span class="o">:</span><span class="n">op</span><span class="p">];</span>
+<span class="w">    </span><span class="p">}</span><span class="w"> </span><span class="k">else</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="n">NSLog</span><span class="p">(</span><span class="s">@&quot;getDialInfoExtented fail :%d&quot;</span><span class="p">,</span><span class="w"> </span><span class="n">status</span><span class="p">);</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="p">}];</span>
+</pre></div>
+</div>
+</section>
+<section id="sdk">
+<h3>2.16.4.3 设备 SDK 信息获取<a class="headerlink" href="#sdk" title="链接到此标题。"></a></h3>
+<p>获取内容的接口在 <strong>JLPublicSetting</strong> 中，可以通过 <strong>cmdDeviceGetDeviceSDKInfo</strong> 获取：</p>
+<div class="highlight-objectivec notranslate"><div class="highlight"><pre><span></span><span class="c1">/// 获取设备 SDK 信息</span>
+<span class="c1">/// - Parameters:</span>
+<span class="c1">///   - manager: 设备</span>
+<span class="c1">///   - block: 回调</span>
+<span class="p">-</span> <span class="p">(</span><span class="kt">void</span><span class="p">)</span><span class="nf">cmdDeviceGetDeviceSDKInfo:</span><span class="p">(</span><span class="n">JL_ManagerM</span><span class="w"> </span><span class="o">*</span><span class="p">)</span><span class="nv">manager</span><span class="w"> </span><span class="nf">result:</span><span class="p">(</span><span class="n">JLPSSDKInfoCbk</span><span class="p">)</span><span class="nv">block</span><span class="p">;</span>
+</pre></div>
+</div>
+<p>当前 SDK 信息包含了以下信息：</p>
+<div class="highlight-objectivec notranslate"><div class="highlight"><pre><span></span><span class="c1">/// 设备 SDK 信息</span>
+<span class="k">@interface</span> <span class="nc">JLPublicSDKInfoModel</span> : <span class="bp">NSObject</span>
+
+<span class="c1">/// 项目对应 ID</span>
+<span class="c1">/// 0x0001 充电仓</span>
+<span class="k">@property</span><span class="p">(</span><span class="k">nonatomic</span><span class="p">,</span><span class="w"> </span><span class="k">assign</span><span class="p">)</span><span class="w"> </span><span class="kt">uint16_t</span><span class="w"> </span><span class="n">projectId</span><span class="p">;</span>
+
+<span class="c1">/// 产品对应 ID</span>
+<span class="c1">/// 0x0001 彩屏舱</span>
+<span class="k">@property</span><span class="p">(</span><span class="k">nonatomic</span><span class="p">,</span><span class="w"> </span><span class="k">assign</span><span class="p">)</span><span class="w"> </span><span class="kt">uint16_t</span><span class="w"> </span><span class="n">productId</span><span class="p">;</span>
+
+<span class="c1">/// 芯片 ID</span>
+<span class="c1">/// 0x0001 AC701N</span>
+<span class="c1">/// 0x0002 AC707N</span>
+<span class="k">@property</span><span class="p">(</span><span class="k">nonatomic</span><span class="p">,</span><span class="w"> </span><span class="k">assign</span><span class="p">)</span><span class="w"> </span><span class="kt">uint16_t</span><span class="w"> </span><span class="n">chipId</span><span class="p">;</span>
+
+<span class="c1">/// 是否支持 gif</span>
+<span class="k">@property</span><span class="p">(</span><span class="k">nonatomic</span><span class="p">,</span><span class="w"> </span><span class="k">assign</span><span class="p">)</span><span class="w"> </span><span class="kt">BOOL</span><span class="w"> </span><span class="n">isSupportGif</span><span class="p">;</span>
+
+<span class="k">@end</span>
+</pre></div>
+</div>
+</section>
+<section id="id11">
+<h3>2.16.4.4 队列加载示例<a class="headerlink" href="#id11" title="链接到此标题。"></a></h3>
+<p>我们可以通过队列加载的形式来获取到对应内容：</p>
+<div class="highlight-objectivec notranslate"><div class="highlight"><pre><span></span><span class="c1">// MARK: - 充电仓特殊处理</span>
+<span class="p">-</span> <span class="p">(</span><span class="kt">void</span><span class="p">)</span><span class="nf">handleWithChargeBin</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="n">JLModel_Device</span><span class="w"> </span><span class="o">*</span><span class="n">dev</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">[</span><span class="nb">self</span><span class="p">.</span><span class="n">mBleEntityM</span><span class="p">.</span><span class="n">mCmdManager</span><span class="w"> </span><span class="n">getDeviceModel</span><span class="p">];</span>
+<span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">dev</span><span class="p">.</span><span class="n">sdkType</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="n">JL_SDKTypeChargingCase</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="n">JLPublicSetting</span><span class="w"> </span><span class="o">*</span><span class="n">set</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">[[</span><span class="n">JL_RunSDK</span><span class="w"> </span><span class="n">sharedMe</span><span class="p">]</span><span class="w"> </span><span class="n">publicSetMgr</span><span class="p">];</span>
+<span class="w">        </span><span class="n">JL_ManagerM</span><span class="w"> </span><span class="o">*</span><span class="n">mgr</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nb">self</span><span class="p">.</span><span class="n">mBleEntityM</span><span class="p">.</span><span class="n">mCmdManager</span><span class="p">;</span>
+<span class="w">        </span><span class="n">JLTaskChain</span><span class="w"> </span><span class="o">*</span><span class="n">chain</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">[</span><span class="n">JLTaskChain</span><span class="w"> </span><span class="n">new</span><span class="p">];</span>
+<span class="w">        </span>
+<span class="w">        </span><span class="c1">// 获取 SDK 信息</span>
+<span class="w">        </span><span class="p">[</span><span class="n">chain</span><span class="w"> </span><span class="n">addTask</span><span class="o">:^</span><span class="p">(</span><span class="kt">id</span><span class="w"> </span><span class="n">_Nonnull</span><span class="w"> </span><span class="n">input</span><span class="p">,</span><span class="w"> </span><span class="kt">void</span><span class="w"> </span><span class="p">(</span><span class="o">^</span><span class="w"> </span><span class="n">_Nonnull</span><span class="w"> </span><span class="n">completion</span><span class="p">)(</span><span class="kt">id</span><span class="w"> </span><span class="n">_Nullable</span><span class="p">,</span><span class="w"> </span><span class="bp">NSError</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">_Nullable</span><span class="p">))</span><span class="w"> </span><span class="p">{</span>
+<span class="w">            </span><span class="p">[</span><span class="n">set</span><span class="w"> </span><span class="n">cmdDeviceGetDeviceSDKInfo</span><span class="o">:</span><span class="n">mgr</span><span class="w"> </span><span class="n">result</span><span class="o">:^</span><span class="p">(</span><span class="n">JL_CMDStatus</span><span class="w"> </span><span class="n">status</span><span class="p">,</span><span class="w"> </span><span class="n">JLPublicSDKInfoModel</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">_Nullable</span><span class="w"> </span><span class="n">model</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">                </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">status</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="n">JL_CMDStatusSuccess</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">                    </span><span class="p">[[</span><span class="n">JL_RunSDK</span><span class="w"> </span><span class="n">sharedMe</span><span class="p">]</span><span class="w"> </span><span class="n">setPublicSDKInfoModel</span><span class="o">:</span><span class="n">model</span><span class="p">];</span>
+<span class="w">                    </span><span class="n">completion</span><span class="p">(</span><span class="n">model</span><span class="p">,</span><span class="w"> </span><span class="nb">nil</span><span class="p">);</span>
+<span class="w">                </span><span class="p">}</span><span class="w"> </span><span class="k">else</span><span class="w"> </span><span class="p">{</span>
+<span class="w">                    </span><span class="n">completion</span><span class="p">(</span><span class="nb">nil</span><span class="p">,</span><span class="w"> </span><span class="nb">nil</span><span class="p">);</span>
+<span class="w">                </span><span class="p">}</span>
+<span class="w">            </span><span class="p">}];</span>
+<span class="w">        </span><span class="p">}];</span>
+<span class="w">        </span>
+<span class="w">        </span><span class="c1">// 获取表盘信息</span>
+<span class="w">        </span><span class="p">[</span><span class="n">chain</span><span class="w"> </span><span class="n">addTask</span><span class="o">:^</span><span class="p">(</span><span class="kt">id</span><span class="w"> </span><span class="n">_Nonnull</span><span class="w"> </span><span class="n">input</span><span class="p">,</span><span class="w"> </span><span class="kt">void</span><span class="w"> </span><span class="p">(</span><span class="o">^</span><span class="w"> </span><span class="n">_Nonnull</span><span class="w"> </span><span class="n">completion</span><span class="p">)(</span><span class="kt">id</span><span class="w"> </span><span class="n">_Nullable</span><span class="p">,</span><span class="w"> </span><span class="bp">NSError</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">_Nullable</span><span class="p">))</span><span class="w"> </span><span class="p">{</span>
+<span class="w">            </span><span class="n">JLPublicSDKInfoModel</span><span class="w"> </span><span class="o">*</span><span class="n">model</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">input</span><span class="p">;</span>
+<span class="w">            </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">model</span><span class="p">.</span><span class="n">productId</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="mh">0x0001</span><span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="n">model</span><span class="p">.</span><span class="n">chipId</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="mh">0x0002</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">                </span><span class="p">[</span><span class="n">JL_RunSDK</span><span class="w"> </span><span class="n">sharedMe</span><span class="p">].</span><span class="n">dialUnitMgr</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">[[</span><span class="n">JLDialUnitMgr</span><span class="w"> </span><span class="n">alloc</span><span class="p">]</span><span class="w"> </span><span class="n">initWithManager</span><span class="o">:</span><span class="n">mgr</span>
+<span class="w">                                                                               </span><span class="nl">completion</span><span class="p">:</span><span class="o">^</span><span class="p">(</span><span class="bp">NSError</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">_Nullable</span><span class="w"> </span><span class="n">err</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">                    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">err</span><span class="w"> </span><span class="o">!=</span><span class="w"> </span><span class="nb">nil</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">                        </span><span class="n">completion</span><span class="p">(</span><span class="nb">nil</span><span class="p">,</span><span class="w"> </span><span class="n">err</span><span class="p">);</span>
+<span class="w">                    </span><span class="p">}</span><span class="w"> </span><span class="k">else</span><span class="w"> </span><span class="p">{</span>
+<span class="w">                        </span><span class="n">completion</span><span class="p">([</span><span class="n">JL_RunSDK</span><span class="w"> </span><span class="n">sharedMe</span><span class="p">].</span><span class="n">dialUnitMgr</span><span class="p">,</span><span class="w"> </span><span class="nb">nil</span><span class="p">);</span>
+<span class="w">                    </span><span class="p">}</span>
+<span class="w">                </span><span class="p">}];</span>
+<span class="w">            </span><span class="p">}</span><span class="w"> </span><span class="k">else</span><span class="w"> </span><span class="p">{</span>
+<span class="w">                </span><span class="n">completion</span><span class="p">(</span><span class="nb">nil</span><span class="p">,</span><span class="w"> </span><span class="nb">nil</span><span class="p">);</span>
+<span class="w">            </span><span class="p">}</span>
+<span class="w">        </span><span class="p">}];</span>
+<span class="w">        </span>
+<span class="w">        </span><span class="c1">// 获取表盘的文件数据</span>
+<span class="w">        </span><span class="p">[</span><span class="n">chain</span><span class="w"> </span><span class="n">addTask</span><span class="o">:^</span><span class="p">(</span><span class="kt">id</span><span class="w"> </span><span class="n">_Nonnull</span><span class="w"> </span><span class="n">input</span><span class="p">,</span><span class="w"> </span><span class="kt">void</span><span class="w"> </span><span class="p">(</span><span class="o">^</span><span class="w"> </span><span class="n">_Nonnull</span><span class="w"> </span><span class="n">completion</span><span class="p">)(</span><span class="kt">id</span><span class="w"> </span><span class="n">_Nullable</span><span class="p">,</span><span class="w"> </span><span class="bp">NSError</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">_Nullable</span><span class="p">))</span><span class="w"> </span><span class="p">{</span>
+<span class="w">            </span><span class="n">JLDialUnitMgr</span><span class="w"> </span><span class="o">*</span><span class="n">manager</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">input</span><span class="p">;</span>
+<span class="w">            </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">manager</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">                </span><span class="p">[</span><span class="n">manager</span><span class="w"> </span><span class="n">getFileList</span><span class="o">:</span><span class="n">JL_CardTypeFLASH</span>
+<span class="w">                               </span><span class="nl">count</span><span class="p">:</span><span class="mi">100</span>
+<span class="w">                          </span><span class="nl">completion</span><span class="p">:</span><span class="o">^</span><span class="p">(</span><span class="bp">NSArray</span><span class="o">&lt;</span><span class="n">JLDialSourceModel</span><span class="w"> </span><span class="o">*&gt;</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">_Nullable</span><span class="w"> </span><span class="n">list</span><span class="p">,</span><span class="w"> </span><span class="bp">NSError</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">_Nullable</span><span class="w"> </span><span class="n">err</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">                    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">err</span><span class="w"> </span><span class="o">!=</span><span class="w"> </span><span class="nb">nil</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">                        </span><span class="n">completion</span><span class="p">(</span><span class="nb">nil</span><span class="p">,</span><span class="w"> </span><span class="n">err</span><span class="p">);</span>
+<span class="w">                    </span><span class="p">}</span><span class="w"> </span><span class="k">else</span><span class="w"> </span><span class="p">{</span>
+<span class="w">                        </span><span class="n">completion</span><span class="p">(</span><span class="n">list</span><span class="p">,</span><span class="w"> </span><span class="nb">nil</span><span class="p">);</span>
+<span class="w">                    </span><span class="p">}</span>
+<span class="w">                </span><span class="p">}];</span>
+<span class="w">            </span><span class="p">}</span><span class="w"> </span><span class="k">else</span><span class="w"> </span><span class="p">{</span>
+<span class="w">                </span><span class="n">completion</span><span class="p">(</span><span class="nb">nil</span><span class="p">,</span><span class="w"> </span><span class="nb">nil</span><span class="p">);</span>
+<span class="w">            </span><span class="p">}</span>
+<span class="w">        </span><span class="p">}];</span>
+<span class="w">        </span>
+<span class="w">        </span><span class="p">[</span><span class="n">chain</span><span class="w"> </span><span class="n">runWithInitialInput</span><span class="o">:</span><span class="nb">nil</span><span class="w"> </span><span class="n">completion</span><span class="o">:^</span><span class="p">(</span><span class="kt">id</span><span class="w"> </span><span class="n">_Nullable</span><span class="w"> </span><span class="n">result</span><span class="p">,</span><span class="w"> </span><span class="bp">NSError</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">_Nullable</span><span class="w"> </span><span class="n">error</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">            </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">error</span><span class="w"> </span><span class="o">!=</span><span class="w"> </span><span class="nb">nil</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">                </span><span class="n">kJLLog</span><span class="p">(</span><span class="n">JLLOG_ERROR</span><span class="p">,</span><span class="w"> </span><span class="s">@&quot;---&gt;update Get file list error.&quot;</span><span class="p">);</span>
+<span class="w">            </span><span class="p">}</span>
+<span class="w">        </span><span class="p">}];</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="p">}</span>
+</pre></div>
+</div>
+</section>
+</section>
+<hr class="docutils" />
+<section id="id12">
+<h2>2.16.5 屏幕保护程序背景获取<a class="headerlink" href="#id12" title="链接到此标题。"></a></h2>
+<p>此功能需要先对设备进行上述的获取屏幕参数后，才允许进行调用使用，否则会出现传过去的图片，设备端显示不匹配。</p>
+<p>由于新旧业务的更迭，获取的方法需要先根据所获取到是设备 SDK 信息区分是哪一款芯片，然后再进行获取。</p>
+<section id="id13">
+<h3>2.16.5.1 获取芯片型号<a class="headerlink" href="#id13" title="链接到此标题。"></a></h3>
+<div class="highlight-objectivec notranslate"><div class="highlight"><pre><span></span><span class="p">-</span> <span class="p">(</span><span class="bp">NSString</span><span class="w"> </span><span class="o">*</span><span class="p">)</span><span class="nf">witchChipType</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="n">JLPublicSDKInfoModel</span><span class="w"> </span><span class="o">*</span><span class="n">model</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">[</span><span class="n">JL_RunSDK</span><span class="w"> </span><span class="n">sharedMe</span><span class="p">].</span><span class="n">publicSDKInfoModel</span><span class="p">;</span>
+<span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">model</span><span class="p">.</span><span class="n">chipId</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="mh">0x02</span><span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="n">model</span><span class="p">.</span><span class="n">productId</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="mh">0x01</span><span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="n">model</span><span class="p">.</span><span class="n">projectId</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="mh">0x01</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="k">return</span><span class="w"> </span><span class="s">@&quot;AC_707&quot;</span><span class="p">;</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">model</span><span class="p">.</span><span class="n">chipId</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="mh">0x01</span><span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="n">model</span><span class="p">.</span><span class="n">productId</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="mh">0x01</span><span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="n">model</span><span class="p">.</span><span class="n">projectId</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="mh">0x02</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="k">return</span><span class="w"> </span><span class="s">@&quot;AC_701&quot;</span><span class="p">;</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="nb">nil</span><span class="p">;</span>
+<span class="p">}</span>
+</pre></div>
+</div>
+</section>
+<section id="ac701n">
+<h3>2.16.5.2 AC701N 系列芯片<a class="headerlink" href="#ac701n" title="链接到此标题。"></a></h3>
+<p>若固件上是 AC701N 系列的芯片，则使用如下的方法进行获取：</p>
+<div class="highlight-objectivec notranslate"><div class="highlight"><pre><span></span><span class="p">-</span> <span class="p">(</span><span class="kt">void</span><span class="p">)</span><span class="nf">request701NScreenSaver</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="n">JLPublicSetting</span><span class="w"> </span><span class="o">*</span><span class="n">publicMgr</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nb">self</span><span class="p">.</span><span class="n">publicSetMgr</span><span class="p">;</span>
+<span class="w">    </span><span class="n">JL_ManagerM</span><span class="w"> </span><span class="o">*</span><span class="n">manager</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">[[</span><span class="n">JL_RunSDK</span><span class="w"> </span><span class="n">sharedMe</span><span class="p">]</span><span class="w"> </span><span class="n">mBleEntityM</span><span class="p">].</span><span class="n">mCmdManager</span><span class="p">;</span>
+<span class="w">    </span>
+<span class="w">    </span><span class="p">[</span><span class="n">publicMgr</span><span class="w"> </span><span class="n">cmdDeviceFuncUsedSourceGet</span><span class="o">:</span><span class="n">manager</span>
+<span class="w">                                     </span><span class="nl">Type</span><span class="p">:</span><span class="mh">0x01</span>
+<span class="w">                                   </span><span class="nl">result</span><span class="p">:</span><span class="o">^</span><span class="p">(</span><span class="n">JL_CMDStatus</span><span class="w"> </span><span class="n">status</span><span class="p">,</span><span class="w"> </span><span class="n">JLPublicSourceInfoModel</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">_Nullable</span><span class="w"> </span><span class="n">model</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="c1">// TODO: 处理返回的当前屏保信息内容</span>
+<span class="w">    </span><span class="p">}];</span>
+<span class="p">}</span>
+</pre></div>
+</div>
+</section>
+<section id="ac707n">
+<h3>2.16.5.3 AC707N 系列芯片<a class="headerlink" href="#ac707n" title="链接到此标题。"></a></h3>
+<p>若固件上是 AC707N 系列的芯片，则使用如下的方法进行获取：</p>
+<p>因为 707N 系列芯片是复用了表盘信息内容，所以需要先初始化表盘内容。即当前的设备有一个固定的空白表盘，当前轮番切换或者插入屏幕保护背景图片时，等同于给手表设备进行表盘自定义背景的替换、切换。</p>
+<div class="highlight-objectivec notranslate"><div class="highlight"><pre><span></span><span class="p">-</span> <span class="p">(</span><span class="kt">void</span><span class="p">)</span><span class="nf">request707NScreenSaver</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="n">JLPublicSetting</span><span class="w"> </span><span class="o">*</span><span class="n">publicMgr</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nb">self</span><span class="p">.</span><span class="n">publicSetMgr</span><span class="p">;</span>
+<span class="w">    </span><span class="n">JL_ManagerM</span><span class="w"> </span><span class="o">*</span><span class="n">manager</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">[[</span><span class="n">JL_RunSDK</span><span class="w"> </span><span class="n">sharedMe</span><span class="p">]</span><span class="w"> </span><span class="n">mBleEntityM</span><span class="p">].</span><span class="n">mCmdManager</span><span class="p">;</span>
+<span class="w">    </span><span class="n">JLDialUnitMgr</span><span class="w"> </span><span class="o">*</span><span class="n">dialUnitMgr</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">[[</span><span class="n">JL_RunSDK</span><span class="w"> </span><span class="n">sharedMe</span><span class="p">]</span><span class="w"> </span><span class="n">dialUnitMgr</span><span class="p">];</span>
+<span class="w">    </span>
+<span class="w">    </span><span class="c1">// 请求设备端有多少个屏幕保护背景（表盘背景）列表</span>
+<span class="w">    </span><span class="c1">// 这里需要指定存储的句柄位置以及请求个数</span>
+<span class="w">    </span><span class="p">[</span><span class="n">dialUnitMgr</span><span class="w"> </span><span class="n">getFileList</span><span class="o">:</span><span class="n">JL_CardTypeFLASH</span>
+<span class="w">                       </span><span class="nl">count</span><span class="p">:</span><span class="mi">100</span>
+<span class="w">                  </span><span class="nl">completion</span><span class="p">:</span><span class="o">^</span><span class="p">(</span><span class="bp">NSArray</span><span class="o">&lt;</span><span class="n">JLDialSourceModel</span><span class="w"> </span><span class="o">*&gt;</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">_Nullable</span><span class="w"> </span><span class="n">list</span><span class="p">,</span><span class="w"> </span><span class="bp">NSError</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">_Nullable</span><span class="w"> </span><span class="n">err</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">err</span><span class="w"> </span><span class="o">!=</span><span class="w"> </span><span class="nb">nil</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">            </span><span class="n">kJLLog</span><span class="p">(</span><span class="n">JLLOG_ERROR</span><span class="p">,</span><span class="w"> </span><span class="s">@&quot;---&gt;update Get file list error.&quot;</span><span class="p">);</span>
+<span class="w">        </span><span class="p">}</span><span class="w"> </span><span class="k">else</span><span class="w"> </span><span class="p">{</span>
+<span class="w">            </span><span class="n">kJLLog</span><span class="p">(</span><span class="n">JLLOG_ERROR</span><span class="p">,</span><span class="w"> </span><span class="s">@&quot;---&gt;update Get file list success.&quot;</span><span class="p">);</span>
+<span class="w">            </span><span class="k">for</span><span class="w"> </span><span class="p">(</span><span class="n">JLDialSourceModel</span><span class="w"> </span><span class="o">*</span><span class="n">model</span><span class="w"> </span><span class="k">in</span><span class="w"> </span><span class="n">list</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">                </span><span class="p">[</span><span class="n">model</span><span class="w"> </span><span class="n">logProperties</span><span class="p">];</span>
+<span class="w">            </span><span class="p">}</span>
+<span class="w">        </span><span class="p">}</span>
+<span class="w">    </span><span class="p">}];</span>
+<span class="w">    </span>
+<span class="w">    </span><span class="c1">// 请求当前正在使用的屏幕保护背景（表盘背景）</span>
+<span class="w">    </span><span class="p">[</span><span class="n">dialUnitMgr</span><span class="w"> </span><span class="n">dialGetCurrentBackground</span><span class="o">:^</span><span class="p">(</span><span class="n">JLDialSourceModel</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">_Nullable</span><span class="w"> </span><span class="n">model</span><span class="p">,</span><span class="w"> </span><span class="bp">NSError</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">_Nullable</span><span class="w"> </span><span class="n">error</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="n">kJLLog</span><span class="p">(</span><span class="n">JLLOG_ERROR</span><span class="p">,</span><span class="w"> </span><span class="s">@&quot;---&gt;update Get file list success.%@&quot;</span><span class="p">,</span><span class="w"> </span><span class="n">model</span><span class="p">);</span>
+<span class="w">    </span><span class="p">}];</span>
+<span class="p">}</span>
+</pre></div>
+</div>
+</section>
+</section>
+<hr class="docutils" />
+<section id="id14">
+<h2>2.16.6 屏幕图片设置<a class="headerlink" href="#id14" title="链接到此标题。"></a></h2>
+<section id="id15">
+<h3>2.16.6.1 AC701N 系列芯片<a class="headerlink" href="#id15" title="链接到此标题。"></a></h3>
+<p>若固件上是 AC701N 系列的芯片，则使用如下的方法进行设置。</p>
+<p>此功能需要先对设备进行上述的获取屏幕参数后，才允许进行调用使用，否则会出现传过去的图片，设备端显示不匹配。</p>
+<section id="id16">
+<h4>2.16.6.1.1 静态图片设置<a class="headerlink" href="#id16" title="链接到此标题。"></a></h4>
+<p>当所传输的图片是静态图时，使用以下的方法进行设置：</p>
+<div class="highlight-objectivec notranslate"><div class="highlight"><pre><span></span><span class="n">JLDialInfoExtentedModel</span><span class="w"> </span><span class="o">*</span><span class="n">model</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">[[</span><span class="n">JL_RunSDK</span><span class="w"> </span><span class="n">sharedMe</span><span class="p">]</span><span class="w"> </span><span class="n">dialInfoExtentedModel</span><span class="p">];</span>
+<span class="n">CGSize</span><span class="w"> </span><span class="n">size</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">CGSizeMake</span><span class="p">(</span><span class="mi">320</span><span class="p">,</span><span class="w"> </span><span class="mi">172</span><span class="p">);</span>
+<span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">model</span><span class="p">.</span><span class="n">size</span><span class="p">.</span><span class="n">width</span><span class="w"> </span><span class="o">!=</span><span class="w"> </span><span class="mi">0</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="n">size</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">[</span><span class="n">model</span><span class="w"> </span><span class="n">size</span><span class="p">];</span>
+<span class="p">}</span>
+
+<span class="bp">UIImage</span><span class="w"> </span><span class="o">*</span><span class="n">targetImage</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">[</span><span class="bp">UIImage</span><span class="w"> </span><span class="n">new</span><span class="p">];</span><span class="w"> </span><span class="c1">// FIXME: 目标图片</span>
+<span class="bp">NSData</span><span class="w"> </span><span class="o">*</span><span class="n">imgData</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">[</span><span class="n">JLBmpConvert</span><span class="w"> </span><span class="n">resizeImage</span><span class="o">:</span><span class="n">targetImage</span><span class="w"> </span><span class="n">andResizeTo</span><span class="o">:</span><span class="n">size</span><span class="p">];</span>
+
+<span class="n">JLBmpConvertOption</span><span class="w"> </span><span class="o">*</span><span class="n">option</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">[[</span><span class="n">JLBmpConvertOption</span><span class="w"> </span><span class="n">alloc</span><span class="p">]</span><span class="w"> </span><span class="n">init</span><span class="p">];</span>
+<span class="n">option</span><span class="p">.</span><span class="n">convertType</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">JLBmpConvertType701N_RBG</span><span class="p">;</span>
+<span class="n">JLImageConvertResult</span><span class="w"> </span><span class="o">*</span><span class="n">result</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">[</span><span class="n">JLBmpConvert</span><span class="w"> </span><span class="n">convert</span><span class="o">:</span><span class="n">option</span><span class="w"> </span><span class="n">ImageData</span><span class="o">:</span><span class="n">imgData</span><span class="p">];</span>
+
+<span class="c1">// 开始传输屏幕保护程序</span>
+<span class="p">[</span><span class="n">DialManager</span><span class="w"> </span><span class="n">addFile</span><span class="o">:</span><span class="s">@&quot;VIE_1&quot;</span><span class="w"> </span><span class="n">Content</span><span class="o">:</span><span class="n">result</span><span class="p">.</span><span class="n">outFileData</span><span class="w"> </span><span class="n">Result</span><span class="o">:^</span><span class="p">(</span><span class="n">DialOperateType</span><span class="w"> </span><span class="n">type</span><span class="p">,</span><span class="w"> </span><span class="kt">float</span><span class="w"> </span><span class="n">progress</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="c1">// 处理传输进度</span>
+<span class="p">}];</span>
+</pre></div>
+</div>
+</section>
+<section id="gif">
+<h4>2.16.6.1.2 GIF 图片设置<a class="headerlink" href="#gif" title="链接到此标题。"></a></h4>
+<p>如果开发者所下发的图片是 GIF 的时候，需要先对图片进行转换才可以下发到设备。由于 GIF 的尺寸比较大，开发者需要先与固件端协商好所使用的 GIF 大小。</p>
+<p><strong>注意</strong>：这里还需要根据获取到的设备信息进行查看是否支持 GIF。</p>
+<div class="highlight-objectivec notranslate"><div class="highlight"><pre><span></span><span class="bp">NSString</span><span class="w"> </span><span class="o">*</span><span class="n">gifUrl</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">@&quot;xxxxx/xxxxxx/xxxx.gif&quot;</span><span class="p">;</span><span class="w"> </span><span class="c1">// FIXME: gifUrl</span>
+<span class="bp">NSData</span><span class="w"> </span><span class="o">*</span><span class="n">data</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">[</span><span class="bp">NSData</span><span class="w"> </span><span class="n">dataWithContentsOfURL</span><span class="o">:</span><span class="p">[</span><span class="bp">NSURL</span><span class="w"> </span><span class="n">URLWithString</span><span class="o">:</span><span class="n">gifUrl</span><span class="p">]];</span>
+<span class="bp">NSString</span><span class="w"> </span><span class="o">*</span><span class="n">tmpBin</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">[</span><span class="bp">NSString</span><span class="w"> </span><span class="n">stringWithFormat</span><span class="o">:</span><span class="s">@&quot;%@/tmp.bin&quot;</span><span class="p">,</span>
+<span class="w">                    </span><span class="p">[</span><span class="n">NSSearchPathForDirectoriesInDomains</span><span class="p">(</span><span class="n">NSLibraryDirectory</span><span class="p">,</span><span class="w"> </span><span class="n">NSUserDomainMask</span><span class="p">,</span><span class="w"> </span><span class="nb">YES</span><span class="p">)</span><span class="w"> </span><span class="n">firstObject</span><span class="p">]];</span>
+<span class="bp">NSString</span><span class="w"> </span><span class="o">*</span><span class="n">fileName</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">@&quot;VIE_1&quot;</span><span class="p">;</span>
+
+<span class="k">__weak</span><span class="w"> </span><span class="nf">typeof</span><span class="p">(</span><span class="nb">self</span><span class="p">)</span><span class="w"> </span><span class="n">weakSelf</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nb">self</span><span class="p">;</span>
+<span class="p">[</span><span class="n">JLGifBin</span><span class="w"> </span><span class="n">makeDataToBin</span><span class="o">:</span><span class="n">data</span>
+<span class="w">                  </span><span class="nl">Level</span><span class="p">:</span><span class="mi">1</span>
+<span class="w">               </span><span class="nl">ChipType</span><span class="p">:</span><span class="n">JLGIFBinChipJL_701N</span>
+<span class="w">                 </span><span class="nl">Result</span><span class="p">:</span><span class="o">^</span><span class="p">(</span><span class="kt">int</span><span class="w"> </span><span class="n">code</span><span class="p">,</span><span class="w"> </span><span class="bp">NSData</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">_Nullable</span><span class="w"> </span><span class="n">binData</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="k">__strong</span><span class="w"> </span><span class="nf">typeof</span><span class="p">(</span><span class="n">weakSelf</span><span class="p">)</span><span class="w"> </span><span class="n">strongSelf</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">weakSelf</span><span class="p">;</span>
+<span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">code</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="mi">0</span><span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="n">binData</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="bp">NSFileManager</span><span class="w"> </span><span class="o">*</span><span class="n">fm</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">[</span><span class="bp">NSFileManager</span><span class="w"> </span><span class="n">defaultManager</span><span class="p">];</span>
+<span class="w">        </span><span class="p">[</span><span class="n">fm</span><span class="w"> </span><span class="n">removeItemAtPath</span><span class="o">:</span><span class="n">tmpBin</span><span class="w"> </span><span class="n">error</span><span class="o">:</span><span class="nb">nil</span><span class="p">];</span>
+<span class="w">        </span><span class="p">[</span><span class="n">fm</span><span class="w"> </span><span class="n">createFileAtPath</span><span class="o">:</span><span class="n">tmpBin</span><span class="w"> </span><span class="n">contents</span><span class="o">:</span><span class="n">binData</span><span class="w"> </span><span class="n">attributes</span><span class="o">:</span><span class="nb">nil</span><span class="p">];</span>
+<span class="w">        </span>
+<span class="w">        </span><span class="bp">NSString</span><span class="w"> </span><span class="o">*</span><span class="n">name</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">[</span><span class="bp">NSString</span><span class="w"> </span><span class="n">stringWithFormat</span><span class="o">:</span><span class="s">@&quot;/%@.RES&quot;</span><span class="p">,</span><span class="w"> </span><span class="n">fileName</span><span class="p">];</span>
+<span class="w">        </span><span class="p">[</span><span class="n">DialManager</span><span class="w"> </span><span class="n">addFile</span><span class="o">:</span><span class="n">name</span><span class="w"> </span><span class="n">Content</span><span class="o">:</span><span class="n">binData</span><span class="w"> </span><span class="n">Result</span><span class="o">:^</span><span class="p">(</span><span class="n">DialOperateType</span><span class="w"> </span><span class="n">type</span><span class="p">,</span><span class="w"> </span><span class="kt">float</span><span class="w"> </span><span class="n">progress</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">            </span><span class="c1">// 处理传输进度</span>
+<span class="w">        </span><span class="p">}];</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="p">}];</span>
+</pre></div>
+</div>
+</section>
+</section>
+<section id="id17">
+<h3>2.16.6.2 AC707N 系列芯片<a class="headerlink" href="#id17" title="链接到此标题。"></a></h3>
+<p>若固件上是 AC707N 系列的芯片，则使用如下的方法进行设置。</p>
+<p>因为 707N 系列芯片是复用了表盘信息内容，所以需要先初始化表盘内容。</p>
+<div class="highlight-objectivec notranslate"><div class="highlight"><pre><span></span><span class="n">JLDialUnitMgr</span><span class="w"> </span><span class="o">*</span><span class="n">dialUnitMgr</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">[[</span><span class="n">JL_RunSDK</span><span class="w"> </span><span class="n">sharedMe</span><span class="p">]</span><span class="w"> </span><span class="n">dialUnitMgr</span><span class="p">];</span>
+<span class="n">JLDialInfoExtentedModel</span><span class="w"> </span><span class="o">*</span><span class="n">model</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">[[</span><span class="n">JL_RunSDK</span><span class="w"> </span><span class="n">sharedMe</span><span class="p">]</span><span class="w"> </span><span class="n">dialInfoExtentedModel</span><span class="p">];</span>
+
+<span class="n">CGSize</span><span class="w"> </span><span class="n">size</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">CGSizeMake</span><span class="p">(</span><span class="mi">320</span><span class="p">,</span><span class="w"> </span><span class="mi">172</span><span class="p">);</span>
+<span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">model</span><span class="p">.</span><span class="n">size</span><span class="p">.</span><span class="n">width</span><span class="w"> </span><span class="o">!=</span><span class="w"> </span><span class="mi">0</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="n">size</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">[</span><span class="n">model</span><span class="w"> </span><span class="n">size</span><span class="p">];</span>
+<span class="p">}</span>
+
+<span class="bp">UIImage</span><span class="w"> </span><span class="o">*</span><span class="n">targetImage</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">[</span><span class="bp">UIImage</span><span class="w"> </span><span class="n">new</span><span class="p">];</span><span class="w"> </span><span class="c1">// FIXME: 目标图片</span>
+<span class="bp">NSData</span><span class="w"> </span><span class="o">*</span><span class="n">imgData</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">[</span><span class="n">JLBmpConvert</span><span class="w"> </span><span class="n">resizeImage</span><span class="o">:</span><span class="n">targetImage</span><span class="w"> </span><span class="n">andResizeTo</span><span class="o">:</span><span class="n">size</span><span class="p">];</span>
+
+<span class="n">JLBmpConvertOption</span><span class="w"> </span><span class="o">*</span><span class="n">option</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">[[</span><span class="n">JLBmpConvertOption</span><span class="w"> </span><span class="n">alloc</span><span class="p">]</span><span class="w"> </span><span class="n">init</span><span class="p">];</span>
+<span class="n">option</span><span class="p">.</span><span class="n">convertType</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">JLBmpConvertType701N_RBG</span><span class="p">;</span>
+<span class="n">JLImageConvertResult</span><span class="w"> </span><span class="o">*</span><span class="n">result</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">[</span><span class="n">JLBmpConvert</span><span class="w"> </span><span class="n">convert</span><span class="o">:</span><span class="n">option</span><span class="w"> </span><span class="n">ImageData</span><span class="o">:</span><span class="n">imgData</span><span class="p">];</span>
+
+<span class="c1">// 若为 GIF</span>
+<span class="c1">// [JLGifBin makeDataToBin:data Level:1 ChipType:JLGIFBinChipJL_701N Result:^(int code, NSData * _Nullable binData) {</span>
+<span class="c1">//     // ...</span>
+<span class="c1">// }];</span>
+
+<span class="p">[</span><span class="n">dialUnitMgr</span><span class="w"> </span><span class="n">updateFileToDevice</span><span class="o">:</span><span class="n">JL_FileHandleTypeFLASH</span>
+<span class="w">                             </span><span class="nl">Data</span><span class="p">:</span><span class="n">result</span><span class="p">.</span><span class="n">outFileData</span>
+<span class="w">                         </span><span class="nl">FilePath</span><span class="p">:</span><span class="s">@&quot;/VIE_1&quot;</span>
+<span class="w">                       </span><span class="nl">completion</span><span class="p">:</span><span class="o">^</span><span class="p">(</span><span class="kt">int</span><span class="w"> </span><span class="n">status</span><span class="p">,</span><span class="w"> </span><span class="kt">double</span><span class="w"> </span><span class="n">progress</span><span class="p">,</span><span class="w"> </span><span class="bp">NSError</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">_Nullable</span><span class="w"> </span><span class="n">err</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="c1">// 0:成功 1:传输中 -1:失败</span>
+<span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">status</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="mi">-1</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="c1">// 失败</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">status</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="mi">0</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="c1">// 成功</span>
+<span class="w">        </span>
+<span class="w">        </span><span class="c1">// 激活表盘操作</span>
+<span class="w">        </span><span class="n">JLDialSourceModel</span><span class="w"> </span><span class="o">*</span><span class="n">model</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">[[</span><span class="n">JLDialSourceModel</span><span class="w"> </span><span class="n">alloc</span><span class="p">]</span><span class="w"> </span><span class="n">init</span><span class="p">];</span>
+<span class="w">        </span><span class="n">model</span><span class="p">.</span><span class="n">fileName</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">@&quot;VIE_1&quot;</span><span class="p">;</span>
+<span class="w">        </span><span class="p">[</span><span class="n">dialUnitMgr</span><span class="w"> </span><span class="n">dialActiveCustomBackground</span><span class="o">:</span><span class="n">model</span><span class="w"> </span><span class="n">Completion</span><span class="o">:^</span><span class="p">(</span><span class="kt">BOOL</span><span class="w"> </span><span class="n">state</span><span class="p">,</span><span class="w"> </span><span class="bp">NSError</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">_Nullable</span><span class="w"> </span><span class="n">error</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">            </span><span class="c1">// 处理激活结果</span>
+<span class="w">        </span><span class="p">}];</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">status</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="mi">1</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="c1">// 传输中</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="p">}];</span>
+</pre></div>
+</div>
+</section>
+</section>
+<hr class="docutils" />
+<section id="id18">
+<h2>2.16.7 同步天气到设备<a class="headerlink" href="#id18" title="链接到此标题。"></a></h2>
+<p>此部分功能需要利用第三方服务，先获取了地理位置后再获取天气信息。</p>
+<div class="highlight-objectivec notranslate"><div class="highlight"><pre><span></span><span class="n">AMapLocalWeatherLive</span><span class="w"> </span><span class="o">*</span><span class="n">live</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">response</span><span class="p">.</span><span class="n">lives</span><span class="p">[</span><span class="mi">0</span><span class="p">];</span>
+<span class="p">[</span><span class="n">live</span><span class="w"> </span><span class="n">logProperties</span><span class="p">];</span>
+
+<span class="bp">NSDateFormatter</span><span class="w"> </span><span class="o">*</span><span class="n">fm</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">[</span><span class="bp">NSDateFormatter</span><span class="w"> </span><span class="n">new</span><span class="p">];</span>
+<span class="n">fm</span><span class="p">.</span><span class="n">dateFormat</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">@&quot;yyyy-MM-dd HH:mm:ss&quot;</span><span class="p">;</span>
+
+<span class="n">JL_MSG_Weather</span><span class="w"> </span><span class="o">*</span><span class="n">weather</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">[</span><span class="n">JL_MSG_Weather</span><span class="w"> </span><span class="n">new</span><span class="p">];</span>
+<span class="n">weather</span><span class="p">.</span><span class="n">date</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">[</span><span class="n">fm</span><span class="w"> </span><span class="n">dateFromString</span><span class="o">:</span><span class="n">live</span><span class="p">.</span><span class="n">reportTime</span><span class="p">];</span>
+<span class="n">weather</span><span class="p">.</span><span class="n">province</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">live</span><span class="p">.</span><span class="n">province</span><span class="p">;</span>
+<span class="n">weather</span><span class="p">.</span><span class="n">city</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">live</span><span class="p">.</span><span class="n">city</span><span class="p">;</span>
+<span class="n">weather</span><span class="p">.</span><span class="n">code</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">[</span><span class="nb">self</span><span class="w"> </span><span class="n">weatherTypeFromString</span><span class="o">:</span><span class="n">live</span><span class="p">.</span><span class="n">weather</span><span class="p">];</span>
+<span class="n">weather</span><span class="p">.</span><span class="n">temperature</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">live</span><span class="p">.</span><span class="n">temperature</span><span class="p">.</span><span class="n">integerValue</span><span class="p">;</span>
+<span class="n">weather</span><span class="p">.</span><span class="n">humidity</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">live</span><span class="p">.</span><span class="n">humidity</span><span class="p">.</span><span class="n">integerValue</span><span class="p">;</span>
+
+<span class="bp">NSCharacterSet</span><span class="w"> </span><span class="o">*</span><span class="n">nonDigitsSet</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">[[</span><span class="bp">NSCharacterSet</span><span class="w"> </span><span class="n">decimalDigitCharacterSet</span><span class="p">]</span><span class="w"> </span><span class="n">invertedSet</span><span class="p">];</span>
+<span class="bp">NSString</span><span class="w"> </span><span class="o">*</span><span class="n">digitsOnlyString</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">[</span><span class="n">live</span><span class="p">.</span><span class="n">windPower</span><span class="w"> </span><span class="n">stringByReplacingOccurrencesOfString</span><span class="o">:</span><span class="s">@&quot;&quot;</span>
+<span class="w">                                                                        </span><span class="nl">withString</span><span class="p">:</span><span class="s">@&quot;&quot;</span>
+<span class="w">                                                                           </span><span class="nl">options</span><span class="p">:</span><span class="n">NSRegularExpressionSearch</span>
+<span class="w">                                                                             </span><span class="nl">range</span><span class="p">:</span><span class="n">NSMakeRange</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span><span class="w"> </span><span class="n">live</span><span class="p">.</span><span class="n">windPower</span><span class="p">.</span><span class="n">length</span><span class="p">)];</span>
+<span class="n">weather</span><span class="p">.</span><span class="n">wind</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">digitsOnlyString</span><span class="p">.</span><span class="n">integerValue</span><span class="p">;</span>
+<span class="n">weather</span><span class="p">.</span><span class="n">direction</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">[</span><span class="nb">self</span><span class="w"> </span><span class="n">wDirectionTypeFrom</span><span class="o">:</span><span class="n">live</span><span class="p">.</span><span class="n">windDirection</span><span class="p">];</span>
+
+<span class="p">[[</span><span class="n">JLWearable</span><span class="w"> </span><span class="n">sharedInstance</span><span class="p">]</span><span class="w"> </span><span class="n">w_syncWeather</span><span class="o">:</span><span class="n">weather</span>
+<span class="w">                                </span><span class="nl">withEntity</span><span class="p">:[[</span><span class="n">JL_RunSDK</span><span class="w"> </span><span class="n">sharedMe</span><span class="p">]</span><span class="w"> </span><span class="n">mBleEntityM</span><span class="p">]</span>
+<span class="w">                                    </span><span class="nl">result</span><span class="p">:</span><span class="o">^</span><span class="p">(</span><span class="kt">BOOL</span><span class="w"> </span><span class="n">succeed</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="n">NSLog</span><span class="p">(</span><span class="s">@&quot;weather sync to device isSuccess:%d&quot;</span><span class="p">,</span><span class="w"> </span><span class="n">succeed</span><span class="p">);</span>
+<span class="p">}];</span>
+</pre></div>
+</div>
+</section>
+<hr class="docutils" />
+<section id="id19">
+<h2>2.16.8 芯片型号对照表<a class="headerlink" href="#id19" title="链接到此标题。"></a></h2>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>芯片型号</p></th>
+<th class="head"><p>chipId</p></th>
+<th class="head"><p>productId</p></th>
+<th class="head"><p>projectId</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>AC701N</p></td>
+<td><p>0x01</p></td>
+<td><p>0x01</p></td>
+<td><p>0x02</p></td>
+</tr>
+<tr class="row-odd"><td><p>AC707N</p></td>
+<td><p>0x02</p></td>
+<td><p>0x01</p></td>
+<td><p>0x01</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+<hr class="docutils" />
+<section id="id20">
+<h2>2.16.9 注意事项<a class="headerlink" href="#id20" title="链接到此标题。"></a></h2>
+<ol class="arabic simple">
+<li><p><strong>屏幕参数获取</strong>：在进行屏幕图片设置前，必须先获取屏幕参数，否则会出现传过去的图片设备端显示不匹配的情况</p></li>
+<li><p><strong>芯片区分</strong>：由于新旧业务的更迭，需要根据设备 SDK 信息区分芯片型号（AC701N/AC707N），然后使用对应的方法</p></li>
+<li><p><strong>GIF 支持</strong>：下发 GIF 图片前，需要先根据获取到的设备信息查看是否支持 GIF</p></li>
+<li><p><strong>尺寸协商</strong>：GIF 的尺寸比较大，开发者需要先与固件端协商好所使用的 GIF 大小</p></li>
+<li><p><strong>707N 表盘复用</strong>：AC707N 系列芯片复用了表盘信息内容，需要先初始化表盘内容，设置屏幕保护背景等同于表盘自定义背景的替换、切换</p></li>
+</ol>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="页脚">
+        <a href="cmd_device_tips_voice.html" class="btn btn-neutral float-left" title="2.15 设备提示音替换" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> 上一页</a>
+        <a href="cmd_device_spdif.html" class="btn btn-neutral float-right" title="2.17 SPDIF/PC 模式" accesskey="n" rel="next">下一页 <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; 版权所有 2026, 珠海市杰理科技股份有限公司。
+      <span class="lastupdated">最后更新于 12月 28, 2026.
+      </span></p>
+  </div>
+
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

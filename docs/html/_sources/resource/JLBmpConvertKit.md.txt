@@ -1,0 +1,743 @@
+# 3. 资源处理框架 (JLBmpConvertKit)
+
+## 3.1 概述
+
+`JLBmpConvertKit` 是杰理蓝牙 SDK 中的**资源处理框架**，主要用于将常见的图片格式（PNG、GIF、JPG）转换为设备可识别的二进制格式。该框架支持多种芯片平台，提供灵活的转换选项，适用于表盘、字体、图标等资源文件的预处理。
+
+**主要功能：**
+- **图片格式转换**：PNG/GIF/JPG 转设备专用二进制格式
+- **多芯片支持**：支持 695N、701N、707N、380N 等系列芯片
+- **多种格式**：RGB、ARGB、JPEG 等格式可选
+- **打包选项**：支持打包和不打包两种封装方式
+- **380N 高级特性**：支持完整的像素格式（16种）、压缩策略（4种）、调色板格式（5种）和打包方式（3种）
+- **参数校验机制**：提供参数校验与自动修正，防止无效参数组合导致资源生成错误
+- **GIF 处理**：GIF 动画转 BIN 格式
+- **PNG 处理**：基于 libpng 1.6.54，自动处理 Apple CgBI 格式
+
+**涉及的核心库：**
+- `JLBmpConvertKit.xcframework`: 图片转换核心库
+- `JLGifBin`: GIF 转 BIN 专用库
+
+---
+
+## 3.2 环境要求
+
+- iOS 15.0+
+- macOS 12.0+（发布脚本产出 macOS slice 时）
+- Xcode 15.0+
+- 支持 ARC
+
+**依赖库：**
+- `JLLogHelper.xcframework`: 日志打印管理
+
+---
+
+## 3.3 集成方式
+
+### 1. 添加框架
+
+将 `JLBmpConvertKit.framework` 动态库添加到项目中。
+
+### 2. 添加依赖
+
+添加依赖库 `JLLogHelper.framework`。
+
+### 3. 导入头文件
+
+```objc
+#import <JLBmpConvertKit/JLBmpConvert.h>
+```
+
+---
+
+## 3.4 核心概念
+
+### 芯片类型与格式选择
+
+| 芯片类型 | 支持格式 | 特点 |
+|---------|---------|------|
+| 695N | RGB | 基础格式，不带透明通道 |
+| 701N | RGB、ARGB、JPEG | 支持透明通道和 JPEG 压缩 |
+| 707N | RGB、ARGB | 支持多种像素格式（888/565/Auto）和打包方式（JLUI/LVGL/None） |
+| 380N | BMP/JPEG/PNG | 基于 IMGKit 引擎，支持完整的像素格式（16种）、压缩策略（4种）、调色板格式（5种）和打包方式（3种） |
+
+### 格式选择规则
+
+**选择流程：**
+
+1. **根据芯片类型选择** → 确定基础类型（695N/701N/707N/380N）
+2. **根据是否打包选择** → 打包/不打包
+3. **根据资源格式选择** → RGB/ARGB/JPEG
+
+**示例：**
+
+JL701N 芯片 + 打包格式 + 带透明 PNG → `JLBmpConvertType701N_ARBG`
+
+### 像素格式
+
+> **重要约束**：707N 系列仅支持 `888`/`565`/`Auto` 三种格式，380N 支持全部 16 种格式。其他芯片类型设置此参数无效。
+
+| 格式 | 说明 | 芯片支持 |
+|------|------|---------|
+| `JLBmpPixelformat_888` | ARGB8888 / RGB888，高质量 | 707N/380N |
+| `JLBmpPixelformat_565` | ARGB8565 / RGB565，较小体积 | 707N/380N |
+| `JLBmpPixelformat_Auto` | 自动选择最优格式 | 707N/380N |
+| `JLBmpPixelformat_ARGB4444` | ARGB4444 格式 | 仅380N |
+| `JLBmpPixelformat_ARGB1555` | ARGB1555 格式 | 仅380N |
+| `JLBmpPixelformat_AL88` | Alpha+Luminance 8+8 | 仅380N |
+| `JLBmpPixelformat_AL44` | Alpha+Luminance 4+4 | 仅380N |
+| `JLBmpPixelformat_AL22` | Alpha+Luminance 2+2 | 仅380N |
+| `JLBmpPixelformat_L8` | Luminance 8位灰阶 | 仅380N |
+| `JLBmpPixelformat_L4` | Luminance 4位灰阶 | 仅380N |
+| `JLBmpPixelformat_L2` | Luminance 2位灰阶 | 仅380N |
+| `JLBmpPixelformat_L1` | Luminance 1位二值 | 仅380N |
+| `JLBmpPixelformat_A8` | Alpha 8位 | 仅380N |
+| `JLBmpPixelformat_A4` | Alpha 4位 | 仅380N |
+| `JLBmpPixelformat_A2` | Alpha 2位 | 仅380N |
+| `JLBmpPixelformat_A1` | Alpha 1位掩码 | 仅380N |
+
+### 打包格式
+
+> **重要约束**：707N/380N 支持 None/JLUI/LVGL 三种格式。NO_PACK 类型强制为 None，设置无效。695N/701N 类型有固定打包格式，设置此参数无效。
+
+| 格式 | 说明 |
+|------|------|
+| `JLBmpPacketFormatNone` | 不打包 |
+| `JLBmpPacketFormatJLUI` | 杰理 UI 格式（默认） |
+| `JLBmpPacketFormatLVGL` | LVGL 框架格式 |
+
+### 压缩策略（仅 380N）
+
+> **重要约束**：仅 380N 支持自定义压缩策略。其他芯片类型设置此参数无效，固定使用内部算法。
+
+| 策略 | 说明 |
+|------|------|
+| `JLBmpCompressStrategyNone` | 不压缩，原样输出 |
+| `JLBmpCompressStrategyBestPerformance` | 性能优先（压缩速度快） |
+| `JLBmpCompressStrategyBestSpaceSize` | 空间优先（压缩率最高） |
+| `JLBmpCompressStrategyBestQuality` | 质量优先（图像质量最好） |
+
+### 调色板格式（仅 380N）
+
+> **重要约束**：仅 380N 支持自定义调色板格式。其他芯片类型设置此参数无效。
+
+| 格式 | 说明 |
+|------|------|
+| `JLBmpPaletteFormatARGB8888` | ARGB8888 调色板 |
+| `JLBmpPaletteFormatARGB8565` | ARGB8565 调色板 |
+| `JLBmpPaletteFormatRGB888` | RGB888 调色板 |
+| `JLBmpPaletteFormatRGB565` | RGB565 调色板 |
+| `JLBmpPaletteFormatAuto` | 自动选择（默认） |
+
+---
+
+## 3.5 参数约束与兼容性（重要）
+
+> **务必阅读**：不同 `JLBmpConvertType` 对参数的支持范围有严格限制。设置不兼容的参数不会报错，但会被自动忽略或修正，可能导致生成的资源不符合预期。建议在设置参数前调用 `validateParameters` 检查，或调用 `autoCorrectParameters` 自动修正。
+
+### 参数有效性矩阵
+
+| 参数 | 695N | 701N_RBG | 701N_ARBG | 701N_NO_PACK | 701N_JPEG | 707N_RBG | 707N_ARGB | 707N_NO_PACK | 380N |
+|------|:----:|:--------:|:---------:|:------------:|:---------:|:--------:|:---------:|:------------:|:----:|
+| **pixelformat** | - | - | - | - | - | 888/565/Auto | 888/565/Auto | 888/565/Auto | 全部16种 |
+| **packetFormat** | - | - | - | - | - | JLUI/LVGL/None | JLUI/LVGL/None | 强制None | JLUI/LVGL/None |
+| **compressStrategy** | - | - | - | - | - | - | - | - | 全部4种 |
+| **paletteFormat** | - | - | - | - | - | - | - | - | 全部5种 |
+| **convertToBGRA** | YES | YES | YES | YES | YES | YES | YES | YES | YES |
+
+> `-` 表示该参数在此类型下设置无效，会被自动修正为固定值。
+
+### 各类型固定参数说明
+
+| JLBmpConvertType | pixelformat | packetFormat | compressStrategy | paletteFormat |
+|:-----------------|:------------|:-------------|:-----------------|:--------------|
+| 695N_RBG | 强制 RGB565 | 强制 JLUI | 强制 None | 强制 Auto |
+| 701N_RBG | 强制 RGB565 | 强制 JLUI | 强制 None | 强制 Auto |
+| 701N_ARBG | 强制 ARGB8565 | 强制 JLUI | 强制 None | 强制 Auto |
+| 701N_RBG_NO_PACK | 强制 RGB565 | 强制 None | 强制 None | 强制 Auto |
+| 701N_ARGB_NO_PACK | 强制 ARGB8565 | 强制 None | 强制 None | 强制 Auto |
+| 701N_JPEG | 强制 Auto | 强制 None | 强制 None | 强制 Auto |
+| 707N_RBG | 用户可选(888/565/Auto) | 用户可选 | 强制 None | 强制 Auto |
+| 707N_ARGB | 用户可选(888/565/Auto) | 用户可选 | 强制 None | 强制 Auto |
+| 707N_ARGB_NO_PACK | 用户可选(888/565/Auto) | 强制 None | 强制 None | 强制 Auto |
+| 707N_RBG_NO_PACK | 用户可选(888/565/Auto) | 强制 None | 强制 None | 强制 Auto |
+| 380N_IMAGE | 用户可选(全部16种) | 用户可选 | 用户可选 | 用户可选 |
+
+### 参数校验与自动修正
+
+SDK 提供三种机制防止无效参数组合：
+
+1. **`validateParameters`**：检查当前参数设置，返回警告列表，不修改任何值。适合在调试阶段使用。
+
+```objc
+JLBmpConvertOption *opt = [[JLBmpConvertOption alloc] init];
+opt.convertType = JLBmpConvertType695N_RBG;
+opt.pixelformat = JLBmpPixelformat_ARGB4444; // 695N 不支持此格式
+
+NSArray<NSString *> *warnings = [opt validateParameters];
+// warnings: ["695N 不支持自定义像素格式，强制使用 RGB565", ...]
+```
+
+2. **`autoCorrectParameters`**：自动将不兼容参数修正为有效值。适合在转换前调用，确保参数安全。
+
+```objc
+JLBmpConvertOption *opt = [[JLBmpConvertOption alloc] init];
+opt.convertType = JLBmpConvertType695N_RBG;
+opt.pixelformat = JLBmpPixelformat_ARGB4444; // 会被自动修正为 RGB565
+opt.compressStrategy = JLBmpCompressStrategyBestQuality; // 会被修正为 None
+
+[opt autoCorrectParameters];
+// 现在 opt.pixelformat == JLBmpPixelformat_565
+// 现在 opt.compressStrategy == JLBmpCompressStrategyNone
+```
+
+3. **`effectiveConfigurationDescription`**：获取当前配置的实际生效参数描述，便于日志记录和调试。
+
+```objc
+JLBmpConvertOption *opt = [[JLBmpConvertOption alloc] init];
+opt.convertType = JLBmpConvertType380N_IMAGE;
+opt.pixelformat = JLBmpPixelformat_565;
+opt.compressStrategy = JLBmpCompressStrategyBestSpaceSize;
+
+NSString *desc = [opt effectiveConfigurationDescription];
+NSLog(@"%@", desc);
+// 输出:
+// 转换类型: 380N_IMAGE
+// 像素格式: 565 (RGB565/ARGB8565)
+// 打包格式: JLUI
+// 压缩策略: BestSpaceSize
+// 调色板格式: Auto
+// BGRA转换: 是
+```
+
+---
+
+## 3.6 使用步骤
+
+### 3.6.1 创建转换选项
+
+```objc
+JLBmpConvertOption *opt = [[JLBmpConvertOption alloc] init];
+opt.convertType = JLBmpConvertType707N_ARGB;     // 707N 带透明
+opt.pixelformat = JLBmpPixelformat_Auto;          // 自动选择像素格式
+opt.convertToBGRA = YES;                          // 转换为 BGRA（JL UI 框架需要）
+opt.packetFormat = JLBmpPacketFormatLVGL;         // LVGL 打包格式
+```
+
+### 3.6.2 380N 高级配置({ref}`🌟BETA🌟<beta_warning>`)
+
+```objc
+JLBmpConvertOption *opt = [[JLBmpConvertOption alloc] init];
+opt.convertType = JLBmpConvertType380N_IMAGE;
+opt.pixelformat = JLBmpPixelformat_565;           // RGB565 格式
+opt.compressStrategy = JLBmpCompressStrategyBestSpaceSize; // 空间优先压缩
+opt.packetFormat = JLBmpPacketFormatLVGL;         // LVGL 打包
+
+// 建议在转换前校验参数
+NSArray *warnings = [opt validateParameters];
+if (warnings.count > 0) {
+    NSLog(@"参数警告: %@", warnings);
+    [opt autoCorrectParameters]; // 自动修正
+}
+```
+
+### 3.6.3 执行转换
+
+```objc
+// 方式一：文件路径转换
+NSString *inputPath = [[NSBundle mainBundle] pathForResource:@"icon" ofType:@"png"];
+NSString *outputPath = [NSTemporaryDirectory() stringByAppendingPathComponent:@"icon.bin"];
+
+JLImageConvertResult *result = [JLBmpConvert convert:opt
+                                          inFilePath:inputPath
+                                         outFilePath:outputPath];
+
+if (result.result > 0) {
+    NSLog(@"转换成功，输出文件: %@", outputPath);
+} else {
+    NSLog(@"转换失败: %@", result.error.localizedDescription);
+}
+```
+
+### 3.6.4 后台线程转换（推荐）
+
+```objc
+dispatch_async(dispatch_get_global_queue(DISPATCH_QUEUE_PRIORITY_DEFAULT, 0), ^{
+    JLImageConvertResult *result = [JLBmpConvert convert:opt
+                                              inFilePath:inputPath
+                                             outFilePath:outputPath];
+    
+    dispatch_async(dispatch_get_main_queue(), ^{
+        if (result.result > 0) {
+            NSLog(@"转换成功");
+        } else {
+            NSLog(@"转换失败: %@", result.error.localizedDescription);
+        }
+    });
+});
+```
+
+---
+
+## 3.7 使用示例
+
+### 3.7.1 场景一：表盘图片转换（707N）
+
+```objc
+// 准备表盘背景图片
+UIImage *dialImage = [UIImage imageNamed:@"dial_bg.png"];
+NSData *imageData = UIImagePNGRepresentation(dialImage);
+
+// 配置转换选项（707N 芯片，带透明，LVGL 格式）
+JLBmpConvertOption *opt = [[JLBmpConvertOption alloc] init];
+opt.convertType = JLBmpConvertType707N_ARGB;
+opt.pixelformat = JLBmpPixelformat_Auto;
+opt.packetFormat = JLBmpPacketFormatLVGL;
+opt.convertToBGRA = YES;
+
+// 执行转换
+dispatch_async(dispatch_get_global_queue(DISPATCH_QUEUE_PRIORITY_DEFAULT, 0), ^{
+    JLImageConvertResult *result = [JLBmpConvert convert:opt ImageData:imageData];
+    
+    dispatch_async(dispatch_get_main_queue(), ^{
+        if (result.result > 0) {
+            // 转换成功，获取二进制数据
+            NSData *binData = result.outFileData;
+            NSLog(@"表盘图片转换成功，大小: %lu bytes", (unsigned long)binData.length);
+            
+            // 保存到文件或传输到设备
+            [self saveDialImageData:binData];
+        } else {
+            NSLog(@"转换失败: %@", result.error.localizedDescription);
+        }
+    });
+});
+```
+
+### 3.7.2 场景二：380N 高级转换({ref}`🌟BETA🌟<beta_warning>`)
+
+380N 类型基于 IMGKit 引擎，支持完整的像素格式、压缩策略、调色板格式和打包方式：
+
+```objc
+UIImage *inputImage = [UIImage imageNamed:@"icon.png"];
+NSData *imageData = UIImagePNGRepresentation(inputImage);
+
+JLBmpConvertOption *opt = [[JLBmpConvertOption alloc] init];
+opt.convertType = JLBmpConvertType380N_IMAGE;
+opt.pixelformat = JLBmpPixelformat_565;           // RGB565 格式
+opt.compressStrategy = JLBmpCompressStrategyBestSpaceSize; // 空间优先压缩
+opt.packetFormat = JLBmpPacketFormatLVGL;         // LVGL 打包
+
+// 建议在转换前校验参数
+NSArray *warnings = [opt validateParameters];
+if (warnings.count > 0) {
+    NSLog(@"参数警告: %@", warnings);
+    [opt autoCorrectParameters]; // 自动修正
+}
+
+JLImageConvertResult *result = [JLBmpConvert convert:opt ImageData:imageData];
+if (result.result > 0) {
+    NSLog(@"380N 转换成功，数据长度: %lu", (unsigned long)result.outFileData.length);
+}
+```
+
+### 3.7.3 场景三：380N 灰阶/Alpha 专用格式({ref}`🌟BETA🌟<beta_warning>`)
+
+```objc
+// 灰阶图标
+JLBmpConvertOption *opt = [[JLBmpConvertOption alloc] init];
+opt.convertType = JLBmpConvertType380N_IMAGE;
+opt.pixelformat = JLBmpPixelformat_L8;                // 8位灰阶
+opt.compressStrategy = JLBmpCompressStrategyBestPerformance;
+opt.packetFormat = JLBmpPacketFormatJLUI;
+
+// Alpha 掩码
+JLBmpConvertOption *opt2 = [[JLBmpConvertOption alloc] init];
+opt2.convertType = JLBmpConvertType380N_IMAGE;
+opt2.pixelformat = JLBmpPixelformat_A1;               // 1位 Alpha 掩码
+opt2.compressStrategy = JLBmpCompressStrategyNone;
+opt2.packetFormat = JLBmpPacketFormatNone;
+```
+
+### 3.7.4 场景四：图标资源批量转换
+
+```objc
+// 批量转换图标资源
+NSArray *iconNames = @[@"icon_home.png", @"icon_settings.png", @"icon_music.png"];
+NSMutableArray *convertedDataArray = [NSMutableArray array];
+
+JLBmpConvertOption *opt = [[JLBmpConvertOption alloc] init];
+opt.convertType = JLBmpConvertType701N_RBG;  // 701N 不带透明
+opt.convertToBGRA = NO;  // 不需要 BGRA
+
+dispatch_async(dispatch_get_global_queue(DISPATCH_QUEUE_PRIORITY_DEFAULT, 0), ^{
+    for (NSString *iconName in iconNames) {
+        NSString *inputPath = [[NSBundle mainBundle] pathForResource:iconName ofType:nil];
+        JLImageConvertResult *result = [JLBmpConvert convert:opt
+                                                  inFilePath:inputPath
+                                                 outFilePath:nil];  // 不输出到文件
+        
+        if (result.result > 0) {
+            [convertedDataArray addObject:result.outFileData];
+        }
+    }
+    
+    dispatch_async(dispatch_get_main_queue(), ^{
+        NSLog(@"批量转换完成，成功: %lu 个", (unsigned long)convertedDataArray.count);
+        // 打包并传输到设备
+        [self packageAndTransferIcons:convertedDataArray];
+    });
+});
+```
+
+### 3.7.5 场景五：GIF 动画转 BIN
+
+```objc
+#import <JLBmpConvertKit/JLGifBin.h>
+
+// 读取 GIF 文件
+NSString *gifPath = [[NSBundle mainBundle] pathForResource:@"animation" ofType:@"gif"];
+NSData *gifData = [NSData dataWithContentsOfFile:gifPath];
+
+// 转换为 BIN 格式（701N 芯片，中码率，JLUI 打包）
+[JLGifBin makeDataToBin:gifData
+                  Level:2  // 中码率
+               ChipType:JLGIFBinChipJL_701N
+            PackageType:JLGIFBinPackageTypeJLUI
+                 Result:^(int code, NSData * _Nullable binData) {
+    if (code == 0 && binData) {
+        NSLog(@"GIF 转换成功，大小: %lu bytes", (unsigned long)binData.length);
+        
+        // 保存转换后的 BIN 文件
+        NSString *outputPath = [NSTemporaryDirectory() stringByAppendingPathComponent:@"animation.bin"];
+        [binData writeToFile:outputPath atomically:YES];
+    } else {
+        NSLog(@"GIF 转换失败，错误码: %d", code);
+    }
+}];
+```
+
+### 3.7.6 场景六：图片缩放后转换
+
+```objc
+// 加载原始图片
+UIImage *originalImage = [UIImage imageNamed:@"large_photo.jpg"];
+
+// 缩放到指定尺寸（如表盘屏幕尺寸）
+CGSize targetSize = CGSizeMake(240, 240);
+NSData *resizedData = [JLBmpConvert resizeImage:originalImage andResizeTo:targetSize];
+
+// 转换缩放后的图片
+JLBmpConvertOption *opt = [[JLBmpConvertOption alloc] init];
+opt.convertType = JLBmpConvertType707N_ARGB;
+opt.pixelformat = JLBmpPixelformat_565;  // 使用 565 格式减小体积
+
+JLImageConvertResult *result = [JLBmpConvert convert:opt ImageData:resizedData];
+if (result.result > 0) {
+    NSLog(@"缩放并转换成功");
+}
+```
+
+### 3.7.7 场景七：PNG 透明通道处理
+
+```objc
+// 检查 PNG 格式
+NSData *imageData = ...;  // 从网络或相册获取
+BOOL isPNG = [JLBmpConvert isPNGData:imageData];
+
+if (isPNG) {
+    // 获取 PNG 尺寸
+    int width, height;
+    BOOL gotSize = [JLBmpConvert getPNGDimensions:imageData width:&width height:&height];
+    
+    if (gotSize) {
+        NSLog(@"PNG 尺寸: %dx%d", width, height);
+        
+        // 解码为 BGRA
+        NSData *bgraData = [JLBmpConvert convertPNGDataToBGRABytes:imageData];
+        if (bgraData) {
+            // 处理 BGRA 数据
+            NSLog(@"BGRA 数据大小: %lu", (unsigned long)bgraData.length);
+        }
+    }
+}
+```
+
+---
+
+## 3.8 Swift 完整示例
+
+```swift
+import UIKit
+import JLBmpConvertKit
+import JLLogHelper
+
+class ResourceConverter {
+    
+    // MARK: - 转换表盘图片
+    func convertDialImage(_ image: UIImage, chipType: JLBmpConvertType) -> Data? {
+        guard let imageData = image.pngData() else {
+            JLLogManager.logLevel(.ERROR, content: "获取图片数据失败")
+            return nil
+        }
+        
+        let option = JLBmpConvertOption()
+        option.convertType = chipType
+        option.pixelformat = .auto
+        option.convertToBGRA = true
+        option.packetFormat = .lvgl
+        
+        let result = JLBmpConvert.convert(option, imageData: imageData)
+        
+        if result.result > 0 {
+            JLLogManager.logLevel(.INFO, content: "转换成功，大小: \(result.outFileData?.count ?? 0) bytes")
+            return result.outFileData
+        } else {
+            JLLogManager.logLevel(.ERROR, content: "转换失败: \(result.error?.localizedDescription ?? "未知错误")")
+            return nil
+        }
+    }
+    
+    // MARK: - 380N 高级转换
+    func convertFor380N(_ image: UIImage) -> Data? {
+        guard let imageData = image.pngData() else { return nil }
+        
+        let option = JLBmpConvertOption()
+        option.convertType = .type380N_IMAGE
+        option.pixelformat = .format565
+        option.compressStrategy = .bestSpaceSize
+        option.packetFormat = .lvgl
+        
+        // 参数校验
+        let warnings = option.validateParameters()
+        if warnings.count > 0 {
+            JLLogManager.logLevel(.WARN, content: "参数警告: \(warnings)")
+            option.autoCorrectParameters()
+        }
+        
+        let result = JLBmpConvert.convert(option, imageData: imageData)
+        return result.outFileData
+    }
+    
+    // MARK: - 380N 灰阶转换
+    func convertGrayscaleFor380N(_ image: UIImage) -> Data? {
+        guard let imageData = image.pngData() else { return nil }
+        
+        let option = JLBmpConvertOption()
+        option.convertType = .type380N_IMAGE
+        option.pixelformat = .L8  // 8位灰阶
+        option.compressStrategy = .bestPerformance
+        option.packetFormat = .jlui
+        
+        let result = JLBmpConvert.convert(option, imageData: imageData)
+        return result.outFileData
+    }
+    
+    // MARK: - 批量转换图标
+    func batchConvertIcons(iconNames: [String], completion: @escaping ([Data]) -> Void) {
+        DispatchQueue.global(qos: .userInitiated).async {
+            let option = JLBmpConvertOption()
+            option.convertType = .type701N_RBG
+            option.convertToBGRA = false
+            
+            var results: [Data] = []
+            
+            for name in iconNames {
+                if let path = Bundle.main.path(forResource: name, ofType: nil) {
+                    let result = JLBmpConvert.convert(option, inFilePath: path, outFilePath: nil)
+                    if result.result > 0, let data = result.outFileData {
+                        results.append(data)
+                    }
+                }
+            }
+            
+            DispatchQueue.main.async {
+                completion(results)
+            }
+        }
+    }
+    
+    // MARK: - 转换 GIF 动画
+    func convertGIFToBin(gifData: Data, chipType: JLGIFBinChipType, level: Int) {
+        JLGifBin.makeData(toBin: gifData, level: Int32(level), chipType: chipType, packageType: .jlui) { code, binData in
+            if code == 0, let data = binData {
+                JLLogManager.logLevel(.INFO, content: "GIF 转换成功，大小: \(data.count) bytes")
+                // 处理转换后的数据
+            } else {
+                JLLogManager.logLevel(.ERROR, content: "GIF 转换失败，错误码: \(code)")
+            }
+        }
+    }
+    
+    // MARK: - 图片缩放
+    func resizeAndConvert(image: UIImage, targetSize: CGSize, chipType: JLBmpConvertType) -> Data? {
+        guard let resizedData = JLBmpConvert.resizeImage(image, andResizeTo: targetSize) else {
+            return nil
+        }
+        
+        let option = JLBmpConvertOption()
+        option.convertType = chipType
+        option.pixelformat = .format565  // 使用 565 减小体积
+        
+        let result = JLBmpConvert.convert(option, imageData: resizedData)
+        return result.outFileData
+    }
+}
+
+// MARK: - 使用示例
+class DialViewController: UIViewController {
+    
+    private let converter = ResourceConverter()
+    
+    func prepareDialBackground() {
+        guard let image = UIImage(named: "custom_dial_bg") else { return }
+        
+        // 在后台线程转换
+        DispatchQueue.global(qos: .userInitiated).async { [weak self] in
+            if let binData = self?.converter.convertDialImage(image, chipType: .type707N_ARGB) {
+                DispatchQueue.main.async {
+                    // 转换完成，传输到设备
+                    self?.transferDialData(binData)
+                }
+            }
+        }
+    }
+    
+    func prepare380NResource() {
+        guard let image = UIImage(named: "resource_icon") else { return }
+        
+        DispatchQueue.global(qos: .userInitiated).async { [weak self] in
+            if let binData = self?.converter.convertFor380N(image) {
+                DispatchQueue.main.async {
+                    self?.transferDialData(binData)
+                }
+            }
+        }
+    }
+    
+    private func transferDialData(_ data: Data) {
+        // 使用 DialManager 传输到设备
+        // ...
+    }
+}
+```
+
+---
+
+## 3.9 API 参考
+
+### 3.9.1 转换类型枚举 (JLBmpConvertType)
+
+| 枚举值 | 芯片 | 格式 | 打包 |
+|--------|------|------|------|
+| `JLBmpConvertType695N_RBG` | 695N | RGB | 打包 |
+| `JLBmpConvertType701N_RBG` | 701N | RGB | 打包 |
+| `JLBmpConvertType701N_ARBG` | 701N | ARGB | 打包 |
+| `JLBmpConvertType701N_JPEG` | 701N | JPEG | 打包 |
+| `JLBmpConvertType701N_RBG_NO_PACK` | 701N | RGB | 不打包 |
+| `JLBmpConvertType701N_ARGB_NO_PACK` | 701N | ARGB | 不打包 |
+| `JLBmpConvertType707N_RBG` | 707N | RGB | 打包 |
+| `JLBmpConvertType707N_ARGB` | 707N | ARGB | 打包 |
+| `JLBmpConvertType707N_ARGB_NO_PACK` | 707N | ARGB | 不打包 |
+| `JLBmpConvertType707N_RBG_NO_PACK` | 707N | RGB | 不打包 |
+| `JLBmpConvertType380N_IMAGE` | 380N | BMP/JPEG/PNG | 可选 |
+
+### 3.9.2 JLBmpConvertOption 属性
+
+| 属性 | 类型 | 说明 | 默认值 |
+|------|------|------|--------|
+| `convertType` | `JLBmpConvertType` | 转换类型（必填） | - |
+| `pixelformat` | `JLBmpPixelformat` | 像素格式（707N/380N） | `Auto` |
+| `convertToBGRA` | `BOOL` | 是否转 BGRA（JL UI 需要） | `YES` |
+| `packetFormat` | `JLBmpPacketFormat` | 打包格式（707N/380N） | `JLUI` |
+| `compressStrategy` | `JLBmpCompressStrategy` | 压缩策略（仅380N） | `BestQuality` |
+| `paletteFormat` | `JLBmpPaletteFormat` | 调色板格式（仅380N） | `Auto` |
+
+### 3.9.3 JLBmpConvertOption 方法
+
+| 方法 | 说明 |
+|------|------|
+| `validateParameters` | 检查参数有效性，返回警告列表 |
+| `autoCorrectParameters` | 自动修正不兼容参数 |
+| `effectiveConfigurationDescription` | 获取实际生效参数描述 |
+
+### 3.9.4 JLBmpConvert 类方法
+
+| 方法 | 说明 | 平台 |
+|------|------|------|
+| `convert:inFilePath:outFilePath:` | 文件路径转换 | iOS/macOS |
+| `convert:ImageData:` | NSData 转换 | iOS |
+| `convert:Image:` | NSImage 转换 | macOS |
+| `convertImageToBGRABytes:` | 提取 BGRA 字节 | iOS |
+| `convertImageToRGBABytes:` | 提取 RGBA 字节 | iOS |
+| `resizeImage:andResizeTo:` | 图片缩放 | iOS |
+| `isPNGData:` | 检查 PNG 格式 | 通用 |
+| `getPNGDimensions:width:height:` | 获取 PNG 尺寸 | 通用 |
+| `convertPNGDataToBGRABytes:` | PNG 转 BGRA | 通用 |
+
+### 3.9.5 JLGifBin 类方法
+
+| 方法 | 说明 |
+|------|------|
+| `sdkVersion` | 获取 SDK 版本 |
+| `makeDataToBin:Level:ChipType:PackageType:Result:` | GIF 转 BIN（推荐） |
+
+### 3.9.6 GIF 压缩等级
+
+| 等级 | 说明 | 芯片支持 |
+|------|------|---------|
+| 1 | 低码率 | 所有芯片 |
+| 2 | 中码率 | 仅 701N |
+| 3 | 高码率 | 仅 701N |
+
+### 3.9.7 JLImageConvertResult 属性
+
+| 属性 | 类型 | 说明 |
+|------|------|------|
+| `result` | `int` | 转换结果（>0 成功） |
+| `outFileData` | `NSData *` | 转换后的数据 |
+| `error` | `NSError *` | 错误信息 |
+
+---
+
+## 3.10 注意事项
+
+1. **线程安全**：转换操作可能耗时较长，建议在后台线程执行，避免阻塞主线程。
+
+2. **内存管理**：大图片转换会消耗较多内存，建议限制输入图片尺寸。
+
+3. **格式选择**：
+   - 带透明通道的图片使用 ARGB 类型
+   - 不需要透明通道可使用 RGB 类型减小体积
+   - 照片类图片可考虑 JPEG 类型（701N 支持）
+   - 380N 支持灰阶和 Alpha 专用格式，适合图标和掩码资源
+
+4. **CgBI 格式**：
+   - Apple 使用自定义 CgBI chunk 存储预乘 Alpha 的 BGRA 数据
+   - SDK 会自动处理 CgBI 格式，无需额外操作
+   - 如需避免 CgBI，可在 Xcode Build Settings 中关闭 PNG 压缩
+
+5. **GIF 限制**：
+   - 707N 芯片仅支持低码率（level=1）
+   - 大 GIF 文件建议在后台线程处理
+
+6. **打包格式**：
+   - 使用 JL UI 框架时选择 `JLUI` 格式
+   - 使用 LVGL 框架时选择 `LVGL` 格式
+   - 不确定时保持默认 `JLUI`
+
+7. **BGRA 转换**：
+   - 使用 JL UI 框架时需要 `convertToBGRA = YES`
+   - 使用第三方框架时根据固件端要求设置
+
+8. **废弃接口**：
+   - 异步 `covert:completion:` 接口已废弃
+   - 请使用同步 `convert:` 方法并在后台线程调用
+
+9. **参数校验**：
+   - 建议在转换前调用 `validateParameters` 或 `autoCorrectParameters`
+   - 使用 `effectiveConfigurationDescription` 记录实际生效配置
+
+10. **相关文档**：
+   - 资源文件传输请参考 [表盘文件（资源文件）传输](../Development/function/cmd_device_dial_transport.md)
+   - 普通文件传输请参考 [普通文件传输](../Development/function/cmd_device_file_transport.md)

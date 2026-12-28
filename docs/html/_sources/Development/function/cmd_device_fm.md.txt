@@ -1,0 +1,344 @@
+# 2.7 FM 控制功能
+
+## 2.7.1 功能描述
+
+FM 控制功能用于控制设备收音机模块的相关操作，包括频点切换、频道管理、搜索等功能。
+
+## 2.7.2 数据模型
+
+### JL_FCmdFM 控制命令枚举
+
+```objc
+typedef NS_ENUM(UInt8, JL_FCmdFM) {
+    JL_FCmdFMPP                     = 0x01, //FM 暂停/播放
+    JL_FCmdFMPonitBefore            = 0x02, //上一个频点
+    JL_FCmdFMPonitNext              = 0x03, //下一个频点
+    JL_FCmdFMChannelBefore          = 0x04, //上一个频道
+    JL_FCmdFMChannelNext            = 0x05, //下一个频道
+    JL_FCmdFMSearch                 = 0x06, //扫描
+    JL_FCmdFMChannelSelect          = 0x07, //选择频道
+    JL_FCmdFMChannelDelete          = 0x08, //删除频道
+    JL_FCmdFMFrequencySelect        = 0x09, //选择频点
+    JL_FCmdFMFrequencyDelete        = 0x0a, //删除频点
+};
+```
+
+### JL_FMSearch 搜索模式枚举
+
+```objc
+typedef NS_ENUM(UInt8, JL_FMSearch) {
+    JL_FMSearchALL                  = 0x00, //全频段搜索
+    JL_FMSearchForward              = 0x01, //向前搜索
+    JL_FMSearchBackward             = 0x02, //向后搜索
+    JL_FMSearchStop                 = 0x03, //停止搜索
+};
+```
+
+### JL_FMStatus 状态枚举
+
+```objc
+typedef NS_ENUM(UInt8, JL_FMStatus) {
+    JL_FMStatusPause                = 0x01, //暂停
+    JL_FMStatusPlay                 = 0x02, //播放
+    JL_FMStatusSearching            = 0x03, //搜索中
+    JL_FMStatusUnknown,
+};
+```
+
+### JL_FMMode 频段模式枚举
+
+```objc
+typedef NS_ENUM(UInt8, JL_FMMode) {
+    JL_FMMode875Mhz                 = 0x00, //87.5-108.0Mhz
+    JL_FMMode760Mhz                 = 0x01, //76.5-108.0Mhz
+    JL_FMModeUnknown,
+};
+```
+
+### JLModel_FM 数据模型
+
+```objc
+@interface JLModel_FM : NSObject
+
+/// FM 频点值
+@property (assign, nonatomic) uint16_t frequency;
+
+/// FM 频道名称
+@property (copy, nonatomic) NSString *channelName;
+
+/// 是否为有效频点
+@property (assign, nonatomic) BOOL isValid;
+
+@end
+```
+
+## 2.7.3 API 接口
+
+### JL_FmManager 管理器
+
+```objc
+@interface JL_FmManager : JL_FunctionBaseManager
+
+/// FM 状态
+@property (assign,nonatomic) JL_FMStatus fmStatus;
+
+/// FM 频段范围
+/// 76.5-108.0Mhz 或 87.5-108.0Mhz
+@property (assign,nonatomic) JL_FMMode fmMode;
+
+/// 当前 FM 频点
+@property (strong,nonatomic) JLModel_FM *currentFm;
+
+/// FM 列表
+@property (strong,nonatomic) NSArray *fmArray;
+
+#pragma mark - FM 相关操作
+/**
+ FM 控制命令
+ @param cmd FM 功能命令
+ @param search FM 搜索模式
+ @param channel FM 频道
+ @param frequency FM 频点
+ @param result 返回结果
+ */
+-(void)cmdFm:(JL_FCmdFM)cmd
+      Saerch:(JL_FMSearch)search
+     Channel:(uint8_t)channel
+   Frequency:(uint16_t)frequency
+      Result:(JL_CMD_RESPOND __nullable)result;
+
+@end
+```
+
+## 2.7.4 使用示例
+
+### 切换到 FM 模式
+
+```objc
+JL_EntityM *entity = [[JL_RunSDK sharedMe] mBleEntityM];
+[entity.mCmdManager cmdFunction:JL_FunctionCodeCOMMON
+                        Command:JL_FunctionCodeFM
+                         Extend:0x00
+                         Result:nil];
+```
+
+### 上一个频点
+
+```objc
+JL_EntityM *entity = [[JL_RunSDK sharedMe] mBleEntityM];
+JLModel_Device *model = [entity.mCmdManager outputDeviceModel];
+
+if (model.currentFunc == JL_FunctionCodeFM) {
+    [entity.mCmdManager.mFmManager cmdFm:JL_FCmdFMPonitBefore
+                                  Saerch:0x00
+                                 Channel:0x00
+                               Frequency:0x00
+                                  Result:nil];
+}
+```
+
+### 下一个频点
+
+```objc
+[entity.mCmdManager.mFmManager cmdFm:JL_FCmdFMPonitNext
+                              Saerch:0x00
+                             Channel:0x00
+                           Frequency:0x00
+                              Result:nil];
+```
+
+### 上一个频道
+
+```objc
+[entity.mCmdManager.mFmManager cmdFm:JL_FCmdFMChannelBefore
+                              Saerch:0x00
+                             Channel:0x00
+                           Frequency:0x00
+                              Result:nil];
+```
+
+### 下一个频道
+
+```objc
+[entity.mCmdManager.mFmManager cmdFm:JL_FCmdFMChannelNext
+                              Saerch:0x00
+                             Channel:0x00
+                           Frequency:0x00
+                              Result:nil];
+```
+
+### 搜索频点
+
+```objc
+// 全频段搜索
+[entity.mCmdManager.mFmManager cmdFm:JL_FCmdFMSearch
+                              Saerch:JL_FMSearchALL
+                             Channel:0x00
+                           Frequency:0x00
+                              Result:^(JL_CMDStatus status, uint8_t sn, NSData * _Nullable data) {
+    // 搜索完成回调
+}];
+
+// 向前搜索
+[entity.mCmdManager.mFmManager cmdFm:JL_FCmdFMSearch
+                              Saerch:JL_FMSearchForward
+                             Channel:0x00
+                           Frequency:0x00
+                              Result:nil];
+
+// 向后搜索
+[entity.mCmdManager.mFmManager cmdFm:JL_FCmdFMSearch
+                              Saerch:JL_FMSearchBackward
+                             Channel:0x00
+                           Frequency:0x00
+                              Result:nil];
+
+// 停止搜索
+[entity.mCmdManager.mFmManager cmdFm:JL_FCmdFMSearch
+                              Saerch:JL_FMSearchStop
+                             Channel:0x00
+                           Frequency:0x00
+                              Result:nil];
+```
+
+### 选择频道
+
+```objc
+// 选择第 3 个频道
+[entity.mCmdManager.mFmManager cmdFm:JL_FCmdFMChannelSelect
+                              Saerch:0x00
+                             Channel:0x03
+                           Frequency:0x00
+                              Result:nil];
+```
+
+### 选择频点
+
+```objc
+// 选择 98.5MHz 频点 (985)
+[entity.mCmdManager.mFmManager cmdFm:JL_FCmdFMFrequencySelect
+                              Saerch:0x00
+                             Channel:0x00
+                           Frequency:985
+                              Result:nil];
+```
+
+### 删除频道
+
+```objc
+// 删除第 3 个频道
+[entity.mCmdManager.mFmManager cmdFm:JL_FCmdFMChannelDelete
+                              Saerch:0x00
+                             Channel:0x03
+                           Frequency:0x00
+                              Result:nil];
+```
+
+### 删除频点
+
+```objc
+// 删除 98.5MHz 频点
+[entity.mCmdManager.mFmManager cmdFm:JL_FCmdFMFrequencyDelete
+                              Saerch:0x00
+                             Channel:0x00
+                           Frequency:985
+                              Result:nil];
+```
+
+### 播放/暂停控制
+
+```objc
+[entity.mCmdManager.mFmManager cmdFm:JL_FCmdFMPP
+                              Saerch:0x00
+                             Channel:0x00
+                           Frequency:0x00
+                              Result:nil];
+```
+
+### Swift 示例
+
+```swift
+// 切换到 FM 模式
+BleManager.shared.currentCmdMgr?.cmdFunction(.COMMON,
+                                             command: UInt8(JL_FunctionCode.FM.rawValue),
+                                             extend: 0x00,
+                                             result: nil)
+
+// 下一个频点
+BleManager.shared.currentCmdMgr?.mFmManager.cmdFm(.PonitNext,
+                                                  saerch: 0x00,
+                                                  channel: 0x00,
+                                                  frequency: 0x00,
+                                                  result: nil)
+
+// 搜索频点
+BleManager.shared.currentCmdMgr?.mFmManager.cmdFm(.Search,
+                                                  saerch: .ALL,
+                                                  channel: 0x00,
+                                                  frequency: 0x00) { status, sn, data in
+    print("搜索完成")
+}
+```
+
+## 2.7.5 获取 FM 信息
+
+```objc
+JL_EntityM *entity = [[JL_RunSDK sharedMe] mBleEntityM];
+JL_FmManager *fmManager = entity.mCmdManager.mFmManager;
+
+// 获取当前 FM 状态
+JL_FMStatus fmStatus = fmManager.fmStatus;
+
+// 获取当前频段模式
+JL_FMMode fmMode = fmManager.fmMode;
+
+// 获取当前频点
+JLModel_FM *currentFm = fmManager.currentFm;
+NSLog(@"当前频点: %.1fMHz", currentFm.frequency / 10.0);
+
+// 获取 FM 列表
+NSArray *fmArray = fmManager.fmArray;
+for (JLModel_FM *fm in fmArray) {
+    NSLog(@"频点: %.1fMHz, 名称: %@", fm.frequency / 10.0, fm.channelName);
+}
+```
+
+### Swift 示例
+
+```swift
+let fmManager = BleManager.shared.currentCmdMgr?.mFmManager
+
+// 获取 FM 状态
+let fmStatus = fmManager?.fmStatus
+
+// 获取当前频点
+if let currentFm = fmManager?.currentFm {
+    print("当前频点: \(Double(currentFm.frequency) / 10.0)MHz")
+}
+
+// 获取 FM 列表
+if let fmArray = fmManager?.fmArray as? [JLModel_FM] {
+    for fm in fmArray {
+        print("频点: \(Double(fm.frequency) / 10.0)MHz")
+    }
+}
+```
+
+## 2.7.6 注意事项
+
+1. **频段范围**：
+   - `JL_FMMode875Mhz`: 87.5-108.0MHz（标准频段）
+   - `JL_FMMode760Mhz`: 76.5-108.0MHz（扩展频段）
+
+2. **频点值**：频点值通常以 0.1MHz 为单位存储，如 98.5MHz 存储为 985
+
+3. **搜索模式**：
+   - 全频段搜索会清空现有频道列表
+   - 向前/向后搜索用于手动微调频点
+   - 搜索过程中可通过 `JL_FMStatusSearching` 状态判断
+
+4. **频道与频点**：
+   - 频道是用户保存的收藏频点
+   - 频点是具体的频率值
+
+5. **模式检查**：发送 FM 命令前，建议先检查当前是否处于 FM 模式

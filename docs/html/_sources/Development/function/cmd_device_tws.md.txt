@@ -1,0 +1,1447 @@
+# 2.10 TWS 耳机功能
+
+## 2.10.1 功能描述
+
+TWS（True Wireless Stereo）耳机功能模块提供了对 TWS 耳机的全面控制，包括智能充电仓操作、EDR 名称设置、按键配置、LED 灯光设置、麦克风模式、工作模式切换、电量获取以及一拖二多连接等功能。
+
+主要功能包括：
+- 智能充电仓相关操作（MTU 设置、蓝牙扫描、文件传输等）
+- 设备图片获取
+- EDR 名称设置
+- 按键功能设置（单击/双击）
+- LED 灯光效果设置
+- 麦克风模式设置（左耳/右耳/自动）
+- 工作模式切换（普通模式/游戏模式）
+- 时间戳同步
+- 设备信息获取（电量、状态等）
+- 设备广播控制
+- 一拖二多连接功能
+- 辅听耳机验配功能
+- 挂脖耳机支持
+
+## 2.10.2 数据模型
+
+### 2.10.2.1 TwsElectricity - 耳机电量模型
+
+```objectivec
+@interface TwsElectricity:NSObject
+/// 左耳充电中
+@property(nonatomic,assign) BOOL isChargingLeft;
+/// 右耳充电中
+@property(nonatomic,assign) BOOL isChargingRight;
+/// 充电仓正在充电中
+@property(nonatomic,assign) BOOL isChargingCenter;
+/// 左耳电量
+@property(nonatomic,assign) int powerLeft;
+/// 右耳电量
+@property(nonatomic,assign) int powerRight;
+/// 充电舱电量
+@property(nonatomic,assign) int powerCenter;
+@end
+```
+
+### 2.10.2.2 JLModel_Headset - 耳机信息模型
+
+```objectivec
+@interface JLModel_Headset : NSObject
+@property(assign,nonatomic)BOOL             mCharging_L;      // 左耳充电状态
+@property(assign,nonatomic)BOOL             mCharging_R;      // 右耳充电状态
+@property(assign,nonatomic)BOOL             mCharging_C;      // 充电仓充电状态
+@property(assign,nonatomic)uint8_t          mPower;           // 电量
+@property(assign,nonatomic)uint8_t          mPower_L;         // 左耳电量
+@property(assign,nonatomic)uint8_t          mPower_R;         // 右耳电量
+@property(assign,nonatomic)uint8_t          mPower_C;         // 充电仓电量
+@property(assign,nonatomic)uint8_t          mLedScene;        // LED 场景
+@property(assign,nonatomic)uint8_t          mLedEffect;       // LED 效果
+@property(assign,nonatomic)uint8_t          mKeyLR;           // 按键左右耳标识
+@property(assign,nonatomic)uint8_t          mKeyAction;       // 按键动作
+@property(assign,nonatomic)uint8_t          mKeyFunction;     // 按键功能
+@property(assign,nonatomic)uint8_t          mMicMode;         // 麦克风模式
+@property(assign,nonatomic)uint8_t          mWorkMode;        // 工作模式
+@property(strong,nonatomic)NSString         *mEdr;            // EDR 名称
+@end
+```
+
+### 2.10.2.3 JL_TwsManager 设备属性
+
+除按键 / LED / 麦克风 / 工作模式等可设置项外，`JL_TwsManager` 还暴露了一批**只读设备属性**，
+由设备上报后刷新，建议用 KVO 监听：
+
+| 属性 | 类型 | 说明 |
+|------|------|------|
+| `supports` | JLTwsSupportFuncs | 扩展功能支持（ANC、游戏模式、自适应 ANC、一拖二等） |
+| `electricity` | TwsElectricity | 耳机电量（左耳/右耳/充电仓） |
+| `edrName` | NSString | 设备 EDR 名称 |
+| `keySettings` | NSArray | 按键功能设置 |
+| `ledScen` / `ledEffect` | int | 灯光场景 / 灯光效果 |
+| `micMode` | int | 麦克风通道（0 不支持；1 自动切换；2 始终左耳；3 始终右耳） |
+| `workMode` | int | 工作模式（0 不支持；1 普通模式；2 游戏模式） |
+| `vid` / `uid` / `pid` | uint16_t | 供应商 ID / 厂商 ID / 产品 ID |
+| `linkTime` | uint32_t | 本次连接时长（秒） |
+| `earEntryDection` | uint8_t | 入耳检测（0 不支持；1 关闭；2 打开） |
+| `deviceLanguage` | NSString | 设备语言类型（`zh` 中文 / `en` 英文） |
+| `ancModels` | NSArray | 设备支持的 ANC 模式数组 |
+| `mAncModeCurrent` | JLModel_ANC | 当前 ANC 模式（设备主动推送或 APP 设置后更新，支持 KVO） |
+| `headSetInfoDict` | NSDictionary | 耳机信息字典（设备返回的原始信息汇总） |
+| `dragWithMore` | BOOL | 一拖二开关状态（只读） |
+
+> **关于 `headSetInfoDict`**：该字典随设备上报不断刷新，部分字段可能获取失败，
+> **不适合作为唯一判断依据**；需要稳定取值时请使用表中对应的强类型属性。
+
+```swift
+// 读取耳机侧展示信息
+let tws = manager.mTwsManager
+let linkTime = tws.linkTime            // 连接时长
+let language = tws.deviceLanguage      // 设备语言
+let earIn = tws.earEntryDection        // 入耳检测状态
+let ancList = tws.ancModels            // 支持的 ANC 模式
+```
+
+### 2.10.2.4 JLTwsSupportFuncs - 功能支持检测
+
+```objectivec
+@interface JLTwsSupportFuncs : NSObject
+/// 是否支持ANC功能
+@property(nonatomic,assign)BOOL isSupportAnc;
+/// 是否支持游戏模式
+@property(nonatomic,assign)BOOL isSupportGameMode;
+/// 是否支持自适应ANC
+@property(nonatomic,assign)BOOL isSupportAutoAnc;
+/// 是否支持智能免摘
+@property(nonatomic,assign)BOOL isSupportSmartPickFree;
+/// 是否支持场景降噪
+@property(nonatomic,assign)BOOL isSupportSceneNoiseReduction;
+/// 是否支持风噪检测
+@property(nonatomic,assign)BOOL isSupportNoiseDetection;
+/// 是否支持人声增强模式
+@property(nonatomic,assign)BOOL isSupportVocalBoostMode;
+/// 固件是否支持"一拖二"开关功能
+@property(nonatomic,assign)BOOL isSupportDragWithMore;
+@end
+```
+
+### 2.10.2.5 JL_DeviceType - 设备类型
+
+```objectivec
+typedef NS_ENUM(UInt8, JL_DeviceType) {
+    JL_DeviceTypeSoundBox           = 0,     //AI音箱类型
+    JL_DeviceTypeChargingBin        = 1,     //充电仓类型
+    JL_DeviceTypeTWS                = 2,     //TWS耳机类型
+    JL_DeviceTypeHeadset            = 3,     //普通耳机类型
+    JL_DeviceTypeSoundCard          = 4,     //声卡类型
+    JL_DeviceTypeWatch              = 5,     //手表类型
+    JL_DeviceTypeTradition          = -1,    //传统设备类型
+};
+```
+
+## 2.10.3 API 接口
+
+### 2.10.3.1 智能充电仓相关
+
+```objectivec
+// 通知固件App的信息
+// @param flag  标志位
++ (void)cmdSetAppInfo:(uint8_t)flag;
+
+// 设置通讯MTU
+// @param mtu app请求mtu大小
+// @param result 实际设置的Mtu大小
++ (void)cmdSetMTU:(uint16_t)mtu Result:(JL_CMD_VALUE_BK)result;
+
+// 开启蓝牙扫描
+// @param timeout 超时时间
+// @param result  0:成功 1:失败
++ (void)cmdBTScanStartTimeout:(uint16_t)timeout Result:(JL_CMD_VALUE_BK)result;
+
+// 推送蓝牙扫描结果
+// 返回【蓝牙数据结构】数组
+// @see JLBTModel
+extern NSString *kJL_BT_LIST_RESULT;
+
+// 停止蓝牙扫描（APP-->固件）
+// @param reason  0：超时结束  1：打断结束  2：开启扫描失败  3：正在扫描
+// @param result  0：成功  1：失败
++ (void)cmdBTScanStopReason:(uint8_t)reason Result:(JL_CMD_VALUE_BK)result;
+
+// 停止蓝牙扫描（固件-->APP）
+// 0：超时结束  1：打断结束  2：开启扫描失败  3：正在扫描
+extern NSString *kJL_BT_SCAN_STOP_NOTE;
+
+// 通知固件连接指定的蓝牙设备
+// @param addr 蓝牙设备地址
+// @param result  0：成功  1：失败
++ (void)cmdBTConnectAddress:(NSData*)addr Result:(JL_CMD_VALUE_BK)result;
+
+// 文件传输 【固件-->APP】
+// 1.监听文件数据
++ (void)cmdFileDataMonitorResult:(JL_FILE_DATA_BK)result;
+// 2.允许传输文件数据
++ (void)cmdAllowFileData;
+// 3.拒绝传输文件数据
++ (void)cmdRejectFileData;
+// 4.停止传输文件数据
++ (void)cmdStopFileData;
+
+// 文件传输 【APP-->固件】
+// 5.请求传输文件给设备
++ (void)cmdFileDataSize:(uint8_t)size SavePath:(NSString*)path;
+// 6.推送文件数据给设备
++ (void)cmdPushFileData:(NSData*)data;
+```
+
+### 2.10.3.2 获取设备图片
+
+通过 **PID + VID** 获取设备产品图与按键设置配置。核心方法由 `JL_ManagerM` 提供，内部自动处理网络请求与本地缓存，调用方只需传入 pid/vid 和需要的 scene 列表即可。
+
+**调用前提**：设备已通过 BLE 连接，可通过 `JL_EntityM` 获取 `mUID`（VID）和 `mPID`（PID）。
+
+#### 回调类型
+
+```objectivec
+typedef void(^JL_IMAGE_RT)(NSMutableDictionary* __nullable dict);
+```
+
+回调字典结构：
+
+```text
+{ "SCENE_NAME": { "TYPE": "png"|"jpg", "IMG": <NSData> } }
+```
+
+#### 方法一：下载所有 scene（无过滤）
+
+```objectivec
+/**
+获取设备的图片。
+@param vid 设备vid
+@param pid 设备pid
+@param result 图片数据
+*/
+- (void)cmdRequestDeviceImageVid:(NSString*)vid
+                             Pid:(NSString*)pid
+                          Result:(JL_IMAGE_RT __nullable)result;
+```
+
+#### 方法二：按需下载指定 scene（推荐）
+
+```objectivec
+/**
+获取设备的图片。
+@param vid 设备vid
+@param pid 设备pid
+@param itemArray 需要下载的 scene 名称列表，传 nil 则下载全部
+@param result 图片数据
+*/
+- (void)cmdRequestDeviceImageVid:(NSString*)vid
+                             Pid:(NSString*)pid
+                       ItemArray:(NSArray *__nullable)itemArray
+                          Result:(JL_IMAGE_RT __nullable)result;
+```
+
+#### 辅助方法：读取本地 bundle JSON
+
+```objectivec
+/**
+读取 App 内置 bundle 中的设备图片配置文件（本地降级方案）。
+@param jsonFile bundle 内 JSON 文件名
+@return 与网络接口相同结构的 scene 字典
+*/
+- (NSDictionary*)localDeviceImage:(NSString*)jsonFile;
+```
+
+#### Scene 清单
+
+| Scene 名称 | 内容类型 | 说明 |
+|:-----------|:---------|:-----|
+| `PRODUCT_LOGO` | 图片 | 产品 Logo |
+| `DOUBLE_HEADSET` | 图片 | 双耳机展示图 |
+| `LEFT_DEVICE_CONNECTED` | 图片 | 左耳连接态图标 |
+| `RIGHT_DEVICE_CONNECTED` | 图片 | 右耳连接态图标 |
+| `CHARGING_BIN_IDLE` | 图片 | 充电盒待机态图标 |
+| `DOUBLE_HEADSET_LOCATION` | 图片 | 双耳定位示意图 |
+| `LEFT_DEVICE_LOCATION` | 图片 | 左耳定位示意图 |
+| `RIGHT_DEVICE_LOCATION` | 图片 | 右耳定位示意图 |
+| `PRODUCT_MESSAGE` | JSON | **设备配置信息**（含 key_settings） |
+| `PRODUCT_SOUND_CARD` | JSON | 声卡/K歌配置 |
+| `PRODUCT_INSTRUCTIONS_EN` | 图片 | 英文产品说明书 |
+| `PRODUCT_INSTRUCTIONS_CN` | 图片 | 中文产品说明书 |
+
+> **注意**：`PRODUCT_MESSAGE` 和 `PRODUCT_SOUND_CARD` 的 IMG 字段返回的不是图片，而是 **JSON 字节流**，需用 `NSJSONSerialization` 解析。
+
+#### 内部流程
+
+```text
+cmdRequestDeviceImageVid:Pid:ItemArray:
+│
+├─ 1. 根据 vid/pid 向服务端请求 product design 配置
+│     返回 JSON: { "code": 200, "data": [{ "scene": "...", "url": "...", "hash": "...", "type": "..." }] }
+│
+├─ 2. 服务端响应缓存至本地
+│     文件路径: NSLibraryDirectory/DEV_SETTING_{vid}_{pid}
+│     ├─ 有缓存 → 直接读本地（跳过网络）
+│     └─ 无缓存 → 请求服务端 → 写入本地
+│
+├─ 3. 遍历 data[] 按 scene 下载
+│     本地文件名: {vid}_{pid}_{hash}.{type}
+│     ├─ 本地已有 → 直接读
+│     └─ 本地没有 → 下载并保存到 NSLibraryDirectory
+│
+└─ 4. 回调 JL_IMAGE_RT
+     返回 { "PRODUCT_LOGO": {"TYPE":"png","IMG":<data>}, ... }
+```
+
+#### 获取 pid/vid
+
+```objectivec
+JL_EntityM *entity = bleSDK.mBleEntityM;  // 或从扫描列表获取
+JL_ManagerM *cmdManager = entity.mCmdManager;
+
+// 从 BLE entity 提取 16 进制 pid/vid
+NSString *uid = entity.mUID;   // 16进制 VID
+NSString *pid = entity.mPID;   // 16进制 PID
+
+// 转为10进制字符串
+NSNumber *vidNumber = [NSNumber numberWithLong:strtoul(uid.UTF8String, 0, 16)];
+NSString *vidStr = [vidNumber stringValue];
+
+NSNumber *pidNumber = [NSNumber numberWithLong:strtoul(pid.UTF8String, 0, 16)];
+NSString *pidStr = [pidNumber stringValue];
+
+if (vidStr.length == 0) vidStr = @"0000";
+if (pidStr.length == 0) pidStr = @"0000";
+```
+
+#### 代码示例：下载产品图
+
+```objectivec
+NSArray *scenes = @[@"PRODUCT_LOGO",
+                    @"DOUBLE_HEADSET",
+                    @"LEFT_DEVICE_CONNECTED",
+                    @"RIGHT_DEVICE_CONNECTED",
+                    @"CHARGING_BIN_IDLE"];
+
+[entity.mCmdManager cmdRequestDeviceImageVid:vidStr
+                                         Pid:pidStr
+                                   ItemArray:scenes
+                                      Result:^(NSMutableDictionary *dict) {
+    // ⚠️ 成功回调在子线程，更新 UI 需切主线程
+    if (dict == nil) {
+        // 下载失败 → 使用本地默认图
+        return;
+    }
+
+    NSData *logoData = dict[@"PRODUCT_LOGO"][@"IMG"];
+    UIImage *logo = [UIImage imageWithData:logoData];
+
+    dispatch_async(dispatch_get_main_queue(), ^{
+        self.logoImageView.image = logo;
+    });
+}];
+```
+
+#### 代码示例：查询设备配置（key_settings）
+
+```objectivec
+[entity.mCmdManager cmdRequestDeviceImageVid:vidStr
+                                         Pid:pidStr
+                                   ItemArray:@[@"PRODUCT_MESSAGE"]
+                                      Result:^(NSMutableDictionary *dict) {
+    if (dict == nil) {
+        // 服务器无配置 → fallback 到本地 JSON
+        return;
+    }
+
+    // PRODUCT_MESSAGE 的 IMG 是 JSON 数据，不是图片
+    NSData *jsonData = dict[@"PRODUCT_MESSAGE"][@"IMG"];
+    NSDictionary *totalDict = [NSJSONSerialization JSONObjectWithData:jsonData
+                                                              options:NSJSONReadingMutableLeaves
+                                                                error:nil];
+    NSDictionary *deviceConfig = totalDict[@"device"];
+
+    // 按键设置
+    NSDictionary *keySettings = deviceConfig[@"key_settings"];
+    NSArray *keyFunction = keySettings[@"key_function"];  // 功能值映射表
+    NSArray *keyNum      = keySettings[@"key_num"];       // 按键编号表
+    NSArray *keyAction   = keySettings[@"key_action"];    // 按键动作表
+
+    // keyFunction 单个元素结构：
+    // { "value": 0, "title": { "zh": "无功能", "en": "None" } }
+}];
+```
+
+#### 代码示例：读取已缓存的 setting（无网络）
+
+```objectivec
+NSString *settingFile = [NSString stringWithFormat:@"DEV_SETTING_%@_%@", vidStr, pidStr];
+NSString *settingPath = [JL_Tools findPath:NSLibraryDirectory
+                                MiddlePath:@""
+                                      File:settingFile];
+if (settingPath) {
+    NSData *cached = [NSData dataWithContentsOfFile:settingPath];
+    NSDictionary *dict = [NSJSONSerialization JSONObjectWithData:cached
+                                                         options:NSJSONReadingMutableLeaves
+                                                           error:nil];
+    // 手动遍历 data[] 构建 scene → {TYPE, IMG} 字典
+}
+```
+
+### 2.10.3.3 EDR 名称设置
+
+```objectivec
+/**
+设置EDR名字
+@param name EDR名称数据
+*/
+- (void)cmdHeadsetEdrName:(NSData*)name;
+```
+
+### 2.10.3.4 按键设置
+
+按键配置由三部分组成：**按键（左耳/右耳）× 动作（单击/双击）× 功能（上一曲、播放暂停…）**。
+设备实际支持哪些组合、每个码值对应什么含义，以设备侧下发的 **按键配置 JSON** 为准，
+SDK 只负责按 `按键 + 动作 + 功能` 三个码值下发。
+
+#### 按键配置来源
+
+公版的按键信息通过 **JSON 配置文档** 提供（位于 [杰理之家开源项目](https://gitee.com/Jieli-Tech/iOS-JL_Bluetooth/tree/main/docs)
+对应工程 `btsmart/src/main/assets/` 下的按键 json 文件，如 `ac697x_headset_json.txt`）。
+客户可以动态增加按键功能，只需与固件侧能对应上即可。
+
+该 JSON 随 **设备配置信息**（`PRODUCT_MESSAGE`）一起下发，结构如下：
+
+```json
+{
+  "device": {
+    "key_settings": {
+      "key_num": [
+        { "value": 1, "title": { "zh": "左耳", "en": "Left" } },
+        { "value": 2, "title": { "zh": "右耳", "en": "Right" } }
+      ],
+      "key_action": [
+        { "value": 1, "title": { "zh": "短按", "en": "Single Tap" } },
+        { "value": 2, "title": { "zh": "轻点两下", "en": "Double Tap" } }
+      ],
+      "key_function": [
+        { "value": 0, "title": { "zh": "无作用", "en": "None" } }
+      ]
+    }
+  }
+}
+```
+
+- `key_num` / `key_action` / `key_function` 均为数组，元素统一为 `{ "value": 码值, "title": { "zh": "...", "en": "..." } }`；
+- UI 上按 `title` 展示，下发时取 `value`，**不要**把 `title` 翻译文本当作码值；
+- `key_function` 是设备实际支持的功能全集，UI 选项应据此动态渲染，而不是写死。
+
+#### 公版码值参考
+
+以下为公版 JSON 的默认码值（客户可在 JSON 中增删，以设备下发的 JSON 为准）：
+
+**按键定义（key_num）**
+
+| 码值 | 说明 |
+|------|------|
+| 1 | 左耳按键 |
+| 2 | 右耳按键 |
+
+**动作定义（key_action）**
+
+| 码值 | 说明 |
+|------|------|
+| 1 | 短按耳机（单击） |
+| 2 | 轻点两下耳机（双击） |
+
+**功能定义（key_function）**
+
+| 码值 | 说明 | 备注 |
+|------|------|------|
+| 0 | 无作用 | |
+| 3 | 上一曲 | |
+| 4 | 下一曲 | |
+| 5 | 播放/暂停 | |
+| 6 | 接听电话 | |
+| 7 | 挂断电话 | |
+| 8 | 回拨电话 | |
+| 9 | 音量加 | |
+| 10 | 音量减 | |
+| 11 | 拍照 | 部分 SDK 支持，需要与固件确认 |
+| 255 | ANC 模式切换列表 | 部分 SDK 支持，需要与固件确认 |
+
+> **枚举与 JSON 码值的差异**
+>
+> `JL_HeadsetButtonSettingFunction` 是 SDK 早期给出的便捷枚举（`0x06` 接听/挂断、`0x07` 拒听、`0x08` 拍照），
+> 其含义与公版 JSON 中的 `6 接听电话 / 7 挂断电话 / 8 回拨电话` **不完全一致**。
+> 实际下发时请**优先使用 JSON 中 `key_function` 的 `value`**，不要直接用枚举常量硬编码，
+> 否则可能与固件语义错位。
+
+```objectivec
+typedef NS_ENUM(UInt8, JL_HeadsetButtonSettingKey) {
+    JL_HeadsetButtonSettingKeyOnlyLeftEar      = 0x01,     //左耳
+    JL_HeadsetButtonSettingKeyOnlyRightEar     = 0x02,     //右耳
+};
+typedef NS_ENUM(UInt8, JL_HeadsetButtonSettingAction) {
+    JL_HeadsetButtonSettingActionClick            = 0x01,     //单击
+    JL_HeadsetButtonSettingActionDoubleClick      = 0x02,     //双击
+};
+typedef NS_ENUM(UInt8, JL_HeadsetButtonSettingFunction) {
+    JL_HeadsetButtonSettingFunctionNone            = 0x00,     //无作用
+    JL_HeadsetButtonSettingFunctionBoot            = 0x01,     //开机
+    JL_HeadsetButtonSettingFunctionTurnOff         = 0x02,     //关机
+    JL_HeadsetButtonSettingFunctionPlayPrevious    = 0x03,     //上一曲
+    JL_HeadsetButtonSettingFunctionPlayNext        = 0x04,     //下一曲
+    JL_HeadsetButtonSettingFunctionPlayOrPause     = 0x05,     //播放/暂停
+    JL_HeadsetButtonSettingFunctionAnswerOrHangup  = 0x06,     //接听/挂断
+    JL_HeadsetButtonSettingFunctionReject          = 0x07,     //拒听
+    JL_HeadsetButtonSettingFunctionTakePhoto       = 0x08,     //拍照
+};
+
+/**
+按键设置(对耳)
+@param key 左耳0x01 右耳0x02
+@param act 单击0x01 双击0x02
+@param fuc 功能码 0x00-0x08
+*/
+- (void)cmdHeadsetKeySettingKey:(uint8_t)key
+                         Action:(uint8_t)act
+                       Function:(uint8_t)fuc;
+```
+
+#### 读取当前按键配置
+
+设备上报的按键配置有两条获取路径，二者数据一致：
+
+1. **主动查询**：`cmdHeadsetGetAdvFlag:` 传 `JL_HeadsetAdviceFlagButtonFunction`，
+   回调字典中的 `KEY_SETTING` 为数组，每个元素包含 `KEY_LR` / `KEY_ACTION` / `KEY_FUNCTION`；
+2. **属性读取**：`twsManager.keySettings`（设备上报后刷新，同样为上述字典数组）。
+
+```objectivec
+JL_TwsManager *twsManager = [JL_RunSDK sharedMe].mBleEntityM.mCmdManager.mTwsManager;
+[twsManager cmdHeadsetGetAdvFlag:JL_HeadsetAdviceFlagButtonFunction
+                          Result:^(NSDictionary * _Nullable dict) {
+    NSArray<NSDictionary *> *keys = dict[@"KEY_SETTING"];
+    for (NSDictionary *item in keys) {
+        uint8_t keyLR = [item[@"KEY_LR"] unsignedCharValue];           // 左耳/右耳
+        uint8_t action = [item[@"KEY_ACTION"] unsignedCharValue];      // 单击/双击
+        uint8_t function = [item[@"KEY_FUNCTION"] unsignedCharValue];  // 功能码
+        kJLLog(JLLOG_DEBUG, @"key:%d action:%d function:%d", keyLR, action, function);
+    }
+}];
+```
+
+#### 设置按键的注意事项
+
+- 一次调用只能设置 **一个「按键 × 动作」组合**，SDK 未提供多键批量接口；需要一次改多个键时循环调用；
+- `Function` 传入的值来自设备下发的 `key_function` 中的 `value`，不是插件的本地枚举；
+- 设置结果通过 `kJL_MANAGER_HEADSET_SET_ERR` 通知返回（`0x00` 成功、`0x01` 游戏模式导致设置失效、
+  `0x02` 蓝牙名字长度超出限制、`0x03` 非蓝牙模式设置闪灯失败）；
+- 建议设置成功后重新调用 `cmdHeadsetGetAdvFlag:JL_HeadsetAdviceFlagButtonFunction` 回读校验，
+  避免 UI 与设备实际状态不一致。
+
+
+### 2.10.3.5 LED 设置
+
+```objectivec
+typedef NS_ENUM(UInt8, JL_HeadsetScene) {
+    JL_HeadsetSceneNotPaired                  = 0x01,     //未配对
+    JL_HeadsetSceneDisConnected               = 0x02,     //未连接
+    JL_HeadsetSceneConnected                  = 0x03,     //已连接
+    JL_HeadsetScenePlayDeviceMusic            = 0x04,     //播放设备音乐
+    JL_HeadsetScenePauseDeviceMusic           = 0x05,     //暂停设备音乐
+    JL_HeadsetScenePlayExternalAudioSource    = 0x06,     //外部音源播放
+    JL_HeadsetScenePauseExternalAudioSource   = 0x07,     //外部音源暂停
+};
+typedef NS_ENUM(UInt8, JL_HeadsetLedEffect) {
+    JL_HeadsetLedEffectAllClose                  = 0x00,     //全灭
+    JL_HeadsetLedEffectRedLightOn                = 0x01,     //红灯常亮
+    JL_HeadsetLedEffectBlueLightOn               = 0x02,     //蓝灯常亮
+    JL_HeadsetLedEffectRedLightBreathing         = 0x03,     //红灯呼吸
+    JL_HeadsetLedEffectBlueLightBreathing        = 0x04,     //蓝灯呼吸
+    JL_HeadsetLedEffectRedBlueLightQuickFlash    = 0x05,     //红蓝交替快闪
+    JL_HeadsetLedEffectRedBlueLightSlowFlash     = 0x06,     //红蓝交替慢闪
+};
+
+/**
+LED设置(对耳)
+@param scene 场景 0x01-0x07
+@param effect 效果 0x00-0x06
+*/
+- (void)cmdHeadsetLedSettingScene:(uint8_t)scene
+                           Effect:(uint8_t)effect;
+```
+
+### 2.10.3.6 麦克风设置
+
+```objectivec
+typedef NS_ENUM(UInt8, JL_HeadsetMicSettingMode) {
+    JL_HeadsetMicSettingModeOnlyLeftEar      = 0x00,     //仅左耳
+    JL_HeadsetMicSettingModeOnlyRightEar     = 0x01,     //仅右耳
+    JL_HeadsetMicSettingModeAutomatic        = 0x02,     //自动选择
+};
+
+/**
+MIC设置(耳机)
+@param mode 麦克风模式
+@param result 结果回调
+*/
+- (void)cmdHeadsetMicSettingMode:(JL_HeadsetMicSettingMode)mode
+                          Result:(JL_CMD_RESPOND __nullable)result;
+```
+
+### 2.10.3.7 工作模式设置
+
+```objectivec
+typedef NS_ENUM(UInt8, JL_HeadsetWorkingMode) {
+    JL_HeadsetWorkingModeNormal      = 0x01,     //普通模式
+    JL_HeadsetWorkingModeGame        = 0x02,     //游戏模式
+};
+
+/**
+工作模式(耳机)
+@param mode 1：普通模式 2：游戏模式
+*/
+- (void)cmdHeadsetWorkSettingMode:(uint8_t)mode;
+```
+
+### 2.10.3.8 时间戳同步
+
+```objectivec
+/**
+同步时间戳(耳机)
+@param date 当前系统时间
+*/
+- (void)cmdHeadsetTimeSetting:(NSDate*)date;
+```
+
+### 2.10.3.9 获取设备信息
+
+```objectivec
+typedef void(^JL_HEADSET_BK)(NSDictionary* __nullable dict);
+typedef NS_ENUM(uint32_t, JL_HeadsetAdviceFlag) {
+    JL_HeadsetAdviceFlagGetElectricity              = 1,            //小机电量获取
+    JL_HeadsetAdviceFlagEdrName                     = 1 << 1,       //Edr名称
+    JL_HeadsetAdviceFlagButtonFunction              = 1 << 2,       //按键功能
+    JL_HeadsetAdviceFlagLedStatus                   = 1 << 3,       //LED显示状态
+    JL_HeadsetAdviceFlagMicMode                     = 1 << 4,       //MIC模式
+    JL_HeadsetAdviceFlagWorkMode                    = 1 << 5,       //工作模式
+    JL_HeadsetAdviceFlagProductInfo                 = 1 << 6,       //产品信息
+    JL_HeadsetAdviceFlagConnectingTime              = 1 << 7,       //连接时间
+    JL_HeadsetAdviceFlagEarDetection                = 1 << 8,       //入耳检测
+    JL_HeadsetAdviceFlagLanguage                    = 1 << 9,       //语言类型
+    JL_HeadsetAdviceFlagAll                         = 0xFFFFFFFF    //全部
+};
+
+/**
+获取设备信息(耳机)
+@param flag 标志位组合
+@param result 返回字典：
+              @"ISCHARGING_L" @"ISCHARGING_R" @"ISCHARGING_C"
+              @"POWER_L" @"POWER_R" @"POWER_C"
+              @"EDR_NAME" @"KEY_LR" @"KEY_ACTION" @"KEY_FUNCTION"
+              @"LED_SCENE" @"LED_EFFECT" @"MIC_MODE" @"WORK_MODE"
+              @"UID" @"PID" @"LINK_TIME" @"IN_EAR_TEST" @"DEVICE_LANGUAGE"
+*/
+- (void)cmdHeadsetGetAdvFlag:(JL_HeadsetAdviceFlag)flag
+                      Result:(JL_HEADSET_BK __nullable)result;
+```
+
+### 2.10.3.10 设备广播通知
+
+```objectivec
+/**
+设备广播通知(耳机)
+@{@"JLID": 杰理ID,
+  @"UID": ,
+  @"PID":  ,
+  @"EDR": ,
+  @"SCENE": ,
+  @"ISCHARGING_L": ,
+  @"ISCHARGING_R": ,
+  @"ISCHARGING_C": ,
+  @"POWER_L": ,
+  @"POWER_R": ,
+  @"POWER_C": ,
+  @"CHIP_TYPE": ,
+  @"PROTOCOL_TYPE": ,
+  @"SEQ": };
+*/
+extern NSString *kJL_MANAGER_HEADSET_ADV;
+
+/**
+关闭或开启设备广播(耳机)
+@param enable 使能位
+*/
+- (void)cmdHeadsetAdvEnable:(BOOL)enable;
+```
+
+### 2.10.3.11 设备提示通知
+
+```objectivec
+/**
+用于ADV设置同步后需要主机操作的行为。
+1：更新配置信息，需要重启生效。
+2：同步时间戳
+3：请求手机回连BLE
+4：同步设备信息
+*/
+extern NSString *kJL_MANAGER_HEADSET_TIPS;
+
+/**
+设置命令成功/错误回复(耳机)
+0x00：成功
+0x01：游戏模式导致设置失效
+0x02：蓝牙名字长度超出限制
+0x03：非蓝牙模式设置闪灯失败
+*/
+extern NSString *kJL_MANAGER_HEADSET_SET_ERR;
+```
+
+### 2.10.3.12 一拖二功能
+
+```objectivec
+typedef void(^JL_MulitLinksInfo_BK)(JL_CMDStatus status, NSArray <JLTWSAddrNameInfo *>* __nullable phoneInfos);
+
+/// 设备上传一拖二设备信息列表
+extern NSString* kJL_MULIT_NAME_LIST;
+
+/**
+获取设备已连接手机名
+通知设备上传一拖二设备信息列表
+@param result 设备所连接的手机名字列表
+*/
+- (void)cmdGetDeviceInfoListResult:(JL_MulitLinksInfo_BK)result;
+
+/**
+通知设备一连上手机地址和绑定信息
+@param addr 手机EDR地址
+@param name 手机蓝牙名称
+@param result 结果回调
+*/
+- (void)cmdBindDeviceInfo:(NSData *)addr phone:(NSString *)name result:(JL_MulitLinksInfo_BK)result;
+
+/**
+一拖二开关
+@param dragWithMore 开关状态
+@param addr 手机的经典蓝牙地址（通过cmdGetDeviceInfoList 获取）
+@param result 结果回调
+*/
+- (void)setDragWithMore:(BOOL)dragWithMore phoneBleAddr:(NSData *)addr result:(JL_CMD_RESPOND)result;
+```
+
+### 2.10.3.13 ANC 相关
+
+#### ANC 模式定义
+
+```objectivec
+typedef NS_ENUM(UInt8, JL_AncMode) {
+    JL_AncMode_Normal            = 0x00,     // 正常模式（关闭降噪）
+    JL_AncMode_NoiseReduction    = 0x01,     // 降噪模式
+    JL_AncMode_Transparent       = 0x02,     // 通透模式
+};
+```
+
+#### ANC 数据模型
+
+```objectivec
+@interface JLModel_ANC : NSObject
+@property(assign,nonatomic) JL_AncMode  mAncMode;           // 耳机降噪模式
+@property(assign,nonatomic) uint16_t    mAncMax_L;          // 左耳最大增益
+@property(assign,nonatomic) uint16_t    mAncCurrent_L;      // 左耳当前增益
+@property(assign,nonatomic) uint16_t    mAncMax_R;          // 右耳最大增益
+@property(assign,nonatomic) uint16_t    mAncCurrent_R;      // 右耳当前增益
+
+// 转换为数据模型
+-(NSData*)dataModel;
+@end
+```
+
+#### ANC 模式数组设置
+
+```objectivec
+/**
+设置耳机ANC模式列表
+@param array JL_AncMode的NSNumber对象数组 @[@(JL_AncMode_Normal), @(JL_AncMode_NoiseReduction)]
+*/
+- (void)cmdHeadsetAncArray:(NSArray*)array;
+```
+
+#### ANC 设置
+
+```objectivec
+/**
+耳机主动降噪ANC设置
+@param model ANC模型
+*/
+- (void)cmdSetANC:(JLModel_ANC*)model;
+```
+
+#### 设备模型中的 ANC 属性
+
+```objectivec
+@interface JLModel_Device : NSObject
+// ... 其他属性
+
+// ANC模式数组（设备支持的ANC模式列表）
+@property (copy, nonatomic) NSMutableArray *mAncModeArray;
+
+// 当前ANC模式
+@property (copy, nonatomic) JLModel_ANC *mAncModeCurrent;
+
+@end
+```
+
+#### ANC 模式变化监听
+
+ANC 模式变化监听提供了三种方式：**Delegate 回调**、**KVO 监听**和**通知监听**。
+
+##### 方式一：Delegate 回调
+
+通过实现 `JL_TwsManagerDelegate` 协议中的 `twsManager:didUpdateAncMode:` 方法接收 ANC 模式变化回调，适用于设备主动推送或 APP 设置后的通知。
+
+```objectivec
+// 设置代理
+JL_TwsManager *twsManager = [JL_RunSDK sharedMe].mBleEntityM.mCmdManager.mTwsManager;
+twsManager.delegate = self;
+
+// 实现代理方法
+- (void)twsManager:(JL_TwsManager *)manager didUpdateAncMode:(JLModel_ANC *)ancMode {
+    NSLog(@"ANC 模式变化: mode=%d, L=%d/%d, R=%d/%d",
+          ancMode.mAncMode,
+          ancMode.mAncCurrent_L, ancMode.mAncMax_L,
+          ancMode.mAncCurrent_R, ancMode.mAncMax_R);
+    
+    // 根据 ANC 模式更新 UI
+    switch (ancMode.mAncMode) {
+        case JL_AncMode_Normal:
+            // 正常模式（关闭降噪）
+            break;
+        case JL_AncMode_NoiseReduction:
+            // 降噪模式
+            break;
+        case JL_AncMode_Transparent:
+            // 通透模式
+            break;
+    }
+}
+```
+
+##### 方式二：KVO 监听
+
+通过 KVO 监听 `JL_TwsManager` 的 `mAncModeCurrent` 属性，即可在 ANC 模式发生变化时实时收到通知。
+
+```objectivec
+// 属性声明
+@property (nonatomic, strong) id ancObserver;
+
+// 注册监听
+- (void)startAncMonitor {
+    JL_TwsManager *twsManager = [JL_RunSDK sharedMe].mBleEntityM.mCmdManager.mTwsManager;
+
+    __weak typeof(self) weakSelf = self;
+    self.ancObserver = [twsManager observeValueForKeyPath:@"mAncModeCurrent"
+                                                  options:NSKeyValueObservingOptionNew
+                                                    block:^(id obj, NSDictionary *change) {
+        JLModel_ANC *anc = [obj valueForKey:@"mAncModeCurrent"];
+        NSLog(@"ANC 模式变化: mode=%d, L=%d/%d, R=%d/%d",
+              anc.mAncMode,
+              anc.mAncCurrent_L, anc.mAncMax_L,
+              anc.mAncCurrent_R, anc.mAncMax_R);
+    }];
+}
+
+// 取消监听
+- (void)stopAncMonitor {
+    self.ancObserver = nil;  // observer 在 dealloc 时自动 invalidate
+}
+```
+
+##### 补充：通知监听
+
+除了上述两种方式，也可以通过监听 `kJL_MANAGER_ANC_MODE_UPDATE` 通知来接收 ANC 模式更新。通知对象中包含当前的 `JLModel_ANC` 数据，适用于需要全局统一处理 ANC 变化的场景。
+
+```objectivec
+// 注册通知
+[JL_Tools add:kJL_MANAGER_ANC_MODE_UPDATE Action:@selector(ancModeUpdate:) Own:self];
+
+// 通知回调
+- (void)ancModeUpdate:(NSNotification *)note {
+    JLModel_ANC *ancMode = note.object;
+    NSLog(@"ANC 模式变化: mode=%d, L=%d/%d, R=%d/%d",
+          ancMode.mAncMode,
+          ancMode.mAncCurrent_L, ancMode.mAncMax_L,
+          ancMode.mAncCurrent_R, ancMode.mAncMax_R);
+}
+
+// 移除通知（在 dealloc 或 viewDidDisappear 中）
+- (void)dealloc {
+    [JL_Tools remove:kJL_MANAGER_ANC_MODE_UPDATE Action:@selector(ancModeUpdate:) Own:self];
+}
+```
+
+> **推荐使用 Delegate 或 KVO 方式**，它们与 `JL_TwsManager` 的生命周期绑定更加紧密，代码结构更清晰。通知方式适用于跨模块解耦的场景。
+
+### 2.10.3.14 发射频点设置
+
+```objectivec
+/**
+发射频点设置
+@param fmtx 频点
+*/
+- (void)cmdSetFMTX:(uint16_t)fmtx;
+```
+
+## 2.10.4 使用示例
+
+### 2.10.4.1 获取设备图片
+
+```objectivec
+JL_RunSDK *bleSDK = [JL_RunSDK sharedMe];
+NSString *uid = bleSDK.mBleEntityM.mUID;
+NSString *pid = bleSDK.mBleEntityM.mPID;
+
+NSNumber *vidNumber = [NSNumber numberWithLong:strtoul(uid.UTF8String, 0, 16)];
+NSString *vidStr = [vidNumber stringValue];
+
+NSNumber *pidNumber = [NSNumber numberWithLong:strtoul(pid.UTF8String, 0, 16)];
+NSString *pidStr = [pidNumber stringValue];
+
+NSArray *itemArr = @[@"PRODUCT_MESSAGE"];
+
+[bleSDK.mBleEntityM.mCmdManager cmdRequestDeviceImageVid:vidStr 
+                                                     Pid:pidStr
+                                               ItemArray:itemArr 
+                                                  Result:^(NSMutableDictionary * _Nullable dict) {
+    if (dict) {
+        NSData *data = dict[@"PRODUCT_MESSAGE"][@"IMG"];
+        if (!data) return;
+        NSDictionary *totalDict = [NSJSONSerialization JSONObjectWithData:data
+                                                                 options:NSJSONReadingMutableLeaves
+                                                                   error:nil];
+        NSDictionary *myDic = totalDict[@"device"];
+        kJLLog(JLLOG_DEBUG,@"Image Data ----->%@",myDic);
+    }
+}];
+```
+
+### 2.10.4.2 设置 EDR 名称
+
+```objectivec
+NSString *text = @"AC69X_CY1"; // EDR的名字
+NSData *data = [text dataUsingEncoding:NSUTF8StringEncoding];
+JL_RunSDK *bleSDK = [JL_RunSDK sharedMe];
+[bleSDK.mBleEntityM.mCmdManager.mTwsManager cmdHeadsetEdrName:data];
+```
+
+### 2.10.4.3 按键设置
+
+**方式一：指定码值直接设置**（码值含义需与固件确认）
+
+```objectivec
+// 设置右耳单击为开机功能
+int keyIndex = 0x02;      // 右耳
+int actionIndex = 0x01;   // 单击
+int funcIndex = 0x01;     // 开机
+
+JL_RunSDK *bleSDK = [JL_RunSDK sharedMe];
+[bleSDK.mBleEntityM.mCmdManager.mTwsManager cmdHeadsetKeySettingKey:keyIndex 
+                                                             Action:actionIndex 
+                                                           Function:funcIndex];
+```
+
+**方式二：按设备下发的按键配置 JSON 动态设置**（推荐）
+
+先取 `PRODUCT_MESSAGE` 中的 `device.key_settings`（`key_num` / `key_action` / `key_function`），
+用 `title` 渲染选项、用 `value` 下发，这样客户在 JSON 中新增的按键功能无需改 App 代码。
+（`vidStr` / `pidStr` 的获取方式见 2.10.4.1 获取设备图片）
+
+```objectivec
+JL_ManagerM *cmdManager = [JL_RunSDK sharedMe].mBleEntityM.mCmdManager;
+
+// 1. 取按键配置 JSON
+[cmdManager cmdRequestDeviceImageVid:vidStr
+                                 Pid:pidStr
+                           ItemArray:@[@"PRODUCT_MESSAGE"]
+                              Result:^(NSMutableDictionary *dict) {
+    NSData *jsonData = dict[@"PRODUCT_MESSAGE"][@"IMG"];
+    if (!jsonData) return;
+
+    NSDictionary *totalDict = [NSJSONSerialization JSONObjectWithData:jsonData
+                                                              options:NSJSONReadingMutableLeaves
+                                                                error:nil];
+    NSDictionary *keySettings = totalDict[@"device"][@"key_settings"];
+    NSArray *keyNum      = keySettings[@"key_num"];       // 左耳/右耳
+    NSArray *keyAction   = keySettings[@"key_action"];    // 短按/轻点两下
+    NSArray *keyFunction = keySettings[@"key_function"];  // 功能全集
+
+    // 2. 用户选择后取 value 下发（示例：右耳 + 双击 + 所选功能）
+    int key      = [keyNum.lastObject[@"value"] intValue];
+    int action   = [keyAction.lastObject[@"value"] intValue];
+    int function = [keyFunction.lastObject[@"value"] intValue];
+
+    [cmdManager.mTwsManager cmdHeadsetKeySettingKey:key
+                                             Action:action
+                                           Function:function];
+}];
+
+// 3. 监听设置结果
+[JL_Tools add:kJL_MANAGER_HEADSET_SET_ERR Action:@selector(keySettingResult:) Own:self];
+
+- (void)keySettingResult:(NSNotification *)note {
+    int err = [note.object intValue];   // 0x00 成功，其余为错误码
+    kJLLog(JLLOG_INFO, @"key setting result: %d", err);
+}
+```
+
+> `key_settings` 的元素结构为 `{ "value": 码值, "title": { "zh": "...", "en": "..." } }`，
+> 展示用 `title`、下发用 `value`；设备未上报该 JSON 时，UI 应给出「请先导入按键配置」的降级提示。
+
+### 2.10.4.4 LED 设置
+
+```objectivec
+// 设置未配对状态下的红灯呼吸效果
+int sceneIndex = 0x01;    // 未配对
+int effectIndex = 0x03;   // 红灯呼吸
+
+JL_RunSDK *bleSDK = [JL_RunSDK sharedMe];
+[bleSDK.mBleEntityM.mCmdManager.mTwsManager cmdHeadsetLedSettingScene:sceneIndex 
+                                                               Effect:effectIndex];
+```
+
+### 2.10.4.5 麦克风设置
+
+```objectivec
+// 设置仅使用右耳麦克风
+int modeIndex = 1; // 仅右耳
+
+JL_RunSDK *bleSDK = [JL_RunSDK sharedMe];
+[bleSDK.mBleEntityM.mCmdManager.mTwsManager cmdHeadsetMicSettingMode:modeIndex 
+                                                              Result:nil];
+```
+
+### 2.10.4.6 工作模式设置
+
+```objectivec
+// 设置为普通模式
+int modeIndex = 0; // 普通模式
+
+JL_RunSDK *bleSDK = [JL_RunSDK sharedMe];
+[bleSDK.mBleEntityM.mCmdManager.mTwsManager cmdHeadsetWorkSettingMode:modeIndex];
+```
+
+### 2.10.4.7 时间戳同步
+
+```objectivec
+NSDate *date = [NSDate new];
+JL_RunSDK *bleSDK = [JL_RunSDK sharedMe];
+[bleSDK.mBleEntityM.mCmdManager.mTwsManager cmdHeadsetTimeSetting:date];
+```
+
+### 2.10.4.8 获取设备信息
+
+```objectivec
+JL_RunSDK *bleSDK = [JL_RunSDK sharedMe];
+[bleSDK.mBleEntityM.mCmdManager.mTwsManager cmdHeadsetGetAdvFlag:0x3F
+                                                          Result:^(NSDictionary * _Nullable dict) {
+    if (dict[@"KEY_SETTING"]){
+        NSDictionary *headsetDict = dict;
+        kJLLog(JLLOG_DEBUG,@"headsetDict:%@",headsetDict);
+        
+        // 获取电量信息
+        BOOL isChargingL = [dict[@"ISCHARGING_L"] boolValue];
+        BOOL isChargingR = [dict[@"ISCHARGING_R"] boolValue];
+        BOOL isChargingC = [dict[@"ISCHARGING_C"] boolValue];
+        int powerL = [dict[@"POWER_L"] intValue];
+        int powerR = [dict[@"POWER_R"] intValue];
+        int powerC = [dict[@"POWER_C"] intValue];
+        
+        // 获取EDR名称
+        NSString *edrName = dict[@"EDR_NAME"];
+        
+        // 获取按键设置
+        int keyLR = [dict[@"KEY_LR"] intValue];
+        int keyAction = [dict[@"KEY_ACTION"] intValue];
+        int keyFunction = [dict[@"KEY_FUNCTION"] intValue];
+        
+        // 获取LED设置
+        int ledScene = [dict[@"LED_SCENE"] intValue];
+        int ledEffect = [dict[@"LED_EFFECT"] intValue];
+        
+        // 获取MIC模式和工作模式
+        int micMode = [dict[@"MIC_MODE"] intValue];
+        int workMode = [dict[@"WORK_MODE"] intValue];
+    }
+}];
+```
+
+### 2.10.4.9 监听设备广播
+
+```objectivec
+// 在 viewDidLoad 中添加监听
+[JL_Tools add:kJL_MANAGER_HEADSET_ADV Action:@selector(noteHeadsetInfo:) Own:self];
+
+// 实现监听方法
+- (void)noteHeadsetInfo:(NSNotification*)note {
+    NSDictionary *info = note.object;
+    NSString *uuid = info[kJL_MANAGER_KEY_UUID];
+    NSDictionary *dict = info[kJL_MANAGER_KEY_OBJECT];
+    
+    // 解析广播数据
+    NSString *jlid = dict[@"JLID"];
+    NSString *uid = dict[@"UID"];
+    NSString *pid = dict[@"PID"];
+    NSString *edr = dict[@"EDR"];
+    int scene = [dict[@"SCENE"] intValue];
+    BOOL isChargingL = [dict[@"ISCHARGING_L"] boolValue];
+    BOOL isChargingR = [dict[@"ISCHARGING_R"] boolValue];
+    BOOL isChargingC = [dict[@"ISCHARGING_C"] boolValue];
+    int powerL = [dict[@"POWER_L"] intValue];
+    int powerR = [dict[@"POWER_R"] intValue];
+    int powerC = [dict[@"POWER_C"] intValue];
+    
+    kJLLog(JLLOG_DEBUG,@"Headset Info:%@",dict);
+}
+```
+
+### 2.10.4.10 设备广播控制
+
+```objectivec
+// 关闭设备广播
+BOOL enable = NO;
+JL_RunSDK *bleSDK = [JL_RunSDK sharedMe];
+[bleSDK.mBleEntityM.mCmdManager.mTwsManager cmdHeadsetAdvEnable:enable];
+```
+
+### 2.10.4.11 监听设备提示
+
+```objectivec
+// 添加监听
+[JL_Tools add:kJL_MANAGER_HEADSET_TIPS Action:@selector(handleHeadsetTips:) Own:self];
+
+// 处理设备提示
+- (void)handleHeadsetTips:(NSNotification *)note {
+    kJLLog(JLLOG_INFO, @"handleHeadsetTips");
+    NSDictionary *dict = note.object;
+    int op = [dict[@"JL_MANAGER_KEY_OBJECT"] intValue];
+    
+    switch (op) {
+        case 0x01:
+            kJLLog(JLLOG_INFO, @"更新配置信息，需要重启生效");
+            break;
+        case 0x02:
+            kJLLog(JLLOG_INFO, @"同步时间戳");
+            break;
+        case 0x03:
+            kJLLog(JLLOG_INFO, @"请求手机回连BLE");
+            break;
+        case 0x04:
+            kJLLog(JLLOG_INFO, @"请求同步设备信息");
+            // 重新请求设备信息
+            break;
+        default:
+            break;
+    }
+}
+```
+
+### 2.10.4.12 一拖二功能使用
+
+```objectivec
+// 检查是否支持一拖二功能
+JL_TwsManager *twsManager = [JL_RunSDK sharedMe].mBleEntityM.mCmdManager.mTwsManager;
+if (twsManager.supports.isSupportDragWithMore) {
+    // 获取已连接的手机列表
+    [twsManager cmdGetDeviceInfoListResult:^(JL_CMDStatus status, NSArray<JLTWSAddrNameInfo *> * _Nullable phoneInfos) {
+        if (status == JL_CMDStatusSuccess && phoneInfos.count > 0) {
+            for (JLTWSAddrNameInfo *info in phoneInfos) {
+                NSLog(@"手机名称: %@, 地址: %@", info.phoneName, info.phoneEdrAddr);
+            }
+            
+            // 绑定第一个设备
+            JLTWSAddrNameInfo *firstInfo = phoneInfos.firstObject;
+            [twsManager cmdBindDeviceInfo:firstInfo.phoneEdrAddr 
+                                    phone:firstInfo.phoneName 
+                                   result:^(JL_CMDStatus status, NSArray<JLTWSAddrNameInfo *> * _Nullable phoneInfos) {
+                if (status == JL_CMDStatusSuccess) {
+                    NSLog(@"绑定成功");
+                }
+            }];
+            
+            // 开启一拖二功能
+            [twsManager setDragWithMore:YES 
+                         phoneBleAddr:firstInfo.phoneEdrAddr 
+                               result:^(JL_CMDStatus status, uint8_t sn, NSData * _Nullable data) {
+                if (status == JL_CMDStatusSuccess) {
+                    NSLog(@"一拖二功能已开启");
+                }
+            }];
+        }
+    }];
+}
+```
+
+### 2.10.4.13 获取耳机电量
+
+```objectivec
+// 通过 TwsManager 直接获取电量
+JL_TwsManager *twsManager = [JL_RunSDK sharedMe].mBleEntityM.mCmdManager.mTwsManager;
+TwsElectricity *electricity = twsManager.electricity;
+
+NSLog(@"左耳电量: %d%%, 充电中: %@", 
+      electricity.powerLeft, 
+      electricity.isChargingLeft ? @"是" : @"否");
+NSLog(@"右耳电量: %d%%, 充电中: %@", 
+      electricity.powerRight, 
+      electricity.isChargingRight ? @"是" : @"否");
+NSLog(@"充电仓电量: %d%%, 充电中: %@", 
+      electricity.powerCenter, 
+      electricity.isChargingCenter ? @"是" : @"否");
+```
+
+### 2.10.4.14 辅听功能使用
+
+```objectivec
+// 检查是否支持辅听功能
+JLModel_Device *devModel = [[JL_RunSDK sharedMe].mBleEntityM.mCmdManager getDeviceModel];
+if (devModel.isSupportDhaFitting) {
+    // 获取辅听基础信息
+    [JLDhaFitting auxiGetInfo:^(DhaFittingInfo * _Nonnull info, NSArray<NSNumber *> * _Nonnull gains) {
+        if (info && info.ch_num != 0) {
+            NSLog(@"辅听版本: %d, 通道数: %d", info.version, info.ch_num);
+            // 进入辅听验配页面
+        }
+    } Manager:[JL_RunSDK sharedMe].mBleEntityM.mCmdManager];
+    
+    // 进行辅听验配
+    JLDhaFitting *dhaManager = [[JLDhaFitting alloc] init];
+    JL_ManagerM *cmd = [JL_RunSDK sharedMe].mBleEntityM.mCmdManager;
+    DhaFittingData *dataInfo = [DhaFittingData new];
+    dataInfo.leftOn = NO;     // 左耳是否开启
+    dataInfo.rightOn = NO;    // 右耳是否开启
+    dataInfo.freq = 0;        // 频率
+    dataInfo.gain = 0.0;      // 增益
+    
+    [dhaManager auxiCheckByStep:dataInfo 
+                        Manager:cmd 
+                         Result:^(JL_CMDStatus status, uint8_t sn, NSData * _Nullable data) {
+        NSLog(@"验配：channel:%d freq:%d gains:%.2f", dataInfo.channel, dataInfo.freq, dataInfo.gain);
+    }];
+    
+    // 保存验配设置
+    NSMutableArray *newArray = [NSMutableArray new];
+    // ... 添加验配数据到数组
+    [dhaManager auxiSaveGainsList:newArray 
+                          Manager:cmd 
+                             Type:0 
+                           Result:^(JL_CMDStatus status, uint8_t sn, NSData * _Nullable data) {
+        if (status == JL_CMDStatusSuccess) {
+            NSLog(@"保存成功");
+        }
+    }];
+    
+    // 退出辅听验配
+    [[JLDhaFitting new] auxiCloseManager:cmd 
+                                  Result:^(JL_CMDStatus status, uint8_t sn, NSData * _Nullable data) {
+        NSLog(@"退出验配");
+    }];
+}
+```
+
+### 2.10.4.15 监听辅听开关状态
+
+```objectivec
+@interface FittingBasicVC () {
+    JLModel_Device *devModel;
+}
+@end
+
+@implementation FittingBasicVC
+
+static void *dhaFitSwitchContext = &dhaFitSwitchContext;
+
+- (void)viewDidLoad {
+    [super viewDidLoad];
+    
+    devModel = [[JL_RunSDK sharedMe].mBleEntityM.mCmdManager getDeviceModel];
+    [devModel addObserver:self 
+               forKeyPath:@"dhaFitSwitch" 
+                  options:NSKeyValueObservingOptionNew 
+                  context:dhaFitSwitchContext];
+}
+
+- (void)observeValueForKeyPath:(NSString *)keyPath 
+                      ofObject:(id)object 
+                        change:(NSDictionary *)change 
+                       context:(void *)context {
+    if (context == dhaFitSwitchContext) {
+        if ([change objectForKey:@"new"]) {
+            JL_ManagerM *manager = [JL_RunSDK sharedMe].mBleEntityM.mCmdManager;
+            TwsElectricity *electricity = manager.mTwsManager.electricity;
+            DhaFittingSwitch *sw = [change objectForKey:@"new"];
+            
+            // 根据当前耳机状态判断是否需要退出
+            if (electricity.powerLeft > 0 && electricity.powerRight > 0) {
+                // 双耳模式
+                if (sw.rightOn == NO || sw.leftOn == NO) {
+                    [self goBackToRoot];
+                }
+            } else if (electricity.powerLeft == 0 && electricity.powerRight > 0) {
+                // 仅右耳
+                if (sw.rightOn == NO) {
+                    [self goBackToRoot];
+                }
+            } else if (electricity.powerRight == 0 && electricity.powerLeft > 0) {
+                // 仅左耳
+                if (sw.leftOn == NO) {
+                    [self goBackToRoot];
+                }
+            }
+        }
+    } else {
+        [super observeValueForKeyPath:keyPath 
+                             ofObject:object 
+                               change:change 
+                              context:context];
+    }
+}
+
+- (void)viewDidDisappear:(BOOL)animated {
+    [super viewDidDisappear:animated];
+    [devModel removeObserver:self 
+                  forKeyPath:@"dhaFitSwitch" 
+                     context:dhaFitSwitchContext];
+}
+
+- (void)goBackToRoot {
+    [self.navigationController popToRootViewControllerAnimated:YES];
+}
+
+@end
+```
+
+### 2.10.4.16 ANC 设置
+
+```objectivec
+// 检查是否支持ANC功能
+JL_TwsManager *twsManager = [JL_RunSDK sharedMe].mBleEntityM.mCmdManager.mTwsManager;
+if (twsManager.supports.isSupportAnc) {
+    JL_EntityM *entity = [JL_RunSDK sharedMe].mBleEntityM;
+    JLModel_Device *model = [entity.mCmdManager outputDeviceModel];
+    
+    // 判断当前ANC模式是否为降噪模式或通透模式
+    if (model.mAncModeCurrent.mAncMode == JL_AncMode_NoiseReduction ||
+        model.mAncModeCurrent.mAncMode == JL_AncMode_Transparent) {
+        
+        JL_EntityM *entity = [JL_RunSDK sharedMe].mBleEntityM;
+        JLModel_Device *deviceModel = [entity.mCmdManager getDeviceModel];
+        JLModel_ANC *modelANC = deviceModel.mAncModeCurrent;
+        
+        // 设置左右耳当前增益值
+        modelANC.mAncCurrent_L = leftCurrentValue;   // 左耳当前增益
+        modelANC.mAncCurrent_R = rightCurrentValue;  // 右耳当前增益
+        
+        // 发送ANC设置命令
+        [entity.mCmdManager.mTwsManager cmdSetANC:modelANC];
+    }
+}
+```
+
+#### 设置ANC模式列表
+
+```objectivec
+// 设置设备支持的ANC模式列表
+JL_TwsManager *twsManager = [JL_RunSDK sharedMe].mBleEntityM.mCmdManager.mTwsManager;
+NSArray *ancModeArray = @[@(JL_AncMode_Normal), @(JL_AncMode_NoiseReduction), @(JL_AncMode_Transparent)];
+[twsManager cmdHeadsetAncArray:ancModeArray];
+```
+
+#### 切换ANC模式
+
+```objectivec
+// 切换到降噪模式
+JL_EntityM *entity = [JL_RunSDK sharedMe].mBleEntityM;
+JLModel_Device *deviceModel = [entity.mCmdManager getDeviceModel];
+JLModel_ANC *modelANC = deviceModel.mAncModeCurrent;
+
+modelANC.mAncMode = JL_AncMode_NoiseReduction;  // 设置为降噪模式
+// modelANC.mAncMode = JL_AncMode_Transparent;  // 设置为通透模式
+// modelANC.mAncMode = JL_AncMode_Normal;       // 设置为正常模式
+
+[entity.mCmdManager.mTwsManager cmdSetANC:modelANC];
+```
+
+### 2.10.4.17 挂脖耳机处理
+
+```objectivec
+// 挂脖耳机的类型为 JL_DeviceTypeTWS (0x02)
+// 协议类型为 0x03
+JL_EntityM *entity = [JL_RunSDK sharedMe].mBleEntityM;
+if (entity.mType == JL_DeviceTypeTWS && entity.mProtocolType == 0x03) {
+    // 挂脖耳机处理
+    // 左耳电量显示为整个耳机的电量
+    BOOL isCharging = entity.isCharging_L;
+    uint8_t power = entity.mPower_L;
+    
+    // 其他属性与 TWS 耳机保持一致
+    // 使用 mTwsManager 进行控制
+    JL_TwsManager *twsManager = entity.mCmdManager.mTwsManager;
+}
+```
+
+## 2.10.5 注意事项
+
+1. **功能支持检测**：在使用 TWS 功能前，建议先检查设备是否支持相关功能：
+   ```objectivec
+   JL_TwsManager *twsManager = [JL_RunSDK sharedMe].mBleEntityM.mCmdManager.mTwsManager;
+   if (twsManager.supports.isSupportGameMode) {
+       // 支持游戏模式
+   }
+   if (twsManager.supports.isSupportAnc) {
+       // 支持 ANC 功能
+   }
+   if (twsManager.supports.isSupportDragWithMore) {
+       // 支持一拖二功能
+   }
+   ```
+
+2. **电量获取**：电量信息可以通过两种方式获取：
+   - 直接访问 `twsManager.electricity` 属性
+   - 通过 `cmdHeadsetGetAdvFlag:Result:` 方法主动查询
+
+3. **设备类型判断**：
+   - TWS 耳机：`mType == JL_DeviceTypeTWS` (0x02)
+   - 普通耳机：`mType == JL_DeviceTypeHeadset` (0x03)
+   - 挂脖耳机：`mType == JL_DeviceTypeTWS && mProtocolType == 0x03`
+
+4. **通知监听**：记得在适当的时候（如 `viewDidDisappear`）移除通知监听，避免内存泄漏。
+
+5. **辅听功能**：
+   - 当前协议版本，辅听开关只通过固件按键进行设置
+   - 设备会在辅听开关开启时自动进入辅听验配状态
+   - 每次请求设备信息回复正确时，设备就会进入辅听验配状态
+   - 需要及时执行退出辅听验配的操作
+
+6. **一拖二功能**：
+   - 需要先获取已连接的手机列表
+   - 绑定设备后才能开启一拖二功能
+   - 需要提供手机的经典蓝牙地址
+
+7. **错误处理**：设置命令可能返回以下错误码：
+   - `0x00`：成功
+   - `0x01`：游戏模式导致设置失效
+   - `0x02`：蓝牙名字长度超出限制
+   - `0x03`：非蓝牙模式设置闪灯失败
+
+8. **设备图片获取**：
+   - **线程安全**：成功回调 `JL_IMAGE_RT` 在子线程执行，更新 UI 必须 `dispatch_async` 到主线程；失败（返回 nil）回调在主线程
+   - **缓存不自动刷新**：`DEV_SETTING_{vid}_{pid}` 下载后永久缓存，如需刷新，先删除该文件再调用接口
+   - **场景名大小写**：Scene 名称严格区分大小写，必须与服务端定义一致（全大写 + 下划线）
+   - **PRODUCT_MESSAGE 特殊性**：该 scene 的 IMG 字段是 JSON 字节流，不是图片数据
+   - **pid/vid 来源**：pid/vid 来自设备 BLE 广播包，接口本身不依赖 BLE 连接态
+   - **vid/pid 为 0 的处理**：建议做 `length == 0 → @"0000"` 的兜底处理
+   - **nil 回调处理**：服务端返回异常或网络故障时回调 nil，调用方需处理降级逻辑（可配合 `localDeviceImage:` 读取本地内置配置）
+
+9. **按键配置**：
+   - 按键选项应以设备下发 JSON 中的 `key_num` / `key_action` / `key_function` 为准动态渲染，不要写死码表
+   - 展示用 `title`（按 `zh` / `en` 取值），下发用 `value`，二者不可混用
+   - `JL_HeadsetButtonSettingFunction` 枚举与公版 JSON 码值存在语义差异（如 `0x08` 在枚举中是拍照、
+     在公版 JSON 中是回拨电话），下发请以 JSON 的 `value` 为唯一依据
+   - `cmdHeadsetKeySettingKey:Action:Function:` 一次只能设置一个「按键 × 动作」组合，多键需循环调用
+   - 设置后建议回读 `JL_HeadsetAdviceFlagButtonFunction` 校验，UI 状态以设备回报为准

@@ -1,0 +1,138 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 900 800" style="background: white; font-family: 'Segoe UI', 'Helvetica Neue', sans-serif;">
+  <style>
+    .participant { font-weight: bold; fill: #2c3e50; font-size: 14px; }
+    .message { font-size: 12px; fill: #1a2632; }
+    .arrow { stroke: #2c3e50; stroke-width: 1.5; fill: none; marker-end: url(#arrowhead); }
+    .async-arrow { stroke: #2c3e50; stroke-width: 1.5; fill: none; stroke-dasharray: 5,3; marker-end: url(#arrowhead); }
+    .note { font-size: 10px; fill: #7f8c8d; }
+    .loop-bracket { stroke: #e67e22; stroke-width: 1.2; fill: none; }
+    .loop-label { fill: #e67e22; font-size: 11px; font-weight: bold; }
+    .background-alt { fill: #f9f9fc; }
+    .title { font-size: 16px; font-weight: bold; fill: #1f6392; }
+  </style>
+  <defs>
+    <marker id="arrowhead" markerWidth="8" markerHeight="8" refX="7.5" refY="4" orient="auto">
+      <polygon points="0 0, 8 4, 0 8" fill="#2c3e50" stroke="none" />
+    </marker>
+  </defs>
+  
+  <!-- 背景和标题 -->
+  <rect width="900" height="800" fill="white" />
+  <text x="20" y="30" class="title">OTA 升级流程时序图</text>
+  
+  <!-- 参与者列 -->
+  <line x1="150" y1="60" x2="150" y2="780" stroke="#ccc" stroke-dasharray="3,3" />
+  <line x1="380" y1="60" x2="380" y2="780" stroke="#ccc" stroke-dasharray="3,3" />
+  <line x1="610" y1="60" x2="610" y2="780" stroke="#ccc" stroke-dasharray="3,3" />
+  
+  <text x="125" y="50" class="participant">设备</text>
+  <text x="355" y="50" class="participant">APP</text>
+  <text x="590" y="50" class="participant">SDK</text>
+  
+  <!-- 交互步骤 -->
+  <!-- 1. 连接设备BLE -->
+  <path d="M 380 80 L 380 95 L 150 95" class="arrow" />
+  <text x="240" y="90" class="message">连接设备BLE</text>
+  
+  <!-- 2. 找到AE00服务，发起特征值查找 -->
+  <path d="M 380 115 L 380 130 L 150 130" class="arrow" />
+  <text x="200" y="125" class="message">找到AE00服务，发起特征值查找</text>
+  
+  <!-- 3. 设备响应：写特征AE01，读特征AE02 -->
+  <path d="M 150 150 L 380 150" class="arrow" />
+  <text x="220" y="145" class="message">写特征：AE01，读特征：AE02</text>
+  
+  <!-- 4. APP订阅AE02特征值 -->
+  <path d="M 380 175 L 380 190 L 150 190" class="arrow" />
+  <text x="210" y="185" class="message">订阅AE02特征值</text>
+  
+  <!-- 5. APP -> SDK: [ota cmdTargetFeature]请求设备状态 -->
+  <path d="M 380 215 L 610 215" class="arrow" />
+  <text x="450" y="210" class="message">[ota cmdTargetFeature] 请求设备状态</text>
+  
+  <!-- 6. SDK -> APP: 代理otaDataSend: (即将被发送的数据)Data -->
+  <path d="M 610 245 L 380 245" class="arrow" />
+  <text x="430" y="240" class="message">代理 otaDataSend: (即将被发送的数据) Data</text>
+  
+  <!-- 7. APP -> 设备: 通过写特征AE01 发送数据 -->
+  <path d="M 380 275 L 380 290 L 150 290" class="arrow" />
+  <text x="210" y="285" class="message">通过写特征 AE01 发送 data</text>
+  
+  <!-- 8. 设备 -> APP: AE02回复内容 -->
+  <path d="M 150 315 L 380 315" class="arrow" />
+  <text x="220" y="310" class="message">设备响应APP，AE02回复内容</text>
+  
+  <!-- 9. APP -> SDK: [ota cmdOtaDataReceive:data]收到回复 -->
+  <path d="M 380 345 L 610 345" class="arrow" />
+  <text x="440" y="340" class="message">[ota cmdOtaDataReceive:data] 收到设备的回复</text>
+  
+  <!-- 10. SDK -> APP: 代理otaFeatureResult: 状态信息 -->
+  <path d="M 610 375 L 380 375" class="arrow" />
+  <text x="430" y="370" class="message">代理 otaFeatureResult: 状态信息</text>
+  
+  <!-- 11. APP内部业务逻辑判断是否升级 -->
+  <path d="M 380 400 L 380 415" class="arrow" style="stroke-dasharray: 4,3;" />
+  <text x="385" y="410" class="note">业务逻辑判断是否升级</text>
+  
+  <!-- 12. APP -> SDK: [ota cmdOTAData:data] 开始升级 -->
+  <path d="M 380 435 L 610 435" class="arrow" />
+  <text x="450" y="430" class="message">[ota cmdOTAData:data] 开始升级</text>
+  
+  <!-- 13. SDK -> APP: 代理otaDataSend: (即将发送的数据)Data -->
+  <path d="M 610 465 L 380 465" class="arrow" />
+  <text x="430" y="460" class="message">代理 otaDataSend: (即将被发送的数据) Data</text>
+  
+  <!-- 14. APP -> 设备: 通过写特征AE01 发送data -->
+  <path d="M 380 495 L 380 510 L 150 510" class="arrow" />
+  <text x="210" y="505" class="message">通过写特征 AE01 发送 data</text>
+  
+  <!-- 15. 设备 -> APP: AE02回复内容 -->
+  <path d="M 150 535 L 380 535" class="arrow" />
+  <text x="220" y="530" class="message">设备响应APP，AE02回复内容</text>
+  
+  <!-- 16. APP -> SDK: [ota cmdOtaDataReceive:data] -->
+  <path d="M 380 565 L 610 565" class="arrow" />
+  <text x="440" y="560" class="message">[ota cmdOtaDataReceive:data] 收到设备的回复</text>
+  
+  <!-- 17. SDK -> APP: 代理otaFeatureResult: 状态信息 -->
+  <path d="M 610 595 L 380 595" class="arrow" />
+  <text x="430" y="590" class="message">代理 otaFeatureResult: 状态信息</text>
+  
+  <!-- 18. APP内部处理状态信息 -->
+  <path d="M 380 620 L 380 635" class="arrow" style="stroke-dasharray: 4,3;" />
+  <text x="385" y="630" class="note">处理状态信息</text>
+  
+  <!-- ========= LOOP 开始传输 ========= -->
+  <rect x="70" y="645" width="500" height="125" fill="none" stroke="#e67e22" stroke-width="1.2" stroke-dasharray="4 3" rx="6" />
+  <text x="85" y="660" class="loop-label">loop [开始传输]</text>
+  
+  <!-- 循环内步骤 -->
+  <!-- 设备发起请求数据 AE02 -->
+  <path d="M 150 675 L 380 675" class="arrow" />
+  <text x="220" y="670" class="message">发起请求数据 AE02 (循环开始)</text>
+  
+  <!-- APP -> SDK: [ota cmdOtaDataReceive:data] 收到设备的回复 -->
+  <path d="M 380 700 L 610 700" class="arrow" />
+  <text x="440" y="695" class="message">[ota cmdOtaDataReceive:data] 收到设备的回复</text>
+  
+  <!-- SDK -> APP: 代理otaDataSend: Data -->
+  <path d="M 610 725 L 380 725" class="arrow" />
+  <text x="430" y="720" class="message">代理 otaDataSend: (即将被发送的数据) Data</text>
+  
+  <!-- APP -> 设备: 通过写特征AE01发送data -->
+  <path d="M 380 750 L 380 765 L 150 765" class="arrow" />
+  <text x="210" y="760" class="message">通过写特征 AE01 发送 data</text>
+  
+  <!-- 循环中的最后一句: SDK->APP 代理otaFeatureResult: 状态信息（完成时循环结束）-->
+  <path d="M 610 785 L 380 785" class="arrow" />
+  <text x="430" y="780" class="message">代理 otaFeatureResult: 状态信息 (完成时，循环结束)</text>
+  
+  <!-- 补充说明：AE02回复内容在循环内也存在隐含交互（设备->APP响应），根据时序可补充但为避免拥挤已在AE02请求时一并体现，为完整再额外增加一行可选 -->
+  <!-- 为了使逻辑更清晰，增加设备->APP AE02回复内容在“发起请求数据”之后 -->
+  <path d="M 150 689 L 380 689" class="arrow" style="stroke:#2c7a4d; stroke-width:1.2; marker-end:url(#arrowhead)" />
+  <text x="225" y="684" class="message" style="fill:#2c7a4d;">(AE02回复内容)</text>
+  
+  <!-- 添加右下角图例说明 -->
+  <text x="720" y="760" class="note" style="font-size:9px;">实线: 同步调用/响应</text>
+  <text x="720" y="775" class="note" style="font-size:9px;">虚线: 内部逻辑或异步代理</text>
+</svg>

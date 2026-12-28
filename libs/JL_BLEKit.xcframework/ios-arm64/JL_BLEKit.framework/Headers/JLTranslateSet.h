@@ -11,6 +11,7 @@
 
 NS_ASSUME_NONNULL_BEGIN
 @class JLTranslateSetMode;
+@class JL_ManagerM;
 
 /// 翻译设置结果
 typedef NS_ENUM(NSUInteger, JLTranslateSetResultType) {
@@ -46,6 +47,26 @@ typedef NS_ENUM(NSUInteger, JLTranslateSetResultType) {
 ///   - cacheSize: 剩余缓存大小
 -(void)translateNoteCacheInfo:(JLTranslateAudioSourceType)sourceType cacheSize:(uint32_t)cacheSize;
 
+/// TWS 状态通知
+/// - Parameters:
+///   - isConnected: TWS 是否已连接
+///   - roleInfoData: 一个或多个设备角色信息原始数据
+-(void)translateNotifyTWSState:(BOOL)isConnected roleInfoData:(NSData *)roleInfoData;
+
+@optional
+
+/// 翻译缓存（设备主动推送，携带来源管理器）
+/// - Parameters:
+///   - sourceType: 来源类型
+///   - cacheSize: 剩余缓存大小
+///   - manager: 报文来源链路的管理器
+///
+/// 主从双链路（面对面翻译）场景下，两条链路的缓存状态必须分别处理，
+/// 实现本方法即可精确区分来源；未实现时回退到 translateNoteCacheInfo:cacheSize:。
+-(void)translateNoteCacheInfo:(JLTranslateAudioSourceType)sourceType
+                    cacheSize:(uint32_t)cacheSize
+                  fromManager:(JL_ManagerM *)manager;
+
 @end
 
 
@@ -55,6 +76,10 @@ typedef void(^JLTranslateGetModeInfoBlock)(JLTranslateSetMode *_Nullable mode,JL
 typedef void(^JLTranslateSetModeBlock)(JLTranslateSetResultType type,JL_CMDStatus status);
 
 typedef void(^JLTranslateGetCacheInfoBlock)(JL_CMDStatus status,JLTranslateAudioSourceType sourceType,uint32_t cacheSize);
+
+typedef void(^JLTranslateTWSSplitBlock)(JLTranslateSetResultType result,JL_CMDStatus status);
+
+typedef void(^JLTranslateTWSStateBlock)(BOOL isConnected, NSData *_Nullable roleInfoData, JL_CMDStatus status);
 
 /// 翻译交互 API
 @interface JLTranslateSet : ECOneToMorePtl
@@ -98,6 +123,27 @@ typedef void(^JLTranslateGetCacheInfoBlock)(JL_CMDStatus status,JLTranslateAudio
 ///   - manager: 设备
 -(void)cmdPushAudioMode:(JLTranslateAudio *)audio
                 Manager:(JL_ManagerM *)manager;
+
+/// 请求进入 TWS 分离模式
+/// - Parameters:
+///   - manager: 设备
+///   - result: 结果回调，result 字段为设备返回的结果码
+-(void)cmdEnterTWSSplitMode:(JL_ManagerM *)manager
+                     Result:(JLTranslateTWSSplitBlock)result;
+
+/// 请求退出 TWS 分离模式
+/// - Parameters:
+///   - manager: 设备
+///   - result: 结果回调
+-(void)cmdExitTWSSplitMode:(JL_ManagerM *)manager
+                    Result:(JLTranslateTWSSplitBlock)result;
+
+/// 获取 TWS 状态
+/// - Parameters:
+///   - manager: 设备
+///   - result: 结果回调
+-(void)cmdGetTWSState:(JL_ManagerM *)manager
+               Result:(JLTranslateTWSStateBlock)result;
 
 
 @end

@@ -1,0 +1,533 @@
+# AccessorySetupKit 接入指南({ref}`🌟BETA🌟<beta_warning>`)
+
+> **文档定位**
+>
+> 本文面向 App 开发者与固件 / 设备端工程师，说明如何在 iOS App 中接入 Apple **AccessorySetupKit（ASK）**。
+>
+> 本文是**通用接入指南**，不依赖任何具体项目源码。文中的代码片段只用于说明流程，读者可按自己的工程结构落地。
+>
+> 适用范围：iOS 18.0+ 可用，App 可继续保持 iOS 15.0 最低部署目标；部分能力（如 Device Discovery Extension、动态 UUID）。
+
+---
+
+## 1. ASK 是什么 / 不是什么
+
+AccessorySetupKit 是 iOS 18 引入的系统框架，用于**发现配件、展示系统配件选择器、完成系统级授权**。它不负责 GATT 通信。
+
+| 能力 | ASK | CoreBluetooth |
+|------|-----|---------------|
+| 发现配件 | ✔ 系统按 descriptor 发现 | ✔ 自行扫描 |
+| 系统配件选择器 | ✔ | ✘ |
+| 系统级授权 / 配件管理 | ✔ | ✘ |
+| GATT 连接 | ✘ | ✔ |
+| 服务 / 特征发现、读写、订阅 | ✘ | ✔ |
+| 授权状态持久化 | ✔（系统设置中可见） | ✘ |
+
+**关键结论：ASK 负责“让系统认识这个配件”，CoreBluetooth 负责“真正连上并通信”。**
+
+---
+
+## 2. 系统与工程前置
+
+### 2.1 系统版本
+
+| 项 | 要求 |
+|----|------|
+| 功能可用系统 | iOS 18.0 / iPadOS 18.0+ |
+| App 最低部署目标 | 仍可为 iOS 15.0 |
+| Xcode | 建议 Xcode 16+（需包含 iOS 18 SDK） |
+| 真机 | **必须真机验证发现 / 授权**；Apple 官方 sample 明确模拟器不可用 |
+| 蓝牙权限 | ASK 路径本身可不申请全量蓝牙权限，但 App 一旦使用 `CBCentralManager` 仍可能触发系统蓝牙权限 |
+
+### 2.2 Info.plist
+
+App target 的 `Info.plist` 增加：
+
+```xml
+<key>NSAccessorySetupKitSupports</key>
+<array>
+    <string>Bluetooth</string>
+</array>
+<key>NSAccessorySetupBluetoothServices</key>
+<array>
+    <string>AE00</string>
+    <string>185B</string>
+</array>
+```
+
+- `AE00`：示例自定义服务（默认）。
+- `185B`：Bluetooth SIG Electronic Shelf Label Service。
+- 16-bit UUID 直接写 4 位十六进制字符串；128-bit 写标准 8-4-4-4-12 格式。
+
+如果启用广播名称过滤，再增加：
+
+```xml
+<key>NSAccessorySetupBluetoothNames</key>
+<array>
+    <string>MyDevice</string>
+    <string>MySpeaker</string>
+</array>
+```
+
+> **硬限制：`NSAccessorySetupBluetoothServices` / `NSAccessorySetupBluetoothNames` 是构建期静态白名单。**
+>
+> 运行时不能修改已签名 App 的 Info.plist。App 内只能从白名单中启用 / 停用；新增任意 UUID 或名称必须改 Info.plist 后重新打包。
+
+### 2.3 弱链接
+
+App 部署目标低于 iOS 18 时，`AccessorySetupKit.framework` 必须 **Weak / Optional** 链接，否则 iOS 15–17 启动可能加载失败。
+
+工程中确认：
+
+- Build Phases → Link Binary With Libraries → `AccessorySetupKit.framework` = **Optional / Weak**
+- 或等价设置 `-weak_framework AccessorySetupKit`
+- 二进制检查应看到 `LC_LOAD_WEAK_DYLIB`
+
+代码侧：
+
+```swift
+#if canImport(AccessorySetupKit)
+import AccessorySetupKit
+#endif
+
+if #available(iOS 18.0, *) {
+    // ASK 相关实现
+} else {
+    // 置灰入口 / 版本提示
+}
+```
+
+### 2.4 模拟器限制
+
+- 模拟器可编译、可看普通页面，但**不能验证 ASK 发现与授权**。
+- 需要 iOS 18+ 真机 + 能广播目标 service UUID 的配件。
+- 本机若没有 iOS 15–17 runtime，弱链接启动回归需真机 / CI 验证。
+
+---
+
+## 3. 接入架构与时序
+
+```mermaid
+sequenceDiagram
+    participant U as 用户
+    participant App as App
+    participant S as ASAccessorySession
+    participant P as 系统 ASK 选择器
+    participant C as CBCentralManager
+    participant A as 配件
+
+    App->>S: activate(on: .main)
+    U->>App: 点击「添加配件」
+    App->>App: 释放所有 CBCentralManager
+    App->>S: showPicker(for: [ASPickerDisplayItem])
+    S->>P: 按 service UUID 发现
+    P->>U: 展示配件选择器
+    U->>P: 选择并授权
+    P-->>S: .accessoryAdded
+    P-->>S: .pickerDidDismiss
+    App->>C: 重建 CBCentralManager
+    App->>C: retrievePeripherals(withIdentifiers: [accessory.bluetoothIdentifier])
+    C->>A: connect
+    App->>A: discoverServices / characteristics
+    App->>U: 展示服务 / 特征 / 读写 / 订阅
+```
+
+App 侧建议分层：
+
+- **ViewController**：只渲染列表、按钮、弹窗，转发事件。
+- **ViewModel**：持有 `ASAccessorySession`、授权列表、选择器状态、连接状态。
+- **CoreBluetooth 管理器**：负责 `retrievePeripherals`、连接、服务 / 特征发现、读写订阅。
+
+---
+
+## 4. 接入步骤
+
+### 4.1 激活 Session
+
+```swift
+@available(iOS 18.0, *)
+final class AccessorySetupViewModel {
+    private let session = ASAccessorySession()
+
+    func start() {
+        session.activate(on: DispatchQueue.main) { [weak self] event in
+            self?.handle(event)
+        }
+    }
+}
+```
+
+事件建议处理：
+
+| 事件 | 处理 |
+|------|------|
+| `.activated` | 读取 `session.accessories`，渲染已授权列表 |
+| `.accessoryAdded` | 记录 `event.accessory`，刷新列表；可提示「配件已添加」 |
+| `.accessoryChanged` | 刷新名称 / 授权状态 |
+| `.accessoryRemoved` | 从列表移除；若当前已连接则先断开 |
+| `.pickerDidPresent` | 禁用「添加配件」按钮，防止重复弹出 |
+| `.pickerDidDismiss` | 恢复按钮；再对 pending 配件发起连接 |
+| `.invalidated` | 提示重新进入页面；不要继续使用 session |
+
+### 4.2 Descriptor 与 Picker Item
+
+每个 `ASDiscoveryDescriptor` 只承载一个 `bluetoothServiceUUID`：
+
+```swift
+let descriptor = ASDiscoveryDescriptor()
+descriptor.bluetoothServiceUUID = CBUUID(string: "AE00")
+
+// 可选：名称过滤（v1 默认不启用）
+// descriptor.bluetoothNameSubstring = "MyDevice"
+
+// 可选：仅近场
+// descriptor.bluetoothRange = .immediate
+
+let item = ASPickerDisplayItem(
+    name: "My Device",
+    productImage: image, // 必须非空；规格见 §7
+    descriptor: descriptor
+)
+
+session.showPicker(for: [item]) { error in
+    if let error {
+        // ASErrorDomain 错误处理，见 §6
+    }
+}
+```
+
+多个 service UUID 时，**每个 UUID 生成一个 picker item**。设备命中任一项即可出现。
+
+### 4.3 授权后连接
+
+```swift
+guard let identifier = accessory.bluetoothIdentifier else {
+    // 没有蓝牙标识：无法 retrieve / connect
+    return
+}
+
+let central = CBCentralManager(delegate: self, queue: .main)
+let peripherals = central.retrievePeripherals(withIdentifiers: [identifier])
+guard let peripheral = peripherals.first else {
+    // 等 central poweredOn 后重试；不要假设 retrieve 一定立刻成功
+    return
+}
+central.connect(peripheral, options: nil)
+```
+
+连接成功后继续使用标准 CoreBluetooth：
+
+- `discoverServices(nil)`
+- `discoverCharacteristics(nil, for:)`
+- `readValue(for:)`
+- `writeValue(_:for:type:)`
+- `setNotifyValue(_:for:)`
+
+### 4.4 移除授权
+
+```swift
+session.removeAccessory(accessory) { error in
+    if let error {
+        // 提示失败
+    }
+}
+```
+
+建议：已连接时先断开 GATT，再移除系统授权；系统「设置 → 隐私与安全性 → 配件」会同步移除。
+
+---
+
+## 5. 配置与匹配规则（重点）
+
+### 5.1 多个 service UUID 是 OR
+
+Info.plist 中的多个 service UUID 是**允许值池**，不是 AND 条件：
+
+- 设备广播 `AE00` **或** `185B`，只要命中一个 item 就能出现在选择器。
+- 不要求设备同时广播全部 UUID。
+- 如果 App 只选中 `AE00`，`185B` 设备不会出现，因为不会为它生成 descriptor。
+
+### 5.2 单个 descriptor 内部条件是 AND
+
+同一个 descriptor 中同时设置：
+
+- `bluetoothServiceUUID`
+- `bluetoothNameSubstring`
+- service data / manufacturer data
+- `bluetoothRange`
+
+这些条件必须**同时满足**。例如 `AE00 + 名称含 MyDevice + 仅近场`，三者全满足才会出现。
+
+### 5.3 “名称”指广播 Local Name，不是 GATT Device Name
+
+`ASDiscoveryDescriptor.bluetoothNameSubstring` 匹配：
+
+- 广播包 / Scan Response 的 **Local Name**
+- AD Type `0x09`（Complete Local Name）或 `0x08`（Shortened Local Name）
+
+**不是**：
+
+- GATT Generic Access 的 Device Name 特征 `0x2A00`
+- 手机系统里的本地别名 / 备注名
+
+固件建议：
+
+- 如果启用名称过滤，广播名使用稳定前缀，例如 `MyDevice-A1`、`MySpeaker`。
+- 动态改名时同步更新广播 Local Name，不能只改 `0x2A00`。
+- 若设备广播里没有 Local Name，请勿启用名称过滤；仅 service UUID 即可发现。
+- `NSAccessorySetupBluetoothNames` 必须声明对应完整名或子串，例如 `MyDevice`、`MySpeaker`。
+
+### 5.4 配置 UI 的边界
+
+发现配置只做“白名单内的启用 / 停用”：
+
+- 服务 UUID 多选（默认 `AE00` + `185B`）
+- 广播名称单选（不限 / 已声明名称）
+- 仅近场开关
+- 恢复默认 / 保存
+
+**不提供运行时自定义 UUID 输入**。如需新增 UUID：改 Info.plist → 重新打包。App 内输入任意 UUID 无法生效，也会触发 ASK 校验失败。
+
+---
+
+## 6. CBCentralManager 与 ASErrorDomain 550（最大坑）
+
+### 6.1 550 是什么
+
+```text
+Error Domain=ASErrorDomain Code=550
+```
+
+对应 `ASErrorCodePickerRestricted`：系统认为当前状态不允许弹出配件选择器。
+
+**最常见原因：调用 `showPicker` 前 App 内还有存活的 `CBCentralManager`。**
+
+不是 Info.plist 拼写错误，也不是 descriptor 不匹配。
+
+### 6.2 典型日志
+
+```text
+[BLE][DEBUG] released central managers for accessory setup
+[BLE][INFO] state -> poweredOn
+```
+
+如果“释放”后马上又 `CBManagerStatePoweredOn`，说明某个 manager 被**立即重建**了，550 仍会发生。
+
+### 6.3 正确顺序
+
+进入 ASK 页 / showPicker 前：
+
+1. 断开业务 BLE 当前连接（如产品允许）。
+2. 停止所有扫描、自动连接、超时定时器。
+3. 释放所有 App 可控的 `CBCentralManager`：
+   - 业务页自己的 `CBCentralManager`
+   - App 自定义的第二个 `CBCentralManager`
+   - 第三方 BLE SDK 内部的 `CBCentralManager`（若其初始化 / 扫描时会创建，需把 SDK 管理器置 nil 释放旧实例）
+4. **不要立即重建第三方 BLE SDK 管理器**；它初始化时可能创建新的 central。
+5. 等释放完成后，才调用 `session.showPicker(for:completionHandler:)`。
+
+退出 ASK 页后：
+
+1. 重建业务页 central。
+2. 重建第三方 BLE SDK 管理器。
+3. 优先按原设备 UUID 重连业务 BLE 设备；没有原设备则按业务策略恢复搜索。
+4. 业务一级页在 `viewWillAppear` 重新开始扫描。
+
+伪代码：
+
+```swift
+func showPicker() {
+    centralManager.stopScan()
+    releaseAllCentralManagers { // 完成回调，确保已释放
+        session.showPicker(for: items) { error in
+            if let error {
+                restoreAllCentralManagers()
+                // 处理 550 / 其他错误
+            }
+        }
+    }
+}
+```
+
+### 6.4 注意事项
+
+- `CBCentralManager.stopScan()` 只能在 `.poweredOn` 状态调用；否则日志会出现 `API MISUSE`。
+- 不要通过 BLE SDK 的 central getter 在“已释放”状态下取 central；getter 可能重新创建。
+- 只要 App 还有任意一个 `CBCentralManager` 存活，550 都可能复现。接入前建议全局搜索 `CBCentralManager(`。
+- 本方案选择“进入配件接入页即断开业务 BLE 连接”，这是 ASK 与常驻 CoreBluetooth 共存的必要代价；产品若不能接受，需要重新评估架构。
+
+---
+
+## 7. 其他踩坑清单
+
+| # | 坑 | 结论 / 做法 |
+|---|----|-------------|
+| 1 | Info.plist 是静态白名单 | 运行时不能新增 UUID / 名称；只能选白名单池 |
+| 2 | 多 UUID 误以为要全部满足 | 多 picker item 之间是 OR；单个 descriptor 内部才是 AND |
+| 3 | 名称匹配错字段 | 匹配广播 Local Name（0x09/0x08），不是 GATT 0x2A00 |
+| 4 | 名称过滤未声明 Names | `NSAccessorySetupBluetoothNames` 未声明会触发校验失败；不确定就选“不限” |
+| 5 | 模拟器验证 ASK | 模拟器不能发现 / 授权；必须真机 |
+| 6 | 框架强链接 | 部署目标 < iOS 18 时必须 Weak / Optional |
+| 7 | 设备同时广播多个服务 | 可能产生多条同名 picker item；二期可用 `.filterDiscoveryResults` 按 `bluetoothIdentifier` 去重 |
+| 8 | `.accessoryAdded` 后立即弹自定义 UI | 应等 `.pickerDidDismiss`；系统 picker 还在时不要叠 UI |
+| 9 | `bluetoothIdentifier` 为空 | 无法 retrieve / connect；行内禁用并提示 |
+| 10 | `retrievePeripherals` 暂时为空 | 等 central `.poweredOn`；必要时延迟重试 |
+| 11 | 移除授权时仍连接 | 先 `disconnect`，再 `removeAccessory` |
+| 12 | Session 生命周期 | 强引用 `ASAccessorySession`；退出页面 `invalidate()` |
+| 13 | 产品图缺失 / 尺寸不符 | `ASPickerDisplayItem.productImage` 必须非空；建议 1024×1024 透明 PNG |
+| 14 | Header 按钮点不中 | 背景全宽、控件进 safeArea；按钮 ≥44×44；header 置顶；适配横屏 / iPad 分屏 / iPhone Duo |
+| 15 | Auto Layout 行高不定 | 自定义 cell 必须有完整纵向约束，否则 UITableView 自动行高会给出 0 高警告 |
+
+### 产品图规格
+
+| 项 | 标准 |
+|----|------|
+| 画布 | 1024 × 1024 px，1:1 |
+| 格式 | PNG / sRGB / 带 alpha |
+| 背景 | 透明；不要烘焙白底、黑底、阴影、圆角 |
+| 主体 | 占画布 75–80%，四周留 10–12% |
+| 内容 | 只放产品本体 / 干净渲染；禁止文字、参数、角标、设备外框 |
+| 资产 | 产品图 imageset，Universal / Single Scale，建议 < 1 MB |
+
+---
+
+## 8. 固件 / 设备端接入指导
+
+### 8.1 广播
+
+设备必须让系统能“看见”目标 service UUID：
+
+- 在 Advertising Data 或 Scan Response 中包含 **Service UUID**：
+  - 16-bit：AD Type `0x02`（Incomplete List of 16-bit Service UUIDs）或 `0x03`（Complete List）
+  - 128-bit：AD Type `0x06` / `0x07`
+- 推荐直接包含 `AE00`、`185B` 中产品实际使用的服务。
+- 设备需保持 **Connectable**，否则 ASK 授权后无法建立 GATT。
+- 广播间隔不要过慢；选择器发现依赖实际广播。
+
+### 8.2 广播名称（可选）
+
+如果 App 启用名称过滤：
+
+- Advertising Data / Scan Response 包含 Local Name：
+  - `0x09` Complete Local Name
+  - `0x08` Shortened Local Name
+- 名称建议带稳定前缀：`MyDevice`、`MySpeaker`。
+- 同时保持 GATT `0x2A00` Device Name 与广播名一致，避免 App 显示与系统选择器不一致。
+- 若产品名是动态的，每次改名后同步更新广播数据。
+- 若不打算使用名称过滤，可保持名称为产品默认值；App 端选“不限”。
+
+### 8.3 GATT
+
+授权成功后，App 会用 CoreBluetooth 连接并发现能力，设备需提供：
+
+- 目标 Primary Service（`AE00` / `185B`）
+- 可读 / 可写 / Notify / Indicate 特征，按产品能力定义
+- 正确的 Characteristic Properties
+- 如需订阅推送，支持 `notify` 或 `indicate`
+- 如需写入，支持 Write / Write Without Response
+
+### 8.4 授权与连接行为
+
+- ASK 负责系统侧配件授权；授权完成不等于 GATT 已连接。
+- 授权后设备应正常接受标准 BLE 连接。
+- 若产品需要绑定 / 加密，按产品协议处理；不要依赖 ASK 代替 GATT 层配对。
+- 移除授权后，设备端应允许重新被发现 / 重新授权。
+
+### 8.5 设备端自测
+
+1. 用 nRF Connect 等工具确认广播中包含目标 Service UUID。
+2. 确认设备可连接、可发现服务 / 特征。
+3. 确认 App 选择器中能看到设备。
+4. 授权后确认 GATT 连接、读写、订阅正常。
+5. 移除授权后重新进入选择器，能再次发现设备。
+6. 若启用名称过滤，确认广播 Local Name 含声明关键字；只改 GATT 0x2A00 不算。
+
+---
+
+## 9. App 端实现建议
+
+不建议把 ASK 逻辑直接堆在 ViewController 中。按以下分层实现：
+
+| 层 | 职责 |
+|----|------|
+| 页面层 | 渲染列表、已授权配件、配置入口、底部按钮；只转发事件，不持有 ASK 细节 |
+| ViewModel / 状态层 | 持有 `ASAccessorySession`、授权列表、picker 展示状态、连接 / 移除状态；对页面暴露可观察状态 |
+| BLE 管理层 | 负责 `retrievePeripherals`、连接、服务 / 特征发现、读写订阅；与 ASK 解耦 |
+| 配置层 | 读取 Info.plist 白名单、保存用户选择、校验；不直接调用 ASK |
+| 生命周期层 | 进入配件页时释放所有 central；退出时恢复业务 BLE 与扫描 |
+
+建议把“发现配置”单独做成可复用的配置对象：
+
+- 服务 UUID 集合（来自 Info.plist）
+- 广播名称（可选，来自 Info.plist）
+- 是否仅近场
+- 持久化到 UserDefaults / 偏好存储
+- 生成 descriptor 时只使用当前构建声明过的值
+
+---
+
+## 10. 排障 FAQ
+
+### Q1：`ASErrorDomain 550` 怎么处理？
+
+先确认 showPicker 前没有任何存活 `CBCentralManager`：
+
+- 全局搜索 `CBCentralManager(`；
+- 检查第三方 BLE SDK 管理器是否在释放后又被重建；
+- 检查 `centerManager` getter 是否被调用；
+- 检查是否在 `.accessoryAdded` 前创建了新的 central；
+- 释放后不要立即重建第三方 BLE SDK 管理器。
+
+### Q2：选择器不显示设备？
+
+- 确认设备广播中包含 Info.plist 声明的 service UUID；
+- 确认 descriptor service UUID 与广播一致；
+- 确认设备可连接、处于广播状态；
+- 若启用了名称过滤，确认广播 Local Name 命中 `NSAccessorySetupBluetoothNames`；
+- 用 nRF Connect 等工具直接看广播。
+
+### Q3：授权成功但 `retrievePeripherals` 为空？
+
+- 等 `CBCentralManager` 进入 `.poweredOn` 再查；
+- 确认 `accessory.bluetoothIdentifier` 非空；
+- 检查是否在 picker 关闭前就创建了 central；
+- 必要时延迟重试。
+
+### Q4：设备出现两条同名项？
+
+同一设备同时广播多个已选 service UUID，会为每个 UUID 生成一个 picker item。v1 接受；二期可用 `.filterDiscoveryResults` + `ASDiscoveredDisplayItem` 按 `bluetoothIdentifier` 去重。
+
+### Q5：iOS 18 以下会崩吗？
+
+不会。`AccessorySetupKit.framework` 必须弱链接；入口按 `#available(iOS 18.0, *)` 判断；低版本只提示版本要求，不创建 `ASAccessorySession`。
+
+### Q6：能否运行时让用户输入任意 UUID？
+
+不能。Info.plist 是静态白名单；App 内只能启用已声明项。真正任意发现需要：
+
+1. 每次改 Info.plist 后重新打包；或
+2. 新增 `Device Discovery Extension` target，用 `showPicker(completionHandler:)` 自定义发现。
+
+---
+
+## 11. 未来扩展
+
+- `ASMigrationDisplayItem`：把旧 CoreBluetooth 已配对配件迁移到 ASK 授权体系。
+- `ASPickerDisplaySettings` + `.filterDiscoveryResults`：自定义筛选、去重、限制 discovery 超时。
+- `ASDiscoveredDisplayItem`：动态构建选择器条目，按 RSSI / 广播数据过滤。
+- `Device Discovery Extension`：支持任意运行时 UUID / 名称，但需新增扩展 target，复杂度最高。
+- 产品化建议：若 App 必须长期保持 CoreBluetooth 连接，重新评估 ASK 与常驻 central 的共存方案；至少要在进入 ASK 前完整释放所有 central。
+
+---
+
+## 12. 参考资料
+
+- [Apple: Setting up and authorizing a Bluetooth accessory](https://developer.apple.com/documentation/AccessorySetupKit/setting-up-and-authorizing-a-bluetooth-accessory)
+- [Apple: Discovering and configuring accessories](https://developer.apple.com/documentation/AccessorySetupKit/discovering-and-configuring-accessories)
+- [ASAccessorySession](https://developer.apple.com/documentation/accessorysetupkit/asaccessorysession)
+- [ASDiscoveryDescriptor](https://developer.apple.com/documentation/accessorysetupkit/asdiscoverydescriptor)
+- [ASPickerDisplayItem](https://developer.apple.com/documentation/accessorysetupkit/aspickerdisplayitem)
+- [NSAccessorySetupKitSupports](https://developer.apple.com/documentation/bundleresources/information-property-list/nsaccessorysetupkitsupports)
+- [NSAccessorySetupBluetoothServices](https://developer.apple.com/documentation/bundleresources/information-property-list/nsaccessorysetupbluetoothservices)
+- [NSAccessorySetupBluetoothNames](https://developer.apple.com/documentation/bundleresources/information-property-list/nsaccessorysetupbluetoothnames)
+- [Apple Forum: AccessorySetupKit Picker - ASErrorDomain](https://developer.apple.com/forums/thread/761608)

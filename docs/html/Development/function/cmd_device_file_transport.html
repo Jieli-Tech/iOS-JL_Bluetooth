@@ -1,0 +1,1172 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="zh-CN" data-content_root="../../">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>2.20 普通文件传输 &mdash; 杰理之家开发文档(iOS) 1.16.0 文档</title>
+      <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="../../_static/css/theme.css?v=9edc463e" />
+      <link rel="stylesheet" type="text/css" href="../../_static/graphviz.css?v=4ae1632d" />
+      <link rel="stylesheet" type="text/css" href="https://doc.zh-jieli.com/Apps/static/css/custom.css" />
+
+  
+      <script src="../../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../../_static/documentation_options.js?v=ba97674d"></script>
+      <script src="../../_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="../../_static/sphinx_highlight.js?v=6ffebe34"></script>
+      <script src="../../_static/translations.js?v=540d3cec"></script>
+      <script src="https://doc.zh-jieli.com/Apps/static/js/custom.js"></script>
+    <script src="../../_static/js/theme.js"></script>
+    <link rel="index" title="索引" href="../../genindex.html" />
+    <link rel="search" title="搜索" href="../../search.html" />
+    <link rel="next" title="2.21 表盘文件（资源文件）传输" href="cmd_device_dial_transport.html" />
+    <link rel="prev" title="2.19 设备录音传输" href="cmd_device_record.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../../index.html">
+            
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../../search.html" method="get">
+    <input type="text" name="q" placeholder="搜索文档" aria-label="搜索文档" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="导航菜单">
+              <p class="caption" role="heading"><span class="caption-text">开发框架</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../Framework/framework.html">SDK架构</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">开发说明</span></p>
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="../import_desc.html">1. 接入流程</a></li>
+<li class="toctree-l1"><a class="reference internal" href="index.html">2.功能模块开发说明</a></li>
+<li class="toctree-l1"><a class="reference internal" href="cmd_system_device_info.html">2.1. 设备信息与系统信息</a></li>
+<li class="toctree-l1"><a class="reference internal" href="cmd_device_volume.html">2.2. 音量控制功能</a></li>
+<li class="toctree-l1"><a class="reference internal" href="cmd_device_media_controller.html">2.3 设备音乐控制</a></li>
+<li class="toctree-l1"><a class="reference internal" href="cmd_device_eq.html">2.4 均衡器调试功能</a></li>
+<li class="toctree-l1"><a class="reference internal" href="cmd_device_alarm.html">2.5 闹钟功能</a></li>
+<li class="toctree-l1"><a class="reference internal" href="cmd_device_linein.html">2.6 外接设备控制功能（LineIn）</a></li>
+<li class="toctree-l1"><a class="reference internal" href="cmd_device_fm.html">2.7 FM 控制功能</a></li>
+<li class="toctree-l1"><a class="reference internal" href="cmd_device_light.html">2.8 灯光控制功能</a></li>
+<li class="toctree-l1"><a class="reference internal" href="cmd_device_id3.html">2.9 ID3 信息控制功能</a></li>
+<li class="toctree-l1"><a class="reference internal" href="cmd_device_tws.html">2.10 TWS 耳机功能</a></li>
+<li class="toctree-l1"><a class="reference internal" href="cmd_device_soundcard.html">2.11 声卡功能配置</a></li>
+<li class="toctree-l1"><a class="reference internal" href="cmd_device_find.html">2.12 查找设备功能</a></li>
+<li class="toctree-l1"><a class="reference internal" href="cmd_device_custom.html">2.13 用户自定义命令功能</a></li>
+<li class="toctree-l1"><a class="reference internal" href="cmd_device_ota.html">2.14 OTA 升级功能</a></li>
+<li class="toctree-l1"><a class="reference internal" href="cmd_device_tips_voice.html">2.15 设备提示音替换</a></li>
+<li class="toctree-l1"><a class="reference internal" href="cmd_device_screen.html">2.16 彩屏充电仓功能</a></li>
+<li class="toctree-l1"><a class="reference internal" href="cmd_device_spdif.html">2.17 SPDIF/PC 模式</a></li>
+<li class="toctree-l1"><a class="reference internal" href="cmd_device_pc_server.html">2.18 PC 从机模式</a></li>
+<li class="toctree-l1"><a class="reference internal" href="cmd_device_record.html">2.19 设备录音传输</a></li>
+<li class="toctree-l1 current"><a class="current reference internal" href="#">2.20 普通文件传输</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="#id2">2.20.1 功能描述</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#id3">2.20.2 使用步骤</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#id4">2.20.2.1 初始化</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#id5">2.20.2.2 获取设备系统信息</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#id6">2.20.2.3 选择存储设备</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="#id7">2.20.3 使用示例</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#id8">2.20.3.1 场景一：浏览设备文件目录</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#id9">2.20.3.2 场景二：从设备下载文件（文件名方式）</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#id10">2.20.3.3 场景三：从设备下载文件（簇号方式）</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#id11">2.20.3.4 场景四：上传文件到设备</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#id12">2.20.3.5 场景五：删除设备文件</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#id13">2.20.3.6 场景六：格式化存储设备</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="#swift">2.20.4 Swift 完整示例</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#api">2.20.5 API 参考</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#id14">2.20.5.1 存储设备操作</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#id15">2.20.5.2 文件浏览</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#app">2.20.5.3 文件下载（固件 → APP）</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#id16">2.20.5.4 文件上传（APP → 固件）</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#id17">2.20.5.5 文件删除</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#id18">2.20.5.6 环境准备</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#id19">2.20.5.7 其他操作</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="#id20">2.20.6 数据模型</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#jlmodel-file">2.20.6.1 文件模型 (JLModel_File)</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#jl-filetype">2.20.6.2 文件类型枚举 (JL_FileType)</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#jl-browsereason">2.20.6.3 浏览原因枚举 (JL_BrowseReason)</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#jl-filecontentresult">2.20.6.4 文件内容结果枚举 (JL_FileContentResult)</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#jl-bigfileresult">2.20.6.5 大文件传输结果枚举 (JL_BigFileResult)</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#jl-fileoperationenvironmenttype">2.20.6.6 文件操作环境类型 (JL_FileOperationEnvironmentType)</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="#id21">2.20.7 注意事项</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="cmd_device_dial_transport.html">2.21  表盘文件（资源文件）传输</a></li>
+<li class="toctree-l1"><a class="reference internal" href="cmd_device_popup.html">2.22 弹窗逻辑接口使用</a></li>
+<li class="toctree-l1"><a class="reference internal" href="cmd_device_pid_vid.html">2.23 PID/VID 设备产品图与配置接口</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../browse_desc.html">3. 目录浏览</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../translation_desc.html">4. 翻译传输功能使用</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../auracast_desc.html">5. Auracast 设备广播与发射设置交互</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../gatt_over_edr_desc.html">6. GATT Over Edr 连接</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../JLStreamTransfer.html">7. 流媒体传输</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../av_control_desc.html">8. 音视频控制（拍照 / 录像 / 录音）</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">工程介绍</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../resource/index.html">1. SDK开发包介绍</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../resource/index.html#id1">2. 功能实现参考</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../resource/JLBmpConvertKit.html">3. 资源处理框架 (JLBmpConvertKit)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../resource/JLVideoTool.html">4. 图片处理与视频编码工具库 (JLVideoTool)</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">其他</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../Other/debug.html">测试调试</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../Other/faq.html">常见问题（FAQ）</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../Other/AccessorySetupKit.html">AccessorySetupKit 接入指南(<span class="xref std std-ref">🌟BETA🌟</span>)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../Other/version.html">发布记录</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../Other/openSourceCommunity.html">开源社区</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="移动版导航菜单" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../../index.html">杰理之家开发文档(iOS)</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="页面导航">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../../index.html" class="icon icon-home" aria-label="Home"></a></li>
+      <li class="breadcrumb-item active">2.20 普通文件传输</li>
+      <li class="wy-breadcrumbs-aside">
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section class="tex2jax_ignore mathjax_ignore" id="id1">
+<h1>2.20 普通文件传输<a class="headerlink" href="#id1" title="链接到此标题。"></a></h1>
+<section id="id2">
+<h2>2.20.1 功能描述<a class="headerlink" href="#id2" title="链接到此标题。"></a></h2>
+<blockquote>
+<div><p><strong>术语说明</strong>：本文档中的&quot;普通文件&quot;是指<strong>不会保存到设备 Flash 作为系统资源使用</strong>的文件。这类文件通常存储在 <strong>SD 卡、USB 等外部存储设备</strong>中，用于用户数据交换，而非设备系统功能（如表盘、字体等资源文件）。</p>
+<p>如需传输设备系统资源文件（表盘、字体、图片等），请参考 <a class="reference internal" href="cmd_device_dial_transport.html"><span class="std std-doc">表盘文件（资源文件）传输</span></a>。</p>
+</div></blockquote>
+<p><code class="docutils literal notranslate"><span class="pre">JL_FileManager</span></code> 是杰理蓝牙 SDK (<code class="docutils literal notranslate"><span class="pre">JL_BLEKit</span></code>) 中负责文件传输管理的核心类，提供了设备与 APP 之间的双向文件传输能力。</p>
+<p><strong>主要功能：</strong></p>
+<ul class="simple">
+<li><p><strong>文件浏览</strong>：浏览设备存储中的文件目录</p></li>
+<li><p><strong>文件下载</strong>：从设备下载文件到 APP（固件 → APP）</p></li>
+<li><p><strong>文件上传</strong>：从 APP 上传文件到设备（APP → 固件）</p></li>
+<li><p><strong>文件删除</strong>：删除设备上的文件</p></li>
+<li><p><strong>存储设备选择</strong>：支持 SD 卡、USB、Flash 等多种存储设备</p></li>
+<li><p><strong>大文件传输</strong>：支持大文件的分片传输</p></li>
+</ul>
+<p><strong>涉及的核心文件：</strong></p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">JL_FileManager</span></code>: 文件传输管理类</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">JLModel_File</span></code>: 文件数据模型</p></li>
+</ul>
+<p><strong>普通文件 vs 资源文件：</strong></p>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>特性</p></th>
+<th class="head"><p>普通文件传输</p></th>
+<th class="head"><p>资源文件传输</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>存储位置</p></td>
+<td><p>SD 卡、USB 等外部存储</p></td>
+<td><p>Flash（设备系统存储）</p></td>
+</tr>
+<tr class="row-odd"><td><p>文件用途</p></td>
+<td><p>用户数据交换</p></td>
+<td><p>设备系统资源（表盘、字体等）</p></td>
+</tr>
+<tr class="row-even"><td><p>使用场景</p></td>
+<td><p>音乐、文档、图片等</p></td>
+<td><p>表盘、字体、配置文件等</p></td>
+</tr>
+<tr class="row-odd"><td><p>文件系统</p></td>
+<td><p>普通文件系统</p></td>
+<td><p>FATFS 文件系统</p></td>
+</tr>
+<tr class="row-even"><td><p>初始化要求</p></td>
+<td><p>直接操作</p></td>
+<td><p>需先打开资源文件系统</p></td>
+</tr>
+<tr class="row-odd"><td><p>激活机制</p></td>
+<td><p>无需激活</p></td>
+<td><p>传输后需激活才能使用</p></td>
+</tr>
+<tr class="row-even"><td><p>管理类</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">JL_FileManager</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">DialManager</span></code> / <code class="docutils literal notranslate"><span class="pre">JLDialUnitMgr</span></code></p></td>
+</tr>
+</tbody>
+</table>
+</section>
+<hr class="docutils" />
+<section id="id3">
+<h2>2.20.2 使用步骤<a class="headerlink" href="#id3" title="链接到此标题。"></a></h2>
+<section id="id4">
+<h3>2.20.2.1 初始化<a class="headerlink" href="#id4" title="链接到此标题。"></a></h3>
+<div class="highlight-objc notranslate"><div class="highlight"><pre><span></span><span class="cp">#import &lt;JL_BLEKit/JL_BLEKit.h&gt;</span>
+
+<span class="c1">// 通过 JL_ManagerM 获取文件管理器实例</span>
+<span class="n">JL_ManagerM</span><span class="w"> </span><span class="o">*</span><span class="n">manager</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">[</span><span class="n">JL_RunSDK</span><span class="w"> </span><span class="n">sharedMe</span><span class="p">].</span><span class="n">mBleEntityM</span><span class="p">.</span><span class="n">mCmdManager</span><span class="p">;</span>
+<span class="n">JL_FileManager</span><span class="w"> </span><span class="o">*</span><span class="n">fileManager</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">manager</span><span class="p">.</span><span class="n">mFileManager</span><span class="p">;</span>
+</pre></div>
+</div>
+</section>
+<section id="id5">
+<h3>2.20.2.2 获取设备系统信息<a class="headerlink" href="#id5" title="链接到此标题。"></a></h3>
+<p>在选择存储设备前，需要先获取设备系统信息，以确定设备支持的存储设备类型：</p>
+<div class="highlight-objc notranslate"><div class="highlight"><pre><span></span><span class="c1">// 查询设备系统信息</span>
+<span class="p">[</span><span class="n">manager</span><span class="w"> </span><span class="n">cmdGetSystemInfo</span><span class="o">:</span><span class="n">JL_FunctionCodeCOMMON</span>
+<span class="w">                   </span><span class="nl">Result</span><span class="p">:</span><span class="o">^</span><span class="p">(</span><span class="n">JL_CMDStatus</span><span class="w"> </span><span class="n">status</span><span class="p">,</span><span class="w"> </span><span class="kt">uint8_t</span><span class="w"> </span><span class="n">sn</span><span class="p">,</span><span class="w"> </span><span class="bp">NSData</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">_Nullable</span><span class="w"> </span><span class="n">data</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">status</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="n">JL_CMDStatusSuccess</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="c1">// 获取设备信息</span>
+<span class="w">        </span><span class="n">JLModel_Device</span><span class="w"> </span><span class="o">*</span><span class="n">deviceModel</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">[</span><span class="n">manager</span><span class="w"> </span><span class="n">getDeviceModel</span><span class="p">];</span>
+<span class="w">        </span><span class="bp">NSArray</span><span class="w"> </span><span class="o">*</span><span class="n">cardArray</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">deviceModel</span><span class="p">.</span><span class="n">cardInfo</span><span class="p">.</span><span class="n">cardArray</span><span class="p">;</span>
+<span class="w">        </span><span class="n">NSLog</span><span class="p">(</span><span class="s">@&quot;支持的存储设备: %@&quot;</span><span class="p">,</span><span class="w"> </span><span class="n">cardArray</span><span class="p">);</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="p">}];</span>
+</pre></div>
+</div>
+</section>
+<section id="id6">
+<h3>2.20.2.3 选择存储设备<a class="headerlink" href="#id6" title="链接到此标题。"></a></h3>
+<p>在获取设备系统信息后，选择要操作的存储设备：</p>
+<div class="highlight-objc notranslate"><div class="highlight"><pre><span></span><span class="c1">// 获取设备支持的存储设备列表</span>
+<span class="n">JLModel_Device</span><span class="w"> </span><span class="o">*</span><span class="n">deviceModel</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">[</span><span class="n">manager</span><span class="w"> </span><span class="n">getDeviceModel</span><span class="p">];</span>
+<span class="bp">NSArray</span><span class="w"> </span><span class="o">*</span><span class="n">cardArray</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">deviceModel</span><span class="p">.</span><span class="n">cardInfo</span><span class="p">.</span><span class="n">cardArray</span><span class="p">;</span>
+<span class="c1">// 选择存储设备（示例：SD_0）</span>
+<span class="p">[</span><span class="n">fileManager</span><span class="w"> </span><span class="n">setCurrentFileHandleType</span><span class="o">:</span><span class="n">JL_CardTypeSD_0</span><span class="p">];</span>
+</pre></div>
+</div>
+<p><strong>支持的存储设备类型：</strong></p>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>类型</p></th>
+<th class="head"><p>说明</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">JL_CardTypeSD_0</span></code></p></td>
+<td><p>SD 卡槽 0</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">JL_CardTypeSD_1</span></code></p></td>
+<td><p>SD 卡槽 1</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">JL_CardTypeUSB</span></code></p></td>
+<td><p>USB 存储设备</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">JL_CardTypeFLASH</span></code></p></td>
+<td><p>内部 Flash</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">JL_CardTypeFLASH2</span></code></p></td>
+<td><p>内部 Flash 2</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">JL_CardTypeFLASH3</span></code></p></td>
+<td><p>内部 Flash 3</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">JL_CardTypeLineIn</span></code></p></td>
+<td><p>LineIn 设备</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">JL_CardTypeReservedArea</span></code></p></td>
+<td><p>保留区域</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+</section>
+<hr class="docutils" />
+<section id="id7">
+<h2>2.20.3 使用示例<a class="headerlink" href="#id7" title="链接到此标题。"></a></h2>
+<section id="id8">
+<h3>2.20.3.1 场景一：浏览设备文件目录<a class="headerlink" href="#id8" title="链接到此标题。"></a></h3>
+<blockquote>
+<div><p><strong>相关文档</strong>: 详细的目录浏览实现请参考 <a class="reference internal" href="../browse_desc.html"><span class="std std-doc">目录浏览模块</span></a></p>
+</div></blockquote>
+<div class="highlight-objc notranslate"><div class="highlight"><pre><span></span><span class="c1">// 创建根目录文件模型</span>
+<span class="n">JLModel_File</span><span class="w"> </span><span class="o">*</span><span class="n">rootModel</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">[[</span><span class="n">JLModel_File</span><span class="w"> </span><span class="n">alloc</span><span class="p">]</span><span class="w"> </span><span class="n">init</span><span class="p">];</span>
+<span class="n">rootModel</span><span class="p">.</span><span class="n">fileName</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">@&quot;/&quot;</span><span class="p">;</span>
+<span class="n">rootModel</span><span class="p">.</span><span class="n">fileType</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">JL_FileTypeFolder</span><span class="p">;</span>
+
+<span class="c1">// 发起目录浏览请求（每次建议读取 &lt; 20 条）</span>
+<span class="p">[</span><span class="n">fileManager</span><span class="w"> </span><span class="n">cmdBrowseModel</span><span class="o">:</span><span class="n">rootModel</span><span class="w"> </span><span class="n">Number</span><span class="o">:</span><span class="mi">20</span><span class="w"> </span><span class="n">Result</span><span class="o">:^</span><span class="p">(</span><span class="n">JL_CMD_RESPOND</span><span class="w"> </span><span class="n">respond</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">respond</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="n">JL_CMD_RESPOND_OK</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="n">NSLog</span><span class="p">(</span><span class="s">@&quot;浏览请求发送成功&quot;</span><span class="p">);</span>
+<span class="w">    </span><span class="p">}</span><span class="w"> </span><span class="k">else</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="n">NSLog</span><span class="p">(</span><span class="s">@&quot;浏览请求发送失败&quot;</span><span class="p">);</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="p">}];</span>
+
+<span class="c1">// 增量刷新目录：保留已缓存内容，仅请求新增条目</span>
+<span class="c1">// 无新增时直接回调 FolderEnd；有新增时追加到缓存后回调</span>
+<span class="p">[</span><span class="n">fileManager</span><span class="w"> </span><span class="n">cmdBrowseModel</span><span class="o">:</span><span class="n">rootModel</span><span class="w"> </span><span class="n">Number</span><span class="o">:</span><span class="mi">20</span><span class="w"> </span><span class="n">Refresh</span><span class="o">:</span><span class="nb">YES</span><span class="w"> </span><span class="n">Result</span><span class="o">:^</span><span class="p">(</span><span class="n">JL_CMD_RESPOND</span><span class="w"> </span><span class="n">respond</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="p">}];</span>
+
+<span class="c1">// 目录结构变化 / 需要全量重读时，先清除指定目录缓存</span>
+<span class="c1">// [fileManager cmdCleanCacheWithModel:rootModel];</span>
+
+<span class="c1">// 监听目录数据回调</span>
+<span class="p">[</span><span class="n">fileManager</span><span class="w"> </span><span class="n">cmdBrowseMonitorResult</span><span class="o">:^</span><span class="p">(</span><span class="bp">NSArray</span><span class="w"> </span><span class="o">*</span><span class="n">array</span><span class="p">,</span><span class="w"> </span><span class="n">JL_BrowseReason</span><span class="w"> </span><span class="n">reason</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="k">switch</span><span class="w"> </span><span class="p">(</span><span class="n">reason</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="k">case</span><span class="w"> </span><span class="no">JL_BrowseReasonCommandEnd</span><span class="p">:</span>
+<span class="w">            </span><span class="n">NSLog</span><span class="p">(</span><span class="s">@&quot;当前命令请求的文件读取完成&quot;</span><span class="p">);</span>
+<span class="w">            </span><span class="k">break</span><span class="p">;</span>
+<span class="w">        </span><span class="k">case</span><span class="w"> </span><span class="no">JL_BrowseReasonFolderEnd</span><span class="p">:</span>
+<span class="w">            </span><span class="n">NSLog</span><span class="p">(</span><span class="s">@&quot;当前目录的文件读取完成&quot;</span><span class="p">);</span>
+<span class="w">            </span><span class="k">break</span><span class="p">;</span>
+<span class="w">        </span><span class="k">case</span><span class="w"> </span><span class="no">JL_BrowseReasonDataFail</span><span class="p">:</span>
+<span class="w">            </span><span class="n">NSLog</span><span class="p">(</span><span class="s">@&quot;目录数据发送失败&quot;</span><span class="p">);</span>
+<span class="w">            </span><span class="k">break</span><span class="p">;</span>
+<span class="w">        </span><span class="k">case</span><span class="w"> </span><span class="no">JL_BrowseReasonReading</span><span class="p">:</span>
+<span class="w">            </span><span class="n">NSLog</span><span class="p">(</span><span class="s">@&quot;正在读取中...&quot;</span><span class="p">);</span>
+<span class="w">            </span><span class="k">break</span><span class="p">;</span>
+<span class="w">        </span><span class="k">default</span><span class="o">:</span>
+<span class="w">            </span><span class="k">break</span><span class="p">;</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="w">    </span>
+<span class="w">    </span><span class="c1">// 处理文件列表</span>
+<span class="w">    </span><span class="k">for</span><span class="w"> </span><span class="p">(</span><span class="n">JLModel_File</span><span class="w"> </span><span class="o">*</span><span class="n">fileModel</span><span class="w"> </span><span class="k">in</span><span class="w"> </span><span class="n">array</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="n">NSLog</span><span class="p">(</span><span class="s">@&quot;文件名: %@, 类型: %d, 大小: %d&quot;</span><span class="p">,</span><span class="w"> </span>
+<span class="w">              </span><span class="n">fileModel</span><span class="p">.</span><span class="n">fileName</span><span class="p">,</span><span class="w"> </span>
+<span class="w">              </span><span class="n">fileModel</span><span class="p">.</span><span class="n">fileType</span><span class="p">,</span>
+<span class="w">              </span><span class="n">fileModel</span><span class="p">.</span><span class="n">fileSize</span><span class="p">);</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="p">}];</span>
+</pre></div>
+</div>
+<p><strong>增量刷新与缓存：</strong></p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">cmdBrowseModel:Number:Refresh:YES</span></code> 复用已有目录缓存，只向设备请求缓存之后的新增条目</p></li>
+<li><p>设备无新增时回调 <code class="docutils literal notranslate"><span class="pre">JL_BrowseReasonFolderEnd</span></code>，<code class="docutils literal notranslate"><span class="pre">array</span></code> 为缓存内容；有新增时先回调 <code class="docutils literal notranslate"><span class="pre">JL_BrowseReasonReading</span></code> 追加条目，再回调 <code class="docutils literal notranslate"><span class="pre">FolderEnd</span></code></p></li>
+<li><p>增量刷新只追加，不主动感知设备端删除</p></li>
+<li><p>设备格式化、目录重建或需要全量重读时，先调用 <code class="docutils literal notranslate"><span class="pre">cmdCleanCacheWithModel:</span></code> 清理目标目录缓存，再发起普通浏览</p></li>
+<li><p>完整流程与 Swift 示例见 <a class="reference internal" href="../browse_desc.html"><span class="std std-doc">目录浏览模块</span></a></p></li>
+</ul>
+</section>
+<section id="id9">
+<h3>2.20.3.2 场景二：从设备下载文件（文件名方式）<a class="headerlink" href="#id9" title="链接到此标题。"></a></h3>
+<div class="highlight-objc notranslate"><div class="highlight"><pre><span></span><span class="c1">// 准备环境</span>
+<span class="p">[</span><span class="n">fileManager</span><span class="w"> </span><span class="n">cmdPreEnvironment</span><span class="o">:</span><span class="n">JL_FileOperationEnvironmentTypeBigFileTransmission</span><span class="w"> </span>
+<span class="w">                          </span><span class="nl">Result</span><span class="p">:</span><span class="o">^</span><span class="p">(</span><span class="n">JL_CMD_RESPOND</span><span class="w"> </span><span class="n">respond</span><span class="p">,</span><span class="w"> </span><span class="kt">uint8_t</span><span class="w"> </span><span class="n">sn</span><span class="p">,</span><span class="w"> </span><span class="bp">NSData</span><span class="w"> </span><span class="o">*</span><span class="n">data</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">respond</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="n">JL_CMD_RESPOND_OK</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="c1">// 开始读取文件内容</span>
+<span class="w">        </span><span class="p">[</span><span class="nb">self</span><span class="w"> </span><span class="n">startDownloadFile</span><span class="p">];</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="p">}];</span>
+
+<span class="p">-</span> <span class="p">(</span><span class="kt">void</span><span class="p">)</span><span class="nf">startDownloadFile</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="c1">// 使用文件名方式读取文件</span>
+<span class="w">    </span><span class="p">[</span><span class="n">fileManager</span><span class="w"> </span><span class="n">cmdFileReadContentWithName</span><span class="o">:</span><span class="s">@&quot;example.txt&quot;</span><span class="w"> </span>
+<span class="w">                                       </span><span class="nl">Result</span><span class="p">:</span><span class="o">^</span><span class="p">(</span><span class="n">JL_FileContentResult</span><span class="w"> </span><span class="n">result</span><span class="p">,</span><span class="w"> </span>
+<span class="w">                                               </span><span class="kt">uint32_t</span><span class="w"> </span><span class="n">size</span><span class="p">,</span><span class="w"> </span>
+<span class="w">                                               </span><span class="bp">NSData</span><span class="w"> </span><span class="o">*</span><span class="n">data</span><span class="p">,</span><span class="w"> </span>
+<span class="w">                                               </span><span class="kt">float</span><span class="w"> </span><span class="n">progress</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="k">switch</span><span class="w"> </span><span class="p">(</span><span class="n">result</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">            </span><span class="k">case</span><span class="w"> </span><span class="no">JL_FileContentResultStart</span><span class="p">:</span>
+<span class="w">                </span><span class="n">NSLog</span><span class="p">(</span><span class="s">@&quot;开始传输文件，总大小: %u&quot;</span><span class="p">,</span><span class="w"> </span><span class="n">size</span><span class="p">);</span>
+<span class="w">                </span><span class="c1">// 创建本地文件</span>
+<span class="w">                </span><span class="p">[</span><span class="nb">self</span><span class="w"> </span><span class="n">createLocalFile</span><span class="p">];</span>
+<span class="w">                </span><span class="k">break</span><span class="p">;</span>
+<span class="w">                </span>
+<span class="w">            </span><span class="k">case</span><span class="w"> </span><span class="no">JL_FileContentResultReading</span><span class="p">:</span>
+<span class="w">                </span><span class="c1">// 写入文件数据</span>
+<span class="w">                </span><span class="p">[</span><span class="nb">self</span><span class="w"> </span><span class="n">appendDataToFile</span><span class="o">:</span><span class="n">data</span><span class="p">];</span>
+<span class="w">                </span><span class="n">NSLog</span><span class="p">(</span><span class="s">@&quot;下载进度: %.2f%%&quot;</span><span class="p">,</span><span class="w"> </span><span class="n">progress</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="mi">100</span><span class="p">);</span>
+<span class="w">                </span><span class="k">break</span><span class="p">;</span>
+<span class="w">                </span>
+<span class="w">            </span><span class="k">case</span><span class="w"> </span><span class="no">JL_FileContentResultEnd</span><span class="p">:</span>
+<span class="w">                </span><span class="n">NSLog</span><span class="p">(</span><span class="s">@&quot;文件下载完成&quot;</span><span class="p">);</span>
+<span class="w">                </span><span class="p">[</span><span class="nb">self</span><span class="w"> </span><span class="n">closeFile</span><span class="p">];</span>
+<span class="w">                </span><span class="k">break</span><span class="p">;</span>
+<span class="w">                </span>
+<span class="w">            </span><span class="k">case</span><span class="w"> </span><span class="no">JL_FileContentResultFail</span><span class="p">:</span>
+<span class="w">                </span><span class="n">NSLog</span><span class="p">(</span><span class="s">@&quot;文件下载失败&quot;</span><span class="p">);</span>
+<span class="w">                </span><span class="k">break</span><span class="p">;</span>
+<span class="w">                </span>
+<span class="w">            </span><span class="k">case</span><span class="w"> </span><span class="no">JL_FileContentResultNull</span><span class="p">:</span>
+<span class="w">                </span><span class="n">NSLog</span><span class="p">(</span><span class="s">@&quot;文件不存在&quot;</span><span class="p">);</span>
+<span class="w">                </span><span class="k">break</span><span class="p">;</span>
+<span class="w">                </span>
+<span class="w">            </span><span class="k">default</span><span class="o">:</span>
+<span class="w">                </span><span class="k">break</span><span class="p">;</span>
+<span class="w">        </span><span class="p">}</span>
+<span class="w">    </span><span class="p">}];</span>
+<span class="p">}</span>
+
+<span class="c1">// 取消下载</span>
+<span class="p">-</span> <span class="p">(</span><span class="kt">void</span><span class="p">)</span><span class="nf">cancelDownload</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="p">[</span><span class="n">fileManager</span><span class="w"> </span><span class="n">cmdFileReadContentCancel</span><span class="p">];</span>
+<span class="p">}</span>
+</pre></div>
+</div>
+</section>
+<section id="id10">
+<h3>2.20.3.3 场景三：从设备下载文件（簇号方式）<a class="headerlink" href="#id10" title="链接到此标题。"></a></h3>
+<div class="highlight-objc notranslate"><div class="highlight"><pre><span></span><span class="c1">// 从已浏览的文件列表中获取文件簇号</span>
+<span class="n">JLModel_File</span><span class="w"> </span><span class="o">*</span><span class="n">fileModel</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">...;</span><span class="w"> </span><span class="c1">// 从浏览结果中获取</span>
+<span class="kt">uint32_t</span><span class="w"> </span><span class="n">fileClus</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">fileModel</span><span class="p">.</span><span class="n">fileClus</span><span class="p">;</span>
+
+<span class="c1">// 使用簇号方式读取文件（效率更高）</span>
+<span class="p">[</span><span class="n">fileManager</span><span class="w"> </span><span class="n">cmdFileReadContentWithFileClus</span><span class="o">:</span><span class="n">fileClus</span><span class="w"> </span>
+<span class="w">                                       </span><span class="nl">Result</span><span class="p">:</span><span class="o">^</span><span class="p">(</span><span class="n">JL_FileContentResult</span><span class="w"> </span><span class="n">result</span><span class="p">,</span><span class="w"> </span>
+<span class="w">                                               </span><span class="kt">uint32_t</span><span class="w"> </span><span class="n">size</span><span class="p">,</span><span class="w"> </span>
+<span class="w">                                               </span><span class="bp">NSData</span><span class="w"> </span><span class="o">*</span><span class="n">data</span><span class="p">,</span><span class="w"> </span>
+<span class="w">                                               </span><span class="kt">float</span><span class="w"> </span><span class="n">progress</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="c1">// 处理回调（同上）</span>
+<span class="p">}];</span>
+</pre></div>
+</div>
+</section>
+<section id="id11">
+<h3>2.20.3.4 场景四：上传文件到设备<a class="headerlink" href="#id11" title="链接到此标题。"></a></h3>
+<div class="highlight-objc notranslate"><div class="highlight"><pre><span></span><span class="c1">// 准备环境</span>
+<span class="p">[</span><span class="n">fileManager</span><span class="w"> </span><span class="n">cmdPreEnvironment</span><span class="o">:</span><span class="n">JL_FileOperationEnvironmentTypeBigFileTransmission</span><span class="w"> </span>
+<span class="w">                          </span><span class="nl">Result</span><span class="p">:</span><span class="o">^</span><span class="p">(</span><span class="n">JL_CMD_RESPOND</span><span class="w"> </span><span class="n">respond</span><span class="p">,</span><span class="w"> </span><span class="kt">uint8_t</span><span class="w"> </span><span class="n">sn</span><span class="p">,</span><span class="w"> </span><span class="bp">NSData</span><span class="w"> </span><span class="o">*</span><span class="n">data</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">respond</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="n">JL_CMD_RESPOND_OK</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="p">[</span><span class="nb">self</span><span class="w"> </span><span class="n">startUploadFile</span><span class="p">];</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="p">}];</span>
+
+<span class="p">-</span> <span class="p">(</span><span class="kt">void</span><span class="p">)</span><span class="nf">startUploadFile</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="c1">// 本地文件路径</span>
+<span class="w">    </span><span class="bp">NSString</span><span class="w"> </span><span class="o">*</span><span class="n">localPath</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">@&quot;/path/to/local/file.txt&quot;</span><span class="p">;</span>
+<span class="w">    </span>
+<span class="w">    </span><span class="c1">// 目标文件路径（设备端）</span>
+<span class="w">    </span><span class="c1">// 可以指定文件夹：Download/abc/def.txt</span>
+<span class="w">    </span><span class="c1">// 或直接指定文件名：def.txt（存放到默认文件夹）</span>
+<span class="w">    </span><span class="bp">NSString</span><span class="w"> </span><span class="o">*</span><span class="n">targetFileName</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">@&quot;Download/file.txt&quot;</span><span class="p">;</span>
+<span class="w">    </span>
+<span class="w">    </span><span class="c1">// 开始大文件传输</span>
+<span class="w">    </span><span class="p">[</span><span class="n">fileManager</span><span class="w"> </span><span class="n">cmdBigFileData</span><span class="o">:</span><span class="n">localPath</span><span class="w"> </span>
+<span class="w">                   </span><span class="nl">WithFileName</span><span class="p">:</span><span class="n">targetFileName</span><span class="w"> </span>
+<span class="w">                         </span><span class="nl">Result</span><span class="p">:</span><span class="o">^</span><span class="p">(</span><span class="n">JL_BigFileResult</span><span class="w"> </span><span class="n">result</span><span class="p">,</span><span class="w"> </span><span class="kt">float</span><span class="w"> </span><span class="n">progress</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="k">switch</span><span class="w"> </span><span class="p">(</span><span class="n">result</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">            </span><span class="k">case</span><span class="w"> </span><span class="no">JL_BigFileTransferStart</span><span class="p">:</span>
+<span class="w">                </span><span class="n">NSLog</span><span class="p">(</span><span class="s">@&quot;开始上传文件&quot;</span><span class="p">);</span>
+<span class="w">                </span><span class="k">break</span><span class="p">;</span>
+<span class="w">                </span>
+<span class="w">            </span><span class="k">case</span><span class="w"> </span><span class="no">JL_BigFileTransferDownload</span><span class="p">:</span>
+<span class="w">                </span><span class="n">NSLog</span><span class="p">(</span><span class="s">@&quot;上传进度: %.2f%%&quot;</span><span class="p">,</span><span class="w"> </span><span class="n">progress</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="mi">100</span><span class="p">);</span>
+<span class="w">                </span><span class="k">break</span><span class="p">;</span>
+<span class="w">                </span>
+<span class="w">            </span><span class="k">case</span><span class="w"> </span><span class="no">JL_BigFileTransferEnd</span><span class="p">:</span>
+<span class="w">                </span><span class="n">NSLog</span><span class="p">(</span><span class="s">@&quot;文件上传完成&quot;</span><span class="p">);</span>
+<span class="w">                </span><span class="k">break</span><span class="p">;</span>
+<span class="w">                </span>
+<span class="w">            </span><span class="k">case</span><span class="w"> </span><span class="no">JL_BigFileTransferFail</span><span class="p">:</span>
+<span class="w">                </span><span class="n">NSLog</span><span class="p">(</span><span class="s">@&quot;文件上传失败&quot;</span><span class="p">);</span>
+<span class="w">                </span><span class="k">break</span><span class="p">;</span>
+<span class="w">                </span>
+<span class="w">            </span><span class="k">case</span><span class="w"> </span><span class="no">JL_BigFileCrcError</span><span class="p">:</span>
+<span class="w">                </span><span class="n">NSLog</span><span class="p">(</span><span class="s">@&quot;CRC 校验失败&quot;</span><span class="p">);</span>
+<span class="w">                </span><span class="k">break</span><span class="p">;</span>
+<span class="w">                </span>
+<span class="w">            </span><span class="k">case</span><span class="w"> </span><span class="no">JL_BigFileOutOfMemory</span><span class="p">:</span>
+<span class="w">                </span><span class="n">NSLog</span><span class="p">(</span><span class="s">@&quot;设备空间不足&quot;</span><span class="p">);</span>
+<span class="w">                </span><span class="k">break</span><span class="p">;</span>
+<span class="w">                </span>
+<span class="w">            </span><span class="k">case</span><span class="w"> </span><span class="no">JL_BigFileTransferCancel</span><span class="p">:</span>
+<span class="w">                </span><span class="n">NSLog</span><span class="p">(</span><span class="s">@&quot;上传已取消&quot;</span><span class="p">);</span>
+<span class="w">                </span><span class="k">break</span><span class="p">;</span>
+<span class="w">                </span>
+<span class="w">            </span><span class="k">default</span><span class="o">:</span>
+<span class="w">                </span><span class="k">break</span><span class="p">;</span>
+<span class="w">        </span><span class="p">}</span>
+<span class="w">    </span><span class="p">}];</span>
+<span class="p">}</span>
+
+<span class="c1">// 取消上传</span>
+<span class="p">-</span> <span class="p">(</span><span class="kt">void</span><span class="p">)</span><span class="nf">cancelUpload</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="p">[</span><span class="n">fileManager</span><span class="w"> </span><span class="n">cmdStopBigFileData</span><span class="p">];</span>
+<span class="p">}</span>
+</pre></div>
+</div>
+</section>
+<section id="id12">
+<h3>2.20.3.5 场景五：删除设备文件<a class="headerlink" href="#id12" title="链接到此标题。"></a></h3>
+<div class="highlight-objc notranslate"><div class="highlight"><pre><span></span><span class="c1">// 创建要删除的文件模型数组</span>
+<span class="n">JLModel_File</span><span class="w"> </span><span class="o">*</span><span class="n">file1</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">[[</span><span class="n">JLModel_File</span><span class="w"> </span><span class="n">alloc</span><span class="p">]</span><span class="w"> </span><span class="n">init</span><span class="p">];</span>
+<span class="n">file1</span><span class="p">.</span><span class="n">fileName</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">@&quot;file1.txt&quot;</span><span class="p">;</span>
+<span class="n">file1</span><span class="p">.</span><span class="n">fileType</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">JL_FileTypeFile</span><span class="p">;</span>
+
+<span class="n">JLModel_File</span><span class="w"> </span><span class="o">*</span><span class="n">file2</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">[[</span><span class="n">JLModel_File</span><span class="w"> </span><span class="n">alloc</span><span class="p">]</span><span class="w"> </span><span class="n">init</span><span class="p">];</span>
+<span class="n">file2</span><span class="p">.</span><span class="n">fileName</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">@&quot;file2.txt&quot;</span><span class="p">;</span>
+<span class="n">file2</span><span class="p">.</span><span class="n">fileType</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">JL_FileTypeFile</span><span class="p">;</span>
+
+<span class="bp">NSArray</span><span class="w"> </span><span class="o">*</span><span class="n">filesToDelete</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="l">@[</span><span class="n">file1</span><span class="p">,</span><span class="w"> </span><span class="n">file2</span><span class="l">]</span><span class="p">;</span>
+
+<span class="c1">// 异步执行删除</span>
+<span class="kt">BOOL</span><span class="w"> </span><span class="n">canDelete</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">[</span><span class="n">fileManager</span><span class="w"> </span><span class="n">cmdDeleteFileModels</span><span class="o">:</span><span class="n">filesToDelete</span><span class="p">];</span>
+<span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">canDelete</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="n">NSLog</span><span class="p">(</span><span class="s">@&quot;删除命令已发送&quot;</span><span class="p">);</span>
+<span class="p">}</span>
+
+<span class="c1">// 或者删除单个文件</span>
+<span class="p">[</span><span class="n">fileManager</span><span class="w"> </span><span class="n">cmdDeleteFile</span><span class="o">:</span><span class="n">file1</span><span class="w"> </span>
+<span class="w">                    </span><span class="nl">IsLast</span><span class="p">:</span><span class="n">JL_DeleteFileLastTypeIsLast</span><span class="w"> </span>
+<span class="w">                    </span><span class="nl">Result</span><span class="p">:</span><span class="o">^</span><span class="p">(</span><span class="n">JL_CMD_RESPOND</span><span class="w"> </span><span class="n">respond</span><span class="p">,</span><span class="w"> </span><span class="kt">uint8_t</span><span class="w"> </span><span class="n">sn</span><span class="p">,</span><span class="w"> </span><span class="bp">NSData</span><span class="w"> </span><span class="o">*</span><span class="n">data</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">respond</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="n">JL_CMD_RESPOND_OK</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="n">NSLog</span><span class="p">(</span><span class="s">@&quot;文件删除成功&quot;</span><span class="p">);</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="p">}];</span>
+
+<span class="c1">// 使用文件名删除（部分设备支持）</span>
+<span class="p">[</span><span class="n">fileManager</span><span class="w"> </span><span class="n">cmdFileDeleteWithName</span><span class="o">:</span><span class="s">@&quot;example.txt&quot;</span><span class="w"> </span>
+<span class="w">                             </span><span class="nl">Result</span><span class="p">:</span><span class="o">^</span><span class="p">(</span><span class="n">JL_CMD_RESPOND</span><span class="w"> </span><span class="n">respond</span><span class="p">,</span><span class="w"> </span><span class="kt">uint8_t</span><span class="w"> </span><span class="n">sn</span><span class="p">,</span><span class="w"> </span><span class="bp">NSData</span><span class="w"> </span><span class="o">*</span><span class="n">data</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">respond</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="n">JL_CMD_RESPOND_OK</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="n">NSLog</span><span class="p">(</span><span class="s">@&quot;文件删除成功&quot;</span><span class="p">);</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="p">}];</span>
+</pre></div>
+</div>
+</section>
+<section id="id13">
+<h3>2.20.3.6 场景六：格式化存储设备<a class="headerlink" href="#id13" title="链接到此标题。"></a></h3>
+<div class="highlight-objc notranslate"><div class="highlight"><pre><span></span><span class="c1">// 格式化指定存储设备</span>
+<span class="bp">NSString</span><span class="w"> </span><span class="o">*</span><span class="n">handle</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">@&quot;SD_0&quot;</span><span class="p">;</span><span class="w"> </span><span class="c1">// 设备句柄</span>
+<span class="p">[</span><span class="n">fileManager</span><span class="w"> </span><span class="n">cmdDeviceFormat</span><span class="o">:</span><span class="n">handle</span><span class="w"> </span>
+<span class="w">                       </span><span class="nl">Result</span><span class="p">:</span><span class="o">^</span><span class="p">(</span><span class="n">JL_CMD_RESPOND</span><span class="w"> </span><span class="n">respond</span><span class="p">,</span><span class="w"> </span><span class="kt">uint8_t</span><span class="w"> </span><span class="n">sn</span><span class="p">,</span><span class="w"> </span><span class="bp">NSData</span><span class="w"> </span><span class="o">*</span><span class="n">data</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">respond</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="n">JL_CMD_RESPOND_OK</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="n">NSLog</span><span class="p">(</span><span class="s">@&quot;格式化成功&quot;</span><span class="p">);</span>
+<span class="w">    </span><span class="p">}</span><span class="w"> </span><span class="k">else</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="n">NSLog</span><span class="p">(</span><span class="s">@&quot;格式化失败&quot;</span><span class="p">);</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="p">}];</span>
+</pre></div>
+</div>
+</section>
+</section>
+<hr class="docutils" />
+<section id="swift">
+<h2>2.20.4 Swift 完整示例<a class="headerlink" href="#swift" title="链接到此标题。"></a></h2>
+<div class="highlight-swift notranslate"><div class="highlight"><pre><span></span><span class="kd">import</span><span class="w"> </span><span class="nc">UIKit</span>
+<span class="kd">import</span><span class="w"> </span><span class="nc">JL_BLEKit</span>
+<span class="kd">import</span><span class="w"> </span><span class="nc">JLLogHelper</span>
+
+<span class="kd">class</span><span class="w"> </span><span class="nc">FileTransportViewController</span><span class="p">:</span><span class="w"> </span><span class="bp">UIViewController</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span>
+<span class="w">    </span><span class="kd">private</span><span class="w"> </span><span class="kd">var</span><span class="w"> </span><span class="nv">fileManager</span><span class="p">:</span><span class="w"> </span><span class="n">JL_FileManager</span><span class="p">?</span>
+<span class="w">    </span><span class="kd">private</span><span class="w"> </span><span class="kd">var</span><span class="w"> </span><span class="nv">isTransporting</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="kc">false</span>
+<span class="w">    </span><span class="kd">private</span><span class="w"> </span><span class="kd">var</span><span class="w"> </span><span class="nv">readSavePath</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="s">&quot;&quot;</span>
+<span class="w">    </span>
+<span class="w">    </span><span class="kr">override</span><span class="w"> </span><span class="kd">func</span><span class="w"> </span><span class="nf">viewDidLoad</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="kc">super</span><span class="p">.</span><span class="n">viewDidLoad</span><span class="p">()</span>
+<span class="w">        </span><span class="n">setupFileManager</span><span class="p">()</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="w">    </span>
+<span class="w">    </span><span class="kd">private</span><span class="w"> </span><span class="kd">func</span><span class="w"> </span><span class="nf">setupFileManager</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="k">guard</span><span class="w"> </span><span class="kd">let</span><span class="w"> </span><span class="nv">manager</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="n">BleManager</span><span class="p">.</span><span class="n">shared</span><span class="p">.</span><span class="n">currentCmdMgr</span><span class="w"> </span><span class="k">else</span><span class="w"> </span><span class="p">{</span>
+<span class="w">            </span><span class="n">JLLogManager</span><span class="p">.</span><span class="n">logLevel</span><span class="p">(.</span><span class="n">ERROR</span><span class="p">,</span><span class="w"> </span><span class="n">content</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;BLE 未连接&quot;</span><span class="p">)</span>
+<span class="w">            </span><span class="k">return</span>
+<span class="w">        </span><span class="p">}</span>
+<span class="w">        </span><span class="n">fileManager</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="n">manager</span><span class="p">.</span><span class="n">mFileManager</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="w">    </span>
+<span class="w">    </span><span class="c1">// MARK: - 选择存储设备</span>
+<span class="w">    </span><span class="kd">private</span><span class="w"> </span><span class="kd">func</span><span class="w"> </span><span class="nf">selectStorageDevice</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="k">guard</span><span class="w"> </span><span class="kd">let</span><span class="w"> </span><span class="nv">manager</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="n">BleManager</span><span class="p">.</span><span class="n">shared</span><span class="p">.</span><span class="n">currentCmdMgr</span><span class="w"> </span><span class="k">else</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">return</span><span class="w"> </span><span class="p">}</span>
+<span class="w">        </span>
+<span class="w">        </span><span class="n">manager</span><span class="p">.</span><span class="n">cmdGetSystemInfo</span><span class="p">(.</span><span class="n">COMMON</span><span class="p">)</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="p">[</span><span class="kr">weak</span><span class="w"> </span><span class="kc">self</span><span class="p">]</span><span class="w"> </span><span class="kc">_</span><span class="p">,</span><span class="w"> </span><span class="kc">_</span><span class="p">,</span><span class="w"> </span><span class="kc">_</span><span class="w"> </span><span class="k">in</span>
+<span class="w">            </span><span class="k">guard</span><span class="w"> </span><span class="kd">let</span><span class="w"> </span><span class="nv">self</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="kc">self</span><span class="p">,</span>
+<span class="w">                  </span><span class="kd">let</span><span class="w"> </span><span class="nv">deviceModel</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="n">manager</span><span class="p">.</span><span class="n">getDeviceModel</span><span class="p">()</span><span class="w"> </span><span class="k">else</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">return</span><span class="w"> </span><span class="p">}</span>
+<span class="w">            </span>
+<span class="w">            </span><span class="kd">let</span><span class="w"> </span><span class="nv">alert</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="bp">UIAlertController</span><span class="p">(</span><span class="n">title</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;选择存储设备&quot;</span><span class="p">,</span>
+<span class="w">                                          </span><span class="n">message</span><span class="p">:</span><span class="w"> </span><span class="kc">nil</span><span class="p">,</span>
+<span class="w">                                          </span><span class="n">preferredStyle</span><span class="p">:</span><span class="w"> </span><span class="p">.</span><span class="n">actionSheet</span><span class="p">)</span>
+<span class="w">            </span>
+<span class="w">            </span><span class="k">for</span><span class="w"> </span><span class="n">card</span><span class="w"> </span><span class="k">in</span><span class="w"> </span><span class="n">deviceModel</span><span class="p">.</span><span class="n">cardInfo</span><span class="p">.</span><span class="n">cardArray</span><span class="w"> </span><span class="p">{</span>
+<span class="w">                </span><span class="k">guard</span><span class="w"> </span><span class="kd">let</span><span class="w"> </span><span class="nv">cardValue</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="n">card</span><span class="w"> </span><span class="k">as</span><span class="p">?</span><span class="w"> </span><span class="nb">Int</span><span class="w"> </span><span class="k">else</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">continue</span><span class="w"> </span><span class="p">}</span>
+<span class="w">                </span><span class="kd">let</span><span class="w"> </span><span class="nv">cardType</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="n">JL_CardType</span><span class="p">(</span><span class="n">rawValue</span><span class="p">:</span><span class="w"> </span><span class="nb">UInt8</span><span class="p">(</span><span class="n">cardValue</span><span class="p">))</span>
+<span class="w">                </span><span class="kd">let</span><span class="w"> </span><span class="nv">title</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="kc">self</span><span class="p">.</span><span class="n">cardTypeString</span><span class="p">(</span><span class="n">cardType</span><span class="p">)</span>
+<span class="w">                </span>
+<span class="w">                </span><span class="kd">let</span><span class="w"> </span><span class="nv">action</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="bp">UIAlertAction</span><span class="p">(</span><span class="n">title</span><span class="p">:</span><span class="w"> </span><span class="n">title</span><span class="p">,</span><span class="w"> </span><span class="n">style</span><span class="p">:</span><span class="w"> </span><span class="p">.</span><span class="k">default</span><span class="p">)</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="kc">_</span><span class="w"> </span><span class="k">in</span>
+<span class="w">                    </span><span class="kc">self</span><span class="p">.</span><span class="n">fileManager</span><span class="p">?.</span><span class="n">setCurrentFileHandleType</span><span class="p">(</span><span class="n">cardType</span><span class="p">)</span>
+<span class="w">                    </span><span class="kc">self</span><span class="p">.</span><span class="n">startFileTransport</span><span class="p">()</span>
+<span class="w">                </span><span class="p">}</span>
+<span class="w">                </span><span class="n">alert</span><span class="p">.</span><span class="n">addAction</span><span class="p">(</span><span class="n">action</span><span class="p">)</span>
+<span class="w">            </span><span class="p">}</span>
+<span class="w">            </span>
+<span class="w">            </span><span class="n">alert</span><span class="p">.</span><span class="n">addAction</span><span class="p">(</span><span class="bp">UIAlertAction</span><span class="p">(</span><span class="n">title</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;取消&quot;</span><span class="p">,</span><span class="w"> </span><span class="n">style</span><span class="p">:</span><span class="w"> </span><span class="p">.</span><span class="n">cancel</span><span class="p">))</span>
+<span class="w">            </span><span class="kc">self</span><span class="p">.</span><span class="n">present</span><span class="p">(</span><span class="n">alert</span><span class="p">,</span><span class="w"> </span><span class="n">animated</span><span class="p">:</span><span class="w"> </span><span class="kc">true</span><span class="p">)</span>
+<span class="w">        </span><span class="p">}</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="w">    </span>
+<span class="w">    </span><span class="kd">private</span><span class="w"> </span><span class="kd">func</span><span class="w"> </span><span class="nf">cardTypeString</span><span class="p">(</span><span class="kc">_</span><span class="w"> </span><span class="n">type</span><span class="p">:</span><span class="w"> </span><span class="n">JL_CardType</span><span class="p">?)</span><span class="w"> </span><span class="p">-&gt;</span><span class="w"> </span><span class="nb">String</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="k">guard</span><span class="w"> </span><span class="kd">let</span><span class="w"> </span><span class="nv">type</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="n">type</span><span class="w"> </span><span class="k">else</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">return</span><span class="w"> </span><span class="s">&quot;未知&quot;</span><span class="w"> </span><span class="p">}</span>
+<span class="w">        </span><span class="k">switch</span><span class="w"> </span><span class="n">type</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="k">case</span><span class="w"> </span><span class="p">.</span><span class="n">SD_0</span><span class="p">:</span><span class="w"> </span><span class="k">return</span><span class="w"> </span><span class="s">&quot;SD_0&quot;</span>
+<span class="w">        </span><span class="k">case</span><span class="w"> </span><span class="p">.</span><span class="n">SD_1</span><span class="p">:</span><span class="w"> </span><span class="k">return</span><span class="w"> </span><span class="s">&quot;SD_1&quot;</span>
+<span class="w">        </span><span class="k">case</span><span class="w"> </span><span class="p">.</span><span class="n">USB</span><span class="p">:</span><span class="w"> </span><span class="k">return</span><span class="w"> </span><span class="s">&quot;USB&quot;</span>
+<span class="w">        </span><span class="k">case</span><span class="w"> </span><span class="p">.</span><span class="n">FLASH</span><span class="p">:</span><span class="w"> </span><span class="k">return</span><span class="w"> </span><span class="s">&quot;FLASH&quot;</span>
+<span class="w">        </span><span class="k">case</span><span class="w"> </span><span class="p">.</span><span class="n">FLASH2</span><span class="p">:</span><span class="w"> </span><span class="k">return</span><span class="w"> </span><span class="s">&quot;FLASH2&quot;</span>
+<span class="w">        </span><span class="k">case</span><span class="w"> </span><span class="p">.</span><span class="n">FLASH3</span><span class="p">:</span><span class="w"> </span><span class="k">return</span><span class="w"> </span><span class="s">&quot;FLASH3&quot;</span>
+<span class="w">        </span><span class="k">case</span><span class="w"> </span><span class="p">.</span><span class="n">lineIn</span><span class="p">:</span><span class="w"> </span><span class="k">return</span><span class="w"> </span><span class="s">&quot;lineIn&quot;</span>
+<span class="w">        </span><span class="k">case</span><span class="w"> </span><span class="p">.</span><span class="n">reservedArea</span><span class="p">:</span><span class="w"> </span><span class="k">return</span><span class="w"> </span><span class="s">&quot;reservedArea&quot;</span>
+<span class="w">        </span><span class="k">default</span><span class="p">:</span><span class="w"> </span><span class="k">return</span><span class="w"> </span><span class="s">&quot;未知&quot;</span>
+<span class="w">        </span><span class="p">}</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="w">    </span>
+<span class="w">    </span><span class="c1">// MARK: - 上传文件</span>
+<span class="w">    </span><span class="kd">private</span><span class="w"> </span><span class="kd">func</span><span class="w"> </span><span class="nf">uploadFile</span><span class="p">(</span><span class="n">localPath</span><span class="p">:</span><span class="w"> </span><span class="nb">String</span><span class="p">,</span><span class="w"> </span><span class="n">targetName</span><span class="p">:</span><span class="w"> </span><span class="nb">String</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="k">guard</span><span class="w"> </span><span class="kd">let</span><span class="w"> </span><span class="nv">fileManager</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="n">fileManager</span><span class="w"> </span><span class="k">else</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">return</span><span class="w"> </span><span class="p">}</span>
+<span class="w">        </span>
+<span class="w">        </span><span class="c1">// 准备环境</span>
+<span class="w">        </span><span class="n">fileManager</span><span class="p">.</span><span class="n">cmdPreEnvironment</span><span class="p">(.</span><span class="n">bigFileTransmission</span><span class="p">)</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="p">[</span><span class="kr">weak</span><span class="w"> </span><span class="kc">self</span><span class="p">]</span><span class="w"> </span><span class="n">status</span><span class="p">,</span><span class="w"> </span><span class="kc">_</span><span class="p">,</span><span class="w"> </span><span class="kc">_</span><span class="w"> </span><span class="k">in</span>
+<span class="w">            </span><span class="k">guard</span><span class="w"> </span><span class="kd">let</span><span class="w"> </span><span class="nv">self</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="kc">self</span><span class="w"> </span><span class="k">else</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">return</span><span class="w"> </span><span class="p">}</span>
+<span class="w">            </span>
+<span class="w">            </span><span class="k">if</span><span class="w"> </span><span class="n">status</span><span class="w"> </span><span class="p">==</span><span class="w"> </span><span class="p">.</span><span class="n">success</span><span class="w"> </span><span class="p">{</span>
+<span class="w">                </span><span class="kc">self</span><span class="p">.</span><span class="n">isTransporting</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="kc">true</span>
+<span class="w">                </span>
+<span class="w">                </span><span class="c1">// 开始上传</span>
+<span class="w">                </span><span class="n">fileManager</span><span class="p">.</span><span class="n">cmdBigFileData</span><span class="p">(</span><span class="n">localPath</span><span class="p">,</span><span class="w"> </span><span class="n">withFileName</span><span class="p">:</span><span class="w"> </span><span class="n">targetName</span><span class="p">)</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">result</span><span class="p">,</span><span class="w"> </span><span class="n">progress</span><span class="w"> </span><span class="k">in</span>
+<span class="w">                    </span><span class="n">DispatchQueue</span><span class="p">.</span><span class="n">main</span><span class="p">.</span><span class="k">async</span><span class="w"> </span><span class="p">{</span>
+<span class="w">                        </span><span class="kc">self</span><span class="p">.</span><span class="n">handleUploadResult</span><span class="p">(</span><span class="n">result</span><span class="p">,</span><span class="w"> </span><span class="n">progress</span><span class="p">:</span><span class="w"> </span><span class="n">progress</span><span class="p">)</span>
+<span class="w">                    </span><span class="p">}</span>
+<span class="w">                </span><span class="p">}</span>
+<span class="w">            </span><span class="p">}</span><span class="w"> </span><span class="k">else</span><span class="w"> </span><span class="p">{</span>
+<span class="w">                </span><span class="n">JLLogManager</span><span class="p">.</span><span class="n">logLevel</span><span class="p">(.</span><span class="n">ERROR</span><span class="p">,</span><span class="w"> </span><span class="n">content</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;环境准备失败&quot;</span><span class="p">)</span>
+<span class="w">            </span><span class="p">}</span>
+<span class="w">        </span><span class="p">}</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="w">    </span>
+<span class="w">    </span><span class="kd">private</span><span class="w"> </span><span class="kd">func</span><span class="w"> </span><span class="nf">handleUploadResult</span><span class="p">(</span><span class="kc">_</span><span class="w"> </span><span class="n">result</span><span class="p">:</span><span class="w"> </span><span class="n">JL_BigFileResult</span><span class="p">,</span><span class="w"> </span><span class="n">progress</span><span class="p">:</span><span class="w"> </span><span class="nb">Float</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="k">switch</span><span class="w"> </span><span class="n">result</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="k">case</span><span class="w"> </span><span class="p">.</span><span class="n">transferStart</span><span class="p">,</span><span class="w"> </span><span class="p">.</span><span class="n">transferDownload</span><span class="p">:</span>
+<span class="w">            </span><span class="kd">let</span><span class="w"> </span><span class="nv">progressPercent</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="nb">String</span><span class="p">(</span><span class="n">format</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;%.0f%%&quot;</span><span class="p">,</span><span class="w"> </span><span class="n">progress</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="mi">100</span><span class="p">)</span>
+<span class="w">            </span><span class="n">JLLogManager</span><span class="p">.</span><span class="n">logLevel</span><span class="p">(.</span><span class="n">DEBUG</span><span class="p">,</span><span class="w"> </span><span class="n">content</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;上传进度: </span><span class="si">\(</span><span class="n">progressPercent</span><span class="si">)</span><span class="s">&quot;</span><span class="p">)</span>
+<span class="w">            </span>
+<span class="w">        </span><span class="k">case</span><span class="w"> </span><span class="p">.</span><span class="n">transferEnd</span><span class="p">:</span>
+<span class="w">            </span><span class="n">JLLogManager</span><span class="p">.</span><span class="n">logLevel</span><span class="p">(.</span><span class="n">INFO</span><span class="p">,</span><span class="w"> </span><span class="n">content</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;上传完成&quot;</span><span class="p">)</span>
+<span class="w">            </span><span class="n">isTransporting</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="kc">false</span>
+<span class="w">            </span>
+<span class="w">        </span><span class="k">case</span><span class="w"> </span><span class="p">.</span><span class="n">transferFail</span><span class="p">:</span>
+<span class="w">            </span><span class="n">JLLogManager</span><span class="p">.</span><span class="n">logLevel</span><span class="p">(.</span><span class="n">ERROR</span><span class="p">,</span><span class="w"> </span><span class="n">content</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;上传失败&quot;</span><span class="p">)</span>
+<span class="w">            </span><span class="n">isTransporting</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="kc">false</span>
+<span class="w">            </span>
+<span class="w">        </span><span class="k">case</span><span class="w"> </span><span class="p">.</span><span class="n">transferCancel</span><span class="p">:</span>
+<span class="w">            </span><span class="n">JLLogManager</span><span class="p">.</span><span class="n">logLevel</span><span class="p">(.</span><span class="n">INFO</span><span class="p">,</span><span class="w"> </span><span class="n">content</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;上传已取消&quot;</span><span class="p">)</span>
+<span class="w">            </span><span class="n">isTransporting</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="kc">false</span>
+<span class="w">            </span>
+<span class="w">        </span><span class="k">default</span><span class="p">:</span>
+<span class="w">            </span><span class="n">JLLogManager</span><span class="p">.</span><span class="n">logLevel</span><span class="p">(.</span><span class="n">ERROR</span><span class="p">,</span><span class="w"> </span><span class="n">content</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;上传错误: </span><span class="si">\(</span><span class="n">result</span><span class="si">)</span><span class="s">&quot;</span><span class="p">)</span>
+<span class="w">            </span><span class="n">isTransporting</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="kc">false</span>
+<span class="w">        </span><span class="p">}</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="w">    </span>
+<span class="w">    </span><span class="c1">// MARK: - 下载文件</span>
+<span class="w">    </span><span class="kd">private</span><span class="w"> </span><span class="kd">func</span><span class="w"> </span><span class="nf">downloadFile</span><span class="p">(</span><span class="n">fileName</span><span class="p">:</span><span class="w"> </span><span class="nb">String</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="k">guard</span><span class="w"> </span><span class="kd">let</span><span class="w"> </span><span class="nv">fileManager</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="n">fileManager</span><span class="w"> </span><span class="k">else</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">return</span><span class="w"> </span><span class="p">}</span>
+<span class="w">        </span>
+<span class="w">        </span><span class="c1">// 准备环境</span>
+<span class="w">        </span><span class="n">fileManager</span><span class="p">.</span><span class="n">cmdPreEnvironment</span><span class="p">(.</span><span class="n">bigFileTransmission</span><span class="p">)</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="p">[</span><span class="kr">weak</span><span class="w"> </span><span class="kc">self</span><span class="p">]</span><span class="w"> </span><span class="n">status</span><span class="p">,</span><span class="w"> </span><span class="kc">_</span><span class="p">,</span><span class="w"> </span><span class="kc">_</span><span class="w"> </span><span class="k">in</span>
+<span class="w">            </span><span class="k">guard</span><span class="w"> </span><span class="kd">let</span><span class="w"> </span><span class="nv">self</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="kc">self</span><span class="w"> </span><span class="k">else</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">return</span><span class="w"> </span><span class="p">}</span>
+<span class="w">            </span>
+<span class="w">            </span><span class="k">if</span><span class="w"> </span><span class="n">status</span><span class="w"> </span><span class="p">==</span><span class="w"> </span><span class="p">.</span><span class="n">success</span><span class="w"> </span><span class="p">{</span>
+<span class="w">                </span><span class="kc">self</span><span class="p">.</span><span class="n">isTransporting</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="kc">true</span>
+<span class="w">                </span><span class="kc">self</span><span class="p">.</span><span class="n">startFileDownload</span><span class="p">(</span><span class="n">fileName</span><span class="p">:</span><span class="w"> </span><span class="n">fileName</span><span class="p">)</span>
+<span class="w">            </span><span class="p">}</span>
+<span class="w">        </span><span class="p">}</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="w">    </span>
+<span class="w">    </span><span class="kd">private</span><span class="w"> </span><span class="kd">func</span><span class="w"> </span><span class="nf">startFileDownload</span><span class="p">(</span><span class="n">fileName</span><span class="p">:</span><span class="w"> </span><span class="nb">String</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="k">guard</span><span class="w"> </span><span class="kd">let</span><span class="w"> </span><span class="nv">fileManager</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="n">fileManager</span><span class="w"> </span><span class="k">else</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">return</span><span class="w"> </span><span class="p">}</span>
+<span class="w">        </span>
+<span class="w">        </span><span class="c1">// 使用文件名方式下载</span>
+<span class="w">        </span><span class="n">fileManager</span><span class="p">.</span><span class="n">cmdFileReadContent</span><span class="p">(</span><span class="n">withName</span><span class="p">:</span><span class="w"> </span><span class="n">fileName</span><span class="p">)</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="p">[</span><span class="kr">weak</span><span class="w"> </span><span class="kc">self</span><span class="p">]</span><span class="w"> </span><span class="n">result</span><span class="p">,</span><span class="w"> </span><span class="n">size</span><span class="p">,</span><span class="w"> </span><span class="n">data</span><span class="p">,</span><span class="w"> </span><span class="n">progress</span><span class="w"> </span><span class="k">in</span>
+<span class="w">            </span><span class="k">guard</span><span class="w"> </span><span class="kd">let</span><span class="w"> </span><span class="nv">self</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="kc">self</span><span class="w"> </span><span class="k">else</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">return</span><span class="w"> </span><span class="p">}</span>
+<span class="w">            </span>
+<span class="w">            </span><span class="n">DispatchQueue</span><span class="p">.</span><span class="n">main</span><span class="p">.</span><span class="k">async</span><span class="w"> </span><span class="p">{</span>
+<span class="w">                </span><span class="kc">self</span><span class="p">.</span><span class="n">handleDownloadResult</span><span class="p">(</span><span class="n">result</span><span class="p">,</span><span class="w"> </span><span class="n">size</span><span class="p">:</span><span class="w"> </span><span class="n">size</span><span class="p">,</span><span class="w"> </span><span class="n">data</span><span class="p">:</span><span class="w"> </span><span class="n">data</span><span class="p">,</span><span class="w"> </span><span class="n">progress</span><span class="p">:</span><span class="w"> </span><span class="n">progress</span><span class="p">,</span><span class="w"> </span><span class="n">fileName</span><span class="p">:</span><span class="w"> </span><span class="n">fileName</span><span class="p">)</span>
+<span class="w">            </span><span class="p">}</span>
+<span class="w">        </span><span class="p">}</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="w">    </span>
+<span class="w">    </span><span class="kd">private</span><span class="w"> </span><span class="kd">func</span><span class="w"> </span><span class="nf">handleDownloadResult</span><span class="p">(</span><span class="kc">_</span><span class="w"> </span><span class="n">result</span><span class="p">:</span><span class="w"> </span><span class="n">JL_FileContentResult</span><span class="p">,</span><span class="w"> </span>
+<span class="w">                                     </span><span class="n">size</span><span class="p">:</span><span class="w"> </span><span class="nb">UInt32</span><span class="p">,</span><span class="w"> </span>
+<span class="w">                                     </span><span class="n">data</span><span class="p">:</span><span class="w"> </span><span class="n">Data</span><span class="p">?,</span><span class="w"> </span>
+<span class="w">                                     </span><span class="n">progress</span><span class="p">:</span><span class="w"> </span><span class="nb">Float</span><span class="p">,</span>
+<span class="w">                                     </span><span class="n">fileName</span><span class="p">:</span><span class="w"> </span><span class="nb">String</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="k">switch</span><span class="w"> </span><span class="n">result</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="k">case</span><span class="w"> </span><span class="p">.</span><span class="n">start</span><span class="p">:</span>
+<span class="w">            </span><span class="n">JLLogManager</span><span class="p">.</span><span class="n">logLevel</span><span class="p">(.</span><span class="n">INFO</span><span class="p">,</span><span class="w"> </span><span class="n">content</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;开始下载，文件大小: </span><span class="si">\(</span><span class="n">size</span><span class="si">)</span><span class="s">&quot;</span><span class="p">)</span>
+<span class="w">            </span><span class="c1">// 创建本地文件</span>
+<span class="w">            </span><span class="n">readSavePath</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="n">NSTemporaryDirectory</span><span class="p">()</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">fileName</span>
+<span class="w">            </span><span class="n">FileManager</span><span class="p">.</span><span class="k">default</span><span class="p">.</span><span class="n">createFile</span><span class="p">(</span><span class="n">atPath</span><span class="p">:</span><span class="w"> </span><span class="n">readSavePath</span><span class="p">,</span><span class="w"> </span><span class="n">contents</span><span class="p">:</span><span class="w"> </span><span class="kc">nil</span><span class="p">)</span>
+<span class="w">            </span>
+<span class="w">        </span><span class="k">case</span><span class="w"> </span><span class="p">.</span><span class="n">reading</span><span class="p">:</span>
+<span class="w">            </span><span class="c1">// 追加数据到文件</span>
+<span class="w">            </span><span class="k">if</span><span class="w"> </span><span class="kd">let</span><span class="w"> </span><span class="nv">fileData</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="n">data</span><span class="w"> </span><span class="p">{</span>
+<span class="w">                </span><span class="k">if</span><span class="w"> </span><span class="kd">let</span><span class="w"> </span><span class="nv">handle</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="n">FileHandle</span><span class="p">(</span><span class="n">forWritingAtPath</span><span class="p">:</span><span class="w"> </span><span class="n">readSavePath</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">                    </span><span class="n">handle</span><span class="p">.</span><span class="n">seekToEndOfFile</span><span class="p">()</span>
+<span class="w">                    </span><span class="n">handle</span><span class="p">.</span><span class="n">write</span><span class="p">(</span><span class="n">fileData</span><span class="p">)</span>
+<span class="w">                    </span><span class="n">handle</span><span class="p">.</span><span class="n">closeFile</span><span class="p">()</span>
+<span class="w">                </span><span class="p">}</span>
+<span class="w">            </span><span class="p">}</span>
+<span class="w">            </span><span class="kd">let</span><span class="w"> </span><span class="nv">progressPercent</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="nb">String</span><span class="p">(</span><span class="n">format</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;%.2f%%&quot;</span><span class="p">,</span><span class="w"> </span><span class="n">progress</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="mi">100</span><span class="p">)</span>
+<span class="w">            </span><span class="n">JLLogManager</span><span class="p">.</span><span class="n">logLevel</span><span class="p">(.</span><span class="n">DEBUG</span><span class="p">,</span><span class="w"> </span><span class="n">content</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;下载进度: </span><span class="si">\(</span><span class="n">progressPercent</span><span class="si">)</span><span class="s">&quot;</span><span class="p">)</span>
+<span class="w">            </span>
+<span class="w">        </span><span class="k">case</span><span class="w"> </span><span class="p">.</span><span class="n">end</span><span class="p">:</span>
+<span class="w">            </span><span class="n">JLLogManager</span><span class="p">.</span><span class="n">logLevel</span><span class="p">(.</span><span class="n">INFO</span><span class="p">,</span><span class="w"> </span><span class="n">content</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;下载完成，保存路径: </span><span class="si">\(</span><span class="n">readSavePath</span><span class="si">)</span><span class="s">&quot;</span><span class="p">)</span>
+<span class="w">            </span><span class="n">isTransporting</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="kc">false</span>
+<span class="w">            </span>
+<span class="w">        </span><span class="k">case</span><span class="w"> </span><span class="p">.</span><span class="n">fail</span><span class="p">:</span>
+<span class="w">            </span><span class="n">JLLogManager</span><span class="p">.</span><span class="n">logLevel</span><span class="p">(.</span><span class="n">ERROR</span><span class="p">,</span><span class="w"> </span><span class="n">content</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;下载失败&quot;</span><span class="p">)</span>
+<span class="w">            </span><span class="n">isTransporting</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="kc">false</span>
+<span class="w">            </span>
+<span class="w">        </span><span class="k">default</span><span class="p">:</span>
+<span class="w">            </span><span class="n">JLLogManager</span><span class="p">.</span><span class="n">logLevel</span><span class="p">(.</span><span class="n">ERROR</span><span class="p">,</span><span class="w"> </span><span class="n">content</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;下载错误: </span><span class="si">\(</span><span class="n">result</span><span class="si">)</span><span class="s">&quot;</span><span class="p">)</span>
+<span class="w">            </span><span class="n">isTransporting</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="kc">false</span>
+<span class="w">        </span><span class="p">}</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="w">    </span>
+<span class="w">    </span><span class="c1">// MARK: - 取消传输</span>
+<span class="w">    </span><span class="kd">private</span><span class="w"> </span><span class="kd">func</span><span class="w"> </span><span class="nf">cancelTransport</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="k">if</span><span class="w"> </span><span class="n">isTransporting</span><span class="w"> </span><span class="p">{</span>
+<span class="w">            </span><span class="n">fileManager</span><span class="p">?.</span><span class="n">cmdStopBigFileData</span><span class="p">()</span>
+<span class="w">            </span><span class="n">fileManager</span><span class="p">?.</span><span class="n">cmdFileReadContentCancel</span><span class="p">()</span>
+<span class="w">            </span><span class="n">isTransporting</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="kc">false</span>
+<span class="w">        </span><span class="p">}</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="p">}</span>
+</pre></div>
+</div>
+</section>
+<hr class="docutils" />
+<section id="api">
+<h2>2.20.5 API 参考<a class="headerlink" href="#api" title="链接到此标题。"></a></h2>
+<section id="id14">
+<h3>2.20.5.1 存储设备操作<a class="headerlink" href="#id14" title="链接到此标题。"></a></h3>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>方法</p></th>
+<th class="head"><p>说明</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">setCurrentFileHandleType:</span></code></p></td>
+<td><p>设置当前文件传输句柄（存储设备类型）</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">getCurrentFileHandleType</span></code></p></td>
+<td><p>获取当前的传输文件句柄</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">currentDeviceHandleData</span></code></p></td>
+<td><p>获取文件传输的句柄数据</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">cmdSetDeviceStorage:Result:</span></code></p></td>
+<td><p>设置当前使用的存储设备</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="id15">
+<h3>2.20.5.2 文件浏览<a class="headerlink" href="#id15" title="链接到此标题。"></a></h3>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>方法</p></th>
+<th class="head"><p>说明</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">cmdBrowseModel:Number:Result:</span></code></p></td>
+<td><p>发起文件目录浏览</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">cmdBrowseModel:Number:Refresh:Result:</span></code></p></td>
+<td><p>发起目录浏览，<code class="docutils literal notranslate"><span class="pre">Refresh:YES</span></code> 时增量刷新（保留缓存，只请求新增条目）</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">cmdBrowseMonitorResult:</span></code></p></td>
+<td><p>监听目录数据回调</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="app">
+<h3>2.20.5.3 文件下载（固件 → APP）<a class="headerlink" href="#app" title="链接到此标题。"></a></h3>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>方法</p></th>
+<th class="head"><p>说明</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">cmdFileReadContentWithName:Result:</span></code></p></td>
+<td><p>通过文件名读取文件内容</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">cmdFileReadContentWithFileClus:Result:</span></code></p></td>
+<td><p>通过文件簇号读取文件内容</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">cmdFileReadContentCancel</span></code></p></td>
+<td><p>取消读取文件内容</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="id16">
+<h3>2.20.5.4 文件上传（APP → 固件）<a class="headerlink" href="#id16" title="链接到此标题。"></a></h3>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>方法</p></th>
+<th class="head"><p>说明</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">cmdBigFileData:WithFileName:Result:</span></code></p></td>
+<td><p>大文件传输（上传）</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">cmdStopBigFileData</span></code></p></td>
+<td><p>取消文件传输</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="id17">
+<h3>2.20.5.5 文件删除<a class="headerlink" href="#id17" title="链接到此标题。"></a></h3>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>方法</p></th>
+<th class="head"><p>说明</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">cmdDeleteFileModels:</span></code></p></td>
+<td><p>批量删除文件</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">cmdDeleteFile:IsLast:Result:</span></code></p></td>
+<td><p>删除单个文件</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">cmdFileDeleteWithName:Result:</span></code></p></td>
+<td><p>通过文件名删除文件</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="id18">
+<h3>2.20.5.6 环境准备<a class="headerlink" href="#id18" title="链接到此标题。"></a></h3>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>方法</p></th>
+<th class="head"><p>说明</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">cmdPreEnvironment:Result:</span></code></p></td>
+<td><p>通知固件进行环境准备</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="id19">
+<h3>2.20.5.7 其他操作<a class="headerlink" href="#id19" title="链接到此标题。"></a></h3>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>方法</p></th>
+<th class="head"><p>说明</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">cmdDeviceFormat:Result:</span></code></p></td>
+<td><p>格式化存储设备</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">cmdCleanCacheType:</span></code></p></td>
+<td><p>清除设备音乐缓存记录</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">cmdCleanCacheWithModel:</span></code></p></td>
+<td><p>清除指定目录缓存（与浏览时使用的目录模型保持一致）</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">closeTimer</span></code></p></td>
+<td><p>停止超时计算</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+</section>
+<hr class="docutils" />
+<section id="id20">
+<h2>2.20.6 数据模型<a class="headerlink" href="#id20" title="链接到此标题。"></a></h2>
+<section id="jlmodel-file">
+<h3>2.20.6.1 文件模型 (JLModel_File)<a class="headerlink" href="#jlmodel-file" title="链接到此标题。"></a></h3>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>属性</p></th>
+<th class="head"><p>类型</p></th>
+<th class="head"><p>说明</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">fileName</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">NSString</span> <span class="pre">*</span></code></p></td>
+<td><p>文件名</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">fileType</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">JL_FileType</span></code></p></td>
+<td><p>文件类型（文件/文件夹）</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">fileSize</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">uint32_t</span></code></p></td>
+<td><p>文件大小</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">fileClus</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">uint32_t</span></code></p></td>
+<td><p>文件簇号</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">fileDate</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">uint16_t</span></code></p></td>
+<td><p>文件日期</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">fileTime</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">uint16_t</span></code></p></td>
+<td><p>文件时间</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="jl-filetype">
+<h3>2.20.6.2 文件类型枚举 (JL_FileType)<a class="headerlink" href="#jl-filetype" title="链接到此标题。"></a></h3>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>枚举值</p></th>
+<th class="head"><p>说明</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">JL_FileTypeFile</span></code></p></td>
+<td><p>普通文件</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">JL_FileTypeFolder</span></code></p></td>
+<td><p>文件夹</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="jl-browsereason">
+<h3>2.20.6.3 浏览原因枚举 (JL_BrowseReason)<a class="headerlink" href="#jl-browsereason" title="链接到此标题。"></a></h3>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>枚举值</p></th>
+<th class="head"><p>说明</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">JL_BrowseReasonCommandEnd</span></code></p></td>
+<td><p>读取完当前命令请求的文件</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">JL_BrowseReasonFolderEnd</span></code></p></td>
+<td><p>读取完当前目录的文件</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">JL_BrowseReasonPlaySuccess</span></code></p></td>
+<td><p>点播成功</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">JL_BrowseReasonBusy</span></code></p></td>
+<td><p>设备繁忙</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">JL_BrowseReasonDataFail</span></code></p></td>
+<td><p>目录数据发送失败</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">JL_BrowseReasonReading</span></code></p></td>
+<td><p>正在读取中</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="jl-filecontentresult">
+<h3>2.20.6.4 文件内容结果枚举 (JL_FileContentResult)<a class="headerlink" href="#jl-filecontentresult" title="链接到此标题。"></a></h3>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>枚举值</p></th>
+<th class="head"><p>说明</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">JL_FileContentResultStart</span></code></p></td>
+<td><p>开始传输</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">JL_FileContentResultReading</span></code></p></td>
+<td><p>正在读取</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">JL_FileContentResultEnd</span></code></p></td>
+<td><p>读取结束</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">JL_FileContentResultCancel</span></code></p></td>
+<td><p>取消读取</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">JL_FileContentResultFail</span></code></p></td>
+<td><p>读取失败</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">JL_FileContentResultNull</span></code></p></td>
+<td><p>文件不存在</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="jl-bigfileresult">
+<h3>2.20.6.5 大文件传输结果枚举 (JL_BigFileResult)<a class="headerlink" href="#jl-bigfileresult" title="链接到此标题。"></a></h3>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>枚举值</p></th>
+<th class="head"><p>说明</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">JL_BigFileTransferStart</span></code></p></td>
+<td><p>开始大文件数据传输</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">JL_BigFileTransferDownload</span></code></p></td>
+<td><p>传输大文件有效数据</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">JL_BigFileTransferEnd</span></code></p></td>
+<td><p>结束大文件数据传输</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">JL_BigFileTransferFail</span></code></p></td>
+<td><p>大文件传输失败</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">JL_BigFileCrcError</span></code></p></td>
+<td><p>大文件校验失败</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">JL_BigFileOutOfMemory</span></code></p></td>
+<td><p>空间不足</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">JL_BigFileTransferCancel</span></code></p></td>
+<td><p>取消传输</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="jl-fileoperationenvironmenttype">
+<h3>2.20.6.6 文件操作环境类型 (JL_FileOperationEnvironmentType)<a class="headerlink" href="#jl-fileoperationenvironmenttype" title="链接到此标题。"></a></h3>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>枚举值</p></th>
+<th class="head"><p>说明</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">JL_FileOperationEnvironmentTypeBigFileTransmission</span></code></p></td>
+<td><p>大文件传输</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">JL_FileOperationEnvironmentTypeDeleteFile</span></code></p></td>
+<td><p>删除文件</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">JL_FileOperationEnvironmentTypeFormatting</span></code></p></td>
+<td><p>格式化</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">JL_FileOperationEnvironmentTypeFatfsTransmission</span></code></p></td>
+<td><p>FAT 文件传输</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+</section>
+<hr class="docutils" />
+<section id="id21">
+<h2>2.20.7 注意事项<a class="headerlink" href="#id21" title="链接到此标题。"></a></h2>
+<ol class="arabic simple">
+<li><p><strong>存储设备选择</strong>：在进行文件操作前，必须先选择存储设备类型，否则操作会失败。</p></li>
+<li><p><strong>环境准备</strong>：在进行大文件传输（上传/下载）前，建议先调用 <code class="docutils literal notranslate"><span class="pre">cmdPreEnvironment:</span></code> 通知设备准备环境。</p></li>
+<li><p><strong>文件编码</strong>：</p>
+<ul class="simple">
+<li><p>短文件名使用 GBK 编码</p></li>
+<li><p>长文件名使用 Unicode16L 编码</p></li>
+<li><p>可通过 <code class="docutils literal notranslate"><span class="pre">isOtherEncode</span></code> 和 <code class="docutils literal notranslate"><span class="pre">encodeType</span></code> 属性自定义编码</p></li>
+</ul>
+</li>
+<li><p><strong>超时设置</strong>：可通过 <code class="docutils literal notranslate"><span class="pre">maxTimeout</span></code> 属性设置操作超时时间。</p></li>
+<li><p><strong>浏览数量限制</strong>：单次浏览请求建议读取数量小于 20 条，避免数据量过大。</p></li>
+<li><p><strong>文件路径</strong>：</p>
+<ul class="simple">
+<li><p>上传时可以指定目标文件夹路径，如 <code class="docutils literal notranslate"><span class="pre">Download/abc/def.txt</span></code></p></li>
+<li><p>或直接指定文件名 <code class="docutils literal notranslate"><span class="pre">def.txt</span></code>，由系统存放到默认文件夹</p></li>
+</ul>
+</li>
+<li><p><strong>取消操作</strong>：</p>
+<ul class="simple">
+<li><p>上传过程中可随时调用 <code class="docutils literal notranslate"><span class="pre">cmdStopBigFileData</span></code> 取消</p></li>
+<li><p>下载过程中可随时调用 <code class="docutils literal notranslate"><span class="pre">cmdFileReadContentCancel</span></code> 取消</p></li>
+</ul>
+</li>
+<li><p><strong>线程安全</strong>：所有回调都在主线程执行，文件读写操作建议在后台线程执行。</p></li>
+<li><p><strong>内存管理</strong>：确保 <code class="docutils literal notranslate"><span class="pre">JL_FileManager</span></code> 实例的生命周期覆盖整个传输过程。</p></li>
+<li><p><strong>回调处理</strong>：文件传输回调可能频繁触发，注意更新 UI 时避免阻塞主线程。</p></li>
+<li><p><strong>目录缓存与增量刷新</strong>：</p>
+<ul class="simple">
+<li><p>普通浏览会从缓存起点读取目录；需要完整列表时先 <code class="docutils literal notranslate"><span class="pre">cmdCleanCacheWithModel:</span></code> 清目标目录缓存</p></li>
+<li><p>只需要新增文件时使用 <code class="docutils literal notranslate"><span class="pre">cmdBrowseModel:Number:Refresh:YES</span></code>，避免每次从根目录逐层遍历</p></li>
+<li><p>增量刷新只追加，不处理设备端删除；设备格式化/目录重建后必须清缓存重读</p></li>
+</ul>
+</li>
+<li><p><strong>普通文件与资源文件的区别</strong>：</p>
+<ul class="simple">
+<li><p>普通文件存储在 SD/USB 等外部存储，用于用户数据交换</p></li>
+<li><p>资源文件存储在 Flash，用于设备系统功能（表盘、字体等）</p></li>
+<li><p>如需传输资源文件，请使用 <code class="docutils literal notranslate"><span class="pre">DialManager</span></code> 而非 <code class="docutils literal notranslate"><span class="pre">JL_FileManager</span></code></p></li>
+<li><p>资源文件传输后需要激活才能使用，普通文件不需要</p></li>
+</ul>
+</li>
+<li><p><strong>相关文档</strong>：</p>
+<ul class="simple">
+<li><p>资源文件传输请参考 <a class="reference internal" href="cmd_device_dial_transport.html"><span class="std std-doc">表盘文件（资源文件）传输</span></a></p></li>
+<li><p>目录浏览请参考 <a class="reference internal" href="../browse_desc.html"><span class="std std-doc">目录浏览模块</span></a></p></li>
+</ul>
+</li>
+</ol>
+<blockquote>
+<div><p>存储设备未选导致失败、增量刷新看不到删除等问题的排查，见
+《<a class="reference internal" href="../../Other/faq.html"><span class="std std-doc">常见问题（FAQ）</span></a>》第 4 章「文件与目录浏览」。</p>
+</div></blockquote>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="页脚">
+        <a href="cmd_device_record.html" class="btn btn-neutral float-left" title="2.19 设备录音传输" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> 上一页</a>
+        <a href="cmd_device_dial_transport.html" class="btn btn-neutral float-right" title="2.21 表盘文件（资源文件）传输" accesskey="n" rel="next">下一页 <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; 版权所有 2026, 珠海市杰理科技股份有限公司。
+      <span class="lastupdated">最后更新于 12月 28, 2026.
+      </span></p>
+  </div>
+
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

@@ -1,0 +1,336 @@
+# 8. 音视频控制（拍照 / 录像 / 录音）
+
+## 8.1 功能描述
+
+`JLAVControlManager` 提供设备端**拍照、录像、录音**三大功能的统一控制入口，并支持拍照/录像结束后通过簇号大文件回读。
+
+**主要能力：**
+
+- 拍照：SDK 主动拍照、回复设备主动拍照请求、接收资源信息
+- 录像：配置读写、开始 / 暂停 / 停止、状态同步与变化通知
+- 录音：配置读写、开始 / 停止、状态同步与变化通知
+- 大文件回读：资源信息 → 设置传输句柄 → 按簇号读取文件
+
+> **与设备录音传输的区别**：本文的「录音」指设备端录制并保存为文件的录音；如果需要接收设备实时上传的录音音频流（`JLDevAudioManager`），请参考 [设备录音传输](./function/cmd_device_record.md)。
+
+### 8.1.1 涉及的核心类
+
+| 类 / 协议 | 说明 |
+|-----------|------|
+| `JLAVControlManager` | 音视频控制管理器，对外唯一入口 |
+| `JLAVControlProtocol` | 回调协议（资源信息、状态变化、文件读回进度），所有方法均为 `@optional` |
+| `JLAVCaptureModel` | 资源信息模型（文件路径、簇号、存储句柄等） |
+| `JLAVVideoRecordConfig` | 录像配置（最短/最长时长、方向、位置） |
+| `JLAVAudioRecordConfig` | 录音配置（最短/最长时长） |
+| `JLAVRecordStatus` | 录像/录音状态（状态、已录制时长、停止原因） |
+
+---
+
+## 8.2 初始化
+
+推荐使用共享实例：同一 `JL_ManagerM` 始终返回同一个 `JLAVControlManager`，多页面共用可避免重复处理设备通知。
+
+```objc
+// 设备连接成功后获取管理器
+JLAVControlManager *av = [JLAVControlManager sharedManagerWithManager:manager];
+
+// 添加订阅者（可添加多个，弱引用）
+[av addDelegate:self];
+
+// 页面销毁时移除订阅者（弱引用对象释放后也会自动移除）
+[av removeDelegate:self];
+```
+
+> 单页面场景仍可使用 `initWithManager:` + `delegate` 的旧写法。
+> 多页面共享同一设备时，统一使用 `sharedManagerWithManager:` + `addDelegate:` / `removeDelegate:`。
+
+**订阅规则：**
+
+- `sharedManagerWithManager:` 内部按 `JL_ManagerM` 实例绑定共享对象；设备管理器释放后，共享实例随之失效
+- `addDelegate:` 使用弱引用保存订阅者，同一对象重复添加只保留一份
+- `delegate` 属性与 `addDelegate:` 添加的订阅者会合并通知；同一对象不会收到重复回调
+- `removeDelegate:` 只移除对应订阅者，不影响其他页面
+- 所有回调都会切到主线程派发
+
+---
+
+## 8.3 实现回调
+
+```objc
+@interface MyPage () <JLAVControlProtocol>
+@end
+
+@implementation MyPage
+
+// 收到拍照/录像完成后的资源信息
+- (void)avControlManager:(JLAVControlManager *)mgr didReceiveResourceInfo:(JLAVCaptureModel *)model {
+    // model.filePath / model.cluster / model.fileSize 可用于回读文件
+    [mgr readFileWithResourceInfo:model result:^(JL_FileContentResult r, uint32_t size, NSData *data, float p) {
+        // 文件读回进度
+    }];
+}
+
+// 设备主动请求拍照
+- (void)avControlManager:(JLAVControlManager *)mgr didReceiveCaptureRequestFromDevice:(uint8_t)opSN sessionId:(uint8_t)sessionId {
+    // 回复 0x00 表示接受请求
+    [mgr replyCaptureResponseWithOpSN:opSN result:0x00];
+}
+
+// 录像状态变化
+- (void)avControlManager:(JLAVControlManager *)mgr videoRecordStatusChanged:(JLAVRecordStatus *)status {
+    // status.state / status.duration
+}
+
+// 设备请求停止录像
+- (void)avControlManager:(JLAVControlManager *)mgr didReceiveVideoRecordStopRequest:(uint8_t)sessionId reason:(JLAVRecordStopReason)reason {
+}
+
+// 录音状态变化
+- (void)avControlManager:(JLAVControlManager *)mgr audioRecordStatusChanged:(JLAVRecordStatus *)status {
+}
+
+// 设备请求停止录音
+- (void)avControlManager:(JLAVControlManager *)mgr didReceiveAudioRecordStopRequest:(uint8_t)sessionId reason:(JLAVRecordStopReason)reason {
+}
+
+// 文件读回进度
+- (void)avControlManager:(JLAVControlManager *)mgr fileReadWithResourceInfo:(JLAVCaptureModel *)model
+                  result:(JL_FileContentResult)result size:(uint32_t)size data:(NSData *)data progress:(float)progress {
+}
+@end
+```
+
+---
+
+## 8.4 拍照
+
+```objc
+/// SDK 主动触发拍照
+/// @param sessionId    会话 ID（0~255），用于关联后续资源信息
+/// @param deviceNumber 摄像头编号（nil 表示不指定）
+/// @param callBack     命令发送结果；拍照结果通过 didReceiveResourceInfo: 获取
+- (void)capturePhotoWithSessionId:(uint8_t)sessionId
+                     deviceNumber:(nullable NSNumber *)deviceNumber
+                         callBack:(JL_CMD_RESPOND)callBack;
+
+/// 回复设备主动发起的拍照请求
+/// @param opSN   设备请求中的命令序列号
+/// @param result 结果码，0x00 表示接受
+- (void)replyCaptureResponseWithOpSN:(uint8_t)opSN result:(uint8_t)result;
+```
+
+> 同一设备同一 `opSN` 的拍照回复只允许首个调用生效，5 秒内重复回复会被忽略，避免多个页面同时回复导致设备收到重复结果码。
+
+---
+
+## 8.5 录像
+
+### 8.5.1 配置
+
+```objc
+// 读取录像配置
+[av getVideoRecordConfigWithCallBack:^(JL_CMDStatus status, uint8_t sn, NSData *data) {
+}];
+
+// 设置录像配置
+JLAVVideoRecordConfig *cfg = [[JLAVVideoRecordConfig alloc] init];
+cfg.minDuration = 1;                              // 最短 1 秒
+cfg.maxDuration = 60;                             // 最长 60 秒，0 表示不限制
+cfg.orientation = JLAVVideoOrientationLandscape;  // 横向
+cfg.locationEnabled = NO;                         // 不记录位置
+[av setVideoRecordConfig:cfg callBack:^(JL_CMDStatus status, uint8_t sn, NSData *data) {
+}];
+```
+
+### 8.5.2 控制
+
+```objc
+// 开始录像
+[av startVideoRecordWithSessionId:1 deviceNumber:nil callBack:^(JL_CMDStatus status, uint8_t sn, NSData *data) {
+}];
+
+// 暂停录像
+[av pauseVideoRecordWithSessionId:1 callBack:nil];
+
+// 停止录像
+[av stopVideoRecordWithSessionId:1 reason:JLAVRecordStopReasonManual callBack:nil];
+```
+
+### 8.5.3 状态同步
+
+App 与设备连接后（或从后台恢复时），可主动查询设备当前是否正在录像：
+
+```objc
+[av syncVideoRecordStatusWithCallBack:^(JL_CMDStatus status, JLAVRecordStatus *recordStatus) {
+    if (status == JL_CMDStatusSuccess && recordStatus) {
+        // recordStatus.state / recordStatus.duration / recordStatus.stopReason
+    }
+}];
+```
+
+---
+
+## 8.6 录音
+
+```objc
+// 读取 / 设置录音配置
+[av getAudioRecordConfigWithCallBack:nil];
+
+JLAVAudioRecordConfig *cfg = [[JLAVAudioRecordConfig alloc] init];
+cfg.minDuration = 1;   // 最短 1 秒
+cfg.maxDuration = 60;  // 最长 60 秒，0 表示不限制
+[av setAudioRecordConfig:cfg callBack:^(JL_CMDStatus status, uint8_t sn, NSData *data) {
+}];
+
+// 开始 / 停止录音
+[av startAudioRecordWithSessionId:1 deviceNumber:nil callBack:nil];
+[av stopAudioRecordWithSessionId:1 reason:JLAVRecordStopReasonManual callBack:nil];
+
+// 同步录音状态
+[av syncAudioRecordStatusWithCallBack:^(JL_CMDStatus status, JLAVRecordStatus *recordStatus) {
+}];
+```
+
+---
+
+## 8.7 大文件回读
+
+拍照/录像结束后，设备会推送资源信息（`didReceiveResourceInfo:`）。拿到 `JLAVCaptureModel` 后即可回读文件：
+
+```objc
+[av readFileWithResourceInfo:model result:^(JL_FileContentResult result,
+                                            uint32_t size,
+                                            NSData *data,
+                                            float progress) {
+    switch (result) {
+        case JL_FileContentResultStart:
+            // 开始读取
+            break;
+        case JL_FileContentResultReading:
+            // 分块数据，progress 为 0.0 ~ 1.0
+            break;
+        case JL_FileContentResultEnd:
+            // 读取完成，data 为完整文件数据
+            break;
+        default: {
+            // fail / cancel / null / dataError / crcFail 等异常
+            break;
+        }
+    }
+}];
+
+// 取消当前读取
+[av cancelFileRead];
+```
+
+**单任务保护：**
+
+- 同一管理器同一时间只允许一个文件回读任务
+- 上一次读取尚未结束时再次调用 `readFileWithResourceInfo:result:`，新任务会立即以 `JL_FileContentResultFail` 回调，不会向设备发送读取命令
+- 上次任务回调 `End` / `Fail` / `Cancel` 等结束状态后，才能发起下一次读取
+
+---
+
+## 8.8 数据模型
+
+### 8.8.1 JLAVCaptureModel
+
+拍照或录像完成后设备推送的资源信息：
+
+| 属性 | 类型 | 说明 |
+|------|------|------|
+| `operation` | `uint8_t` | 触发操作码 |
+| `sessionId` | `uint8_t` | 会话 ID |
+| `fileType` | `uint8_t` | 文件类型 |
+| `storageHandler` | `uint32_t` | 存储句柄（4 字节） |
+| `cluster` | `uint32_t` | 簇号（用于大文件回读） |
+| `fileSize` | `uint32_t` | 文件大小（字节） |
+| `crc` | `uint16_t` | CRC 校验码 |
+| `filePath` | `NSString *` | 文件路径 |
+
+### 8.8.2 JLAVVideoRecordConfig
+
+| 属性 | 类型 | 说明 |
+|------|------|------|
+| `minDuration` | `uint32_t` | 最短录制时长（秒），低于此值不生成录像文件 |
+| `maxDuration` | `uint32_t` | 最长录制时长（秒），0 表示不限制 |
+| `orientation` | `JLAVVideoOrientation` | 视频方向：横向 / 纵向 |
+| `locationEnabled` | `BOOL` | 是否记录位置信息 |
+
+### 8.8.3 JLAVAudioRecordConfig
+
+| 属性 | 类型 | 说明 |
+|------|------|------|
+| `minDuration` | `uint32_t` | 最短录制时长（秒），低于此值不生成文件 |
+| `maxDuration` | `uint32_t` | 最长录制时长（秒），0 表示不限制 |
+
+### 8.8.4 JLAVRecordStatus
+
+| 属性 | 类型 | 说明 |
+|------|------|------|
+| `sessionId` | `uint8_t` | 会话 ID |
+| `state` | `JLAVRecordStatusState` | 停止 / 录制中 / 暂停 |
+| `duration` | `uint32_t` | 已录制时长（秒） |
+| `stopReason` | `JLAVRecordStopReason` | 停止原因（设备主动停止时有效） |
+
+**相关枚举：**
+
+```objc
+typedef NS_ENUM(UInt8, JLAVVideoOrientation) {
+    JLAVVideoOrientationLandscape = 1, ///< 横向
+    JLAVVideoOrientationPortrait  = 2, ///< 纵向
+};
+
+typedef NS_ENUM(UInt8, JLAVRecordStatusState) {
+    JLAVRecordStatusStateStopped   = 0, ///< 停止
+    JLAVRecordStatusStateRecording = 1, ///< 录制中
+    JLAVRecordStatusStatePaused    = 2, ///< 暂停（仅录像）
+};
+
+typedef NS_ENUM(UInt8, JLAVRecordStopReason) {
+    JLAVRecordStopReasonManual     = 0, ///< 主动停止
+    JLAVRecordStopReasonTimeout    = 1, ///< 超时停止
+    JLAVRecordStopReasonStorageOff = 2, ///< 存储器下线
+    JLAVRecordStopReasonIOError    = 3, ///< IO 异常
+};
+```
+
+---
+
+## 8.9 多页面共享与操作去重
+
+多个页面同时使用音视频能力时，共享实例内部的设备通知只处理一次，再分发给全部订阅者：
+
+```mermaid
+flowchart TD
+    A[设备推送命令] --> B[JLAVControlManager 共享实例]
+    B --> C{是否为设备停止请求 / 拍照回复?}
+    C -- 是 --> D{同设备同 opSN 已处理?}
+    D -- 是 --> E[忽略重复操作]
+    D -- 否 --> F[回复设备一次]
+    C -- 否 --> G[直接分发]
+    F --> G
+    G --> H[通知所有订阅者]
+```
+
+**去重规则：**
+
+| 操作 | 去重键 | 行为 |
+|------|--------|------|
+| 设备请求停止录像（op=0x14） | 设备标识 + `opSN` | 5 秒内只回复一次结果码，但所有订阅者仍会收到请求回调 |
+| 设备请求停止录音（op=0x23） | 设备标识 + `opSN` | 同上 |
+| 拍照回复 `replyCaptureResponseWithOpSN:result:` | 设备标识 + `opSN` | 首个调用生效，后续重复回复直接忽略 |
+
+> 设备标识优先取 `JL_ManagerM` 的蓝牙 UUID，缺失时回退为对象指针。
+
+---
+
+## 8.10 注意事项
+
+1. **管理器生命周期**：`initWithManager:` 创建后不可更换设备；切换设备请重新获取。共享实例随 `JL_ManagerM` 释放而失效。
+2. **多页面订阅**：使用 `sharedManagerWithManager:` + `addDelegate:`，不要每个页面各自 `initWithManager:`，否则可能出现重复回包。
+3. **回调线程**：所有协议回调均在主线程派发，可直接更新 UI。
+4. **拍照结果**：`capturePhotoWithSessionId:` 的 `callBack` 只代表指令发送结果，照片资源信息需等待 `didReceiveResourceInfo:`。
+5. **设备主动请求**：设备请求停止录像/录音时，SDK 已自动回复结果码；业务层只需处理回调，不要再次回复。
+6. **文件回读**：同一时间只允许一个读取任务；读取前确保已收到对应 `JLAVCaptureModel`。
+7. **文件服务依赖**：大文件回读依赖 `JL_FileManager`，读取过程可调用 `cancelFileRead` 取消。

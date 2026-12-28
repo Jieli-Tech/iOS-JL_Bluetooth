@@ -1,0 +1,809 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="zh-CN" data-content_root="../">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>常见问题（FAQ） &mdash; 杰理之家开发文档(iOS) 1.16.0 文档</title>
+      <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="../_static/css/theme.css?v=9edc463e" />
+      <link rel="stylesheet" type="text/css" href="../_static/graphviz.css?v=4ae1632d" />
+      <link rel="stylesheet" type="text/css" href="https://doc.zh-jieli.com/Apps/static/css/custom.css" />
+
+  
+      <script src="../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../_static/documentation_options.js?v=ba97674d"></script>
+      <script src="../_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
+      <script src="../_static/translations.js?v=540d3cec"></script>
+      <script src="https://doc.zh-jieli.com/Apps/static/js/custom.js"></script>
+    <script src="../_static/js/theme.js"></script>
+    <link rel="index" title="索引" href="../genindex.html" />
+    <link rel="search" title="搜索" href="../search.html" />
+    <link rel="next" title="AccessorySetupKit 接入指南(🌟BETA🌟)" href="AccessorySetupKit.html" />
+    <link rel="prev" title="测试调试" href="debug.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../index.html">
+            
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../search.html" method="get">
+    <input type="text" name="q" placeholder="搜索文档" aria-label="搜索文档" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="导航菜单">
+              <p class="caption" role="heading"><span class="caption-text">开发框架</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../Framework/framework.html">SDK架构</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">开发说明</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../Development/import_desc.html">1. 接入流程</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Development/function/index.html">2.功能模块开发说明</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Development/function/cmd_system_device_info.html">2.1. 设备信息与系统信息</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Development/function/cmd_device_volume.html">2.2. 音量控制功能</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Development/function/cmd_device_media_controller.html">2.3 设备音乐控制</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Development/function/cmd_device_eq.html">2.4 均衡器调试功能</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Development/function/cmd_device_alarm.html">2.5 闹钟功能</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Development/function/cmd_device_linein.html">2.6 外接设备控制功能（LineIn）</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Development/function/cmd_device_fm.html">2.7 FM 控制功能</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Development/function/cmd_device_light.html">2.8 灯光控制功能</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Development/function/cmd_device_id3.html">2.9 ID3 信息控制功能</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Development/function/cmd_device_tws.html">2.10 TWS 耳机功能</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Development/function/cmd_device_soundcard.html">2.11 声卡功能配置</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Development/function/cmd_device_find.html">2.12 查找设备功能</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Development/function/cmd_device_custom.html">2.13 用户自定义命令功能</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Development/function/cmd_device_ota.html">2.14 OTA 升级功能</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Development/function/cmd_device_tips_voice.html">2.15 设备提示音替换</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Development/function/cmd_device_screen.html">2.16 彩屏充电仓功能</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Development/function/cmd_device_spdif.html">2.17 SPDIF/PC 模式</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Development/function/cmd_device_pc_server.html">2.18 PC 从机模式</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Development/function/cmd_device_record.html">2.19 设备录音传输</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Development/function/cmd_device_file_transport.html">2.20 普通文件传输</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Development/function/cmd_device_dial_transport.html">2.21  表盘文件（资源文件）传输</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Development/function/cmd_device_popup.html">2.22 弹窗逻辑接口使用</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Development/function/cmd_device_pid_vid.html">2.23 PID/VID 设备产品图与配置接口</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Development/browse_desc.html">3. 目录浏览</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Development/translation_desc.html">4. 翻译传输功能使用</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Development/auracast_desc.html">5. Auracast 设备广播与发射设置交互</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Development/gatt_over_edr_desc.html">6. GATT Over Edr 连接</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Development/JLStreamTransfer.html">7. 流媒体传输</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Development/av_control_desc.html">8. 音视频控制（拍照 / 录像 / 录音）</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">工程介绍</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../resource/index.html">1. SDK开发包介绍</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../resource/index.html#id1">2. 功能实现参考</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../resource/JLBmpConvertKit.html">3. 资源处理框架 (JLBmpConvertKit)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../resource/JLVideoTool.html">4. 图片处理与视频编码工具库 (JLVideoTool)</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">其他</span></p>
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="debug.html">测试调试</a></li>
+<li class="toctree-l1 current"><a class="current reference internal" href="#">常见问题（FAQ）</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="#id1">1. 连接与配对</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#v1-15-0">1.1 设备改名重启后再连接超时（V1.15.0 修复）</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#id2">1.2 改名后回连仍显示旧名字（V1.15.0 修复）</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#id3">1.3 删除绑定设备后回连信息为空</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#ctkd">1.4 连接无响应，设备不支持 CTKD</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#id4">1.5 扫描不到目标设备</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#id5">1.6 连接成功但设备列表里找不到（V1.15.0 新增接口）</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="#id6">2. 设备信息与音量</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#id7">2.1 调用媒体/通话音量设置没有反应</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#pc-usb">2.2 PC 从机模式的 USB 在线状态怎么判断</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="#id8">3. 翻译</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#id9">3.1 翻译音频发一会儿就静音 / 断续</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#id10">3.2 面对面翻译（左耳+右耳）主从两条链路数据串了</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#id11">3.3 从机断开后，怎么区分「正在回连」和「彻底断开」</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="#id12">4. 文件与目录浏览</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#id13">4.1 增量刷新看不到设备端删除的文件</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="#ota">5. OTA</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#id14">5.1 日志里看到的数字是什么错误码</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#id15">5.2 升级进度卡住不动，最后超时失败</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#id16">5.3 结果码对照表（十进制 / 十六进制 / 符号）</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#id17">5.3.1 结果分类速查</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#id18">5.4 单备份升级为什么会自己断开、必须回连</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#id19">5.5 回连后继续升级失败</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#mac">5.6 MAC 方式回连失败</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#id20">5.7 升级前自查清单</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#setotarelink">5.8 可以外部调用 <code class="docutils literal notranslate"><span class="pre">setOTARelink:</span></code> 吗</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#hid-0xe1-seek-0-len-0">5.9 HID 通道升级时 0xE1 返回 seek:0 len:0</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="#jlbmpconvertkit">6. 图像转换（JLBmpConvertKit）</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#n-681n">6.1 文档里的 <code class="docutils literal notranslate"><span class="pre">380N</span></code> 和代码里的 <code class="docutils literal notranslate"><span class="pre">681N</span></code> 是同一个东西吗</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="#id21">7. 反馈问题需要提供什么</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="AccessorySetupKit.html">AccessorySetupKit 接入指南(<span class="xref std std-ref">🌟BETA🌟</span>)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="version.html">发布记录</a></li>
+<li class="toctree-l1"><a class="reference internal" href="openSourceCommunity.html">开源社区</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="移动版导航菜单" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../index.html">杰理之家开发文档(iOS)</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="页面导航">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../index.html" class="icon icon-home" aria-label="Home"></a></li>
+      <li class="breadcrumb-item active">常见问题（FAQ）</li>
+      <li class="wy-breadcrumbs-aside">
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section class="tex2jax_ignore mathjax_ignore" id="faq">
+<h1>常见问题（FAQ）<a class="headerlink" href="#faq" title="链接到此标题。"></a></h1>
+<blockquote>
+<div><p>本页汇总接入与联调过程中实际遇到过的问题，按功能域分类，共 7 章。
+<strong>文档分工</strong>：接口页的「注意事项」保留在原页，方便开发者直接看到；
+本页只收录「真实发生过、需要排查路径」的问题，不拆解正文的注意事项。</p>
+<p><strong>维护约定</strong>：每次版本更新后，把新确认的问题<strong>追加到对应分类末尾</strong>，并在标题后标注引入版本（如 <code class="docutils literal notranslate"><span class="pre">V1.15.0</span></code>）；
+问题修复后不要删除条目，改为在条目内补充「已修复」及版本，便于客户按版本对照。</p>
+<p>各条目格式统一为：<strong>现象 → 原因 → 处理方式 → 相关接口</strong>。</p>
+</div></blockquote>
+<section id="id1">
+<h2>1. 连接与配对<a class="headerlink" href="#id1" title="链接到此标题。"></a></h2>
+<section id="v1-15-0">
+<h3>1.1 设备改名重启后再连接超时（V1.15.0 修复）<a class="headerlink" href="#v1-15-0" title="链接到此标题。"></a></h3>
+<p><strong>现象</strong>：设备改名成功后自动重启，App 重新连接时一直收不到回调，最终返回 <code class="docutils literal notranslate"><span class="pre">JL_EntityM_StatusConnectTimeout</span></code>。</p>
+<p><strong>原因</strong>：GATT Over BR/EDR 的连接依赖系统经典蓝牙链路。设备重启期间经典蓝牙链路会短暂断开，
+若 App 在收到「已断开」通知后立刻重发连接请求，就会因为链路尚未恢复而收不到任何连接回调。</p>
+<p><strong>处理方式</strong>：V1.15.0 起 SDK 已内置处理，业务侧无需改动：</p>
+<ul class="simple">
+<li><p>系统通知经典蓝牙链路恢复后，SDK 会等待约 <strong>500ms</strong> 让链路真正就绪，再<strong>自动补发一次</strong>连接请求；</p></li>
+<li><p>每个连接周期最多补发一次，等待时间<strong>不计入</strong> <code class="docutils literal notranslate"><span class="pre">BLE_TIMEOUT</span></code> 预算。</p></li>
+</ul>
+<p>业务侧注意事项：</p>
+<ol class="arabic simple">
+<li><p><strong>不要</strong>在收到 <code class="docutils literal notranslate"><span class="pre">kJL_BLE_M_ENTITY_DISCONNECTED</span></code> 的同一时刻密集重复调用 <code class="docutils literal notranslate"><span class="pre">connectEntity:Result:</span></code>，
+以连接回调返回的状态为准决定是否重试；</p></li>
+<li><p>需要重试时建议加 1s 以上的退避间隔，避免与 SDK 的自动补发形成竞争；</p></li>
+<li><p>使用 <code class="docutils literal notranslate"><span class="pre">JL_Assist</span></code> 自建蓝牙管理器时，SDK 无法感知经典蓝牙链路状态，需要业务侧自行等待链路恢复后再发起连接。</p></li>
+</ol>
+<p><strong>相关接口</strong>：<code class="docutils literal notranslate"><span class="pre">connectEntity:Result:</span></code>、<code class="docutils literal notranslate"><span class="pre">connectEntityForMac:Result:</span></code>、<code class="docutils literal notranslate"><span class="pre">BLE_TIMEOUT</span></code>
+（详见《6. GATT Over Edr 连接》与《1.4.2 SDK内部蓝牙管理》）</p>
+</section>
+<section id="id2">
+<h3>1.2 改名后回连仍显示旧名字（V1.15.0 修复）<a class="headerlink" href="#id2" title="链接到此标题。"></a></h3>
+<p><strong>现象</strong>：设备改名成功并重启后，重新回连时列表里显示的仍是旧名字。</p>
+<p><strong>原因</strong>：设备重启后广播包中的名称在一段时间内可能仍是<strong>旧名</strong>。此前该广播名会覆盖实体名称并回写历史缓存，
+导致改名结果丢失。</p>
+<p><strong>处理方式</strong>：V1.15.0 起 SDK 记录了每台设备<strong>改名后的名称</strong>，扫描解析与实体构造均以该名称优先，业务侧无需改动调用方式。
+建议的改名流程为「下发改名命令 → 收到成功回调 → 调用 <code class="docutils literal notranslate"><span class="pre">updateHistoryRename:withUuid:</span></code> 写入本地历史 → 等待设备重启回连」，
+<strong>不要</strong>在收到成功回调前清理历史缓存。</p>
+<p><strong>相关接口</strong>：<code class="docutils literal notranslate"><span class="pre">updateHistoryRename:withUuid:</span></code>、<code class="docutils literal notranslate"><span class="pre">cleanHistoryDeviceCache</span></code>、<code class="docutils literal notranslate"><span class="pre">refreshSystemAttDevices</span></code></p>
+</section>
+<section id="id3">
+<h3>1.3 删除绑定设备后回连信息为空<a class="headerlink" href="#id3" title="链接到此标题。"></a></h3>
+<p><strong>现象</strong>：用户在 App 内删除绑定设备，再次回连时设备名、UID/PID 等字段为空。</p>
+<p><strong>原因</strong>：删除绑定后没有清理历史缓存，历史回连读到的是残缺记录。</p>
+<p><strong>处理方式</strong>：删除绑定设备后调用 <code class="docutils literal notranslate"><span class="pre">cleanHistoryDeviceCache</span></code> 清理历史缓存，再重新扫描绑定；
+改名过的设备记得用 <code class="docutils literal notranslate"><span class="pre">updateHistoryRename:withUuid:</span></code> 同步。</p>
+<p><strong>相关接口</strong>：<code class="docutils literal notranslate"><span class="pre">cleanHistoryDeviceCache</span></code>、<code class="docutils literal notranslate"><span class="pre">updateHistoryRename:withUuid:</span></code></p>
+</section>
+<section id="ctkd">
+<h3>1.4 连接无响应，设备不支持 CTKD<a class="headerlink" href="#ctkd" title="链接到此标题。"></a></h3>
+<p><strong>现象</strong>：调用连接接口后长时间无回调或直接失败，设备侧也无反应。</p>
+<p><strong>原因</strong>：SDK 连接默认携带 <code class="docutils literal notranslate"><span class="pre">CBConnectPeripheralOptionEnableTransportBridgingKey</span></code>（CTKD），
+部分设备/固件不支持该连接参数。</p>
+<p><strong>处理方式</strong>：将 <code class="docutils literal notranslate"><span class="pre">enableTransportBridging</span></code> 置为 <code class="docutils literal notranslate"><span class="pre">NO</span></code> 后重新搜索连接。该属性仅对 <code class="docutils literal notranslate"><span class="pre">JL_BLEMultiple</span></code>
+提供的连接接口生效，使用 <code class="docutils literal notranslate"><span class="pre">JL_Assist</span></code> 自建蓝牙管理器时连接参数由业务侧自行传入。</p>
+<div class="highlight-objc notranslate"><div class="highlight"><pre><span></span><span class="n">bleMultiple</span><span class="p">.</span><span class="n">enableTransportBridging</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nb">NO</span><span class="p">;</span><span class="w">   </span><span class="c1">// 默认 YES</span>
+</pre></div>
+</div>
+<p><strong>相关接口</strong>：<code class="docutils literal notranslate"><span class="pre">enableTransportBridging</span></code></p>
+</section>
+<section id="id4">
+<h3>1.5 扫描不到目标设备<a class="headerlink" href="#id4" title="链接到此标题。"></a></h3>
+<p><strong>现象</strong>：<code class="docutils literal notranslate"><span class="pre">scanStart</span></code> 之后 <code class="docutils literal notranslate"><span class="pre">blePeripheralArr</span></code> 一直为空。</p>
+<p><strong>原因</strong>：多为过滤条件过严，按下列顺序逐项排查：</p>
+<ol class="arabic simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">BLE_FILTER_ENABLE</span></code> 是否过滤掉了非杰理广播；</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">bleDeviceTypeArr</span></code> 是否包含了目标 <code class="docutils literal notranslate"><span class="pre">JL_DeviceType</span></code>（注意 <code class="docutils literal notranslate"><span class="pre">Dongle</span></code>、<code class="docutils literal notranslate"><span class="pre">AIGlasses</span></code> 是新增类型）；</p></li>
+<li><p>设备广播名是否为空而 <code class="docutils literal notranslate"><span class="pre">allowEmptyBleName</span></code> 为 <code class="docutils literal notranslate"><span class="pre">NO</span></code>；</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">minRSSIThreshold</span></code> 是否设置得过高；</p></li>
+<li><p>是否收到 <code class="docutils literal notranslate"><span class="pre">kJL_BLE_M_OFF</span></code>（蓝牙未开启）。</p></li>
+</ol>
+<p><strong>相关接口</strong>：<code class="docutils literal notranslate"><span class="pre">BLE_FILTER_ENABLE</span></code>、<code class="docutils literal notranslate"><span class="pre">bleDeviceTypeArr</span></code>、<code class="docutils literal notranslate"><span class="pre">allowEmptyBleName</span></code>、<code class="docutils literal notranslate"><span class="pre">minRSSIThreshold</span></code></p>
+</section>
+<section id="id5">
+<h3>1.6 连接成功但设备列表里找不到（V1.15.0 新增接口）<a class="headerlink" href="#id5" title="链接到此标题。"></a></h3>
+<p><strong>现象</strong>：设备已经在系统蓝牙里连上，App 的已连接列表却是空的；或 App 从后台回前台后列表缺失设备。</p>
+<p><strong>原因</strong>：iOS 只能用 <code class="docutils literal notranslate"><span class="pre">retrieveConnectedPeripheralsWithServices:</span></code> 拿到系统侧「已连接」的外设快照，
+设备在 App 之外完成连接、或连接事件被系统丢弃时，<code class="docutils literal notranslate"><span class="pre">bleAttDevices</span></code> 不会自动补齐。</p>
+<p><strong>处理方式</strong>：调用 <code class="docutils literal notranslate"><span class="pre">refreshSystemAttDevices</span></code> 主动刷新，结果通过 <code class="docutils literal notranslate"><span class="pre">bleAttDevices</span></code> 的 KVO 通知。
+适合在页面重新进入、App 回到前台、用户从系统蓝牙页面手动连接设备后调用一次。</p>
+<p><strong>相关接口</strong>：<code class="docutils literal notranslate"><span class="pre">refreshSystemAttDevices</span></code>、<code class="docutils literal notranslate"><span class="pre">bleAttDevices</span></code></p>
+</section>
+</section>
+<section id="id6">
+<h2>2. 设备信息与音量<a class="headerlink" href="#id6" title="链接到此标题。"></a></h2>
+<section id="id7">
+<h3>2.1 调用媒体/通话音量设置没有反应<a class="headerlink" href="#id7" title="链接到此标题。"></a></h3>
+<p><strong>现象</strong>：调用 <code class="docutils literal notranslate"><span class="pre">cmdSetMediaVolume:Result:</span></code> 或 <code class="docutils literal notranslate"><span class="pre">cmdSetCallVolume:Result:</span></code> 后设备音量不变，回调也可能不触发。</p>
+<p><strong>原因</strong>：多通道音量是<strong>设备能力</strong>，由设备配置信息（0xD9）中的 <code class="docutils literal notranslate"><span class="pre">audioFunc.supportMultiSceneTuning</span></code> 决定。
+设备不支持时，这两个接口<strong>不执行</strong>。</p>
+<p><strong>处理方式</strong>：先判断只读属性 <code class="docutils literal notranslate"><span class="pre">supportMultiChannelVolume</span></code>，不支持时回落到 <code class="docutils literal notranslate"><span class="pre">cmdSetSystemVolume:Result:</span></code>。</p>
+<div class="highlight-objc notranslate"><div class="highlight"><pre><span></span><span class="n">JL_SystemVolume</span><span class="w"> </span><span class="o">*</span><span class="n">volume</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">manager</span><span class="p">.</span><span class="n">mSystemVolume</span><span class="p">;</span>
+<span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">volume</span><span class="p">.</span><span class="n">supportMultiChannelVolume</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="p">[</span><span class="n">volume</span><span class="w"> </span><span class="n">cmdSetMediaVolume</span><span class="o">:</span><span class="n">value</span><span class="w"> </span><span class="n">Result</span><span class="o">:</span><span class="nb">nil</span><span class="p">];</span>
+<span class="p">}</span><span class="w"> </span><span class="k">else</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="p">[</span><span class="n">volume</span><span class="w"> </span><span class="n">cmdSetSystemVolume</span><span class="o">:</span><span class="n">value</span><span class="w"> </span><span class="n">Result</span><span class="o">:</span><span class="nb">nil</span><span class="p">];</span>
+<span class="p">}</span>
+</pre></div>
+</div>
+<p>当前值读取设备模型的 <code class="docutils literal notranslate"><span class="pre">mediaVol</span></code> / <code class="docutils literal notranslate"><span class="pre">callVol</span></code>，可 KVO 监听变化。</p>
+<p><strong>相关接口</strong>：<code class="docutils literal notranslate"><span class="pre">supportMultiChannelVolume</span></code>、<code class="docutils literal notranslate"><span class="pre">cmdSetMediaVolume:Result:</span></code>、<code class="docutils literal notranslate"><span class="pre">cmdSetCallVolume:Result:</span></code></p>
+</section>
+<section id="pc-usb">
+<h3>2.2 PC 从机模式的 USB 在线状态怎么判断<a class="headerlink" href="#pc-usb" title="链接到此标题。"></a></h3>
+<p><strong>现象</strong>：需要在 USB 接入/拔出时切换 PC 从机模式相关 UI，但找不到通知。</p>
+<p><strong>处理方式</strong>：状态挂在设备模型 <code class="docutils literal notranslate"><span class="pre">JLModel_Device</span></code> 的 <code class="docutils literal notranslate"><span class="pre">pcSlaveUSBOnline</span></code> 上（V1.15.0 新增），
+用 KVO 监听即可。同批上报的还有 <code class="docutils literal notranslate"><span class="pre">usbVid</span></code> / <code class="docutils literal notranslate"><span class="pre">usbPid</span></code>，为 0 时应视为「未上报」，不要用来判断设备能力。</p>
+<p><strong>相关接口</strong>：<code class="docutils literal notranslate"><span class="pre">pcSlaveUSBOnline</span></code>、<code class="docutils literal notranslate"><span class="pre">usbVid</span></code>、<code class="docutils literal notranslate"><span class="pre">usbPid</span></code></p>
+</section>
+</section>
+<section id="id8">
+<h2>3. 翻译<a class="headerlink" href="#id8" title="链接到此标题。"></a></h2>
+<section id="id9">
+<h3>3.1 翻译音频发一会儿就静音 / 断续<a class="headerlink" href="#id9" title="链接到此标题。"></a></h3>
+<p><strong>现象</strong>：进入翻译模式后音频能播一小段，随后就没声音，或出现明显断续。</p>
+<p><strong>原因</strong>：翻译音频下发依赖设备端缓存空间，额度必须由设备反馈驱动。常见错误是把
+<strong>缓存查询应答</strong>里的 <code class="docutils literal notranslate"><span class="pre">cacheSize</span></code> 直接当作可用额度——查询是异步的，应答抵达前队列可能已经又发出一批数据，
+这样会把已消费的空间再次授予，造成<strong>超发丢包</strong>。</p>
+<p><strong>处理方式</strong>：</p>
+<ul class="simple">
+<li><p>优先采信<strong>设备主动推送</strong>的额度（<code class="docutils literal notranslate"><span class="pre">continueSendByDeviceNotify:cacheSize:</span></code>，权威值）；</p></li>
+<li><p>使用查询应答时（<code class="docutils literal notranslate"><span class="pre">continueSendByQueryResponse:cacheSize:</span></code>），必须扣减「查询发出后已发送的字节数」；</p></li>
+<li><p>高频小包下发场景可实现可选方法 <code class="docutils literal notranslate"><span class="pre">translatQueueCanSendNow:</span></code>，返回 <code class="docutils literal notranslate"><span class="pre">NO</span></code> 时队列按 50ms 轮询等待
+BLE 发送窗口，避免盲目出队。</p></li>
+</ul>
+<p><strong>相关接口</strong>：<code class="docutils literal notranslate"><span class="pre">continueSendByDeviceNotify:cacheSize:</span></code>、<code class="docutils literal notranslate"><span class="pre">continueSendByQueryResponse:cacheSize:</span></code>、
+<code class="docutils literal notranslate"><span class="pre">translatQueueCanSendNow:</span></code></p>
+</section>
+<section id="id10">
+<h3>3.2 面对面翻译（左耳+右耳）主从两条链路数据串了<a class="headerlink" href="#id10" title="链接到此标题。"></a></h3>
+<p><strong>现象</strong>：主、从两只耳机都进入面对面翻译后，其中一只耳机的声音/缓存状态被算到了另一只头上。</p>
+<p><strong>原因</strong>：两条 BLE 链路的缓存空间<strong>各自独立</strong>。若回调里只按 <code class="docutils literal notranslate"><span class="pre">sourceType</span></code> 区分，
+两条链路填入相同 <code class="docutils literal notranslate"><span class="pre">sourceType</span></code> 时会把额度错记到另一条链路的队列上。</p>
+<p><strong>处理方式</strong>：实现带来源管理器的重载 <code class="docutils literal notranslate"><span class="pre">translateNoteCacheInfo:cacheSize:fromManager:</span></code>，SDK 会按 <code class="docutils literal notranslate"><span class="pre">manager</span></code>
+精确分流；未实现时回退到不带 <code class="docutils literal notranslate"><span class="pre">manager</span></code> 的旧方法（行为与旧版本一致）。</p>
+<p><strong>相关接口</strong>：<code class="docutils literal notranslate"><span class="pre">translateNoteCacheInfo:cacheSize:fromManager:</span></code>、<code class="docutils literal notranslate"><span class="pre">translateNoteCacheInfo:cacheSize:</span></code></p>
+</section>
+<section id="id11">
+<h3>3.3 从机断开后，怎么区分「正在回连」和「彻底断开」<a class="headerlink" href="#id11" title="链接到此标题。"></a></h3>
+<p><strong>现象</strong>：收到 <code class="docutils literal notranslate"><span class="pre">slaveDidDisconnect</span></code> 后无法决定是提示「正在重连」还是直接清理 UI。</p>
+<p><strong>处理方式</strong>：读取只读属性 <code class="docutils literal notranslate"><span class="pre">isSlaveReconnecting</span></code>：</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">YES</span></code>：SDK 正在尝试回连，回连成功会再次回调 <code class="docutils literal notranslate"><span class="pre">slaveDidReady</span></code>；</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">NO</span></code>：不会再有回连动作，随后 <code class="docutils literal notranslate"><span class="pre">simultaneousStateChanged</span></code> 会收敛到 Idle。</p></li>
+</ul>
+<p>自动重连在每个同声翻译会话内<strong>只执行一次</strong>，不会无限重试；重新进入模式后配额重置。
+另外，断开后 <code class="docutils literal notranslate"><span class="pre">slaveManager</span></code> 立即返回 <code class="docutils literal notranslate"><span class="pre">nil</span></code>，不要再向从机下发命令。</p>
+<p><strong>相关接口</strong>：<code class="docutils literal notranslate"><span class="pre">isSlaveReconnecting</span></code>、<code class="docutils literal notranslate"><span class="pre">slaveManager</span></code>、<code class="docutils literal notranslate"><span class="pre">slaveDidDisconnect:error:</span></code></p>
+</section>
+</section>
+<section id="id12">
+<h2>4. 文件与目录浏览<a class="headerlink" href="#id12" title="链接到此标题。"></a></h2>
+<section id="id13">
+<h3>4.1 增量刷新看不到设备端删除的文件<a class="headerlink" href="#id13" title="链接到此标题。"></a></h3>
+<p><strong>现象</strong>：设备端删除了录音文件，App 用 <code class="docutils literal notranslate"><span class="pre">Refresh:YES</span></code> 增量刷新后列表里仍然有该文件。</p>
+<p><strong>原因</strong>：增量刷新<strong>只做追加</strong>，按设计不主动感知设备端删除。</p>
+<p><strong>处理方式</strong>：目录结构发生变化、设备格式化或目录重建后，先调用 <code class="docutils literal notranslate"><span class="pre">cmdCleanCacheWithModel:</span></code>
+清理目标目录缓存，再发起普通浏览做全量重读。缓存按「存储卡 + 目录」隔离，清理一个目录不影响其他目录。</p>
+<p><strong>相关接口</strong>：<code class="docutils literal notranslate"><span class="pre">cmdBrowseModel:Number:Refresh:Result:</span></code>、<code class="docutils literal notranslate"><span class="pre">cmdCleanCacheWithModel:</span></code></p>
+</section>
+</section>
+<section id="ota">
+<h2>5. OTA<a class="headerlink" href="#ota" title="链接到此标题。"></a></h2>
+<blockquote>
+<div><p>接口签名、枚举定义与单备份回连时序见《<a class="reference internal" href="../Development/function/cmd_device_ota.html"><span class="std std-doc">2.14 OTA 升级</span></a>》；
+本章负责「出了问题怎么查」，按「结果码 → 回连 → 失败分阶段 → 自查 → 求助」顺序排列。</p>
+</div></blockquote>
+<blockquote>
+<div><p><strong>维护约定</strong>：结果码对照表（5.3）与单备份回连说明（5.4）只在本章维护，
+《2.14 OTA 升级》只保留结论与链接；新增结果码或新确认的故障，追加到本章末尾。</p>
+</div></blockquote>
+<section id="id14">
+<h3>5.1 日志里看到的数字是什么错误码<a class="headerlink" href="#id14" title="链接到此标题。"></a></h3>
+<p><strong>现象</strong>：日志打印 <code class="docutils literal notranslate"><span class="pre">OTA</span> <span class="pre">result:</span> <span class="pre">241</span></code> / <code class="docutils literal notranslate"><span class="pre">252</span></code>，头文件里却只有 <code class="docutils literal notranslate"><span class="pre">0xF1</span></code> / <code class="docutils literal notranslate"><span class="pre">0xFC</span></code>，对不上。</p>
+<p><strong>原因</strong>：<code class="docutils literal notranslate"><span class="pre">JL_OTAResult</span></code> 是 <code class="docutils literal notranslate"><span class="pre">NS_ENUM(UInt16)</span></code>，用 <code class="docutils literal notranslate"><span class="pre">&#64;(result)</span></code> 或 <code class="docutils literal notranslate"><span class="pre">rawValue</span></code> 打印出来是<strong>十进制</strong>；
+头文件、协议文档、抓包工具里写的是<strong>十六进制</strong>。</p>
+<p><strong>处理方式</strong>：按十进制直接查下面 5.3 的对照表。
+常用的几个记住就行：<code class="docutils literal notranslate"><span class="pre">9</span></code> = <code class="docutils literal notranslate"><span class="pre">0x09</span></code> = 需 UUID 回连；<code class="docutils literal notranslate"><span class="pre">252</span></code> = <code class="docutils literal notranslate"><span class="pre">0xFC</span></code> = 需 MAC 回连；
+<code class="docutils literal notranslate"><span class="pre">254</span></code> = <code class="docutils literal notranslate"><span class="pre">0xFE</span></code> = 资源更新需回连；<code class="docutils literal notranslate"><span class="pre">241</span></code> = <code class="docutils literal notranslate"><span class="pre">0xF1</span></code> = 数据校验失败；<code class="docutils literal notranslate"><span class="pre">225</span></code> = <code class="docutils literal notranslate"><span class="pre">0xE1</span></code> = 用户取消。</p>
+</section>
+<section id="id15">
+<h3>5.2 升级进度卡住不动，最后超时失败<a class="headerlink" href="#id15" title="链接到此标题。"></a></h3>
+<p><strong>现象</strong>：单备份设备升级到某个百分比后进度条不再变化，等一会儿直接报失败或超时，日志里出现过 <code class="docutils literal notranslate"><span class="pre">9</span></code>（或 <code class="docutils literal notranslate"><span class="pre">252</span></code> / <code class="docutils literal notranslate"><span class="pre">254</span></code>）。</p>
+<p><strong>原因</strong>：<strong>单备份升级设备会主动断开蓝牙</strong>，这是预期行为，它在等 App 连回来继续。
+收到这三个码时如果没做回连，升级就永远停在这里，最终被当成超时。</p>
+<p><strong>处理方式</strong>：按本章 5.4 的「回连纪律」逐条核对即可，核心是三条——升级前存好 UUID、
+收到 9 / 252 / 254 就发起重连、回连后用 <code class="docutils literal notranslate"><span class="pre">cmdOtaDataIIResult:</span></code> 续传。</p>
+</section>
+<section id="id16">
+<h3>5.3 结果码对照表（十进制 / 十六进制 / 符号）<a class="headerlink" href="#id16" title="链接到此标题。"></a></h3>
+<p><code class="docutils literal notranslate"><span class="pre">JL_OTAResult</span></code> 是 <code class="docutils literal notranslate"><span class="pre">NS_ENUM(UInt16)</span></code>。用 <code class="docutils literal notranslate"><span class="pre">NSLog(&#64;&quot;%&#64;&quot;,</span> <span class="pre">&#64;(result))</span></code> 或 Swift 的 <code class="docutils literal notranslate"><span class="pre">&quot;\(result.rawValue)&quot;</span></code>
+打日志时拿到的是<strong>十进制</strong>，而头文件、协议文档和抓包工具里写的都是<strong>十六进制</strong>，
+两边对不上是排查 OTA 问题时最常见的第一个坎。下表按数值排序，直接按十进制查即可。</p>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head text-right"><p>十进制</p></th>
+<th class="head"><p>十六进制</p></th>
+<th class="head"><p>枚举符号</p></th>
+<th class="head"><p>含义</p></th>
+<th class="head"><p>处理方向</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td class="text-right"><p>0</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">0x00</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">JL_OTAResultSuccess</span></code></p></td>
+<td><p>升级成功</p></td>
+<td><p>无需处理</p></td>
+</tr>
+<tr class="row-odd"><td class="text-right"><p>1</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">0x01</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">JL_OTAResultFail</span></code></p></td>
+<td><p>升级失败（通用）</p></td>
+<td><p>看后续更具体的码，或抓 0xE1/0xE2 交互</p></td>
+</tr>
+<tr class="row-even"><td class="text-right"><p>2</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">0x02</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">JL_OTAResultDataIsNull</span></code></p></td>
+<td><p>升级数据为空</p></td>
+<td><p>检查文件路径、<code class="docutils literal notranslate"><span class="pre">NSData</span></code> 是否为空</p></td>
+</tr>
+<tr class="row-odd"><td class="text-right"><p>3</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">0x03</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">JL_OTAResultCommandFail</span></code></p></td>
+<td><p>OTA 指令失败（读文件信息失败）</p></td>
+<td><p>检查 OTA 文件是否完整、与设备是否匹配</p></td>
+</tr>
+<tr class="row-even"><td class="text-right"><p>4</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">0x04</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">JL_OTAResultSeekFail</span></code></p></td>
+<td><p>标示偏移查找失败</p></td>
+<td><p>文件格式异常，重新下载升级文件</p></td>
+</tr>
+<tr class="row-odd"><td class="text-right"><p>5</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">0x05</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">JL_OTAResultInfoFail</span></code></p></td>
+<td><p>固件信息错误</p></td>
+<td><p>文件与设备型号不对应</p></td>
+</tr>
+<tr class="row-even"><td class="text-right"><p>6</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">0x06</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">JL_OTAResultLowPower</span></code></p></td>
+<td><p>设备电压低</p></td>
+<td><p>提示充电后再升级</p></td>
+</tr>
+<tr class="row-odd"><td class="text-right"><p>7</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">0x07</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">JL_OTAResultEnterFail</span></code></p></td>
+<td><p>未能进入 OTA 升级模式</p></td>
+<td><p>重新 <code class="docutils literal notranslate"><span class="pre">cmdTargetFeature</span></code> → 重发升级请求</p></td>
+</tr>
+<tr class="row-even"><td class="text-right"><p>8</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">0x08</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">JL_OTAResultUpgrading</span></code></p></td>
+<td><p>升级中（进度回调）</p></td>
+<td><p>正常状态，刷新 UI</p></td>
+</tr>
+<tr class="row-odd"><td class="text-right"><p><strong>9</strong></p></td>
+<td><p><strong><code class="docutils literal notranslate"><span class="pre">0x09</span></code></strong></p></td>
+<td><p><strong><code class="docutils literal notranslate"><span class="pre">JL_OTAResultReconnect</span></code></strong></p></td>
+<td><p><strong>需重连设备（UUID 方式）</strong></p></td>
+<td><p><strong>必须回连，见 5.4</strong></p></td>
+</tr>
+<tr class="row-even"><td class="text-right"><p>10</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">0x0A</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">JL_OTAResultReboot</span></code></p></td>
+<td><p>需设备重启</p></td>
+<td><p>等待设备重启后回连</p></td>
+</tr>
+<tr class="row-odd"><td class="text-right"><p>11</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">0x0B</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">JL_OTAResultPreparing</span></code></p></td>
+<td><p>准备中</p></td>
+<td><p>正常状态</p></td>
+</tr>
+<tr class="row-even"><td class="text-right"><p>15</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">0x0F</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">JL_OTAResultPrepared</span></code></p></td>
+<td><p>准备完成</p></td>
+<td><p>正常状态，即将进入数据传输</p></td>
+</tr>
+<tr class="row-odd"><td class="text-right"><p>16</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">0x10</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">JL_OTAResultStatusIsUpdating</span></code></p></td>
+<td><p>设备已在升级中</p></td>
+<td><p>断开重连，或等本次升级结束</p></td>
+</tr>
+<tr class="row-even"><td class="text-right"><p>17</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">0x11</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">JL_OTAResultFailedConnectMore</span></code></p></td>
+<td><p>多台设备同时连接</p></td>
+<td><p>断开其它设备后重试</p></td>
+</tr>
+<tr class="row-odd"><td class="text-right"><p>224</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">0xE0</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">JL_OTAResultFailSameSN</span></code></p></td>
+<td><p>数据校验失败，SN 多次重复</p></td>
+<td><p>重启设备与 App 后重试</p></td>
+</tr>
+<tr class="row-even"><td class="text-right"><p>225</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">0xE1</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">JL_OTAResultCancel</span></code></p></td>
+<td><p>升级被取消</p></td>
+<td><p>业务主动取消，非错误</p></td>
+</tr>
+<tr class="row-odd"><td class="text-right"><p>241</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">0xF1</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">JL_OTAResultFailVerification</span></code></p></td>
+<td><p>数据校验失败</p></td>
+<td><p>重新下载升级文件</p></td>
+</tr>
+<tr class="row-even"><td class="text-right"><p>242</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">0xF2</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">JL_OTAResultFailCompletely</span></code></p></td>
+<td><p>升级失败（彻底）</p></td>
+<td><p>重新走完整流程</p></td>
+</tr>
+<tr class="row-odd"><td class="text-right"><p>243</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">0xF3</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">JL_OTAResultFailKey</span></code></p></td>
+<td><p>加密 Key 不对</p></td>
+<td><p>升级文件与设备加密方式不匹配</p></td>
+</tr>
+<tr class="row-even"><td class="text-right"><p>244</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">0xF4</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">JL_OTAResultFailErrorFile</span></code></p></td>
+<td><p>升级文件出错</p></td>
+<td><p>文件损坏，重新获取</p></td>
+</tr>
+<tr class="row-odd"><td class="text-right"><p>245</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">0xF5</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">JL_OTAResultFailUboot</span></code></p></td>
+<td><p>uboot 不匹配</p></td>
+<td><p>使用匹配的 uboot 版本</p></td>
+</tr>
+<tr class="row-even"><td class="text-right"><p>246</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">0xF6</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">JL_OTAResultFailLenght</span></code></p></td>
+<td><p>升级过程长度出错</p></td>
+<td><p>检查文件完整性（注意符号本身拼写为 <code class="docutils literal notranslate"><span class="pre">Lenght</span></code>）</p></td>
+</tr>
+<tr class="row-odd"><td class="text-right"><p>247</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">0xF7</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">JL_OTAResultFailFlash</span></code></p></td>
+<td><p>升级过程 Flash 读写失败</p></td>
+<td><p>检查设备 Flash 状态</p></td>
+</tr>
+<tr class="row-even"><td class="text-right"><p>248</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">0xF8</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">JL_OTAResultFailCmdTimeout</span></code></p></td>
+<td><p>升级过程指令超时</p></td>
+<td><p>缩短距离、避开干扰；可调 <code class="docutils literal notranslate"><span class="pre">cmdTimeOut:</span></code></p></td>
+</tr>
+<tr class="row-odd"><td class="text-right"><p>249</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">0xF9</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">JL_OTAResultFailSameVersion</span></code></p></td>
+<td><p>版本相同</p></td>
+<td><p>提示已是最新版本</p></td>
+</tr>
+<tr class="row-even"><td class="text-right"><p>250</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">0xFA</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">JL_OTAResultFailTWSDisconnect</span></code></p></td>
+<td><p>TWS 耳机未全部连接</p></td>
+<td><p>先连接另一只耳机</p></td>
+</tr>
+<tr class="row-odd"><td class="text-right"><p>251</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">0xFB</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">JL_OTAResultFailNotInBin</span></code></p></td>
+<td><p>耳机未在充电仓</p></td>
+<td><p>放入充电仓后重试</p></td>
+</tr>
+<tr class="row-even"><td class="text-right"><p><strong>252</strong></p></td>
+<td><p><strong><code class="docutils literal notranslate"><span class="pre">0xFC</span></code></strong></p></td>
+<td><p><strong><code class="docutils literal notranslate"><span class="pre">JL_OTAResultReconnectWithMacAddr</span></code></strong></p></td>
+<td><p><strong>需重连设备（MAC 方式）</strong></p></td>
+<td><p><strong>必须回连，见 5.4</strong></p></td>
+</tr>
+<tr class="row-odd"><td class="text-right"><p>253</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">0xFD</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">JL_OTAResultDisconnect</span></code></p></td>
+<td><p>设备断开</p></td>
+<td><p>按回连流程处理，不要当普通断连</p></td>
+</tr>
+<tr class="row-even"><td class="text-right"><p><strong>254</strong></p></td>
+<td><p><strong><code class="docutils literal notranslate"><span class="pre">0xFE</span></code></strong></p></td>
+<td><p><strong><code class="docutils literal notranslate"><span class="pre">JL_OTAResultReconnectUpdateSource</span></code></strong></p></td>
+<td><p><strong>需重连设备（更新资源）</strong></p></td>
+<td><p><strong>必须回连，见 5.4</strong></p></td>
+</tr>
+</tbody>
+</table>
+<blockquote>
+<div><p><strong>快速换算</strong>：十六进制 → 十进制用「高位 × 16 + 低位」，例如 <code class="docutils literal notranslate"><span class="pre">0xF1</span></code> = <code class="docutils literal notranslate"><span class="pre">15</span> <span class="pre">×</span> <span class="pre">16</span> <span class="pre">+</span> <span class="pre">1</span></code> = <strong>241</strong>。
+日志里看到 241～254 基本都是 <code class="docutils literal notranslate"><span class="pre">0xF1</span></code>～<code class="docutils literal notranslate"><span class="pre">0xFE</span></code> 区间；看到 224/225 则是 <code class="docutils literal notranslate"><span class="pre">0xE0</span></code>/<code class="docutils literal notranslate"><span class="pre">0xE1</span></code>。</p>
+</div></blockquote>
+<blockquote>
+<div><p><strong>最容易踩的坑</strong>：日志里出现 <strong>9</strong>、<strong>252</strong>、<strong>254</strong> 时，
+这不是「失败」，而是<strong>设备在等你回连</strong>——单备份升级设备断开后重新广播，
+App 不主动连回去，升级就会永远停在这里，最终被误判为超时失败。详见 5.4。</p>
+</div></blockquote>
+</section>
+<section id="id17">
+<h3>5.3.1 结果分类速查<a class="headerlink" href="#id17" title="链接到此标题。"></a></h3>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>分类</p></th>
+<th class="head"><p>数值</p></th>
+<th class="head"><p>说明</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>成功</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">0</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">JL_OTAResultSuccess</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p>过程状态（正常，不当作错误弹窗）</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">8</span></code>、<code class="docutils literal notranslate"><span class="pre">11</span></code>、<code class="docutils literal notranslate"><span class="pre">15</span></code></p></td>
+<td><p>升级中 / 准备中 / 准备完成</p></td>
+</tr>
+<tr class="row-even"><td><p><strong>需要回连（关键）</strong></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">9</span></code>、<code class="docutils literal notranslate"><span class="pre">252</span></code>、<code class="docutils literal notranslate"><span class="pre">254</span></code></p></td>
+<td><p><strong>必须主动重连设备，否则升级中断</strong></p></td>
+</tr>
+<tr class="row-odd"><td><p>需要重启</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">10</span></code></p></td>
+<td><p>设备自行重启，App 等待后回连</p></td>
+</tr>
+<tr class="row-even"><td><p>用户取消</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">225</span></code></p></td>
+<td><p>业务主动调用 <code class="docutils literal notranslate"><span class="pre">cmdOTACancelResult</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p>前置条件不满足</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">6</span></code>、<code class="docutils literal notranslate"><span class="pre">16</span></code>、<code class="docutils literal notranslate"><span class="pre">17</span></code>、<code class="docutils literal notranslate"><span class="pre">250</span></code>、<code class="docutils literal notranslate"><span class="pre">251</span></code></p></td>
+<td><p>电量 / 已在升级 / 多设备 / TWS / 充电仓</p></td>
+</tr>
+<tr class="row-even"><td><p>文件类失败</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">2</span></code>、<code class="docutils literal notranslate"><span class="pre">3</span></code>、<code class="docutils literal notranslate"><span class="pre">4</span></code>、<code class="docutils literal notranslate"><span class="pre">5</span></code>、<code class="docutils literal notranslate"><span class="pre">224</span></code>、<code class="docutils literal notranslate"><span class="pre">241</span></code>～<code class="docutils literal notranslate"><span class="pre">246</span></code></p></td>
+<td><p>重新获取升级文件、确认型号与加密方式</p></td>
+</tr>
+<tr class="row-odd"><td><p>链路类失败</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">247</span></code>、<code class="docutils literal notranslate"><span class="pre">248</span></code>、<code class="docutils literal notranslate"><span class="pre">253</span></code></p></td>
+<td><p>Flash 异常 / 指令超时 / 掉线，排查链路与设备状态</p></td>
+</tr>
+<tr class="row-even"><td><p>通用失败</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">1</span></code>、<code class="docutils literal notranslate"><span class="pre">242</span></code></p></td>
+<td><p>信息不足，需结合日志与后续具体码定位</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="id18">
+<h3>5.4 单备份升级为什么会自己断开、必须回连<a class="headerlink" href="#id18" title="链接到此标题。"></a></h3>
+<p>这是 OTA 接入里<strong>最容易漏掉的一步</strong>：单备份设备升级到一半会<strong>主动断开蓝牙</strong>，
+不是异常、不是失败，而是它在等 App 连回来继续。如果业务侧没有回连逻辑，
+表现只是「进度卡住不动」，最后通常被当成超时，非常难查。</p>
+<p><strong>为什么会断</strong></p>
+<p>单备份设备没有 A/B 两份固件空间，升级时需要先把 App 侧数据搬进设备再自更新，
+这个阶段设备会重启蓝牙协议栈，链路必然断开。双备份设备可以直接在另一份空间写入，不涉及断开，
+所以<strong>只有单备份需要回连</strong>（通过 <code class="docutils literal notranslate"><span class="pre">otaPartition</span> <span class="pre">==</span> <span class="pre">JL_PartitionSingle</span></code> 判断）。</p>
+<p><strong>断开时你会收到什么</strong></p>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>回调 <code class="docutils literal notranslate"><span class="pre">JL_OTAResult</span></code></p></th>
+<th class="head text-right"><p>十进制</p></th>
+<th class="head"><p>触发条件</p></th>
+<th class="head"><p>你要做的事</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">JL_OTAResultReconnect</span></code></p></td>
+<td class="text-right"><p><strong>9</strong></p></td>
+<td><p>单备份断开，按 UUID 回连</p></td>
+<td><p>用保存的 <code class="docutils literal notranslate"><span class="pre">mBLE_UUID</span></code> 重新连接，再 <code class="docutils literal notranslate"><span class="pre">cmdOtaDataIIResult:</span></code> 续传</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">JL_OTAResultReconnectWithMacAddr</span></code></p></td>
+<td class="text-right"><p><strong>252</strong></p></td>
+<td><p>按 MAC 地址回连</p></td>
+<td><p>用 <code class="docutils literal notranslate"><span class="pre">bleAddr</span></code> / <code class="docutils literal notranslate"><span class="pre">setOtaReconnectBleAddr:</span></code> 扫描回连</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">JL_OTAResultReconnectUpdateSource</span></code></p></td>
+<td class="text-right"><p><strong>254</strong></p></td>
+<td><p>资源更新需回连</p></td>
+<td><p>同 UUID 回连处理</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">JL_OTAResultDisconnect</span></code></p></td>
+<td class="text-right"><p>253</p></td>
+<td><p>升级中断线</p></td>
+<td><p>按回连流程处理，<strong>不要</strong>当普通断连清理会话</p></td>
+</tr>
+</tbody>
+</table>
+<blockquote>
+<div><p><strong>这三个码不是错误。</strong> 收到 9 / 252 / 254 时弹「升级失败」是最常见的误报，
+正确做法是展示「正在重连设备…」，然后发起重连。完整时序图与三种回连方式见
+《<a class="reference internal" href="../Development/function/cmd_device_ota.html"><span class="std std-doc">2.14.8 单备份回连详解</span></a>》。</p>
+</div></blockquote>
+<p><strong>回连纪律（务必遵守）</strong></p>
+<ol class="arabic simple">
+<li><p><strong>升级前</strong>就把 UUID / MAC 存下来，断开后 <code class="docutils literal notranslate"><span class="pre">otaManager</span></code> 已随会话销毁，取不到值。</p></li>
+<li><p>收到 9 / 252 / 254 <strong>不要</strong>清理升级 UI、不要 <code class="docutils literal notranslate"><span class="pre">resetOTAManager</span></code>，那等于放弃本次升级。</p></li>
+<li><p>回连后<strong>必须</strong>先 <code class="docutils literal notranslate"><span class="pre">cmdTargetFeature</span></code>，等它回调完成后再读 <code class="docutils literal notranslate"><span class="pre">otaStatus</span></code>——<code class="docutils literal notranslate"><span class="pre">otaStatus</span></code> 由该指令的应答刷新，
+读得太早会拿到上一次会话的旧值（通常表现为「明明该续传却判断成 Normal」）。</p></li>
+<li><p>续传用 <code class="docutils literal notranslate"><span class="pre">cmdOtaDataIIResult:</span></code>；重新调 <code class="docutils literal notranslate"><span class="pre">cmdOTAData:</span></code> 会让升级从头开始并可能失败。</p></li>
+<li><p>回连期间不要同时发起文件同步、流媒体等大吞吐业务。</p></li>
+<li><p>断开后重连建议给 1～2 秒等待，设备重启完成前连接会失败。</p></li>
+<li><p>若 <code class="docutils literal notranslate"><span class="pre">cmdOtaIsRelinking</span></code> 返回 <code class="docutils literal notranslate"><span class="pre">YES</span></code>，说明 SDK 内部正在处理回连，不要重复发起连接。</p></li>
+</ol>
+<p><strong>相关接口</strong>：<code class="docutils literal notranslate"><span class="pre">cmdOTAData:Result:</span></code>、<code class="docutils literal notranslate"><span class="pre">cmdOtaDataIIResult:</span></code>、<code class="docutils literal notranslate"><span class="pre">cmdUpgrade:Option:Result:</span></code>、
+<code class="docutils literal notranslate"><span class="pre">otaStatus</span></code>、<code class="docutils literal notranslate"><span class="pre">cmdOtaIsRelinking</span></code>、<code class="docutils literal notranslate"><span class="pre">setOtaReconnectBleAddr:</span></code></p>
+</section>
+<section id="id19">
+<h3>5.5 回连后继续升级失败<a class="headerlink" href="#id19" title="链接到此标题。"></a></h3>
+<p><strong>现象</strong>：回连成功了，但升级没有继续，或者又从 0% 开始。</p>
+<p><strong>原因</strong>：三种常见写法错误——回连后没先 <code class="docutils literal notranslate"><span class="pre">cmdTargetFeature</span></code> 就读 <code class="docutils literal notranslate"><span class="pre">otaStatus</span></code>（读到旧值判断成 Normal）；
+判断成 Normal 后重新调用 <code class="docutils literal notranslate"><span class="pre">cmdOTAData:</span></code>（从头开始而不是续传）；或者收到回连码时就调用了 <code class="docutils literal notranslate"><span class="pre">resetOTAManager</span></code>。</p>
+<p><strong>处理方式</strong>：回连成功后固定按「<code class="docutils literal notranslate"><span class="pre">cmdTargetFeature</span></code> → 读 <code class="docutils literal notranslate"><span class="pre">otaStatus</span></code> → <code class="docutils literal notranslate"><span class="pre">==</span> <span class="pre">.force</span></code> 则 <code class="docutils literal notranslate"><span class="pre">cmdOtaDataIIResult:</span></code>」执行；
+资源类升级还要检查 <code class="docutils literal notranslate"><span class="pre">isSupportReuseSpaceOTA</span></code> 与 <code class="docutils literal notranslate"><span class="pre">otaSourceMode</span></code>。</p>
+<p><strong>相关接口</strong>：<code class="docutils literal notranslate"><span class="pre">cmdTargetFeature</span></code>、<code class="docutils literal notranslate"><span class="pre">otaStatus</span></code>、<code class="docutils literal notranslate"><span class="pre">cmdOtaDataIIResult:</span></code>、<code class="docutils literal notranslate"><span class="pre">isSupportReuseSpaceOTA</span></code>、<code class="docutils literal notranslate"><span class="pre">otaSourceMode</span></code></p>
+</section>
+<section id="mac">
+<h3>5.6 MAC 方式回连失败<a class="headerlink" href="#mac" title="链接到此标题。"></a></h3>
+<p><strong>现象</strong>：收到 252（<code class="docutils literal notranslate"><span class="pre">ReconnectWithMacAddr</span></code>）后按 MAC 扫描重连，一直连不上。</p>
+<p><strong>原因</strong>：① 升级前没有设置 <code class="docutils literal notranslate"><span class="pre">bleAddr</span></code> / <code class="docutils literal notranslate"><span class="pre">setOtaReconnectBleAddr:</span></code>；② 没有集成 <code class="docutils literal notranslate"><span class="pre">JL_AdvParse.xcframework</span></code>，
+拿不到广播里的 MAC；③ 设备开启了认证但没集成 <code class="docutils literal notranslate"><span class="pre">JL_HashPair</span></code>。</p>
+<p><strong>处理方式</strong>：升级前赋值地址并确认两个库都在链接列表里；能走 UUID 回连的场景优先用 UUID（不依赖广播解析）。</p>
+<p><strong>相关接口</strong>：<code class="docutils literal notranslate"><span class="pre">bleAddr</span></code>、<code class="docutils literal notranslate"><span class="pre">setOtaReconnectBleAddr:</span></code>、<code class="docutils literal notranslate"><span class="pre">JL_AdvParse</span></code>、<code class="docutils literal notranslate"><span class="pre">JL_HashPair</span></code></p>
+</section>
+<section id="id20">
+<h3>5.7 升级前自查清单<a class="headerlink" href="#id20" title="链接到此标题。"></a></h3>
+<ol class="arabic simple">
+<li><p><strong>是否调用了 <code class="docutils literal notranslate"><span class="pre">cmdTargetFeature</span></code>？</strong> 必须在升级前调用，并等待回调完成。</p></li>
+<li><p><strong>是否设置了 <code class="docutils literal notranslate"><span class="pre">mBLE_UUID</span></code> 和 <code class="docutils literal notranslate"><span class="pre">mBLE_NAME</span></code>？</strong> 单备份升级回连时需要使用。</p></li>
+<li><p><strong>OTA 文件是否正确读取？</strong> 检查文件路径和 <code class="docutils literal notranslate"><span class="pre">NSData</span></code> 是否为空。</p></li>
+<li><p><strong>是否处理了回连逻辑？</strong> 单备份升级必须实现回连。</p></li>
+<li><p><strong>回连后是否继续升级？</strong> 使用 <code class="docutils literal notranslate"><span class="pre">cmdOtaDataIIResult:</span></code> 续传。</p></li>
+<li><p><strong>是否设置了超时检测？</strong> 建议在升级过程中增加超时检测（<code class="docutils literal notranslate"><span class="pre">cmdTimeOut:</span></code>）。</p></li>
+<li><p><strong>是否处理了所有错误码？</strong> 参考 5.3 对照表。</p></li>
+<li><p><strong>是否引入了必要的库？</strong> <code class="docutils literal notranslate"><span class="pre">JL_HashPair</span></code> / <code class="docutils literal notranslate"><span class="pre">JL_AdvParse</span></code>（MAC 回连需要）。</p></li>
+</ol>
+</section>
+<section id="setotarelink">
+<h3>5.8 可以外部调用 <code class="docutils literal notranslate"><span class="pre">setOTARelink:</span></code> 吗<a class="headerlink" href="#setotarelink" title="链接到此标题。"></a></h3>
+<p><strong>不可以。</strong> 该方法已标记 <code class="docutils literal notranslate"><span class="pre">deprecated(&quot;Can't</span> <span class="pre">be</span> <span class="pre">used</span> <span class="pre">externally.&quot;)</span></code>，仅供内部状态机使用。
+外部干扰回连状态会导致升级流程异常，需要控制回连时请走 <code class="docutils literal notranslate"><span class="pre">cmdUpgrade:Option:Result:</span></code> 的回连策略。</p>
+<p><strong>相关接口</strong>：<code class="docutils literal notranslate"><span class="pre">setOTARelink:</span></code>（已废弃）、<code class="docutils literal notranslate"><span class="pre">cmdUpgrade:Option:Result:</span></code></p>
+</section>
+<section id="hid-0xe1-seek-0-len-0">
+<h3>5.9 HID 通道升级时 0xE1 返回 seek:0 len:0<a class="headerlink" href="#hid-0xe1-seek-0-len-0" title="链接到此标题。"></a></h3>
+<p><strong>现象</strong>：按 HID 方式升级，0xE1 返回 <code class="docutils literal notranslate"><span class="pre">seek:0</span> <span class="pre">len:0</span></code>，后续 0xE2 命令被设备忽略。</p>
+<p><strong>原因</strong>：AC693x 特殊场景下，0xE2 命令需要携带<strong>通道标识</strong>，默认是 BLE 通道。</p>
+<p><strong>处理方式</strong>：发起升级前把 <code class="docutils literal notranslate"><span class="pre">otaTransportType</span></code> 置为 <code class="docutils literal notranslate"><span class="pre">JL_OTATransportTypeHID</span></code>，其余流程与 BLE 方式一致。</p>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>枚举</p></th>
+<th class="head"><p>值</p></th>
+<th class="head"><p>说明</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">JL_OTATransportTypeBLE</span></code></p></td>
+<td><p>0x00</p></td>
+<td><p>BLE 通道（默认）</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">JL_OTATransportTypeSPP</span></code></p></td>
+<td><p>0x01</p></td>
+<td><p>SPP 通道</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">JL_OTATransportTypeHID</span></code></p></td>
+<td><p>0x02</p></td>
+<td><p>HID 通道</p></td>
+</tr>
+</tbody>
+</table>
+<p><strong>相关接口</strong>：<code class="docutils literal notranslate"><span class="pre">otaTransportType</span></code>、<code class="docutils literal notranslate"><span class="pre">bleOnly</span></code></p>
+</section>
+</section>
+<section id="jlbmpconvertkit">
+<h2>6. 图像转换（JLBmpConvertKit）<a class="headerlink" href="#jlbmpconvertkit" title="链接到此标题。"></a></h2>
+<section id="n-681n">
+<h3>6.1 文档里的 <code class="docutils literal notranslate"><span class="pre">380N</span></code> 和代码里的 <code class="docutils literal notranslate"><span class="pre">681N</span></code> 是同一个东西吗<a class="headerlink" href="#n-681n" title="链接到此标题。"></a></h3>
+<p><strong>是同一个。</strong> V1.15.0 起该芯片适配统一改名为 <strong>681N</strong>：</p>
+<ul class="simple">
+<li><p>枚举 <code class="docutils literal notranslate"><span class="pre">JLBmpConvertType380N_IMAGE</span></code> → <code class="docutils literal notranslate"><span class="pre">JLBmpConvertType681N_IMAGE</span></code>（值仍为 <code class="docutils literal notranslate"><span class="pre">10</span></code>）；</p></li>
+<li><p>相关注释、日志中的「380N」均应读作「681N」。</p></li>
+</ul>
+<p><strong>约束（改名前后一致）</strong>：</p>
+<ul class="simple">
+<li><p>681N 支持 <strong>16 种</strong>像素格式、4 种压缩策略、5 种调色板格式、3 种打包方式（None/JLUI/LVGL）；</p></li>
+<li><p>707N 系列仅支持 <code class="docutils literal notranslate"><span class="pre">888</span></code> / <code class="docutils literal notranslate"><span class="pre">565</span></code> / <code class="docutils literal notranslate"><span class="pre">Auto</span></code> 三种像素格式；</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">compressStrategy</span></code>、<code class="docutils literal notranslate"><span class="pre">paletteFormat</span></code> 仅 681N 有效，其他芯片类型设置无效。</p></li>
+</ul>
+<p><strong>相关接口</strong>：<code class="docutils literal notranslate"><span class="pre">JLBmpConvertType681N_IMAGE</span></code>、<code class="docutils literal notranslate"><span class="pre">JLBmpPixelformat</span></code>、<code class="docutils literal notranslate"><span class="pre">JLBmpCompressStrategy</span></code>、<code class="docutils literal notranslate"><span class="pre">JLBmpPaletteFormat</span></code></p>
+</section>
+</section>
+<section id="id21">
+<h2>7. 反馈问题需要提供什么<a class="headerlink" href="#id21" title="链接到此标题。"></a></h2>
+<p>为便于定位，提交问题时请附上：</p>
+<ol class="arabic simple">
+<li><p><strong>问题现象</strong>（必填）：发生在哪个功能、能否稳定复现、涉及哪类设备；</p></li>
+<li><p><strong>日志文件</strong>（必填）：取最接近故障时间戳的日志，日志开关与文件位置见《测试调试》；</p></li>
+<li><p><strong>SDK 版本</strong>：<code class="docutils literal notranslate"><span class="pre">[JL_BLEMultiple</span> <span class="pre">versionOfSDK]</span></code> 的输出；</p></li>
+<li><p><strong>设备信息</strong>：设备类型、固件版本、<code class="docutils literal notranslate"><span class="pre">deviceType</span></code> / <code class="docutils literal notranslate"><span class="pre">sdkType</span></code>；</p></li>
+<li><p>现象截图或录屏（可选，但对 UI 类问题很有帮助）。</p></li>
+</ol>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="页脚">
+        <a href="debug.html" class="btn btn-neutral float-left" title="测试调试" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> 上一页</a>
+        <a href="AccessorySetupKit.html" class="btn btn-neutral float-right" title="AccessorySetupKit 接入指南(🌟BETA🌟)" accesskey="n" rel="next">下一页 <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; 版权所有 2026, 珠海市杰理科技股份有限公司。
+      <span class="lastupdated">最后更新于 12月 28, 2026.
+      </span></p>
+  </div>
+
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

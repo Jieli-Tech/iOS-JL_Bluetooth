@@ -1,0 +1,505 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="zh-CN" data-content_root="../../">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>2.功能模块开发说明 &mdash; 杰理之家开发文档(iOS) 1.16.0 文档</title>
+      <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="../../_static/css/theme.css?v=9edc463e" />
+      <link rel="stylesheet" type="text/css" href="../../_static/graphviz.css?v=4ae1632d" />
+      <link rel="stylesheet" type="text/css" href="https://doc.zh-jieli.com/Apps/static/css/custom.css" />
+
+  
+      <script src="../../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../../_static/documentation_options.js?v=ba97674d"></script>
+      <script src="../../_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="../../_static/sphinx_highlight.js?v=6ffebe34"></script>
+      <script src="../../_static/translations.js?v=540d3cec"></script>
+      <script src="https://doc.zh-jieli.com/Apps/static/js/custom.js"></script>
+    <script src="../../_static/js/theme.js"></script>
+    <link rel="index" title="索引" href="../../genindex.html" />
+    <link rel="search" title="搜索" href="../../search.html" />
+    <link rel="next" title="2.1. 设备信息与系统信息" href="cmd_system_device_info.html" />
+    <link rel="prev" title="1. 接入流程" href="../import_desc.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../../index.html">
+            
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../../search.html" method="get">
+    <input type="text" name="q" placeholder="搜索文档" aria-label="搜索文档" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="导航菜单">
+              <p class="caption" role="heading"><span class="caption-text">开发框架</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../Framework/framework.html">SDK架构</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">开发说明</span></p>
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="../import_desc.html">1. 接入流程</a></li>
+<li class="toctree-l1 current"><a class="current reference internal" href="#">2.功能模块开发说明</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="#id2">目录</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#id3">快速导航</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="cmd_system_device_info.html">2.1. 设备信息与系统信息</a></li>
+<li class="toctree-l1"><a class="reference internal" href="cmd_device_volume.html">2.2. 音量控制功能</a></li>
+<li class="toctree-l1"><a class="reference internal" href="cmd_device_media_controller.html">2.3 设备音乐控制</a></li>
+<li class="toctree-l1"><a class="reference internal" href="cmd_device_eq.html">2.4 均衡器调试功能</a></li>
+<li class="toctree-l1"><a class="reference internal" href="cmd_device_alarm.html">2.5 闹钟功能</a></li>
+<li class="toctree-l1"><a class="reference internal" href="cmd_device_linein.html">2.6 外接设备控制功能（LineIn）</a></li>
+<li class="toctree-l1"><a class="reference internal" href="cmd_device_fm.html">2.7 FM 控制功能</a></li>
+<li class="toctree-l1"><a class="reference internal" href="cmd_device_light.html">2.8 灯光控制功能</a></li>
+<li class="toctree-l1"><a class="reference internal" href="cmd_device_id3.html">2.9 ID3 信息控制功能</a></li>
+<li class="toctree-l1"><a class="reference internal" href="cmd_device_tws.html">2.10 TWS 耳机功能</a></li>
+<li class="toctree-l1"><a class="reference internal" href="cmd_device_soundcard.html">2.11 声卡功能配置</a></li>
+<li class="toctree-l1"><a class="reference internal" href="cmd_device_find.html">2.12 查找设备功能</a></li>
+<li class="toctree-l1"><a class="reference internal" href="cmd_device_custom.html">2.13 用户自定义命令功能</a></li>
+<li class="toctree-l1"><a class="reference internal" href="cmd_device_ota.html">2.14 OTA 升级功能</a></li>
+<li class="toctree-l1"><a class="reference internal" href="cmd_device_tips_voice.html">2.15 设备提示音替换</a></li>
+<li class="toctree-l1"><a class="reference internal" href="cmd_device_screen.html">2.16 彩屏充电仓功能</a></li>
+<li class="toctree-l1"><a class="reference internal" href="cmd_device_spdif.html">2.17 SPDIF/PC 模式</a></li>
+<li class="toctree-l1"><a class="reference internal" href="cmd_device_pc_server.html">2.18 PC 从机模式</a></li>
+<li class="toctree-l1"><a class="reference internal" href="cmd_device_record.html">2.19 设备录音传输</a></li>
+<li class="toctree-l1"><a class="reference internal" href="cmd_device_file_transport.html">2.20 普通文件传输</a></li>
+<li class="toctree-l1"><a class="reference internal" href="cmd_device_dial_transport.html">2.21  表盘文件（资源文件）传输</a></li>
+<li class="toctree-l1"><a class="reference internal" href="cmd_device_popup.html">2.22 弹窗逻辑接口使用</a></li>
+<li class="toctree-l1"><a class="reference internal" href="cmd_device_pid_vid.html">2.23 PID/VID 设备产品图与配置接口</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../browse_desc.html">3. 目录浏览</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../translation_desc.html">4. 翻译传输功能使用</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../auracast_desc.html">5. Auracast 设备广播与发射设置交互</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../gatt_over_edr_desc.html">6. GATT Over Edr 连接</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../JLStreamTransfer.html">7. 流媒体传输</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../av_control_desc.html">8. 音视频控制（拍照 / 录像 / 录音）</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">工程介绍</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../resource/index.html">1. SDK开发包介绍</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../resource/index.html#id1">2. 功能实现参考</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../resource/JLBmpConvertKit.html">3. 资源处理框架 (JLBmpConvertKit)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../resource/JLVideoTool.html">4. 图片处理与视频编码工具库 (JLVideoTool)</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">其他</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../Other/debug.html">测试调试</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../Other/faq.html">常见问题（FAQ）</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../Other/AccessorySetupKit.html">AccessorySetupKit 接入指南(<span class="xref std std-ref">🌟BETA🌟</span>)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../Other/version.html">发布记录</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../Other/openSourceCommunity.html">开源社区</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="移动版导航菜单" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../../index.html">杰理之家开发文档(iOS)</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="页面导航">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../../index.html" class="icon icon-home" aria-label="Home"></a></li>
+      <li class="breadcrumb-item active">2.功能模块开发说明</li>
+      <li class="wy-breadcrumbs-aside">
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section class="tex2jax_ignore mathjax_ignore" id="id1">
+<h1>2.功能模块开发说明<a class="headerlink" href="#id1" title="链接到此标题。"></a></h1>
+<p>本章节详细介绍 SDK 各功能模块的使用方法。</p>
+<hr class="docutils" />
+<section id="id2">
+<h2>目录<a class="headerlink" href="#id2" title="链接到此标题。"></a></h2>
+<ul class="simple">
+<li><p><a class="reference internal" href="cmd_system_device_info.html"><span class="std std-doc">1.设备信息与系统信息</span></a></p>
+<ul>
+<li><p>核心数据模型 (JLModel_Device)</p></li>
+<li><p>设备功能模式 (JLModelDevFunc)</p></li>
+<li><p>闹钟相关模型</p></li>
+<li><p>文件模型</p></li>
+<li><p>FM 模型</p></li>
+<li><p>TWS 耳机参数</p></li>
+<li><p>蓝牙参数</p></li>
+<li><p>均衡器模型</p></li>
+<li><p>降噪模型</p></li>
+<li><p>Flash 操作模型</p></li>
+<li><p>存储管理模型</p></li>
+</ul>
+</li>
+<li><p><a class="reference internal" href="cmd_device_volume.html"><span class="std std-doc">2 音量控制</span></a></p>
+<ul>
+<li><p>设备音量设置</p></li>
+<li><p>示例代码</p></li>
+</ul>
+</li>
+<li><p><a class="reference internal" href="cmd_device_media_controller.html"><span class="std std-doc">3 设备音乐控制</span></a></p>
+<ul>
+<li><p>功能描述</p></li>
+<li><p>示例代码</p></li>
+<li><p>相关接口</p></li>
+<li><p>JLDevPlayerCtrl 新接口</p></li>
+</ul>
+</li>
+<li><p><a class="reference internal" href="cmd_device_eq.html"><span class="std std-doc">4 均衡器调试</span></a></p>
+<ul>
+<li><p>功能描述</p></li>
+<li><p>数据结构</p></li>
+<li><p>API 接口</p></li>
+<li><p>使用示例</p></li>
+<li><p>动态 EQ Slider 实现</p></li>
+<li><p>监听 EQ 变化</p></li>
+<li><p>混响/限幅设置</p></li>
+<li><p>注意事项</p></li>
+</ul>
+</li>
+<li><p><a class="reference internal" href="cmd_device_alarm.html"><span class="std std-doc">5 闹钟功能</span></a></p>
+<ul>
+<li><p>功能描述</p></li>
+<li><p>数据模型</p></li>
+<li><p>API 接口</p></li>
+<li><p>使用示例</p></li>
+<li><p>监听闹钟事件</p></li>
+<li><p>完整示例代码</p></li>
+<li><p>注意事项</p></li>
+</ul>
+</li>
+<li><p><a class="reference internal" href="cmd_device_linein.html"><span class="std std-doc">6 外接设备控制（LineIn）</span></a></p>
+<ul>
+<li><p>功能描述</p></li>
+<li><p>数据模型</p></li>
+<li><p>API 接口</p></li>
+<li><p>使用示例</p></li>
+<li><p>注意事项</p></li>
+</ul>
+</li>
+<li><p><a class="reference internal" href="cmd_device_fm.html"><span class="std std-doc">7 FM 控制功能</span></a></p>
+<ul>
+<li><p>功能描述</p></li>
+<li><p>数据模型</p></li>
+<li><p>API 接口</p></li>
+<li><p>使用示例</p></li>
+<li><p>注意事项</p></li>
+</ul>
+</li>
+<li><p><a class="reference internal" href="cmd_device_light.html"><span class="std std-doc">8 灯光控制功能</span></a></p>
+<ul>
+<li><p>功能描述</p></li>
+<li><p>数据模型</p></li>
+<li><p>API 接口</p></li>
+<li><p>使用示例</p></li>
+<li><p>注意事项</p></li>
+</ul>
+</li>
+<li><p><a class="reference internal" href="cmd_device_id3.html"><span class="std std-doc">9 ID3 信息控制功能</span></a></p>
+<ul>
+<li><p>功能描述</p></li>
+<li><p>控制类 API 接口</p></li>
+<li><p>监听 ID3 信息</p></li>
+<li><p>设备 LRC 歌词显示</p></li>
+<li><p>注意事项</p></li>
+</ul>
+</li>
+<li><p><a class="reference internal" href="cmd_device_tws.html"><span class="std std-doc">10 TWS 耳机功能</span></a></p>
+<ul>
+<li><p>功能描述</p></li>
+<li><p>数据模型</p></li>
+<li><p>API 接口</p></li>
+<li><p>使用示例</p></li>
+<li><p>注意事项</p></li>
+</ul>
+</li>
+<li><p><a class="reference internal" href="cmd_device_soundcard.html"><span class="std std-doc">11 声卡功能配置</span></a></p>
+<ul>
+<li><p>功能描述</p></li>
+<li><p>数据模型</p></li>
+<li><p>API 接口</p></li>
+<li><p>使用示例</p></li>
+<li><p>配置文档</p></li>
+<li><p>注意事项</p></li>
+</ul>
+</li>
+<li><p><a class="reference internal" href="cmd_device_find.html"><span class="std std-doc">12 查找设备功能</span></a></p>
+<ul>
+<li><p>功能描述</p></li>
+<li><p>数据模型</p></li>
+<li><p>API 接口</p></li>
+<li><p>使用示例</p></li>
+<li><p>注意事项</p></li>
+</ul>
+</li>
+<li><p><a class="reference internal" href="cmd_device_custom.html"><span class="std std-doc">13 用户自定义命令功能</span></a></p>
+<ul>
+<li><p>功能描述</p></li>
+<li><p>数据模型</p></li>
+<li><p>API 接口</p></li>
+<li><p>使用示例</p></li>
+<li><p>注意事项</p></li>
+</ul>
+</li>
+<li><p><a class="reference internal" href="cmd_device_ota.html"><span class="std std-doc">14 OTA 升级功能</span></a></p>
+<ul>
+<li><p>功能描述</p></li>
+<li><p>升级状态</p></li>
+<li><p>返回结果</p></li>
+<li><p>API 接口</p></li>
+<li><p>使用示例</p></li>
+<li><p>单备份回连</p></li>
+<li><p>注意事项</p></li>
+</ul>
+</li>
+<li><p><a class="reference internal" href="cmd_device_tips_voice.html"><span class="std std-doc">15 设备提示音替换</span></a></p>
+<ul>
+<li><p>功能描述</p></li>
+<li><p>音频文件转码</p></li>
+<li><p>打包/解包音频文件</p></li>
+<li><p>获取设备提示音信息</p></li>
+<li><p>替换设备提示音</p></li>
+<li><p>注意事项</p></li>
+</ul>
+</li>
+<li><p><a class="reference internal" href="cmd_device_screen.html"><span class="std std-doc">16 彩屏充电仓功能</span></a></p>
+<ul>
+<li><p>功能描述</p></li>
+<li><p>屏幕亮度设置/获取</p></li>
+<li><p>手电筒设置/获取</p></li>
+<li><p>屏显信息获取</p></li>
+<li><p>屏幕保护程序背景获取</p></li>
+<li><p>屏幕图片设置</p></li>
+<li><p>同步天气到设备</p></li>
+<li><p>注意事项</p></li>
+</ul>
+</li>
+<li><p><a class="reference internal" href="cmd_device_spdif.html"><span class="std std-doc">17 SPDIF 模式</span></a></p>
+<ul>
+<li><p>功能描述</p></li>
+<li><p>更新 SPDIF 模式</p></li>
+<li><p>获取 SPDIF 模式状态</p></li>
+<li><p>设置播放状态</p></li>
+<li><p>设置音源</p></li>
+<li><p>注意事项</p></li>
+</ul>
+</li>
+<li><p><a class="reference internal" href="cmd_device_pc_server.html"><span class="std std-doc">18 PC 从机模式</span></a></p>
+<ul>
+<li><p>功能描述</p></li>
+<li><p>更新 PC 从机模式</p></li>
+<li><p>获取 PC 从机模式状态</p></li>
+<li><p>设置播放状态</p></li>
+<li><p>设置操作类型</p></li>
+<li><p>注意事项</p></li>
+</ul>
+</li>
+<li><p><a class="reference internal" href="cmd_device_record.html"><span class="std std-doc">19 设备录音传输</span></a></p>
+<ul>
+<li><p>功能描述</p></li>
+<li><p>使用步骤</p></li>
+<li><p>完整示例代码</p></li>
+<li><p>注意事项</p></li>
+</ul>
+</li>
+<li><p><a class="reference internal" href="cmd_device_file_transport.html"><span class="std std-doc">20 普通文件传输</span></a></p>
+<ul>
+<li><p>功能描述</p></li>
+<li><p>使用步骤</p></li>
+<li><p>使用示例</p></li>
+<li><p>Swift 完整示例</p></li>
+<li><p>API 参考</p></li>
+<li><p>数据模型</p></li>
+<li><p>注意事项</p></li>
+</ul>
+</li>
+<li><p><a class="reference internal" href="cmd_device_dial_transport.html"><span class="std std-doc">21 表盘文件传输</span></a></p>
+<ul>
+<li><p>功能描述</p></li>
+<li><p>使用步骤</p></li>
+<li><p>使用示例</p></li>
+<li><p>Swift 完整示例</p></li>
+<li><p>API 参考</p></li>
+<li><p>数据模型</p></li>
+<li><p>注意事项</p></li>
+</ul>
+</li>
+<li><p><a class="reference internal" href="cmd_device_popup.html"><span class="std std-doc">22 弹窗逻辑接口使用</span></a></p>
+<ul>
+<li><p>接口概述</p></li>
+<li><p>接口使用指南</p></li>
+<li><p>示例代码</p></li>
+<li><p>注意事项</p></li>
+<li><p>设备广播包解析详解</p></li>
+</ul>
+</li>
+<li><p><a class="reference internal" href="cmd_device_pid_vid.html"><span class="std std-doc">23 PID/VID 设备产品图与配置接口</span></a></p>
+<ul>
+<li><p>概述</p></li>
+<li><p>获取 pid/vid</p></li>
+<li><p>API 签名</p></li>
+<li><p>Scene 清单</p></li>
+<li><p>内部流程</p></li>
+<li><p>代码示例</p></li>
+<li><p>注意事项</p></li>
+</ul>
+</li>
+</ul>
+</section>
+<hr class="docutils" />
+<section id="id3">
+<h2>快速导航<a class="headerlink" href="#id3" title="链接到此标题。"></a></h2>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>序号</p></th>
+<th class="head"><p>功能模块</p></th>
+<th class="head"><p>说明</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>1</p></td>
+<td><p><a class="reference internal" href="cmd_system_device_info.html"><span class="std std-doc">设备信息与系统信息</span></a></p></td>
+<td><p>获取设备状态、属性、支持的功能</p></td>
+</tr>
+<tr class="row-odd"><td><p>2</p></td>
+<td><p><a class="reference internal" href="cmd_device_volume.html"><span class="std std-doc">音量控制</span></a></p></td>
+<td><p>设置/获取设备音量</p></td>
+</tr>
+<tr class="row-even"><td><p>3</p></td>
+<td><p><a class="reference internal" href="cmd_device_media_controller.html"><span class="std std-doc">设备音乐控制</span></a></p></td>
+<td><p>控制设备音乐播放</p></td>
+</tr>
+<tr class="row-odd"><td><p>4</p></td>
+<td><p><a class="reference internal" href="cmd_device_eq.html"><span class="std std-doc">均衡器调试</span></a></p></td>
+<td><p>EQ 设置、混响调节</p></td>
+</tr>
+<tr class="row-even"><td><p>5</p></td>
+<td><p><a class="reference internal" href="cmd_device_alarm.html"><span class="std std-doc">闹钟功能</span></a></p></td>
+<td><p>设备闹钟设置与管理</p></td>
+</tr>
+<tr class="row-odd"><td><p>6</p></td>
+<td><p><a class="reference internal" href="cmd_device_linein.html"><span class="std std-doc">外接设备控制（LineIn）</span></a></p></td>
+<td><p>LineIn 模式控制</p></td>
+</tr>
+<tr class="row-even"><td><p>7</p></td>
+<td><p><a class="reference internal" href="cmd_device_fm.html"><span class="std std-doc">FM 控制功能</span></a></p></td>
+<td><p>FM 收音机控制</p></td>
+</tr>
+<tr class="row-odd"><td><p>8</p></td>
+<td><p><a class="reference internal" href="cmd_device_light.html"><span class="std std-doc">灯光控制功能</span></a></p></td>
+<td><p>设备灯光效果控制</p></td>
+</tr>
+<tr class="row-even"><td><p>9</p></td>
+<td><p><a class="reference internal" href="cmd_device_id3.html"><span class="std std-doc">ID3 信息控制功能</span></a></p></td>
+<td><p>音乐 ID3 信息与歌词显示</p></td>
+</tr>
+<tr class="row-odd"><td><p>10</p></td>
+<td><p><a class="reference internal" href="cmd_device_tws.html"><span class="std std-doc">TWS 耳机功能</span></a></p></td>
+<td><p>TWS 耳机参数与 ANC 控制</p></td>
+</tr>
+<tr class="row-even"><td><p>11</p></td>
+<td><p><a class="reference internal" href="cmd_device_soundcard.html"><span class="std std-doc">声卡功能配置</span></a></p></td>
+<td><p>声卡效果配置</p></td>
+</tr>
+<tr class="row-odd"><td><p>12</p></td>
+<td><p><a class="reference internal" href="cmd_device_find.html"><span class="std std-doc">查找设备功能</span></a></p></td>
+<td><p>查找设备位置</p></td>
+</tr>
+<tr class="row-even"><td><p>13</p></td>
+<td><p><a class="reference internal" href="cmd_device_custom.html"><span class="std std-doc">用户自定义命令功能</span></a></p></td>
+<td><p>自定义命令交互</p></td>
+</tr>
+<tr class="row-odd"><td><p>14</p></td>
+<td><p><a class="reference internal" href="cmd_device_ota.html"><span class="std std-doc">OTA 升级功能</span></a></p></td>
+<td><p>固件 OTA 升级</p></td>
+</tr>
+<tr class="row-even"><td><p>15</p></td>
+<td><p><a class="reference internal" href="cmd_device_tips_voice.html"><span class="std std-doc">设备提示音替换</span></a></p></td>
+<td><p>提示音文件替换</p></td>
+</tr>
+<tr class="row-odd"><td><p>16</p></td>
+<td><p><a class="reference internal" href="cmd_device_screen.html"><span class="std std-doc">彩屏充电仓功能</span></a></p></td>
+<td><p>屏幕、天气、亮度设置</p></td>
+</tr>
+<tr class="row-even"><td><p>17</p></td>
+<td><p><a class="reference internal" href="cmd_device_spdif.html"><span class="std std-doc">SPDIF 模式</span></a></p></td>
+<td><p>SPDIF 音频源控制</p></td>
+</tr>
+<tr class="row-odd"><td><p>18</p></td>
+<td><p><a class="reference internal" href="cmd_device_pc_server.html"><span class="std std-doc">PC 从机模式</span></a></p></td>
+<td><p>PC 从机播放控制</p></td>
+</tr>
+<tr class="row-even"><td><p>19</p></td>
+<td><p><a class="reference internal" href="cmd_device_record.html"><span class="std std-doc">设备录音传输</span></a></p></td>
+<td><p>设备录音控制与数据传输</p></td>
+</tr>
+<tr class="row-odd"><td><p>20</p></td>
+<td><p><a class="reference internal" href="cmd_device_file_transport.html"><span class="std std-doc">普通文件传输</span></a></p></td>
+<td><p>设备与 APP 双向文件传输</p></td>
+</tr>
+<tr class="row-even"><td><p>21</p></td>
+<td><p><a class="reference internal" href="cmd_device_dial_transport.html"><span class="std std-doc">表盘文件传输</span></a></p></td>
+<td><p>智能手表表盘文件传输与管理</p></td>
+</tr>
+<tr class="row-odd"><td><p>22</p></td>
+<td><p><a class="reference internal" href="cmd_device_popup.html"><span class="std std-doc">弹窗逻辑接口使用</span></a></p></td>
+<td><p>设备弹窗数据、状态与回调接口</p></td>
+</tr>
+<tr class="row-even"><td><p>23</p></td>
+<td><p><a class="reference internal" href="cmd_device_pid_vid.html"><span class="std std-doc">PID/VID 设备产品图与配置接口</span></a></p></td>
+<td><p>设备产品图、按键设置与声卡配置下载</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="页脚">
+        <a href="../import_desc.html" class="btn btn-neutral float-left" title="1. 接入流程" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> 上一页</a>
+        <a href="cmd_system_device_info.html" class="btn btn-neutral float-right" title="2.1. 设备信息与系统信息" accesskey="n" rel="next">下一页 <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; 版权所有 2026, 珠海市杰理科技股份有限公司。
+      <span class="lastupdated">最后更新于 12月 28, 2026.
+      </span></p>
+  </div>
+
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

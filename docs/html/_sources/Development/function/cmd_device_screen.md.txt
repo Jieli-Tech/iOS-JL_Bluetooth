@@ -1,0 +1,468 @@
+# 2.16 彩屏充电仓功能
+
+## 2.16.1 功能描述
+
+如果开发者所使用设备为带屏设备，并支持 RCSP 协议，则可以使用以下的相关接口内容。
+
+当前带屏幕设备设置功能主要包含了：
+
+1. 静态图片设置到设备以及动态图片设置到设备作为屏保
+2. 屏幕亮度设置/获取
+3. 手电筒开关设置/获取
+
+---
+
+## 2.16.2 屏幕亮度设置/获取
+
+此类属于公共属性设置类，开发者可以在 **JLPublicSetting** 中进行获取和设置。
+
+### 2.16.2.1 接口说明
+
+```objectivec
+/// 读取设备当前屏幕亮度
+/// - Parameters:
+///   - manager: 设备
+///   - block: 回调
+- (void)cmdScreenLightGet:(JL_ManagerM *)manager result:(JLPSScreenLightCbk)block;
+
+/// 设置设备的屏幕亮度
+/// - Parameters:
+///   - manager: 设备
+///   - value: 亮度值 0～100
+///   - block: 回调
+- (void)cmdScreenLightSet:(JL_ManagerM *)manager Value:(uint8_t)value result:(JLPSScreenLightCbk)block;
+```
+
+### 2.16.2.2 代码示例
+
+```objectivec
+JL_ManagerM *cmdMgr = [[JL_RunSDK sharedMe] mBleEntityM].mCmdManager;
+__weak typeof(self) weakSelf = self;
+
+// 获取屏幕亮度
+[publicSetting cmdScreenLightGet:cmdMgr result:^(JL_CMDStatus status, uint8_t value) {
+    __strong typeof(weakSelf) strongSelf = weakSelf;
+    if (strongSelf) {
+        [strongSelf->lightSetView setLightValue:value];
+    }
+}];
+
+// 设置屏幕亮度
+[publicSetting cmdScreenLightSet:cmdMgr Value:20 result:^(JL_CMDStatus status, uint8_t value) {
+    // 处理设置结果
+}];
+```
+
+---
+
+## 2.16.3 手电筒设置/获取
+
+此类属于公共属性设置类，开发者可以在 **JLPublicSetting** 中进行获取和设置。
+
+### 2.16.3.1 接口说明
+
+```objectivec
+/// 读取手电筒开关
+/// - Parameters:
+///   - manager: 设备
+///   - block: 回调
+- (void)cmdFlashLightGet:(JL_ManagerM *)manager result:(JLPSFlashLightCbk)block;
+
+/// 设置手电筒开关
+/// - Parameters:
+///   - manager: 设备
+///   - isOn: 开关
+///   - block: 回调
+- (void)cmdFlashLightSet:(JL_ManagerM *)manager Status:(BOOL)isOn result:(JLPSFlashLightCbk)block;
+```
+
+---
+
+## 2.16.4 当前设备使用的屏显信息获取
+
+此类属于公共属性设置类，开发者可以在 **JLPublicSetting** 中进行获取。
+
+### 2.16.4.1 获取功能使用资源设置
+
+以下方法是用于获取当前设备所使用的资源信息：
+
+```objectivec
+/// 获取功能使用资源设置（彩屏舱）
+/// - Parameters:
+///   - manager: 设备
+///   - funcType: 功能码
+///     0x01 屏幕保护程序
+///     0x02 开机动画
+///   - block: 回调
+- (void)cmdDeviceFuncUsedSourceGet:(JL_ManagerM *)manager
+                              Type:(uint8_t)funcType
+                            result:(JLPSSourceInfoCbk)block;
+```
+
+### 2.16.4.2 屏幕参数扩展内容获取
+
+屏幕的参数扩展内容获取，需要通过 **JLDialInfoExtentManager** 获取设备屏幕信息：
+
+```objectivec
+// 屏幕参数扩展内容获取
+[[JLDialInfoExtentManager share] getDialInfoExtented:entity.mCmdManager
+                                              result:^(JL_CMDStatus status, JLDialInfoExtentedModel * _Nullable op) {
+    if (status == JL_CMDStatusSuccess) {
+        [[JL_RunSDK sharedMe] setDialInfoExtentedModel:op];
+    } else {
+        NSLog(@"getDialInfoExtented fail :%d", status);
+    }
+}];
+```
+
+### 2.16.4.3 设备 SDK 信息获取
+
+获取内容的接口在 **JLPublicSetting** 中，可以通过 **cmdDeviceGetDeviceSDKInfo** 获取：
+
+```objectivec
+/// 获取设备 SDK 信息
+/// - Parameters:
+///   - manager: 设备
+///   - block: 回调
+- (void)cmdDeviceGetDeviceSDKInfo:(JL_ManagerM *)manager result:(JLPSSDKInfoCbk)block;
+```
+
+当前 SDK 信息包含了以下信息：
+
+```objectivec
+/// 设备 SDK 信息
+@interface JLPublicSDKInfoModel : NSObject
+
+/// 项目对应 ID
+/// 0x0001 充电仓
+@property(nonatomic, assign) uint16_t projectId;
+
+/// 产品对应 ID
+/// 0x0001 彩屏舱
+@property(nonatomic, assign) uint16_t productId;
+
+/// 芯片 ID
+/// 0x0001 AC701N
+/// 0x0002 AC707N
+@property(nonatomic, assign) uint16_t chipId;
+
+/// 是否支持 gif
+@property(nonatomic, assign) BOOL isSupportGif;
+
+@end
+```
+
+### 2.16.4.4 队列加载示例
+
+我们可以通过队列加载的形式来获取到对应内容：
+
+```objectivec
+// MARK: - 充电仓特殊处理
+- (void)handleWithChargeBin {
+    JLModel_Device *dev = [self.mBleEntityM.mCmdManager getDeviceModel];
+    if (dev.sdkType == JL_SDKTypeChargingCase) {
+        JLPublicSetting *set = [[JL_RunSDK sharedMe] publicSetMgr];
+        JL_ManagerM *mgr = self.mBleEntityM.mCmdManager;
+        JLTaskChain *chain = [JLTaskChain new];
+        
+        // 获取 SDK 信息
+        [chain addTask:^(id _Nonnull input, void (^ _Nonnull completion)(id _Nullable, NSError * _Nullable)) {
+            [set cmdDeviceGetDeviceSDKInfo:mgr result:^(JL_CMDStatus status, JLPublicSDKInfoModel * _Nullable model) {
+                if (status == JL_CMDStatusSuccess) {
+                    [[JL_RunSDK sharedMe] setPublicSDKInfoModel:model];
+                    completion(model, nil);
+                } else {
+                    completion(nil, nil);
+                }
+            }];
+        }];
+        
+        // 获取表盘信息
+        [chain addTask:^(id _Nonnull input, void (^ _Nonnull completion)(id _Nullable, NSError * _Nullable)) {
+            JLPublicSDKInfoModel *model = input;
+            if (model.productId == 0x0001 && model.chipId == 0x0002) {
+                [JL_RunSDK sharedMe].dialUnitMgr = [[JLDialUnitMgr alloc] initWithManager:mgr
+                                                                               completion:^(NSError * _Nullable err) {
+                    if (err != nil) {
+                        completion(nil, err);
+                    } else {
+                        completion([JL_RunSDK sharedMe].dialUnitMgr, nil);
+                    }
+                }];
+            } else {
+                completion(nil, nil);
+            }
+        }];
+        
+        // 获取表盘的文件数据
+        [chain addTask:^(id _Nonnull input, void (^ _Nonnull completion)(id _Nullable, NSError * _Nullable)) {
+            JLDialUnitMgr *manager = input;
+            if (manager) {
+                [manager getFileList:JL_CardTypeFLASH
+                               count:100
+                          completion:^(NSArray<JLDialSourceModel *> * _Nullable list, NSError * _Nullable err) {
+                    if (err != nil) {
+                        completion(nil, err);
+                    } else {
+                        completion(list, nil);
+                    }
+                }];
+            } else {
+                completion(nil, nil);
+            }
+        }];
+        
+        [chain runWithInitialInput:nil completion:^(id _Nullable result, NSError * _Nullable error) {
+            if (error != nil) {
+                kJLLog(JLLOG_ERROR, @"--->update Get file list error.");
+            }
+        }];
+    }
+}
+```
+
+---
+
+## 2.16.5 屏幕保护程序背景获取
+
+此功能需要先对设备进行上述的获取屏幕参数后，才允许进行调用使用，否则会出现传过去的图片，设备端显示不匹配。
+
+由于新旧业务的更迭，获取的方法需要先根据所获取到是设备 SDK 信息区分是哪一款芯片，然后再进行获取。
+
+### 2.16.5.1 获取芯片型号
+
+```objectivec
+- (NSString *)witchChipType {
+    JLPublicSDKInfoModel *model = [JL_RunSDK sharedMe].publicSDKInfoModel;
+    if (model.chipId == 0x02 && model.productId == 0x01 && model.projectId == 0x01) {
+        return @"AC_707";
+    }
+    if (model.chipId == 0x01 && model.productId == 0x01 && model.projectId == 0x02) {
+        return @"AC_701";
+    }
+    return nil;
+}
+```
+
+### 2.16.5.2 AC701N 系列芯片
+
+若固件上是 AC701N 系列的芯片，则使用如下的方法进行获取：
+
+```objectivec
+- (void)request701NScreenSaver {
+    JLPublicSetting *publicMgr = self.publicSetMgr;
+    JL_ManagerM *manager = [[JL_RunSDK sharedMe] mBleEntityM].mCmdManager;
+    
+    [publicMgr cmdDeviceFuncUsedSourceGet:manager
+                                     Type:0x01
+                                   result:^(JL_CMDStatus status, JLPublicSourceInfoModel * _Nullable model) {
+        // TODO: 处理返回的当前屏保信息内容
+    }];
+}
+```
+
+### 2.16.5.3 AC707N 系列芯片
+
+若固件上是 AC707N 系列的芯片，则使用如下的方法进行获取：
+
+因为 707N 系列芯片是复用了表盘信息内容，所以需要先初始化表盘内容。即当前的设备有一个固定的空白表盘，当前轮番切换或者插入屏幕保护背景图片时，等同于给手表设备进行表盘自定义背景的替换、切换。
+
+```objectivec
+- (void)request707NScreenSaver {
+    JLPublicSetting *publicMgr = self.publicSetMgr;
+    JL_ManagerM *manager = [[JL_RunSDK sharedMe] mBleEntityM].mCmdManager;
+    JLDialUnitMgr *dialUnitMgr = [[JL_RunSDK sharedMe] dialUnitMgr];
+    
+    // 请求设备端有多少个屏幕保护背景（表盘背景）列表
+    // 这里需要指定存储的句柄位置以及请求个数
+    [dialUnitMgr getFileList:JL_CardTypeFLASH
+                       count:100
+                  completion:^(NSArray<JLDialSourceModel *> * _Nullable list, NSError * _Nullable err) {
+        if (err != nil) {
+            kJLLog(JLLOG_ERROR, @"--->update Get file list error.");
+        } else {
+            kJLLog(JLLOG_ERROR, @"--->update Get file list success.");
+            for (JLDialSourceModel *model in list) {
+                [model logProperties];
+            }
+        }
+    }];
+    
+    // 请求当前正在使用的屏幕保护背景（表盘背景）
+    [dialUnitMgr dialGetCurrentBackground:^(JLDialSourceModel * _Nullable model, NSError * _Nullable error) {
+        kJLLog(JLLOG_ERROR, @"--->update Get file list success.%@", model);
+    }];
+}
+```
+
+---
+
+## 2.16.6 屏幕图片设置
+
+### 2.16.6.1 AC701N 系列芯片
+
+若固件上是 AC701N 系列的芯片，则使用如下的方法进行设置。
+
+此功能需要先对设备进行上述的获取屏幕参数后，才允许进行调用使用，否则会出现传过去的图片，设备端显示不匹配。
+
+#### 2.16.6.1.1 静态图片设置
+
+当所传输的图片是静态图时，使用以下的方法进行设置：
+
+```objectivec
+JLDialInfoExtentedModel *model = [[JL_RunSDK sharedMe] dialInfoExtentedModel];
+CGSize size = CGSizeMake(320, 172);
+if (model.size.width != 0) {
+    size = [model size];
+}
+
+UIImage *targetImage = [UIImage new]; // FIXME: 目标图片
+NSData *imgData = [JLBmpConvert resizeImage:targetImage andResizeTo:size];
+
+JLBmpConvertOption *option = [[JLBmpConvertOption alloc] init];
+option.convertType = JLBmpConvertType701N_RBG;
+JLImageConvertResult *result = [JLBmpConvert convert:option ImageData:imgData];
+
+// 开始传输屏幕保护程序
+[DialManager addFile:@"VIE_1" Content:result.outFileData Result:^(DialOperateType type, float progress) {
+    // 处理传输进度
+}];
+```
+
+#### 2.16.6.1.2 GIF 图片设置
+
+如果开发者所下发的图片是 GIF 的时候，需要先对图片进行转换才可以下发到设备。由于 GIF 的尺寸比较大，开发者需要先与固件端协商好所使用的 GIF 大小。
+
+**注意**：这里还需要根据获取到的设备信息进行查看是否支持 GIF。
+
+```objectivec
+NSString *gifUrl = @"xxxxx/xxxxxx/xxxx.gif"; // FIXME: gifUrl
+NSData *data = [NSData dataWithContentsOfURL:[NSURL URLWithString:gifUrl]];
+NSString *tmpBin = [NSString stringWithFormat:@"%@/tmp.bin",
+                    [NSSearchPathForDirectoriesInDomains(NSLibraryDirectory, NSUserDomainMask, YES) firstObject]];
+NSString *fileName = @"VIE_1";
+
+__weak typeof(self) weakSelf = self;
+[JLGifBin makeDataToBin:data
+                  Level:1
+               ChipType:JLGIFBinChipJL_701N
+                 Result:^(int code, NSData * _Nullable binData) {
+    __strong typeof(weakSelf) strongSelf = weakSelf;
+    if (code == 0 && binData) {
+        NSFileManager *fm = [NSFileManager defaultManager];
+        [fm removeItemAtPath:tmpBin error:nil];
+        [fm createFileAtPath:tmpBin contents:binData attributes:nil];
+        
+        NSString *name = [NSString stringWithFormat:@"/%@.RES", fileName];
+        [DialManager addFile:name Content:binData Result:^(DialOperateType type, float progress) {
+            // 处理传输进度
+        }];
+    }
+}];
+```
+
+### 2.16.6.2 AC707N 系列芯片
+
+若固件上是 AC707N 系列的芯片，则使用如下的方法进行设置。
+
+因为 707N 系列芯片是复用了表盘信息内容，所以需要先初始化表盘内容。
+
+```objectivec
+JLDialUnitMgr *dialUnitMgr = [[JL_RunSDK sharedMe] dialUnitMgr];
+JLDialInfoExtentedModel *model = [[JL_RunSDK sharedMe] dialInfoExtentedModel];
+
+CGSize size = CGSizeMake(320, 172);
+if (model.size.width != 0) {
+    size = [model size];
+}
+
+UIImage *targetImage = [UIImage new]; // FIXME: 目标图片
+NSData *imgData = [JLBmpConvert resizeImage:targetImage andResizeTo:size];
+
+JLBmpConvertOption *option = [[JLBmpConvertOption alloc] init];
+option.convertType = JLBmpConvertType701N_RBG;
+JLImageConvertResult *result = [JLBmpConvert convert:option ImageData:imgData];
+
+// 若为 GIF
+// [JLGifBin makeDataToBin:data Level:1 ChipType:JLGIFBinChipJL_701N Result:^(int code, NSData * _Nullable binData) {
+//     // ...
+// }];
+
+[dialUnitMgr updateFileToDevice:JL_FileHandleTypeFLASH
+                             Data:result.outFileData
+                         FilePath:@"/VIE_1"
+                       completion:^(int status, double progress, NSError * _Nullable err) {
+    // 0:成功 1:传输中 -1:失败
+    if (status == -1) {
+        // 失败
+    }
+    if (status == 0) {
+        // 成功
+        
+        // 激活表盘操作
+        JLDialSourceModel *model = [[JLDialSourceModel alloc] init];
+        model.fileName = @"VIE_1";
+        [dialUnitMgr dialActiveCustomBackground:model Completion:^(BOOL state, NSError * _Nullable error) {
+            // 处理激活结果
+        }];
+    }
+    if (status == 1) {
+        // 传输中
+    }
+}];
+```
+
+---
+
+## 2.16.7 同步天气到设备
+
+此部分功能需要利用第三方服务，先获取了地理位置后再获取天气信息。
+
+```objectivec
+AMapLocalWeatherLive *live = response.lives[0];
+[live logProperties];
+
+NSDateFormatter *fm = [NSDateFormatter new];
+fm.dateFormat = @"yyyy-MM-dd HH:mm:ss";
+
+JL_MSG_Weather *weather = [JL_MSG_Weather new];
+weather.date = [fm dateFromString:live.reportTime];
+weather.province = live.province;
+weather.city = live.city;
+weather.code = [self weatherTypeFromString:live.weather];
+weather.temperature = live.temperature.integerValue;
+weather.humidity = live.humidity.integerValue;
+
+NSCharacterSet *nonDigitsSet = [[NSCharacterSet decimalDigitCharacterSet] invertedSet];
+NSString *digitsOnlyString = [live.windPower stringByReplacingOccurrencesOfString:@""
+                                                                        withString:@""
+                                                                           options:NSRegularExpressionSearch
+                                                                             range:NSMakeRange(0, live.windPower.length)];
+weather.wind = digitsOnlyString.integerValue;
+weather.direction = [self wDirectionTypeFrom:live.windDirection];
+
+[[JLWearable sharedInstance] w_syncWeather:weather
+                                withEntity:[[JL_RunSDK sharedMe] mBleEntityM]
+                                    result:^(BOOL succeed) {
+    NSLog(@"weather sync to device isSuccess:%d", succeed);
+}];
+```
+
+---
+
+## 2.16.8 芯片型号对照表
+
+| 芯片型号 | chipId | productId | projectId |
+|---------|--------|-----------|-----------|
+| AC701N | 0x01 | 0x01 | 0x02 |
+| AC707N | 0x02 | 0x01 | 0x01 |
+
+---
+
+## 2.16.9 注意事项
+
+1. **屏幕参数获取**：在进行屏幕图片设置前，必须先获取屏幕参数，否则会出现传过去的图片设备端显示不匹配的情况
+2. **芯片区分**：由于新旧业务的更迭，需要根据设备 SDK 信息区分芯片型号（AC701N/AC707N），然后使用对应的方法
+3. **GIF 支持**：下发 GIF 图片前，需要先根据获取到的设备信息查看是否支持 GIF
+4. **尺寸协商**：GIF 的尺寸比较大，开发者需要先与固件端协商好所使用的 GIF 大小
+5. **707N 表盘复用**：AC707N 系列芯片复用了表盘信息内容，需要先初始化表盘内容，设置屏幕保护背景等同于表盘自定义背景的替换、切换

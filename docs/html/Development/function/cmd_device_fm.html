@@ -1,0 +1,548 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="zh-CN" data-content_root="../../">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>2.7 FM 控制功能 &mdash; 杰理之家开发文档(iOS) 1.16.0 文档</title>
+      <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="../../_static/css/theme.css?v=9edc463e" />
+      <link rel="stylesheet" type="text/css" href="../../_static/graphviz.css?v=4ae1632d" />
+      <link rel="stylesheet" type="text/css" href="https://doc.zh-jieli.com/Apps/static/css/custom.css" />
+
+  
+      <script src="../../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../../_static/documentation_options.js?v=ba97674d"></script>
+      <script src="../../_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="../../_static/sphinx_highlight.js?v=6ffebe34"></script>
+      <script src="../../_static/translations.js?v=540d3cec"></script>
+      <script src="https://doc.zh-jieli.com/Apps/static/js/custom.js"></script>
+    <script src="../../_static/js/theme.js"></script>
+    <link rel="index" title="索引" href="../../genindex.html" />
+    <link rel="search" title="搜索" href="../../search.html" />
+    <link rel="next" title="2.8 灯光控制功能" href="cmd_device_light.html" />
+    <link rel="prev" title="2.6 外接设备控制功能（LineIn）" href="cmd_device_linein.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../../index.html">
+            
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../../search.html" method="get">
+    <input type="text" name="q" placeholder="搜索文档" aria-label="搜索文档" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="导航菜单">
+              <p class="caption" role="heading"><span class="caption-text">开发框架</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../Framework/framework.html">SDK架构</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">开发说明</span></p>
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="../import_desc.html">1. 接入流程</a></li>
+<li class="toctree-l1"><a class="reference internal" href="index.html">2.功能模块开发说明</a></li>
+<li class="toctree-l1"><a class="reference internal" href="cmd_system_device_info.html">2.1. 设备信息与系统信息</a></li>
+<li class="toctree-l1"><a class="reference internal" href="cmd_device_volume.html">2.2. 音量控制功能</a></li>
+<li class="toctree-l1"><a class="reference internal" href="cmd_device_media_controller.html">2.3 设备音乐控制</a></li>
+<li class="toctree-l1"><a class="reference internal" href="cmd_device_eq.html">2.4 均衡器调试功能</a></li>
+<li class="toctree-l1"><a class="reference internal" href="cmd_device_alarm.html">2.5 闹钟功能</a></li>
+<li class="toctree-l1"><a class="reference internal" href="cmd_device_linein.html">2.6 外接设备控制功能（LineIn）</a></li>
+<li class="toctree-l1 current"><a class="current reference internal" href="#">2.7 FM 控制功能</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="#id1">2.7.1 功能描述</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#id2">2.7.2 数据模型</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#jl-fcmdfm">JL_FCmdFM 控制命令枚举</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#jl-fmsearch">JL_FMSearch 搜索模式枚举</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#jl-fmstatus">JL_FMStatus 状态枚举</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#jl-fmmode">JL_FMMode 频段模式枚举</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#jlmodel-fm">JLModel_FM 数据模型</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="#api">2.7.3 API 接口</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#jl-fmmanager">JL_FmManager 管理器</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="#id3">2.7.4 使用示例</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#id4">切换到 FM 模式</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#id5">上一个频点</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#id6">下一个频点</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#id7">上一个频道</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#id8">下一个频道</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#id9">搜索频点</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#id10">选择频道</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#id11">选择频点</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#id12">删除频道</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#id13">删除频点</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#id14">播放/暂停控制</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#swift">Swift 示例</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="#id15">2.7.5 获取 FM 信息</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#id16">Swift 示例</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="#id17">2.7.6 注意事项</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="cmd_device_light.html">2.8 灯光控制功能</a></li>
+<li class="toctree-l1"><a class="reference internal" href="cmd_device_id3.html">2.9 ID3 信息控制功能</a></li>
+<li class="toctree-l1"><a class="reference internal" href="cmd_device_tws.html">2.10 TWS 耳机功能</a></li>
+<li class="toctree-l1"><a class="reference internal" href="cmd_device_soundcard.html">2.11 声卡功能配置</a></li>
+<li class="toctree-l1"><a class="reference internal" href="cmd_device_find.html">2.12 查找设备功能</a></li>
+<li class="toctree-l1"><a class="reference internal" href="cmd_device_custom.html">2.13 用户自定义命令功能</a></li>
+<li class="toctree-l1"><a class="reference internal" href="cmd_device_ota.html">2.14 OTA 升级功能</a></li>
+<li class="toctree-l1"><a class="reference internal" href="cmd_device_tips_voice.html">2.15 设备提示音替换</a></li>
+<li class="toctree-l1"><a class="reference internal" href="cmd_device_screen.html">2.16 彩屏充电仓功能</a></li>
+<li class="toctree-l1"><a class="reference internal" href="cmd_device_spdif.html">2.17 SPDIF/PC 模式</a></li>
+<li class="toctree-l1"><a class="reference internal" href="cmd_device_pc_server.html">2.18 PC 从机模式</a></li>
+<li class="toctree-l1"><a class="reference internal" href="cmd_device_record.html">2.19 设备录音传输</a></li>
+<li class="toctree-l1"><a class="reference internal" href="cmd_device_file_transport.html">2.20 普通文件传输</a></li>
+<li class="toctree-l1"><a class="reference internal" href="cmd_device_dial_transport.html">2.21  表盘文件（资源文件）传输</a></li>
+<li class="toctree-l1"><a class="reference internal" href="cmd_device_popup.html">2.22 弹窗逻辑接口使用</a></li>
+<li class="toctree-l1"><a class="reference internal" href="cmd_device_pid_vid.html">2.23 PID/VID 设备产品图与配置接口</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../browse_desc.html">3. 目录浏览</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../translation_desc.html">4. 翻译传输功能使用</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../auracast_desc.html">5. Auracast 设备广播与发射设置交互</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../gatt_over_edr_desc.html">6. GATT Over Edr 连接</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../JLStreamTransfer.html">7. 流媒体传输</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../av_control_desc.html">8. 音视频控制（拍照 / 录像 / 录音）</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">工程介绍</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../resource/index.html">1. SDK开发包介绍</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../resource/index.html#id1">2. 功能实现参考</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../resource/JLBmpConvertKit.html">3. 资源处理框架 (JLBmpConvertKit)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../resource/JLVideoTool.html">4. 图片处理与视频编码工具库 (JLVideoTool)</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">其他</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../Other/debug.html">测试调试</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../Other/faq.html">常见问题（FAQ）</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../Other/AccessorySetupKit.html">AccessorySetupKit 接入指南(<span class="xref std std-ref">🌟BETA🌟</span>)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../Other/version.html">发布记录</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../Other/openSourceCommunity.html">开源社区</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="移动版导航菜单" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../../index.html">杰理之家开发文档(iOS)</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="页面导航">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../../index.html" class="icon icon-home" aria-label="Home"></a></li>
+      <li class="breadcrumb-item active">2.7 FM 控制功能</li>
+      <li class="wy-breadcrumbs-aside">
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section class="tex2jax_ignore mathjax_ignore" id="fm">
+<h1>2.7 FM 控制功能<a class="headerlink" href="#fm" title="链接到此标题。"></a></h1>
+<section id="id1">
+<h2>2.7.1 功能描述<a class="headerlink" href="#id1" title="链接到此标题。"></a></h2>
+<p>FM 控制功能用于控制设备收音机模块的相关操作，包括频点切换、频道管理、搜索等功能。</p>
+</section>
+<section id="id2">
+<h2>2.7.2 数据模型<a class="headerlink" href="#id2" title="链接到此标题。"></a></h2>
+<section id="jl-fcmdfm">
+<h3>JL_FCmdFM 控制命令枚举<a class="headerlink" href="#jl-fcmdfm" title="链接到此标题。"></a></h3>
+<div class="highlight-objc notranslate"><div class="highlight"><pre><span></span><span class="k">typedef</span><span class="w"> </span><span class="n">NS_ENUM</span><span class="p">(</span><span class="kt">UInt8</span><span class="p">,</span><span class="w"> </span><span class="n">JL_FCmdFM</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="n">JL_FCmdFMPP</span><span class="w">                     </span><span class="o">=</span><span class="w"> </span><span class="mh">0x01</span><span class="p">,</span><span class="w"> </span><span class="c1">//FM 暂停/播放</span>
+<span class="w">    </span><span class="n">JL_FCmdFMPonitBefore</span><span class="w">            </span><span class="o">=</span><span class="w"> </span><span class="mh">0x02</span><span class="p">,</span><span class="w"> </span><span class="c1">//上一个频点</span>
+<span class="w">    </span><span class="n">JL_FCmdFMPonitNext</span><span class="w">              </span><span class="o">=</span><span class="w"> </span><span class="mh">0x03</span><span class="p">,</span><span class="w"> </span><span class="c1">//下一个频点</span>
+<span class="w">    </span><span class="n">JL_FCmdFMChannelBefore</span><span class="w">          </span><span class="o">=</span><span class="w"> </span><span class="mh">0x04</span><span class="p">,</span><span class="w"> </span><span class="c1">//上一个频道</span>
+<span class="w">    </span><span class="n">JL_FCmdFMChannelNext</span><span class="w">            </span><span class="o">=</span><span class="w"> </span><span class="mh">0x05</span><span class="p">,</span><span class="w"> </span><span class="c1">//下一个频道</span>
+<span class="w">    </span><span class="n">JL_FCmdFMSearch</span><span class="w">                 </span><span class="o">=</span><span class="w"> </span><span class="mh">0x06</span><span class="p">,</span><span class="w"> </span><span class="c1">//扫描</span>
+<span class="w">    </span><span class="n">JL_FCmdFMChannelSelect</span><span class="w">          </span><span class="o">=</span><span class="w"> </span><span class="mh">0x07</span><span class="p">,</span><span class="w"> </span><span class="c1">//选择频道</span>
+<span class="w">    </span><span class="n">JL_FCmdFMChannelDelete</span><span class="w">          </span><span class="o">=</span><span class="w"> </span><span class="mh">0x08</span><span class="p">,</span><span class="w"> </span><span class="c1">//删除频道</span>
+<span class="w">    </span><span class="n">JL_FCmdFMFrequencySelect</span><span class="w">        </span><span class="o">=</span><span class="w"> </span><span class="mh">0x09</span><span class="p">,</span><span class="w"> </span><span class="c1">//选择频点</span>
+<span class="w">    </span><span class="n">JL_FCmdFMFrequencyDelete</span><span class="w">        </span><span class="o">=</span><span class="w"> </span><span class="mh">0x0a</span><span class="p">,</span><span class="w"> </span><span class="c1">//删除频点</span>
+<span class="p">};</span>
+</pre></div>
+</div>
+</section>
+<section id="jl-fmsearch">
+<h3>JL_FMSearch 搜索模式枚举<a class="headerlink" href="#jl-fmsearch" title="链接到此标题。"></a></h3>
+<div class="highlight-objc notranslate"><div class="highlight"><pre><span></span><span class="k">typedef</span><span class="w"> </span><span class="n">NS_ENUM</span><span class="p">(</span><span class="kt">UInt8</span><span class="p">,</span><span class="w"> </span><span class="n">JL_FMSearch</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="n">JL_FMSearchALL</span><span class="w">                  </span><span class="o">=</span><span class="w"> </span><span class="mh">0x00</span><span class="p">,</span><span class="w"> </span><span class="c1">//全频段搜索</span>
+<span class="w">    </span><span class="n">JL_FMSearchForward</span><span class="w">              </span><span class="o">=</span><span class="w"> </span><span class="mh">0x01</span><span class="p">,</span><span class="w"> </span><span class="c1">//向前搜索</span>
+<span class="w">    </span><span class="n">JL_FMSearchBackward</span><span class="w">             </span><span class="o">=</span><span class="w"> </span><span class="mh">0x02</span><span class="p">,</span><span class="w"> </span><span class="c1">//向后搜索</span>
+<span class="w">    </span><span class="n">JL_FMSearchStop</span><span class="w">                 </span><span class="o">=</span><span class="w"> </span><span class="mh">0x03</span><span class="p">,</span><span class="w"> </span><span class="c1">//停止搜索</span>
+<span class="p">};</span>
+</pre></div>
+</div>
+</section>
+<section id="jl-fmstatus">
+<h3>JL_FMStatus 状态枚举<a class="headerlink" href="#jl-fmstatus" title="链接到此标题。"></a></h3>
+<div class="highlight-objc notranslate"><div class="highlight"><pre><span></span><span class="k">typedef</span><span class="w"> </span><span class="n">NS_ENUM</span><span class="p">(</span><span class="kt">UInt8</span><span class="p">,</span><span class="w"> </span><span class="n">JL_FMStatus</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="n">JL_FMStatusPause</span><span class="w">                </span><span class="o">=</span><span class="w"> </span><span class="mh">0x01</span><span class="p">,</span><span class="w"> </span><span class="c1">//暂停</span>
+<span class="w">    </span><span class="n">JL_FMStatusPlay</span><span class="w">                 </span><span class="o">=</span><span class="w"> </span><span class="mh">0x02</span><span class="p">,</span><span class="w"> </span><span class="c1">//播放</span>
+<span class="w">    </span><span class="n">JL_FMStatusSearching</span><span class="w">            </span><span class="o">=</span><span class="w"> </span><span class="mh">0x03</span><span class="p">,</span><span class="w"> </span><span class="c1">//搜索中</span>
+<span class="w">    </span><span class="n">JL_FMStatusUnknown</span><span class="p">,</span>
+<span class="p">};</span>
+</pre></div>
+</div>
+</section>
+<section id="jl-fmmode">
+<h3>JL_FMMode 频段模式枚举<a class="headerlink" href="#jl-fmmode" title="链接到此标题。"></a></h3>
+<div class="highlight-objc notranslate"><div class="highlight"><pre><span></span><span class="k">typedef</span><span class="w"> </span><span class="n">NS_ENUM</span><span class="p">(</span><span class="kt">UInt8</span><span class="p">,</span><span class="w"> </span><span class="n">JL_FMMode</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="n">JL_FMMode875Mhz</span><span class="w">                 </span><span class="o">=</span><span class="w"> </span><span class="mh">0x00</span><span class="p">,</span><span class="w"> </span><span class="c1">//87.5-108.0Mhz</span>
+<span class="w">    </span><span class="n">JL_FMMode760Mhz</span><span class="w">                 </span><span class="o">=</span><span class="w"> </span><span class="mh">0x01</span><span class="p">,</span><span class="w"> </span><span class="c1">//76.5-108.0Mhz</span>
+<span class="w">    </span><span class="n">JL_FMModeUnknown</span><span class="p">,</span>
+<span class="p">};</span>
+</pre></div>
+</div>
+</section>
+<section id="jlmodel-fm">
+<h3>JLModel_FM 数据模型<a class="headerlink" href="#jlmodel-fm" title="链接到此标题。"></a></h3>
+<div class="highlight-objc notranslate"><div class="highlight"><pre><span></span><span class="k">@interface</span> <span class="nc">JLModel_FM</span> : <span class="bp">NSObject</span>
+
+<span class="c1">/// FM 频点值</span>
+<span class="k">@property</span><span class="w"> </span><span class="p">(</span><span class="k">assign</span><span class="p">,</span><span class="w"> </span><span class="k">nonatomic</span><span class="p">)</span><span class="w"> </span><span class="kt">uint16_t</span><span class="w"> </span><span class="n">frequency</span><span class="p">;</span>
+
+<span class="c1">/// FM 频道名称</span>
+<span class="k">@property</span><span class="w"> </span><span class="p">(</span><span class="k">copy</span><span class="p">,</span><span class="w"> </span><span class="k">nonatomic</span><span class="p">)</span><span class="w"> </span><span class="bp">NSString</span><span class="w"> </span><span class="o">*</span><span class="n">channelName</span><span class="p">;</span>
+
+<span class="c1">/// 是否为有效频点</span>
+<span class="k">@property</span><span class="w"> </span><span class="p">(</span><span class="k">assign</span><span class="p">,</span><span class="w"> </span><span class="k">nonatomic</span><span class="p">)</span><span class="w"> </span><span class="kt">BOOL</span><span class="w"> </span><span class="n">isValid</span><span class="p">;</span>
+
+<span class="k">@end</span>
+</pre></div>
+</div>
+</section>
+</section>
+<section id="api">
+<h2>2.7.3 API 接口<a class="headerlink" href="#api" title="链接到此标题。"></a></h2>
+<section id="jl-fmmanager">
+<h3>JL_FmManager 管理器<a class="headerlink" href="#jl-fmmanager" title="链接到此标题。"></a></h3>
+<div class="highlight-objc notranslate"><div class="highlight"><pre><span></span><span class="k">@interface</span> <span class="nc">JL_FmManager</span> : <span class="nc">JL_FunctionBaseManager</span>
+
+<span class="c1">/// FM 状态</span>
+<span class="k">@property</span><span class="w"> </span><span class="p">(</span><span class="k">assign</span><span class="p">,</span><span class="k">nonatomic</span><span class="p">)</span><span class="w"> </span><span class="n">JL_FMStatus</span><span class="w"> </span><span class="n">fmStatus</span><span class="p">;</span>
+
+<span class="c1">/// FM 频段范围</span>
+<span class="c1">/// 76.5-108.0Mhz 或 87.5-108.0Mhz</span>
+<span class="k">@property</span><span class="w"> </span><span class="p">(</span><span class="k">assign</span><span class="p">,</span><span class="k">nonatomic</span><span class="p">)</span><span class="w"> </span><span class="n">JL_FMMode</span><span class="w"> </span><span class="n">fmMode</span><span class="p">;</span>
+
+<span class="c1">/// 当前 FM 频点</span>
+<span class="k">@property</span><span class="w"> </span><span class="p">(</span><span class="k">strong</span><span class="p">,</span><span class="k">nonatomic</span><span class="p">)</span><span class="w"> </span><span class="n">JLModel_FM</span><span class="w"> </span><span class="o">*</span><span class="n">currentFm</span><span class="p">;</span>
+
+<span class="c1">/// FM 列表</span>
+<span class="k">@property</span><span class="w"> </span><span class="p">(</span><span class="k">strong</span><span class="p">,</span><span class="k">nonatomic</span><span class="p">)</span><span class="w"> </span><span class="bp">NSArray</span><span class="w"> </span><span class="o">*</span><span class="n">fmArray</span><span class="p">;</span>
+
+<span class="cp">#pragma mark - FM 相关操作</span>
+<span class="cm">/**</span>
+<span class="cm"> FM 控制命令</span>
+<span class="cm"> @param cmd FM 功能命令</span>
+<span class="cm"> @param search FM 搜索模式</span>
+<span class="cm"> @param channel FM 频道</span>
+<span class="cm"> @param frequency FM 频点</span>
+<span class="cm"> @param result 返回结果</span>
+<span class="cm"> */</span>
+<span class="p">-(</span><span class="kt">void</span><span class="p">)</span><span class="nf">cmdFm:</span><span class="p">(</span><span class="n">JL_FCmdFM</span><span class="p">)</span><span class="nv">cmd</span>
+<span class="w">      </span><span class="nl">Saerch</span><span class="p">:(</span><span class="n">JL_FMSearch</span><span class="p">)</span><span class="nv">search</span>
+<span class="w">     </span><span class="nl">Channel</span><span class="p">:(</span><span class="kt">uint8_t</span><span class="p">)</span><span class="nv">channel</span>
+<span class="w">   </span><span class="nl">Frequency</span><span class="p">:(</span><span class="kt">uint16_t</span><span class="p">)</span><span class="nv">frequency</span>
+<span class="w">      </span><span class="nl">Result</span><span class="p">:(</span><span class="n">JL_CMD_RESPOND</span><span class="w"> </span><span class="n">__nullable</span><span class="p">)</span><span class="nv">result</span><span class="p">;</span>
+
+<span class="k">@end</span>
+</pre></div>
+</div>
+</section>
+</section>
+<section id="id3">
+<h2>2.7.4 使用示例<a class="headerlink" href="#id3" title="链接到此标题。"></a></h2>
+<section id="id4">
+<h3>切换到 FM 模式<a class="headerlink" href="#id4" title="链接到此标题。"></a></h3>
+<div class="highlight-objc notranslate"><div class="highlight"><pre><span></span><span class="n">JL_EntityM</span><span class="w"> </span><span class="o">*</span><span class="n">entity</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">[[</span><span class="n">JL_RunSDK</span><span class="w"> </span><span class="n">sharedMe</span><span class="p">]</span><span class="w"> </span><span class="n">mBleEntityM</span><span class="p">];</span>
+<span class="p">[</span><span class="n">entity</span><span class="p">.</span><span class="n">mCmdManager</span><span class="w"> </span><span class="n">cmdFunction</span><span class="o">:</span><span class="n">JL_FunctionCodeCOMMON</span>
+<span class="w">                        </span><span class="nl">Command</span><span class="p">:</span><span class="n">JL_FunctionCodeFM</span>
+<span class="w">                         </span><span class="nl">Extend</span><span class="p">:</span><span class="mh">0x00</span>
+<span class="w">                         </span><span class="nl">Result</span><span class="p">:</span><span class="nb">nil</span><span class="p">];</span>
+</pre></div>
+</div>
+</section>
+<section id="id5">
+<h3>上一个频点<a class="headerlink" href="#id5" title="链接到此标题。"></a></h3>
+<div class="highlight-objc notranslate"><div class="highlight"><pre><span></span><span class="n">JL_EntityM</span><span class="w"> </span><span class="o">*</span><span class="n">entity</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">[[</span><span class="n">JL_RunSDK</span><span class="w"> </span><span class="n">sharedMe</span><span class="p">]</span><span class="w"> </span><span class="n">mBleEntityM</span><span class="p">];</span>
+<span class="n">JLModel_Device</span><span class="w"> </span><span class="o">*</span><span class="n">model</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">[</span><span class="n">entity</span><span class="p">.</span><span class="n">mCmdManager</span><span class="w"> </span><span class="n">outputDeviceModel</span><span class="p">];</span>
+
+<span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">model</span><span class="p">.</span><span class="n">currentFunc</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="n">JL_FunctionCodeFM</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="p">[</span><span class="n">entity</span><span class="p">.</span><span class="n">mCmdManager</span><span class="p">.</span><span class="n">mFmManager</span><span class="w"> </span><span class="n">cmdFm</span><span class="o">:</span><span class="n">JL_FCmdFMPonitBefore</span>
+<span class="w">                                  </span><span class="nl">Saerch</span><span class="p">:</span><span class="mh">0x00</span>
+<span class="w">                                 </span><span class="nl">Channel</span><span class="p">:</span><span class="mh">0x00</span>
+<span class="w">                               </span><span class="nl">Frequency</span><span class="p">:</span><span class="mh">0x00</span>
+<span class="w">                                  </span><span class="nl">Result</span><span class="p">:</span><span class="nb">nil</span><span class="p">];</span>
+<span class="p">}</span>
+</pre></div>
+</div>
+</section>
+<section id="id6">
+<h3>下一个频点<a class="headerlink" href="#id6" title="链接到此标题。"></a></h3>
+<div class="highlight-objc notranslate"><div class="highlight"><pre><span></span><span class="p">[</span><span class="n">entity</span><span class="p">.</span><span class="n">mCmdManager</span><span class="p">.</span><span class="n">mFmManager</span><span class="w"> </span><span class="n">cmdFm</span><span class="o">:</span><span class="n">JL_FCmdFMPonitNext</span>
+<span class="w">                              </span><span class="nl">Saerch</span><span class="p">:</span><span class="mh">0x00</span>
+<span class="w">                             </span><span class="nl">Channel</span><span class="p">:</span><span class="mh">0x00</span>
+<span class="w">                           </span><span class="nl">Frequency</span><span class="p">:</span><span class="mh">0x00</span>
+<span class="w">                              </span><span class="nl">Result</span><span class="p">:</span><span class="nb">nil</span><span class="p">];</span>
+</pre></div>
+</div>
+</section>
+<section id="id7">
+<h3>上一个频道<a class="headerlink" href="#id7" title="链接到此标题。"></a></h3>
+<div class="highlight-objc notranslate"><div class="highlight"><pre><span></span><span class="p">[</span><span class="n">entity</span><span class="p">.</span><span class="n">mCmdManager</span><span class="p">.</span><span class="n">mFmManager</span><span class="w"> </span><span class="n">cmdFm</span><span class="o">:</span><span class="n">JL_FCmdFMChannelBefore</span>
+<span class="w">                              </span><span class="nl">Saerch</span><span class="p">:</span><span class="mh">0x00</span>
+<span class="w">                             </span><span class="nl">Channel</span><span class="p">:</span><span class="mh">0x00</span>
+<span class="w">                           </span><span class="nl">Frequency</span><span class="p">:</span><span class="mh">0x00</span>
+<span class="w">                              </span><span class="nl">Result</span><span class="p">:</span><span class="nb">nil</span><span class="p">];</span>
+</pre></div>
+</div>
+</section>
+<section id="id8">
+<h3>下一个频道<a class="headerlink" href="#id8" title="链接到此标题。"></a></h3>
+<div class="highlight-objc notranslate"><div class="highlight"><pre><span></span><span class="p">[</span><span class="n">entity</span><span class="p">.</span><span class="n">mCmdManager</span><span class="p">.</span><span class="n">mFmManager</span><span class="w"> </span><span class="n">cmdFm</span><span class="o">:</span><span class="n">JL_FCmdFMChannelNext</span>
+<span class="w">                              </span><span class="nl">Saerch</span><span class="p">:</span><span class="mh">0x00</span>
+<span class="w">                             </span><span class="nl">Channel</span><span class="p">:</span><span class="mh">0x00</span>
+<span class="w">                           </span><span class="nl">Frequency</span><span class="p">:</span><span class="mh">0x00</span>
+<span class="w">                              </span><span class="nl">Result</span><span class="p">:</span><span class="nb">nil</span><span class="p">];</span>
+</pre></div>
+</div>
+</section>
+<section id="id9">
+<h3>搜索频点<a class="headerlink" href="#id9" title="链接到此标题。"></a></h3>
+<div class="highlight-objc notranslate"><div class="highlight"><pre><span></span><span class="c1">// 全频段搜索</span>
+<span class="p">[</span><span class="n">entity</span><span class="p">.</span><span class="n">mCmdManager</span><span class="p">.</span><span class="n">mFmManager</span><span class="w"> </span><span class="n">cmdFm</span><span class="o">:</span><span class="n">JL_FCmdFMSearch</span>
+<span class="w">                              </span><span class="nl">Saerch</span><span class="p">:</span><span class="n">JL_FMSearchALL</span>
+<span class="w">                             </span><span class="nl">Channel</span><span class="p">:</span><span class="mh">0x00</span>
+<span class="w">                           </span><span class="nl">Frequency</span><span class="p">:</span><span class="mh">0x00</span>
+<span class="w">                              </span><span class="nl">Result</span><span class="p">:</span><span class="o">^</span><span class="p">(</span><span class="n">JL_CMDStatus</span><span class="w"> </span><span class="n">status</span><span class="p">,</span><span class="w"> </span><span class="kt">uint8_t</span><span class="w"> </span><span class="n">sn</span><span class="p">,</span><span class="w"> </span><span class="bp">NSData</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">_Nullable</span><span class="w"> </span><span class="n">data</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="c1">// 搜索完成回调</span>
+<span class="p">}];</span>
+
+<span class="c1">// 向前搜索</span>
+<span class="p">[</span><span class="n">entity</span><span class="p">.</span><span class="n">mCmdManager</span><span class="p">.</span><span class="n">mFmManager</span><span class="w"> </span><span class="n">cmdFm</span><span class="o">:</span><span class="n">JL_FCmdFMSearch</span>
+<span class="w">                              </span><span class="nl">Saerch</span><span class="p">:</span><span class="n">JL_FMSearchForward</span>
+<span class="w">                             </span><span class="nl">Channel</span><span class="p">:</span><span class="mh">0x00</span>
+<span class="w">                           </span><span class="nl">Frequency</span><span class="p">:</span><span class="mh">0x00</span>
+<span class="w">                              </span><span class="nl">Result</span><span class="p">:</span><span class="nb">nil</span><span class="p">];</span>
+
+<span class="c1">// 向后搜索</span>
+<span class="p">[</span><span class="n">entity</span><span class="p">.</span><span class="n">mCmdManager</span><span class="p">.</span><span class="n">mFmManager</span><span class="w"> </span><span class="n">cmdFm</span><span class="o">:</span><span class="n">JL_FCmdFMSearch</span>
+<span class="w">                              </span><span class="nl">Saerch</span><span class="p">:</span><span class="n">JL_FMSearchBackward</span>
+<span class="w">                             </span><span class="nl">Channel</span><span class="p">:</span><span class="mh">0x00</span>
+<span class="w">                           </span><span class="nl">Frequency</span><span class="p">:</span><span class="mh">0x00</span>
+<span class="w">                              </span><span class="nl">Result</span><span class="p">:</span><span class="nb">nil</span><span class="p">];</span>
+
+<span class="c1">// 停止搜索</span>
+<span class="p">[</span><span class="n">entity</span><span class="p">.</span><span class="n">mCmdManager</span><span class="p">.</span><span class="n">mFmManager</span><span class="w"> </span><span class="n">cmdFm</span><span class="o">:</span><span class="n">JL_FCmdFMSearch</span>
+<span class="w">                              </span><span class="nl">Saerch</span><span class="p">:</span><span class="n">JL_FMSearchStop</span>
+<span class="w">                             </span><span class="nl">Channel</span><span class="p">:</span><span class="mh">0x00</span>
+<span class="w">                           </span><span class="nl">Frequency</span><span class="p">:</span><span class="mh">0x00</span>
+<span class="w">                              </span><span class="nl">Result</span><span class="p">:</span><span class="nb">nil</span><span class="p">];</span>
+</pre></div>
+</div>
+</section>
+<section id="id10">
+<h3>选择频道<a class="headerlink" href="#id10" title="链接到此标题。"></a></h3>
+<div class="highlight-objc notranslate"><div class="highlight"><pre><span></span><span class="c1">// 选择第 3 个频道</span>
+<span class="p">[</span><span class="n">entity</span><span class="p">.</span><span class="n">mCmdManager</span><span class="p">.</span><span class="n">mFmManager</span><span class="w"> </span><span class="n">cmdFm</span><span class="o">:</span><span class="n">JL_FCmdFMChannelSelect</span>
+<span class="w">                              </span><span class="nl">Saerch</span><span class="p">:</span><span class="mh">0x00</span>
+<span class="w">                             </span><span class="nl">Channel</span><span class="p">:</span><span class="mh">0x03</span>
+<span class="w">                           </span><span class="nl">Frequency</span><span class="p">:</span><span class="mh">0x00</span>
+<span class="w">                              </span><span class="nl">Result</span><span class="p">:</span><span class="nb">nil</span><span class="p">];</span>
+</pre></div>
+</div>
+</section>
+<section id="id11">
+<h3>选择频点<a class="headerlink" href="#id11" title="链接到此标题。"></a></h3>
+<div class="highlight-objc notranslate"><div class="highlight"><pre><span></span><span class="c1">// 选择 98.5MHz 频点 (985)</span>
+<span class="p">[</span><span class="n">entity</span><span class="p">.</span><span class="n">mCmdManager</span><span class="p">.</span><span class="n">mFmManager</span><span class="w"> </span><span class="n">cmdFm</span><span class="o">:</span><span class="n">JL_FCmdFMFrequencySelect</span>
+<span class="w">                              </span><span class="nl">Saerch</span><span class="p">:</span><span class="mh">0x00</span>
+<span class="w">                             </span><span class="nl">Channel</span><span class="p">:</span><span class="mh">0x00</span>
+<span class="w">                           </span><span class="nl">Frequency</span><span class="p">:</span><span class="mi">985</span>
+<span class="w">                              </span><span class="nl">Result</span><span class="p">:</span><span class="nb">nil</span><span class="p">];</span>
+</pre></div>
+</div>
+</section>
+<section id="id12">
+<h3>删除频道<a class="headerlink" href="#id12" title="链接到此标题。"></a></h3>
+<div class="highlight-objc notranslate"><div class="highlight"><pre><span></span><span class="c1">// 删除第 3 个频道</span>
+<span class="p">[</span><span class="n">entity</span><span class="p">.</span><span class="n">mCmdManager</span><span class="p">.</span><span class="n">mFmManager</span><span class="w"> </span><span class="n">cmdFm</span><span class="o">:</span><span class="n">JL_FCmdFMChannelDelete</span>
+<span class="w">                              </span><span class="nl">Saerch</span><span class="p">:</span><span class="mh">0x00</span>
+<span class="w">                             </span><span class="nl">Channel</span><span class="p">:</span><span class="mh">0x03</span>
+<span class="w">                           </span><span class="nl">Frequency</span><span class="p">:</span><span class="mh">0x00</span>
+<span class="w">                              </span><span class="nl">Result</span><span class="p">:</span><span class="nb">nil</span><span class="p">];</span>
+</pre></div>
+</div>
+</section>
+<section id="id13">
+<h3>删除频点<a class="headerlink" href="#id13" title="链接到此标题。"></a></h3>
+<div class="highlight-objc notranslate"><div class="highlight"><pre><span></span><span class="c1">// 删除 98.5MHz 频点</span>
+<span class="p">[</span><span class="n">entity</span><span class="p">.</span><span class="n">mCmdManager</span><span class="p">.</span><span class="n">mFmManager</span><span class="w"> </span><span class="n">cmdFm</span><span class="o">:</span><span class="n">JL_FCmdFMFrequencyDelete</span>
+<span class="w">                              </span><span class="nl">Saerch</span><span class="p">:</span><span class="mh">0x00</span>
+<span class="w">                             </span><span class="nl">Channel</span><span class="p">:</span><span class="mh">0x00</span>
+<span class="w">                           </span><span class="nl">Frequency</span><span class="p">:</span><span class="mi">985</span>
+<span class="w">                              </span><span class="nl">Result</span><span class="p">:</span><span class="nb">nil</span><span class="p">];</span>
+</pre></div>
+</div>
+</section>
+<section id="id14">
+<h3>播放/暂停控制<a class="headerlink" href="#id14" title="链接到此标题。"></a></h3>
+<div class="highlight-objc notranslate"><div class="highlight"><pre><span></span><span class="p">[</span><span class="n">entity</span><span class="p">.</span><span class="n">mCmdManager</span><span class="p">.</span><span class="n">mFmManager</span><span class="w"> </span><span class="n">cmdFm</span><span class="o">:</span><span class="n">JL_FCmdFMPP</span>
+<span class="w">                              </span><span class="nl">Saerch</span><span class="p">:</span><span class="mh">0x00</span>
+<span class="w">                             </span><span class="nl">Channel</span><span class="p">:</span><span class="mh">0x00</span>
+<span class="w">                           </span><span class="nl">Frequency</span><span class="p">:</span><span class="mh">0x00</span>
+<span class="w">                              </span><span class="nl">Result</span><span class="p">:</span><span class="nb">nil</span><span class="p">];</span>
+</pre></div>
+</div>
+</section>
+<section id="swift">
+<h3>Swift 示例<a class="headerlink" href="#swift" title="链接到此标题。"></a></h3>
+<div class="highlight-swift notranslate"><div class="highlight"><pre><span></span><span class="c1">// 切换到 FM 模式</span>
+<span class="n">BleManager</span><span class="p">.</span><span class="n">shared</span><span class="p">.</span><span class="n">currentCmdMgr</span><span class="p">?.</span><span class="n">cmdFunction</span><span class="p">(.</span><span class="n">COMMON</span><span class="p">,</span>
+<span class="w">                                             </span><span class="n">command</span><span class="p">:</span><span class="w"> </span><span class="nb">UInt8</span><span class="p">(</span><span class="n">JL_FunctionCode</span><span class="p">.</span><span class="n">FM</span><span class="p">.</span><span class="n">rawValue</span><span class="p">),</span>
+<span class="w">                                             </span><span class="bp">extend</span><span class="p">:</span><span class="w"> </span><span class="mh">0x00</span><span class="p">,</span>
+<span class="w">                                             </span><span class="n">result</span><span class="p">:</span><span class="w"> </span><span class="kc">nil</span><span class="p">)</span>
+
+<span class="c1">// 下一个频点</span>
+<span class="n">BleManager</span><span class="p">.</span><span class="n">shared</span><span class="p">.</span><span class="n">currentCmdMgr</span><span class="p">?.</span><span class="n">mFmManager</span><span class="p">.</span><span class="n">cmdFm</span><span class="p">(.</span><span class="n">PonitNext</span><span class="p">,</span>
+<span class="w">                                                  </span><span class="n">saerch</span><span class="p">:</span><span class="w"> </span><span class="mh">0x00</span><span class="p">,</span>
+<span class="w">                                                  </span><span class="n">channel</span><span class="p">:</span><span class="w"> </span><span class="mh">0x00</span><span class="p">,</span>
+<span class="w">                                                  </span><span class="n">frequency</span><span class="p">:</span><span class="w"> </span><span class="mh">0x00</span><span class="p">,</span>
+<span class="w">                                                  </span><span class="n">result</span><span class="p">:</span><span class="w"> </span><span class="kc">nil</span><span class="p">)</span>
+
+<span class="c1">// 搜索频点</span>
+<span class="n">BleManager</span><span class="p">.</span><span class="n">shared</span><span class="p">.</span><span class="n">currentCmdMgr</span><span class="p">?.</span><span class="n">mFmManager</span><span class="p">.</span><span class="n">cmdFm</span><span class="p">(.</span><span class="n">Search</span><span class="p">,</span>
+<span class="w">                                                  </span><span class="n">saerch</span><span class="p">:</span><span class="w"> </span><span class="p">.</span><span class="n">ALL</span><span class="p">,</span>
+<span class="w">                                                  </span><span class="n">channel</span><span class="p">:</span><span class="w"> </span><span class="mh">0x00</span><span class="p">,</span>
+<span class="w">                                                  </span><span class="n">frequency</span><span class="p">:</span><span class="w"> </span><span class="mh">0x00</span><span class="p">)</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">status</span><span class="p">,</span><span class="w"> </span><span class="n">sn</span><span class="p">,</span><span class="w"> </span><span class="n">data</span><span class="w"> </span><span class="k">in</span>
+<span class="w">    </span><span class="bp">print</span><span class="p">(</span><span class="s">&quot;搜索完成&quot;</span><span class="p">)</span>
+<span class="p">}</span>
+</pre></div>
+</div>
+</section>
+</section>
+<section id="id15">
+<h2>2.7.5 获取 FM 信息<a class="headerlink" href="#id15" title="链接到此标题。"></a></h2>
+<div class="highlight-objc notranslate"><div class="highlight"><pre><span></span><span class="n">JL_EntityM</span><span class="w"> </span><span class="o">*</span><span class="n">entity</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">[[</span><span class="n">JL_RunSDK</span><span class="w"> </span><span class="n">sharedMe</span><span class="p">]</span><span class="w"> </span><span class="n">mBleEntityM</span><span class="p">];</span>
+<span class="n">JL_FmManager</span><span class="w"> </span><span class="o">*</span><span class="n">fmManager</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">entity</span><span class="p">.</span><span class="n">mCmdManager</span><span class="p">.</span><span class="n">mFmManager</span><span class="p">;</span>
+
+<span class="c1">// 获取当前 FM 状态</span>
+<span class="n">JL_FMStatus</span><span class="w"> </span><span class="n">fmStatus</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">fmManager</span><span class="p">.</span><span class="n">fmStatus</span><span class="p">;</span>
+
+<span class="c1">// 获取当前频段模式</span>
+<span class="n">JL_FMMode</span><span class="w"> </span><span class="n">fmMode</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">fmManager</span><span class="p">.</span><span class="n">fmMode</span><span class="p">;</span>
+
+<span class="c1">// 获取当前频点</span>
+<span class="n">JLModel_FM</span><span class="w"> </span><span class="o">*</span><span class="n">currentFm</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">fmManager</span><span class="p">.</span><span class="n">currentFm</span><span class="p">;</span>
+<span class="n">NSLog</span><span class="p">(</span><span class="s">@&quot;当前频点: %.1fMHz&quot;</span><span class="p">,</span><span class="w"> </span><span class="n">currentFm</span><span class="p">.</span><span class="n">frequency</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="mf">10.0</span><span class="p">);</span>
+
+<span class="c1">// 获取 FM 列表</span>
+<span class="bp">NSArray</span><span class="w"> </span><span class="o">*</span><span class="n">fmArray</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">fmManager</span><span class="p">.</span><span class="n">fmArray</span><span class="p">;</span>
+<span class="k">for</span><span class="w"> </span><span class="p">(</span><span class="n">JLModel_FM</span><span class="w"> </span><span class="o">*</span><span class="n">fm</span><span class="w"> </span><span class="k">in</span><span class="w"> </span><span class="n">fmArray</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="n">NSLog</span><span class="p">(</span><span class="s">@&quot;频点: %.1fMHz, 名称: %@&quot;</span><span class="p">,</span><span class="w"> </span><span class="n">fm</span><span class="p">.</span><span class="n">frequency</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="mf">10.0</span><span class="p">,</span><span class="w"> </span><span class="n">fm</span><span class="p">.</span><span class="n">channelName</span><span class="p">);</span>
+<span class="p">}</span>
+</pre></div>
+</div>
+<section id="id16">
+<h3>Swift 示例<a class="headerlink" href="#id16" title="链接到此标题。"></a></h3>
+<div class="highlight-swift notranslate"><div class="highlight"><pre><span></span><span class="kd">let</span><span class="w"> </span><span class="nv">fmManager</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="n">BleManager</span><span class="p">.</span><span class="n">shared</span><span class="p">.</span><span class="n">currentCmdMgr</span><span class="p">?.</span><span class="n">mFmManager</span>
+
+<span class="c1">// 获取 FM 状态</span>
+<span class="kd">let</span><span class="w"> </span><span class="nv">fmStatus</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="n">fmManager</span><span class="p">?.</span><span class="n">fmStatus</span>
+
+<span class="c1">// 获取当前频点</span>
+<span class="k">if</span><span class="w"> </span><span class="kd">let</span><span class="w"> </span><span class="nv">currentFm</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="n">fmManager</span><span class="p">?.</span><span class="n">currentFm</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="bp">print</span><span class="p">(</span><span class="s">&quot;当前频点: </span><span class="si">\(</span><span class="nb">Double</span><span class="si">(</span><span class="n">currentFm</span><span class="p">.</span><span class="n">frequency</span><span class="si">)</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="mf">10.0</span><span class="si">)</span><span class="s">MHz&quot;</span><span class="p">)</span>
+<span class="p">}</span>
+
+<span class="c1">// 获取 FM 列表</span>
+<span class="k">if</span><span class="w"> </span><span class="kd">let</span><span class="w"> </span><span class="nv">fmArray</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="n">fmManager</span><span class="p">?.</span><span class="n">fmArray</span><span class="w"> </span><span class="k">as</span><span class="p">?</span><span class="w"> </span><span class="p">[</span><span class="n">JLModel_FM</span><span class="p">]</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="k">for</span><span class="w"> </span><span class="n">fm</span><span class="w"> </span><span class="k">in</span><span class="w"> </span><span class="n">fmArray</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="bp">print</span><span class="p">(</span><span class="s">&quot;频点: </span><span class="si">\(</span><span class="nb">Double</span><span class="si">(</span><span class="n">fm</span><span class="p">.</span><span class="n">frequency</span><span class="si">)</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="mf">10.0</span><span class="si">)</span><span class="s">MHz&quot;</span><span class="p">)</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="p">}</span>
+</pre></div>
+</div>
+</section>
+</section>
+<section id="id17">
+<h2>2.7.6 注意事项<a class="headerlink" href="#id17" title="链接到此标题。"></a></h2>
+<ol class="arabic simple">
+<li><p><strong>频段范围</strong>：</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">JL_FMMode875Mhz</span></code>: 87.5-108.0MHz（标准频段）</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">JL_FMMode760Mhz</span></code>: 76.5-108.0MHz（扩展频段）</p></li>
+</ul>
+</li>
+<li><p><strong>频点值</strong>：频点值通常以 0.1MHz 为单位存储，如 98.5MHz 存储为 985</p></li>
+<li><p><strong>搜索模式</strong>：</p>
+<ul class="simple">
+<li><p>全频段搜索会清空现有频道列表</p></li>
+<li><p>向前/向后搜索用于手动微调频点</p></li>
+<li><p>搜索过程中可通过 <code class="docutils literal notranslate"><span class="pre">JL_FMStatusSearching</span></code> 状态判断</p></li>
+</ul>
+</li>
+<li><p><strong>频道与频点</strong>：</p>
+<ul class="simple">
+<li><p>频道是用户保存的收藏频点</p></li>
+<li><p>频点是具体的频率值</p></li>
+</ul>
+</li>
+<li><p><strong>模式检查</strong>：发送 FM 命令前，建议先检查当前是否处于 FM 模式</p></li>
+</ol>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="页脚">
+        <a href="cmd_device_linein.html" class="btn btn-neutral float-left" title="2.6 外接设备控制功能（LineIn）" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> 上一页</a>
+        <a href="cmd_device_light.html" class="btn btn-neutral float-right" title="2.8 灯光控制功能" accesskey="n" rel="next">下一页 <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; 版权所有 2026, 珠海市杰理科技股份有限公司。
+      <span class="lastupdated">最后更新于 12月 28, 2026.
+      </span></p>
+  </div>
+
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

@@ -1,0 +1,504 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="zh-CN" data-content_root="../../">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>2.23 PID/VID 设备产品图与配置接口 &mdash; 杰理之家开发文档(iOS) 1.16.0 文档</title>
+      <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="../../_static/css/theme.css?v=9edc463e" />
+      <link rel="stylesheet" type="text/css" href="../../_static/graphviz.css?v=4ae1632d" />
+      <link rel="stylesheet" type="text/css" href="https://doc.zh-jieli.com/Apps/static/css/custom.css" />
+
+  
+      <script src="../../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../../_static/documentation_options.js?v=ba97674d"></script>
+      <script src="../../_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="../../_static/sphinx_highlight.js?v=6ffebe34"></script>
+      <script src="../../_static/translations.js?v=540d3cec"></script>
+      <script src="https://doc.zh-jieli.com/Apps/static/js/custom.js"></script>
+    <script src="../../_static/js/theme.js"></script>
+    <link rel="index" title="索引" href="../../genindex.html" />
+    <link rel="search" title="搜索" href="../../search.html" />
+    <link rel="next" title="3. 目录浏览" href="../browse_desc.html" />
+    <link rel="prev" title="2.22 弹窗逻辑接口使用" href="cmd_device_popup.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../../index.html">
+            
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../../search.html" method="get">
+    <input type="text" name="q" placeholder="搜索文档" aria-label="搜索文档" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="导航菜单">
+              <p class="caption" role="heading"><span class="caption-text">开发框架</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../Framework/framework.html">SDK架构</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">开发说明</span></p>
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="../import_desc.html">1. 接入流程</a></li>
+<li class="toctree-l1"><a class="reference internal" href="index.html">2.功能模块开发说明</a></li>
+<li class="toctree-l1"><a class="reference internal" href="cmd_system_device_info.html">2.1. 设备信息与系统信息</a></li>
+<li class="toctree-l1"><a class="reference internal" href="cmd_device_volume.html">2.2. 音量控制功能</a></li>
+<li class="toctree-l1"><a class="reference internal" href="cmd_device_media_controller.html">2.3 设备音乐控制</a></li>
+<li class="toctree-l1"><a class="reference internal" href="cmd_device_eq.html">2.4 均衡器调试功能</a></li>
+<li class="toctree-l1"><a class="reference internal" href="cmd_device_alarm.html">2.5 闹钟功能</a></li>
+<li class="toctree-l1"><a class="reference internal" href="cmd_device_linein.html">2.6 外接设备控制功能（LineIn）</a></li>
+<li class="toctree-l1"><a class="reference internal" href="cmd_device_fm.html">2.7 FM 控制功能</a></li>
+<li class="toctree-l1"><a class="reference internal" href="cmd_device_light.html">2.8 灯光控制功能</a></li>
+<li class="toctree-l1"><a class="reference internal" href="cmd_device_id3.html">2.9 ID3 信息控制功能</a></li>
+<li class="toctree-l1"><a class="reference internal" href="cmd_device_tws.html">2.10 TWS 耳机功能</a></li>
+<li class="toctree-l1"><a class="reference internal" href="cmd_device_soundcard.html">2.11 声卡功能配置</a></li>
+<li class="toctree-l1"><a class="reference internal" href="cmd_device_find.html">2.12 查找设备功能</a></li>
+<li class="toctree-l1"><a class="reference internal" href="cmd_device_custom.html">2.13 用户自定义命令功能</a></li>
+<li class="toctree-l1"><a class="reference internal" href="cmd_device_ota.html">2.14 OTA 升级功能</a></li>
+<li class="toctree-l1"><a class="reference internal" href="cmd_device_tips_voice.html">2.15 设备提示音替换</a></li>
+<li class="toctree-l1"><a class="reference internal" href="cmd_device_screen.html">2.16 彩屏充电仓功能</a></li>
+<li class="toctree-l1"><a class="reference internal" href="cmd_device_spdif.html">2.17 SPDIF/PC 模式</a></li>
+<li class="toctree-l1"><a class="reference internal" href="cmd_device_pc_server.html">2.18 PC 从机模式</a></li>
+<li class="toctree-l1"><a class="reference internal" href="cmd_device_record.html">2.19 设备录音传输</a></li>
+<li class="toctree-l1"><a class="reference internal" href="cmd_device_file_transport.html">2.20 普通文件传输</a></li>
+<li class="toctree-l1"><a class="reference internal" href="cmd_device_dial_transport.html">2.21  表盘文件（资源文件）传输</a></li>
+<li class="toctree-l1"><a class="reference internal" href="cmd_device_popup.html">2.22 弹窗逻辑接口使用</a></li>
+<li class="toctree-l1 current"><a class="current reference internal" href="#">2.23 PID/VID 设备产品图与配置接口</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="#id1">2.23.1 概述</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#id2">2.23.2 获取 pid/vid</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#api">2.23.3 API 签名</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#id3">2.23.3.1 回调类型</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#scene">2.23.3.2 方法一：下载所有 scene（无过滤）</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#id4">2.23.3.3 方法二：按需下载指定 scene（推荐）</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#bundle-json">2.23.3.4 辅助方法：读取本地 bundle JSON</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="#id5">2.23.4 Scene 清单</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#id6">2.23.5 内部流程</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#id7">2.23.6 代码示例</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#id8">2.23.6.1 下载产品图</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#key-settings">2.23.6.2 查询设备配置（key_settings）</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#setting">2.23.6.3 读取已缓存的 setting（无网络）</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#id9">2.23.6.4 保存下载的图片到本地</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#id10">2.23.6.5 读取本地缓存的图片</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#id11">2.23.6.6 用 pid/vid 查询声卡配置</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="#id12">2.23.7 注意事项</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../browse_desc.html">3. 目录浏览</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../translation_desc.html">4. 翻译传输功能使用</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../auracast_desc.html">5. Auracast 设备广播与发射设置交互</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../gatt_over_edr_desc.html">6. GATT Over Edr 连接</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../JLStreamTransfer.html">7. 流媒体传输</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../av_control_desc.html">8. 音视频控制（拍照 / 录像 / 录音）</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">工程介绍</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../resource/index.html">1. SDK开发包介绍</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../resource/index.html#id1">2. 功能实现参考</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../resource/JLBmpConvertKit.html">3. 资源处理框架 (JLBmpConvertKit)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../resource/JLVideoTool.html">4. 图片处理与视频编码工具库 (JLVideoTool)</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">其他</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../Other/debug.html">测试调试</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../Other/faq.html">常见问题（FAQ）</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../Other/AccessorySetupKit.html">AccessorySetupKit 接入指南(<span class="xref std std-ref">🌟BETA🌟</span>)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../Other/version.html">发布记录</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../Other/openSourceCommunity.html">开源社区</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="移动版导航菜单" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../../index.html">杰理之家开发文档(iOS)</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="页面导航">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../../index.html" class="icon icon-home" aria-label="Home"></a></li>
+      <li class="breadcrumb-item active">2.23 PID/VID 设备产品图与配置接口</li>
+      <li class="wy-breadcrumbs-aside">
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section class="tex2jax_ignore mathjax_ignore" id="pid-vid">
+<h1>2.23 PID/VID 设备产品图与配置接口<a class="headerlink" href="#pid-vid" title="链接到此标题。"></a></h1>
+<blockquote>
+<div><p>通过 <strong>PID + VID</strong> 获取设备产品图、按键设置配置。核心方法由 <code class="docutils literal notranslate"><span class="pre">JL_ManagerM</span></code> 提供，内部自动处理网络请求与本地缓存，调用方只需传入 pid/vid 和需要的 scene 列表即可。</p>
+</div></blockquote>
+<ul class="simple">
+<li><p><strong>核心方法</strong>：<code class="docutils literal notranslate"><span class="pre">cmdRequestDeviceImageVid:Pid:ItemArray:Result:</span></code></p></li>
+<li><p><strong>调用前提</strong>：设备已通过 BLE 连接，可通过 <code class="docutils literal notranslate"><span class="pre">JL_EntityM</span></code> 获取 <code class="docutils literal notranslate"><span class="pre">mUID</span></code>（VID）和 <code class="docutils literal notranslate"><span class="pre">mPID</span></code>（PID）</p></li>
+</ul>
+<hr class="docutils" />
+<section id="id1">
+<h2>2.23.1 概述<a class="headerlink" href="#id1" title="链接到此标题。"></a></h2>
+<p>通过 <strong>PID + VID</strong> 获取设备产品图、按键设置配置。核心方法由 <code class="docutils literal notranslate"><span class="pre">JL_ManagerM</span></code> 提供，内部自动处理网络请求与本地缓存，调用方只需传入 pid/vid 和需要的 scene 列表即可。</p>
+<ul class="simple">
+<li><p><strong>核心方法</strong>：<code class="docutils literal notranslate"><span class="pre">cmdRequestDeviceImageVid:Pid:ItemArray:Result:</span></code></p></li>
+<li><p><strong>调用前提</strong>：设备已通过 BLE 连接，可通过 <code class="docutils literal notranslate"><span class="pre">JL_EntityM</span></code> 获取 <code class="docutils literal notranslate"><span class="pre">mUID</span></code>（VID）和 <code class="docutils literal notranslate"><span class="pre">mPID</span></code>（PID）</p></li>
+</ul>
+</section>
+<hr class="docutils" />
+<section id="id2">
+<h2>2.23.2 获取 pid/vid<a class="headerlink" href="#id2" title="链接到此标题。"></a></h2>
+<div class="highlight-objectivec notranslate"><div class="highlight"><pre><span></span><span class="n">JL_EntityM</span><span class="w"> </span><span class="o">*</span><span class="n">entity</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">bleSDK</span><span class="p">.</span><span class="n">mBleEntityM</span><span class="p">;</span><span class="w">  </span><span class="c1">// 或从扫描列表获取</span>
+<span class="n">JL_ManagerM</span><span class="w"> </span><span class="o">*</span><span class="n">cmdManager</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">entity</span><span class="p">.</span><span class="n">mCmdManager</span><span class="p">;</span>
+
+<span class="c1">// 从 BLE entity 提取 16 进制 pid/vid</span>
+<span class="bp">NSString</span><span class="w"> </span><span class="o">*</span><span class="n">uid</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">entity</span><span class="p">.</span><span class="n">mUID</span><span class="p">;</span><span class="w">   </span><span class="c1">// 16进制 VID</span>
+<span class="bp">NSString</span><span class="w"> </span><span class="o">*</span><span class="n">pid</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">entity</span><span class="p">.</span><span class="n">mPID</span><span class="p">;</span><span class="w">   </span><span class="c1">// 16进制 PID</span>
+
+<span class="c1">// 转为10进制字符串</span>
+<span class="bp">NSNumber</span><span class="w"> </span><span class="o">*</span><span class="n">vidNumber</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">[</span><span class="bp">NSNumber</span><span class="w"> </span><span class="n">numberWithLong</span><span class="o">:</span><span class="n">strtoul</span><span class="p">(</span><span class="n">uid</span><span class="p">.</span><span class="n">UTF8String</span><span class="p">,</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span><span class="w"> </span><span class="mi">16</span><span class="p">)];</span>
+<span class="bp">NSString</span><span class="w"> </span><span class="o">*</span><span class="n">vidStr</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">[</span><span class="n">vidNumber</span><span class="w"> </span><span class="n">stringValue</span><span class="p">];</span>
+
+<span class="bp">NSNumber</span><span class="w"> </span><span class="o">*</span><span class="n">pidNumber</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">[</span><span class="bp">NSNumber</span><span class="w"> </span><span class="n">numberWithLong</span><span class="o">:</span><span class="n">strtoul</span><span class="p">(</span><span class="n">pid</span><span class="p">.</span><span class="n">UTF8String</span><span class="p">,</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span><span class="w"> </span><span class="mi">16</span><span class="p">)];</span>
+<span class="bp">NSString</span><span class="w"> </span><span class="o">*</span><span class="n">pidStr</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">[</span><span class="n">pidNumber</span><span class="w"> </span><span class="n">stringValue</span><span class="p">];</span>
+
+<span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">vidStr</span><span class="p">.</span><span class="n">length</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="mi">0</span><span class="p">)</span><span class="w"> </span><span class="n">vidStr</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">@&quot;0000&quot;</span><span class="p">;</span>
+<span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">pidStr</span><span class="p">.</span><span class="n">length</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="mi">0</span><span class="p">)</span><span class="w"> </span><span class="n">pidStr</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">@&quot;0000&quot;</span><span class="p">;</span>
+</pre></div>
+</div>
+</section>
+<hr class="docutils" />
+<section id="api">
+<h2>2.23.3 API 签名<a class="headerlink" href="#api" title="链接到此标题。"></a></h2>
+<section id="id3">
+<h3>2.23.3.1 回调类型<a class="headerlink" href="#id3" title="链接到此标题。"></a></h3>
+<div class="highlight-objectivec notranslate"><div class="highlight"><pre><span></span><span class="k">typedef</span><span class="w"> </span><span class="kt">void</span><span class="p">(</span><span class="o">^</span><span class="n">JL_IMAGE_RT</span><span class="p">)(</span><span class="bp">NSMutableDictionary</span><span class="o">*</span><span class="w"> </span><span class="n">__nullable</span><span class="w"> </span><span class="n">dict</span><span class="p">);</span>
+</pre></div>
+</div>
+<p>回调字典结构：<code class="docutils literal notranslate"><span class="pre">{</span> <span class="pre">&quot;SCENE_NAME&quot;:</span> <span class="pre">{</span> <span class="pre">&quot;TYPE&quot;:</span> <span class="pre">&quot;png&quot;|&quot;jpg&quot;,</span> <span class="pre">&quot;IMG&quot;:</span> <span class="pre">&lt;NSData&gt;</span> <span class="pre">}</span> <span class="pre">}</span></code></p>
+</section>
+<section id="scene">
+<h3>2.23.3.2 方法一：下载所有 scene（无过滤）<a class="headerlink" href="#scene" title="链接到此标题。"></a></h3>
+<div class="highlight-objectivec notranslate"><div class="highlight"><pre><span></span><span class="p">-(</span><span class="kt">void</span><span class="p">)</span><span class="nf">cmdRequestDeviceImageVid:</span><span class="p">(</span><span class="bp">NSString</span><span class="o">*</span><span class="p">)</span><span class="nv">vid</span>
+<span class="w">                            </span><span class="nl">Pid</span><span class="p">:(</span><span class="bp">NSString</span><span class="o">*</span><span class="p">)</span><span class="nv">pid</span>
+<span class="w">                         </span><span class="nl">Result</span><span class="p">:(</span><span class="n">JL_IMAGE_RT</span><span class="w"> </span><span class="n">__nullable</span><span class="p">)</span><span class="nv">result</span><span class="p">;</span>
+</pre></div>
+</div>
+</section>
+<section id="id4">
+<h3>2.23.3.3 方法二：按需下载指定 scene（推荐）<a class="headerlink" href="#id4" title="链接到此标题。"></a></h3>
+<div class="highlight-objectivec notranslate"><div class="highlight"><pre><span></span><span class="p">-(</span><span class="kt">void</span><span class="p">)</span><span class="nf">cmdRequestDeviceImageVid:</span><span class="p">(</span><span class="bp">NSString</span><span class="o">*</span><span class="p">)</span><span class="nv">vid</span>
+<span class="w">                            </span><span class="nl">Pid</span><span class="p">:(</span><span class="bp">NSString</span><span class="o">*</span><span class="p">)</span><span class="nv">pid</span>
+<span class="w">                      </span><span class="nl">ItemArray</span><span class="p">:(</span><span class="bp">NSArray</span><span class="w"> </span><span class="o">*</span><span class="n">__nullable</span><span class="p">)</span><span class="nv">itemArray</span>
+<span class="w">                         </span><span class="nl">Result</span><span class="p">:(</span><span class="n">JL_IMAGE_RT</span><span class="w"> </span><span class="n">__nullable</span><span class="p">)</span><span class="nv">result</span><span class="p">;</span>
+</pre></div>
+</div>
+</section>
+<section id="bundle-json">
+<h3>2.23.3.4 辅助方法：读取本地 bundle JSON<a class="headerlink" href="#bundle-json" title="链接到此标题。"></a></h3>
+<div class="highlight-objectivec notranslate"><div class="highlight"><pre><span></span><span class="p">-(</span><span class="bp">NSDictionary</span><span class="o">*</span><span class="p">)</span><span class="nf">localDeviceImage:</span><span class="p">(</span><span class="bp">NSString</span><span class="o">*</span><span class="p">)</span><span class="nv">jsonFile</span><span class="p">;</span>
+</pre></div>
+</div>
+</section>
+</section>
+<hr class="docutils" />
+<section id="id5">
+<h2>2.23.4 Scene 清单<a class="headerlink" href="#id5" title="链接到此标题。"></a></h2>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head text-left"><p>Scene 名称</p></th>
+<th class="head text-left"><p>内容类型</p></th>
+<th class="head text-left"><p>说明</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">PRODUCT_LOGO</span></code></p></td>
+<td class="text-left"><p>图片</p></td>
+<td class="text-left"><p>产品 Logo</p></td>
+</tr>
+<tr class="row-odd"><td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">DOUBLE_HEADSET</span></code></p></td>
+<td class="text-left"><p>图片</p></td>
+<td class="text-left"><p>双耳机展示图</p></td>
+</tr>
+<tr class="row-even"><td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">LEFT_DEVICE_CONNECTED</span></code></p></td>
+<td class="text-left"><p>图片</p></td>
+<td class="text-left"><p>左耳连接态图标</p></td>
+</tr>
+<tr class="row-odd"><td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">RIGHT_DEVICE_CONNECTED</span></code></p></td>
+<td class="text-left"><p>图片</p></td>
+<td class="text-left"><p>右耳连接态图标</p></td>
+</tr>
+<tr class="row-even"><td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">CHARGING_BIN_IDLE</span></code></p></td>
+<td class="text-left"><p>图片</p></td>
+<td class="text-left"><p>充电盒待机态图标</p></td>
+</tr>
+<tr class="row-odd"><td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">DOUBLE_HEADSET_LOCATION</span></code></p></td>
+<td class="text-left"><p>图片</p></td>
+<td class="text-left"><p>双耳定位示意图</p></td>
+</tr>
+<tr class="row-even"><td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">LEFT_DEVICE_LOCATION</span></code></p></td>
+<td class="text-left"><p>图片</p></td>
+<td class="text-left"><p>左耳定位示意图</p></td>
+</tr>
+<tr class="row-odd"><td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">RIGHT_DEVICE_LOCATION</span></code></p></td>
+<td class="text-left"><p>图片</p></td>
+<td class="text-left"><p>右耳定位示意图</p></td>
+</tr>
+<tr class="row-even"><td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">PRODUCT_MESSAGE</span></code></p></td>
+<td class="text-left"><p>JSON</p></td>
+<td class="text-left"><p><strong>设备配置信息</strong>（含 key_settings）</p></td>
+</tr>
+<tr class="row-odd"><td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">PRODUCT_SOUND_CARD</span></code></p></td>
+<td class="text-left"><p>JSON</p></td>
+<td class="text-left"><p>声卡/K歌配置</p></td>
+</tr>
+<tr class="row-even"><td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">PRODUCT_INSTRUCTIONS_EN</span></code></p></td>
+<td class="text-left"><p>图片</p></td>
+<td class="text-left"><p>英文产品说明书</p></td>
+</tr>
+<tr class="row-odd"><td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">PRODUCT_INSTRUCTIONS_CN</span></code></p></td>
+<td class="text-left"><p>图片</p></td>
+<td class="text-left"><p>中文产品说明书</p></td>
+</tr>
+</tbody>
+</table>
+<blockquote>
+<div><p><strong>注意</strong>：<code class="docutils literal notranslate"><span class="pre">PRODUCT_MESSAGE</span></code> 和 <code class="docutils literal notranslate"><span class="pre">PRODUCT_SOUND_CARD</span></code> 的 IMG 字段返回的不是图片，而是 <strong>JSON 字节流</strong>，需用 <code class="docutils literal notranslate"><span class="pre">NSJSONSerialization</span></code> 解析。</p>
+</div></blockquote>
+</section>
+<hr class="docutils" />
+<section id="id6">
+<h2>2.23.5 内部流程<a class="headerlink" href="#id6" title="链接到此标题。"></a></h2>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span>cmdRequestDeviceImageVid:Pid:ItemArray:
+│
+├─ 1. 根据 vid/pid 向服务端请求 product design 配置
+│     返回 JSON: { &quot;code&quot;: 200, &quot;data&quot;: [{ &quot;scene&quot;: &quot;...&quot;, &quot;url&quot;: &quot;...&quot;, &quot;hash&quot;: &quot;...&quot;, &quot;type&quot;: &quot;...&quot; }] }
+│
+├─ 2. 服务端响应缓存至本地
+│     文件路径: NSLibraryDirectory/DEV_SETTING_{vid}_{pid}
+│     ├─ 有缓存 → 直接读本地（跳过网络）
+│     └─ 无缓存 → 请求服务端 → 写入本地
+│
+├─ 3. 遍历 data[] 按 scene 下载
+│     本地文件名: {vid}_{pid}_{hash}.{type}
+│     ├─ 本地已有 → 直接读
+│     └─ 本地没有 → 下载并保存到 NSLibraryDirectory
+│
+└─ 4. 回调 JL_IMAGE_RT
+     返回 { &quot;PRODUCT_LOGO&quot;: {&quot;TYPE&quot;:&quot;png&quot;,&quot;IMG&quot;:&lt;data&gt;}, ... }
+</pre></div>
+</div>
+</section>
+<hr class="docutils" />
+<section id="id7">
+<h2>2.23.6 代码示例<a class="headerlink" href="#id7" title="链接到此标题。"></a></h2>
+<section id="id8">
+<h3>2.23.6.1 下载产品图<a class="headerlink" href="#id8" title="链接到此标题。"></a></h3>
+<div class="highlight-objectivec notranslate"><div class="highlight"><pre><span></span><span class="bp">NSArray</span><span class="w"> </span><span class="o">*</span><span class="n">scenes</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="l">@[</span><span class="s">@&quot;PRODUCT_LOGO&quot;</span><span class="p">,</span>
+<span class="w">                    </span><span class="s">@&quot;DOUBLE_HEADSET&quot;</span><span class="p">,</span>
+<span class="w">                    </span><span class="s">@&quot;LEFT_DEVICE_CONNECTED&quot;</span><span class="p">,</span>
+<span class="w">                    </span><span class="s">@&quot;RIGHT_DEVICE_CONNECTED&quot;</span><span class="p">,</span>
+<span class="w">                    </span><span class="s">@&quot;CHARGING_BIN_IDLE&quot;</span><span class="l">]</span><span class="p">;</span>
+
+<span class="p">[</span><span class="n">entity</span><span class="p">.</span><span class="n">mCmdManager</span><span class="w"> </span><span class="n">cmdRequestDeviceImageVid</span><span class="o">:</span><span class="n">vidStr</span>
+<span class="w">                                         </span><span class="nl">Pid</span><span class="p">:</span><span class="n">pidStr</span>
+<span class="w">                                   </span><span class="nl">ItemArray</span><span class="p">:</span><span class="n">scenes</span>
+<span class="w">                                      </span><span class="nl">Result</span><span class="p">:</span><span class="o">^</span><span class="p">(</span><span class="bp">NSMutableDictionary</span><span class="w"> </span><span class="o">*</span><span class="n">dict</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="c1">// ⚠️ 回调在子线程，更新 UI 需切主线程</span>
+<span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">dict</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="nb">nil</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="c1">// 下载失败 → 使用本地默认图</span>
+<span class="w">        </span><span class="k">return</span><span class="p">;</span>
+<span class="w">    </span><span class="p">}</span>
+
+<span class="w">    </span><span class="bp">NSData</span><span class="w"> </span><span class="o">*</span><span class="n">logoData</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">dict</span><span class="p">[</span><span class="s">@&quot;PRODUCT_LOGO&quot;</span><span class="p">][</span><span class="s">@&quot;IMG&quot;</span><span class="p">];</span>
+<span class="w">    </span><span class="bp">UIImage</span><span class="w"> </span><span class="o">*</span><span class="n">logo</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">[</span><span class="bp">UIImage</span><span class="w"> </span><span class="n">imageWithData</span><span class="o">:</span><span class="n">logoData</span><span class="p">];</span>
+
+<span class="w">    </span><span class="n">dispatch_async</span><span class="p">(</span><span class="n">dispatch_get_main_queue</span><span class="p">(),</span><span class="w"> </span><span class="o">^</span><span class="p">{</span>
+<span class="w">        </span><span class="nb">self</span><span class="p">.</span><span class="n">logoImageView</span><span class="p">.</span><span class="n">image</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">logo</span><span class="p">;</span>
+<span class="w">    </span><span class="p">});</span>
+<span class="p">}];</span>
+</pre></div>
+</div>
+</section>
+<section id="key-settings">
+<h3>2.23.6.2 查询设备配置（key_settings）<a class="headerlink" href="#key-settings" title="链接到此标题。"></a></h3>
+<div class="highlight-objectivec notranslate"><div class="highlight"><pre><span></span><span class="p">[</span><span class="n">entity</span><span class="p">.</span><span class="n">mCmdManager</span><span class="w"> </span><span class="n">cmdRequestDeviceImageVid</span><span class="o">:</span><span class="n">vidStr</span>
+<span class="w">                                         </span><span class="nl">Pid</span><span class="p">:</span><span class="n">pidStr</span>
+<span class="w">                                   </span><span class="nl">ItemArray</span><span class="p">:</span><span class="l">@[</span><span class="s">@&quot;PRODUCT_MESSAGE&quot;</span><span class="l">]</span>
+<span class="w">                                      </span><span class="nl">Result</span><span class="p">:</span><span class="o">^</span><span class="p">(</span><span class="bp">NSMutableDictionary</span><span class="w"> </span><span class="o">*</span><span class="n">dict</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">dict</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="nb">nil</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="c1">// 服务器无配置 → fallback 到本地 JSON</span>
+<span class="w">        </span><span class="k">return</span><span class="p">;</span>
+<span class="w">    </span><span class="p">}</span>
+
+<span class="w">    </span><span class="c1">// PRODUCT_MESSAGE 的 IMG 是 JSON 数据，不是图片</span>
+<span class="w">    </span><span class="bp">NSData</span><span class="w"> </span><span class="o">*</span><span class="n">jsonData</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">dict</span><span class="p">[</span><span class="s">@&quot;PRODUCT_MESSAGE&quot;</span><span class="p">][</span><span class="s">@&quot;IMG&quot;</span><span class="p">];</span>
+<span class="w">    </span><span class="bp">NSDictionary</span><span class="w"> </span><span class="o">*</span><span class="n">totalDict</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">[</span><span class="n">DFTools</span><span class="w"> </span><span class="n">jsonWithData</span><span class="o">:</span><span class="n">jsonData</span><span class="p">];</span>
+<span class="w">    </span><span class="bp">NSDictionary</span><span class="w"> </span><span class="o">*</span><span class="n">deviceConfig</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">totalDict</span><span class="p">[</span><span class="s">@&quot;device&quot;</span><span class="p">];</span>
+
+<span class="w">    </span><span class="c1">// 按键设置</span>
+<span class="w">    </span><span class="bp">NSDictionary</span><span class="w"> </span><span class="o">*</span><span class="n">keySettings</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">deviceConfig</span><span class="p">[</span><span class="s">@&quot;key_settings&quot;</span><span class="p">];</span>
+<span class="w">    </span><span class="bp">NSArray</span><span class="w"> </span><span class="o">*</span><span class="n">keyFunction</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">keySettings</span><span class="p">[</span><span class="s">@&quot;key_function&quot;</span><span class="p">];</span><span class="w">  </span><span class="c1">// 功能值映射表</span>
+<span class="w">    </span><span class="bp">NSArray</span><span class="w"> </span><span class="o">*</span><span class="n">keyNum</span><span class="w">      </span><span class="o">=</span><span class="w"> </span><span class="n">keySettings</span><span class="p">[</span><span class="s">@&quot;key_num&quot;</span><span class="p">];</span><span class="w">       </span><span class="c1">// 按键编号表</span>
+<span class="w">    </span><span class="bp">NSArray</span><span class="w"> </span><span class="o">*</span><span class="n">keyAction</span><span class="w">   </span><span class="o">=</span><span class="w"> </span><span class="n">keySettings</span><span class="p">[</span><span class="s">@&quot;key_action&quot;</span><span class="p">];</span><span class="w">    </span><span class="c1">// 按键动作表</span>
+
+<span class="w">    </span><span class="c1">// keyFunction 单个元素结构：</span>
+<span class="w">    </span><span class="c1">// { &quot;value&quot;: 0, &quot;title&quot;: { &quot;zh&quot;: &quot;无功能&quot;, &quot;en&quot;: &quot;None&quot; } }</span>
+<span class="p">}];</span>
+</pre></div>
+</div>
+</section>
+<section id="setting">
+<h3>2.23.6.3 读取已缓存的 setting（无网络）<a class="headerlink" href="#setting" title="链接到此标题。"></a></h3>
+<div class="highlight-objectivec notranslate"><div class="highlight"><pre><span></span><span class="bp">NSString</span><span class="w"> </span><span class="o">*</span><span class="n">settingFile</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">[</span><span class="bp">NSString</span><span class="w"> </span><span class="n">stringWithFormat</span><span class="o">:</span><span class="s">@&quot;DEV_SETTING_%@_%@&quot;</span><span class="p">,</span><span class="w"> </span><span class="n">vidStr</span><span class="p">,</span><span class="w"> </span><span class="n">pidStr</span><span class="p">];</span>
+<span class="bp">NSString</span><span class="w"> </span><span class="o">*</span><span class="n">settingPath</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">[</span><span class="n">JL_Tools</span><span class="w"> </span><span class="n">findPath</span><span class="o">:</span><span class="n">NSLibraryDirectory</span>
+<span class="w">                                </span><span class="nl">MiddlePath</span><span class="p">:</span><span class="s">@&quot;&quot;</span>
+<span class="w">                                      </span><span class="nl">File</span><span class="p">:</span><span class="n">settingFile</span><span class="p">];</span>
+<span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">settingPath</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="bp">NSData</span><span class="w"> </span><span class="o">*</span><span class="n">cached</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">[</span><span class="bp">NSData</span><span class="w"> </span><span class="n">dataWithContentsOfFile</span><span class="o">:</span><span class="n">settingPath</span><span class="p">];</span>
+<span class="w">    </span><span class="bp">NSDictionary</span><span class="w"> </span><span class="o">*</span><span class="n">dict</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">[</span><span class="bp">NSJSONSerialization</span><span class="w"> </span><span class="n">JSONObjectWithData</span><span class="o">:</span><span class="n">cached</span>
+<span class="w">                                                         </span><span class="nl">options</span><span class="p">:</span><span class="n">NSJSONReadingMutableLeaves</span>
+<span class="w">                                                           </span><span class="nl">error</span><span class="p">:</span><span class="nb">nil</span><span class="p">];</span>
+<span class="w">    </span><span class="c1">// 手动遍历 data[] 构建 scene → {TYPE, IMG} 字典</span>
+<span class="p">}</span>
+</pre></div>
+</div>
+</section>
+<section id="id9">
+<h3>2.23.6.4 保存下载的图片到本地<a class="headerlink" href="#id9" title="链接到此标题。"></a></h3>
+<div class="highlight-objectivec notranslate"><div class="highlight"><pre><span></span><span class="p">-(</span><span class="kt">void</span><span class="p">)</span><span class="nf">saveProductImage:</span><span class="p">(</span><span class="bp">NSData</span><span class="o">*</span><span class="p">)</span><span class="nv">data</span><span class="w"> </span><span class="nf">UUID:</span><span class="p">(</span><span class="bp">NSString</span><span class="o">*</span><span class="p">)</span><span class="nv">uuid</span><span class="w"> </span><span class="nf">Name:</span><span class="p">(</span><span class="bp">NSString</span><span class="o">*</span><span class="p">)</span><span class="nv">name</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">data</span><span class="p">.</span><span class="n">length</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="mi">0</span><span class="p">)</span><span class="w"> </span><span class="k">return</span><span class="p">;</span>
+
+<span class="w">    </span><span class="bp">NSString</span><span class="w"> </span><span class="o">*</span><span class="n">imageName</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">[</span><span class="bp">NSString</span><span class="w"> </span><span class="n">stringWithFormat</span><span class="o">:</span><span class="s">@&quot;%@_%@&quot;</span><span class="p">,</span><span class="w"> </span><span class="n">name</span><span class="p">,</span><span class="w"> </span><span class="n">uuid</span><span class="p">];</span>
+<span class="w">    </span><span class="bp">NSString</span><span class="w"> </span><span class="o">*</span><span class="n">path</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">[</span><span class="n">JL_Tools</span><span class="w"> </span><span class="n">findPath</span><span class="o">:</span><span class="n">NSLibraryDirectory</span><span class="w"> </span><span class="n">MiddlePath</span><span class="o">:</span><span class="s">@&quot;&quot;</span><span class="w"> </span><span class="n">File</span><span class="o">:</span><span class="n">imageName</span><span class="p">];</span>
+<span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">path</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="p">[</span><span class="n">JL_Tools</span><span class="w"> </span><span class="n">writeData</span><span class="o">:</span><span class="n">data</span><span class="w"> </span><span class="n">fillFile</span><span class="o">:</span><span class="n">path</span><span class="p">];</span>
+<span class="w">    </span><span class="p">}</span><span class="w"> </span><span class="k">else</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="bp">NSString</span><span class="w"> </span><span class="o">*</span><span class="n">newPath</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">[</span><span class="n">JL_Tools</span><span class="w"> </span><span class="n">createOn</span><span class="o">:</span><span class="n">NSLibraryDirectory</span><span class="w"> </span><span class="n">MiddlePath</span><span class="o">:</span><span class="s">@&quot;&quot;</span><span class="w"> </span><span class="n">File</span><span class="o">:</span><span class="n">imageName</span><span class="p">];</span>
+<span class="w">        </span><span class="p">[</span><span class="n">JL_Tools</span><span class="w"> </span><span class="n">writeData</span><span class="o">:</span><span class="n">data</span><span class="w"> </span><span class="n">fillFile</span><span class="o">:</span><span class="n">newPath</span><span class="p">];</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="p">}</span>
+</pre></div>
+</div>
+</section>
+<section id="id10">
+<h3>2.23.6.5 读取本地缓存的图片<a class="headerlink" href="#id10" title="链接到此标题。"></a></h3>
+<div class="highlight-objectivec notranslate"><div class="highlight"><pre><span></span><span class="p">+(</span><span class="bp">UIImage</span><span class="w"> </span><span class="o">*</span><span class="p">)</span><span class="nf">getEarphoneImageUUID:</span><span class="p">(</span><span class="bp">NSString</span><span class="o">*</span><span class="p">)</span><span class="nv">uuid</span><span class="w"> </span><span class="nf">Name:</span><span class="p">(</span><span class="bp">NSString</span><span class="o">*</span><span class="p">)</span><span class="nv">name</span><span class="w"> </span><span class="nf">Default:</span><span class="p">(</span><span class="bp">NSString</span><span class="o">*</span><span class="p">)</span><span class="nv">def</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="bp">NSString</span><span class="w"> </span><span class="o">*</span><span class="n">imageName</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">[</span><span class="bp">NSString</span><span class="w"> </span><span class="n">stringWithFormat</span><span class="o">:</span><span class="s">@&quot;%@_%@&quot;</span><span class="p">,</span><span class="w"> </span><span class="n">name</span><span class="p">,</span><span class="w"> </span><span class="n">uuid</span><span class="p">];</span>
+<span class="w">    </span><span class="bp">NSString</span><span class="w"> </span><span class="o">*</span><span class="n">path</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">[</span><span class="n">JL_Tools</span><span class="w"> </span><span class="n">findPath</span><span class="o">:</span><span class="n">NSLibraryDirectory</span><span class="w"> </span><span class="n">MiddlePath</span><span class="o">:</span><span class="s">@&quot;&quot;</span><span class="w"> </span><span class="n">File</span><span class="o">:</span><span class="n">imageName</span><span class="p">];</span>
+<span class="w">    </span><span class="bp">NSData</span><span class="w"> </span><span class="o">*</span><span class="n">imgData</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nb">nil</span><span class="p">;</span>
+<span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">path</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="n">imgData</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">[</span><span class="bp">NSData</span><span class="w"> </span><span class="n">dataWithContentsOfFile</span><span class="o">:</span><span class="n">path</span><span class="w"> </span><span class="n">options</span><span class="o">:</span><span class="n">NSDataReadingMappedIfSafe</span><span class="w"> </span><span class="n">error</span><span class="o">:</span><span class="nb">nil</span><span class="p">];</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">imgData</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="nb">nil</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="k">return</span><span class="w"> </span><span class="p">[</span><span class="bp">UIImage</span><span class="w"> </span><span class="n">imageNamed</span><span class="o">:</span><span class="p">[</span><span class="bp">NSString</span><span class="w"> </span><span class="n">stringWithFormat</span><span class="o">:</span><span class="s">@&quot;Theme.bundle/%@&quot;</span><span class="p">,</span><span class="w"> </span><span class="n">def</span><span class="p">]];</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="p">[</span><span class="bp">UIImage</span><span class="w"> </span><span class="n">imageWithData</span><span class="o">:</span><span class="n">imgData</span><span class="p">];</span>
+<span class="p">}</span>
+</pre></div>
+</div>
+</section>
+<section id="id11">
+<h3>2.23.6.6 用 pid/vid 查询声卡配置<a class="headerlink" href="#id11" title="链接到此标题。"></a></h3>
+<div class="highlight-objectivec notranslate"><div class="highlight"><pre><span></span><span class="p">[</span><span class="n">entity</span><span class="p">.</span><span class="n">mCmdManager</span><span class="w"> </span><span class="n">cmdRequestDeviceImageVid</span><span class="o">:</span><span class="n">vidStr</span>
+<span class="w">                                         </span><span class="nl">Pid</span><span class="p">:</span><span class="n">pidStr</span>
+<span class="w">                                   </span><span class="nl">ItemArray</span><span class="p">:</span><span class="l">@[</span><span class="s">@&quot;PRODUCT_SOUND_CARD&quot;</span><span class="l">]</span>
+<span class="w">                                      </span><span class="nl">Result</span><span class="p">:</span><span class="o">^</span><span class="p">(</span><span class="bp">NSMutableDictionary</span><span class="w"> </span><span class="o">*</span><span class="n">dict</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">dict</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="nb">nil</span><span class="p">)</span><span class="w"> </span><span class="k">return</span><span class="p">;</span>
+
+<span class="w">    </span><span class="bp">NSData</span><span class="w"> </span><span class="o">*</span><span class="n">jsonData</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">dict</span><span class="p">[</span><span class="s">@&quot;PRODUCT_SOUND_CARD&quot;</span><span class="p">][</span><span class="s">@&quot;IMG&quot;</span><span class="p">];</span>
+<span class="w">    </span><span class="bp">NSDictionary</span><span class="w"> </span><span class="o">*</span><span class="n">config</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">[</span><span class="n">DFTools</span><span class="w"> </span><span class="n">jsonWithData</span><span class="o">:</span><span class="n">jsonData</span><span class="p">];</span>
+<span class="w">    </span><span class="c1">// 声卡 EQ、混响、功能开关等配置</span>
+<span class="w">    </span><span class="bp">NSArray</span><span class="w"> </span><span class="o">*</span><span class="n">eqList</span><span class="w">    </span><span class="o">=</span><span class="w"> </span><span class="n">config</span><span class="p">[</span><span class="s">@&quot;eq&quot;</span><span class="p">];</span>
+<span class="w">    </span><span class="bp">NSArray</span><span class="w"> </span><span class="o">*</span><span class="n">funcList</span><span class="w">  </span><span class="o">=</span><span class="w"> </span><span class="n">config</span><span class="p">[</span><span class="s">@&quot;function&quot;</span><span class="p">];</span>
+<span class="p">}];</span>
+</pre></div>
+</div>
+</section>
+</section>
+<hr class="docutils" />
+<section id="id12">
+<h2>2.23.7 注意事项<a class="headerlink" href="#id12" title="链接到此标题。"></a></h2>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head text-left"><p>项目</p></th>
+<th class="head text-left"><p>说明</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td class="text-left"><p><strong>线程安全</strong></p></td>
+<td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">JL_IMAGE_RT</span></code> 回调在子线程执行，更新 UI 必须 <code class="docutils literal notranslate"><span class="pre">dispatch_async</span></code> 到主线程</p></td>
+</tr>
+<tr class="row-odd"><td class="text-left"><p><strong>缓存不自动刷新</strong></p></td>
+<td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">DEV_SETTING_{vid}_{pid}</span></code> 下载后永久缓存。如需刷新，先删除该文件再调用接口</p></td>
+</tr>
+<tr class="row-even"><td class="text-left"><p><strong>场景名大小写</strong></p></td>
+<td class="text-left"><p>Scene 名称严格区分大小写，必须与服务端定义一致（全大写 + 下划线）</p></td>
+</tr>
+<tr class="row-odd"><td class="text-left"><p><strong>PRODUCT_MESSAGE 特殊性</strong></p></td>
+<td class="text-left"><p>该 scene 的 IMG 字段是 JSON 字节流，不是图片数据</p></td>
+</tr>
+<tr class="row-even"><td class="text-left"><p><strong>pid/vid 来源</strong></p></td>
+<td class="text-left"><p>pid/vid 来自设备 BLE 广播包，接口不依赖 BLE 连接态</p></td>
+</tr>
+<tr class="row-odd"><td class="text-left"><p><strong>vid/pid 为 0 的处理</strong></p></td>
+<td class="text-left"><p>代码中会做 <code class="docutils literal notranslate"><span class="pre">length</span> <span class="pre">==</span> <span class="pre">0</span> <span class="pre">→</span> <span class="pre">&#64;&quot;0000&quot;</span></code> 的兜底处理</p></td>
+</tr>
+<tr class="row-even"><td class="text-left"><p><strong>nil 回调处理</strong></p></td>
+<td class="text-left"><p>服务端返回异常或网络故障时回调 nil，调用方需处理降级逻辑</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="页脚">
+        <a href="cmd_device_popup.html" class="btn btn-neutral float-left" title="2.22 弹窗逻辑接口使用" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> 上一页</a>
+        <a href="../browse_desc.html" class="btn btn-neutral float-right" title="3. 目录浏览" accesskey="n" rel="next">下一页 <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; 版权所有 2026, 珠海市杰理科技股份有限公司。
+      <span class="lastupdated">最后更新于 12月 28, 2026.
+      </span></p>
+  </div>
+
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

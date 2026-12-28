@@ -1,0 +1,376 @@
+# 2.8 灯光控制功能
+
+## 2.8.1 功能描述
+
+灯光控制功能用于设置设备的灯光效果，包括彩色模式、闪烁模式、情景模式等，支持自定义颜色、亮度、饱和度等参数。
+
+## 2.8.2 数据模型
+
+### JL_LightState 灯光状态枚举
+
+```objc
+typedef NS_ENUM(UInt8, JL_LightState) {
+    JL_LightStateClose          = 0x00, //关闭
+    JL_LightStateOpen           = 0x01, //开启
+    JL_LightStateSetting        = 0x02, //设置模式
+};
+```
+
+### JL_LightMode 灯光模式枚举
+
+```objc
+typedef NS_ENUM(UInt8, JL_LightMode) {
+    JL_LightModeNormal          = 0x00, //彩色模式
+    JL_LightModeFlash           = 0x01, //闪烁模式
+    JL_LightModeScene           = 0x02, //情景模式
+};
+```
+
+### JL_LightFlashModeIndex 闪烁模式索引枚举
+
+```objc
+typedef NS_ENUM(UInt8, JL_LightFlashModeIndex) {
+    JL_LightModeIndexColorfulFlash          = 0x00, //七彩闪烁
+    JL_LightModeIndexRedFlash               = 0x01, //红色闪烁
+    JL_LightModeIndexOrangeFlash            = 0x02, //橙色闪烁
+    JL_LightModeIndexYeallowFlash           = 0x03, //黄色闪烁
+    JL_LightModeIndexGreenFlash             = 0x04, //绿色闪烁
+    JL_LightModeIndexCyanFlash              = 0x05, //青色闪烁
+    JL_LightModeIndexBlueFlash              = 0x06, //蓝色闪烁
+    JL_LightModeIndexPurpleFlash            = 0x07, //紫色闪烁
+};
+```
+
+### JL_LightFlashModeFrequency 闪烁频率枚举
+
+```objc
+typedef NS_ENUM(UInt8, JL_LightFlashModeFrequency) {
+    JL_LightFlashModeFrequencyFast          = 0x00, //快闪
+    JL_LightFlashModeFrequencySlow          = 0x01, //慢闪
+    JL_LightFlashModeFrequencyNormal        = 0x02, //缓闪
+    JL_LightFlashModeFrequencyMusic         = 0x03, //音乐闪烁
+};
+```
+
+### JL_LightSceneMode 情景模式枚举
+
+```objc
+typedef NS_ENUM(UInt8, JL_LightSceneMode) {
+    JL_LightSceneModeRainbow                = 0x00, //彩虹
+    JL_LightSceneModeHeartbeat              = 0x01, //心跳
+    JL_LightSceneModeCandlelight            = 0x02, //烛火
+    JL_LightSceneModeNightLight             = 0x03, //夜灯
+    JL_LightSceneModeStage                  = 0x04, //舞台
+    JL_LightSceneModeDiffuseColourBreathing = 0x05, //漫彩呼吸
+    JL_LightSceneModeDiffuseRedBreathing    = 0x06, //漫红呼吸
+    JL_LightSceneModeDiffuseGreenBreathing  = 0x07, //漫绿呼吸
+    JL_LightSceneModeDiffuseBlueBreathing   = 0x08, //漫蓝呼吸
+    JL_LightSceneModeGreenMood              = 0x09, //绿色心情
+    JL_LightSceneModeSettingSunView         = 0x10, //夕阳美景
+    JL_LightSceneModeMusicRhythm            = 0x11, //音乐律动
+};
+```
+
+## 2.8.3 API 接口
+
+### JL_LightManager 管理器
+
+```objc
+@interface JL_LightManager : JL_FunctionBaseManager
+
+#pragma mark - 设置灯光
+/**
+ *  设置灯光
+ *  @param lightState 灯光状态
+ *  @param lightMode 灯光模式
+ *  @param red 红色色值 (0-255)
+ *  @param green 绿色色值 (0-255)
+ *  @param blue 蓝色色值 (0-255)
+ *  @param flashIndex 闪烁模式索引
+ *  @param flashFreqIndex 闪烁频率
+ *  @param sceneIndex 情景模式
+ *  @param hue 色调 (0-360)
+ *  @param saturation 饱和度 (0-100)
+ *  @param lightness 亮度 (0-100)
+ */
+-(void)cmdSetState:(JL_LightState)lightState
+              Mode:(JL_LightMode)lightMode
+               Red:(uint8_t)red
+             Green:(uint8_t)green
+              Blue:(uint8_t)blue
+         FlashInex:(JL_LightFlashModeIndex)flashIndex
+         FlashFreq:(JL_LightFlashModeFrequency)flashFreqIndex
+        SceneIndex:(JL_LightSceneMode)sceneIndex
+               Hue:(uint16_t)hue
+        Saturation:(uint8_t)saturation
+         Lightness:(uint8_t)lightness;
+
+@end
+```
+
+## 2.8.4 使用示例
+
+### 打开灯光（彩色模式）
+
+```objc
+JL_RunSDK *bleSDK = [JL_RunSDK sharedMe];
+
+// 设置红色灯光
+[bleSDK.mBleEntityM.mCmdManager.mLightManager cmdSetState:JL_LightStateOpen
+                                                      Mode:JL_LightModeNormal
+                                                       Red:255
+                                                     Green:0
+                                                      Blue:0
+                                                 FlashInex:0
+                                                 FlashFreq:0
+                                                SceneIndex:0
+                                                       Hue:0
+                                                Saturation:100
+                                                 Lightness:50];
+```
+
+### 关闭灯光
+
+```objc
+[bleSDK.mBleEntityM.mCmdManager.mLightManager cmdSetState:JL_LightStateClose
+                                                      Mode:JL_LightModeNormal
+                                                       Red:0
+                                                     Green:0
+                                                      Blue:0
+                                                 FlashInex:0
+                                                 FlashFreq:0
+                                                SceneIndex:0
+                                                       Hue:0
+                                                Saturation:0
+                                                 Lightness:0];
+```
+
+### 闪烁模式
+
+```objc
+// 七彩快闪
+[bleSDK.mBleEntityM.mCmdManager.mLightManager cmdSetState:JL_LightStateOpen
+                                                      Mode:JL_LightModeFlash
+                                                       Red:0
+                                                     Green:0
+                                                      Blue:0
+                                                 FlashInex:JL_LightModeIndexColorfulFlash
+                                                 FlashFreq:JL_LightFlashModeFrequencyFast
+                                                SceneIndex:0
+                                                       Hue:0
+                                                Saturation:0
+                                                 Lightness:0];
+
+// 红色慢闪
+[bleSDK.mBleEntityM.mCmdManager.mLightManager cmdSetState:JL_LightStateOpen
+                                                      Mode:JL_LightModeFlash
+                                                       Red:255
+                                                     Green:0
+                                                      Blue:0
+                                                 FlashInex:JL_LightModeIndexRedFlash
+                                                 FlashFreq:JL_LightFlashModeFrequencySlow
+                                                SceneIndex:0
+                                                       Hue:0
+                                                Saturation:100
+                                                 Lightness:50];
+```
+
+### 情景模式
+
+```objc
+// 彩虹模式
+[bleSDK.mBleEntityM.mCmdManager.mLightManager cmdSetState:JL_LightStateOpen
+                                                      Mode:JL_LightModeScene
+                                                       Red:0
+                                                     Green:0
+                                                      Blue:0
+                                                 FlashInex:0
+                                                 FlashFreq:0
+                                                SceneIndex:JL_LightSceneModeRainbow
+                                                       Hue:0
+                                                Saturation:0
+                                                 Lightness:0];
+
+// 烛火模式
+[bleSDK.mBleEntityM.mCmdManager.mLightManager cmdSetState:JL_LightStateOpen
+                                                      Mode:JL_LightModeScene
+                                                       Red:0
+                                                     Green:0
+                                                      Blue:0
+                                                 FlashInex:0
+                                                 FlashFreq:0
+                                                SceneIndex:JL_LightSceneModeCandlelight
+                                                       Hue:0
+                                                Saturation:0
+                                                 Lightness:0];
+
+// 音乐律动模式
+[bleSDK.mBleEntityM.mCmdManager.mLightManager cmdSetState:JL_LightStateOpen
+                                                      Mode:JL_LightModeScene
+                                                       Red:0
+                                                     Green:0
+                                                      Blue:0
+                                                 FlashInex:0
+                                                 FlashFreq:0
+                                                SceneIndex:JL_LightSceneModeMusicRhythm
+                                                       Hue:0
+                                                Saturation:0
+                                                 Lightness:0];
+```
+
+### HSL 颜色模式
+
+```objc
+// 使用 HSL 设置颜色
+// H: 色调 0-360 (0=红色, 120=绿色, 240=蓝色)
+// S: 饱和度 0-100
+// L: 亮度 0-100
+
+// 橙色 (H:30, S:100, L:50)
+[bleSDK.mBleEntityM.mCmdManager.mLightManager cmdSetState:JL_LightStateOpen
+                                                      Mode:JL_LightModeNormal
+                                                       Red:0
+                                                     Green:0
+                                                      Blue:0
+                                                 FlashInex:0
+                                                 FlashFreq:0
+                                                SceneIndex:0
+                                                       Hue:30
+                                                Saturation:100
+                                                 Lightness:50];
+
+// 紫色 (H:270, S:100, L:50)
+[bleSDK.mBleEntityM.mCmdManager.mLightManager cmdSetState:JL_LightStateOpen
+                                                      Mode:JL_LightModeNormal
+                                                       Red:0
+                                                     Green:0
+                                                      Blue:0
+                                                 FlashInex:0
+                                                 FlashFreq:0
+                                                SceneIndex:0
+                                                       Hue:270
+                                                Saturation:100
+                                                 Lightness:50];
+```
+
+### 完整示例：HSL 转 RGB
+
+```objc
+#pragma mark - 发送命令给固件
+-(void)sendMessageLightState:(int)lightState withLightMode:(int)lightMode {
+    
+    // HSL 值 (0-1 范围)
+    float hue = sliderSewen_0.value;        // 色调 0-1
+    float saturation = sliderSewen_1.value; // 饱和度 0-1
+    float lightness = sliderSewen_2.value;  // 亮度 0-1
+    
+    // HSL 转 RGB
+    COLOR_HSL hsl = {360 * hue, 100 * saturation, 100 * lightness};
+    COLOR_RGB rgb = {0, 0, 0};
+    HSLtoRGB(&hsl, &rgb);
+    
+    // 更新按钮颜色
+    btnColor.backgroundColor = [UIColor colorWithRed:rgb.red/255.0
+                                               green:rgb.green/255.0
+                                                blue:rgb.blue/255.0
+                                               alpha:1.0];
+    
+    // 发送灯光命令
+    JL_RunSDK *bleSDK = [JL_RunSDK sharedMe];
+    [bleSDK.mBleEntityM.mCmdManager.mLightManager cmdSetState:lightState
+                                                          Mode:lightMode
+                                                           Red:rgb.red
+                                                         Green:rgb.green
+                                                          Blue:rgb.blue
+                                                     FlashInex:flashIndex
+                                                     FlashFreq:freqenyIndex
+                                                    SceneIndex:sceneIndex
+                                                           Hue:hsl.hue
+                                                    Saturation:hsl.saturation
+                                                     Lightness:hsl.lightness];
+}
+```
+
+### Swift 示例
+
+```swift
+// 打开红色灯光
+BleManager.shared.currentCmdMgr?.mLightManager.cmdSetState(.open,
+                                                          mode: .normal,
+                                                          red: 255,
+                                                          green: 0,
+                                                          blue: 0,
+                                                          flashInex: .init(0),
+                                                          flashFreq: .init(0),
+                                                          sceneIndex: .init(0),
+                                                          hue: 0,
+                                                          saturation: 100,
+                                                          lightness: 50)
+
+// 彩虹情景模式
+BleManager.shared.currentCmdMgr?.mLightManager.cmdSetState(.open,
+                                                          mode: .scene,
+                                                          red: 0,
+                                                          green: 0,
+                                                          blue: 0,
+                                                          flashInex: .init(0),
+                                                          flashFreq: .init(0),
+                                                          sceneIndex: .rainbow,
+                                                          hue: 0,
+                                                          saturation: 0,
+                                                          lightness: 0)
+
+// 七彩快闪
+BleManager.shared.currentCmdMgr?.mLightManager.cmdSetState(.open,
+                                                          mode: .flash,
+                                                          red: 0,
+                                                          green: 0,
+                                                          blue: 0,
+                                                          flashInex: .colorfulFlash,
+                                                          flashFreq: .fast,
+                                                          sceneIndex: .init(0),
+                                                          hue: 0,
+                                                          saturation: 0,
+                                                          lightness: 0)
+```
+
+## 2.8.5 参数说明
+
+| 参数 | 范围 | 说明 |
+|------|------|------|
+| `lightState` | 0-2 | 0:关闭, 1:开启, 2:设置模式 |
+| `lightMode` | 0-2 | 0:彩色模式, 1:闪烁模式, 2:情景模式 |
+| `red` | 0-255 | 红色分量（RGB模式） |
+| `green` | 0-255 | 绿色分量（RGB模式） |
+| `blue` | 0-255 | 蓝色分量（RGB模式） |
+| `flashIndex` | 0-7 | 闪烁颜色索引 |
+| `flashFreqIndex` | 0-3 | 0:快闪, 1:慢闪, 2:缓闪, 3:音乐闪烁 |
+| `sceneIndex` | 0-17 | 情景模式索引 |
+| `hue` | 0-360 | 色调（HSL模式） |
+| `saturation` | 0-100 | 饱和度（HSL模式） |
+| `lightness` | 0-100 | 亮度（HSL模式） |
+
+## 2.8.6 注意事项
+
+1. **模式选择**：
+   - **彩色模式**：使用 RGB 或 HSL 参数设置固定颜色
+   - **闪烁模式**：使用 `flashIndex` 和 `flashFreqIndex` 设置闪烁效果
+   - **情景模式**：使用 `sceneIndex` 选择预设情景
+
+2. **颜色设置**：
+   - RGB 模式：直接设置 R、G、B 值（0-255）
+   - HSL 模式：设置 Hue（0-360）、Saturation（0-100）、Lightness（0-100）
+   - 两种模式不能同时使用，根据需求选择
+
+3. **闪烁模式**：
+   - `flashIndex` 控制闪烁颜色（七彩或单色）
+   - `flashFreqIndex` 控制闪烁频率
+
+4. **情景模式**：
+   - 预设了多种情景效果，如彩虹、心跳、烛火等
+   - 选择情景模式后，其他颜色参数通常设为 0
+
+5. **设备支持**：部分设备可能不支持灯光功能，建议先检查设备功能支持情况
+   - 音箱：读取 `JLDeviceConfigSoundBox` 的 `0xD9` LTV `0x04` 能力位——`isSupportLightSceneMode`（情景模式灯效）、`isSupportLightFlashMode`（闪烁灯效）、`isSupportColorLightWorkModeReport`（彩灯工作模式上报）
+   - 其他形态：读取 `JL_LightManager.isSupportLight`（来自 `0x03` 设备功能位）
+   - 能力位为 NO 时不要展示对应灯效入口

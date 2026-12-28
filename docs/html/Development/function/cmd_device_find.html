@@ -1,0 +1,616 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="zh-CN" data-content_root="../../">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>2.12 查找设备功能 &mdash; 杰理之家开发文档(iOS) 1.16.0 文档</title>
+      <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="../../_static/css/theme.css?v=9edc463e" />
+      <link rel="stylesheet" type="text/css" href="../../_static/graphviz.css?v=4ae1632d" />
+      <link rel="stylesheet" type="text/css" href="https://doc.zh-jieli.com/Apps/static/css/custom.css" />
+
+  
+      <script src="../../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../../_static/documentation_options.js?v=ba97674d"></script>
+      <script src="../../_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="../../_static/sphinx_highlight.js?v=6ffebe34"></script>
+      <script src="../../_static/translations.js?v=540d3cec"></script>
+      <script src="https://doc.zh-jieli.com/Apps/static/js/custom.js"></script>
+    <script src="../../_static/js/theme.js"></script>
+    <link rel="index" title="索引" href="../../genindex.html" />
+    <link rel="search" title="搜索" href="../../search.html" />
+    <link rel="next" title="2.13 用户自定义命令功能" href="cmd_device_custom.html" />
+    <link rel="prev" title="2.11 声卡功能配置" href="cmd_device_soundcard.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../../index.html">
+            
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../../search.html" method="get">
+    <input type="text" name="q" placeholder="搜索文档" aria-label="搜索文档" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="导航菜单">
+              <p class="caption" role="heading"><span class="caption-text">开发框架</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../Framework/framework.html">SDK架构</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">开发说明</span></p>
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="../import_desc.html">1. 接入流程</a></li>
+<li class="toctree-l1"><a class="reference internal" href="index.html">2.功能模块开发说明</a></li>
+<li class="toctree-l1"><a class="reference internal" href="cmd_system_device_info.html">2.1. 设备信息与系统信息</a></li>
+<li class="toctree-l1"><a class="reference internal" href="cmd_device_volume.html">2.2. 音量控制功能</a></li>
+<li class="toctree-l1"><a class="reference internal" href="cmd_device_media_controller.html">2.3 设备音乐控制</a></li>
+<li class="toctree-l1"><a class="reference internal" href="cmd_device_eq.html">2.4 均衡器调试功能</a></li>
+<li class="toctree-l1"><a class="reference internal" href="cmd_device_alarm.html">2.5 闹钟功能</a></li>
+<li class="toctree-l1"><a class="reference internal" href="cmd_device_linein.html">2.6 外接设备控制功能（LineIn）</a></li>
+<li class="toctree-l1"><a class="reference internal" href="cmd_device_fm.html">2.7 FM 控制功能</a></li>
+<li class="toctree-l1"><a class="reference internal" href="cmd_device_light.html">2.8 灯光控制功能</a></li>
+<li class="toctree-l1"><a class="reference internal" href="cmd_device_id3.html">2.9 ID3 信息控制功能</a></li>
+<li class="toctree-l1"><a class="reference internal" href="cmd_device_tws.html">2.10 TWS 耳机功能</a></li>
+<li class="toctree-l1"><a class="reference internal" href="cmd_device_soundcard.html">2.11 声卡功能配置</a></li>
+<li class="toctree-l1 current"><a class="current reference internal" href="#">2.12 查找设备功能</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="#id2">2.12.1 功能描述</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#id3">2.12.2 数据模型</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#jlfinddeviceoperation">2.12.2.1 JLFindDeviceOperation - 查找设备参数</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#jlfindphonemodel">2.12.2.2 JLFindPhoneModel - 查找手机参数</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#jl-finddevicedelegate">2.12.2.3 JL_FindDeviceDelegate - 查找设备代理协议</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="#api">2.12.3 API 接口</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#id4">2.12.3.1 通知常量</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#id5">2.12.3.2 查找设备命令（已弃用）</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#id6">2.12.3.3 查找设备命令（推荐）</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#id7">2.12.3.4 查询设备查找状态</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="#id8">2.12.4 使用示例</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#id9">2.12.4.1 设置代理</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#id10">2.12.4.2 手机查找设备</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#id11">2.12.4.3 查询设备查找状态</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#id12">2.12.4.4 监听设备查找手机通知</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#id13">2.12.4.5 监听手机查找设备通知</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#id14">2.12.4.6 完整示例：查找设备页面</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="#id15">2.12.5 注意事项</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="cmd_device_custom.html">2.13 用户自定义命令功能</a></li>
+<li class="toctree-l1"><a class="reference internal" href="cmd_device_ota.html">2.14 OTA 升级功能</a></li>
+<li class="toctree-l1"><a class="reference internal" href="cmd_device_tips_voice.html">2.15 设备提示音替换</a></li>
+<li class="toctree-l1"><a class="reference internal" href="cmd_device_screen.html">2.16 彩屏充电仓功能</a></li>
+<li class="toctree-l1"><a class="reference internal" href="cmd_device_spdif.html">2.17 SPDIF/PC 模式</a></li>
+<li class="toctree-l1"><a class="reference internal" href="cmd_device_pc_server.html">2.18 PC 从机模式</a></li>
+<li class="toctree-l1"><a class="reference internal" href="cmd_device_record.html">2.19 设备录音传输</a></li>
+<li class="toctree-l1"><a class="reference internal" href="cmd_device_file_transport.html">2.20 普通文件传输</a></li>
+<li class="toctree-l1"><a class="reference internal" href="cmd_device_dial_transport.html">2.21  表盘文件（资源文件）传输</a></li>
+<li class="toctree-l1"><a class="reference internal" href="cmd_device_popup.html">2.22 弹窗逻辑接口使用</a></li>
+<li class="toctree-l1"><a class="reference internal" href="cmd_device_pid_vid.html">2.23 PID/VID 设备产品图与配置接口</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../browse_desc.html">3. 目录浏览</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../translation_desc.html">4. 翻译传输功能使用</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../auracast_desc.html">5. Auracast 设备广播与发射设置交互</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../gatt_over_edr_desc.html">6. GATT Over Edr 连接</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../JLStreamTransfer.html">7. 流媒体传输</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../av_control_desc.html">8. 音视频控制（拍照 / 录像 / 录音）</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">工程介绍</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../resource/index.html">1. SDK开发包介绍</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../resource/index.html#id1">2. 功能实现参考</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../resource/JLBmpConvertKit.html">3. 资源处理框架 (JLBmpConvertKit)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../resource/JLVideoTool.html">4. 图片处理与视频编码工具库 (JLVideoTool)</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">其他</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../Other/debug.html">测试调试</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../Other/faq.html">常见问题（FAQ）</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../Other/AccessorySetupKit.html">AccessorySetupKit 接入指南(<span class="xref std std-ref">🌟BETA🌟</span>)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../Other/version.html">发布记录</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../Other/openSourceCommunity.html">开源社区</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="移动版导航菜单" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../../index.html">杰理之家开发文档(iOS)</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="页面导航">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../../index.html" class="icon icon-home" aria-label="Home"></a></li>
+      <li class="breadcrumb-item active">2.12 查找设备功能</li>
+      <li class="wy-breadcrumbs-aside">
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section class="tex2jax_ignore mathjax_ignore" id="id1">
+<h1>2.12 查找设备功能<a class="headerlink" href="#id1" title="链接到此标题。"></a></h1>
+<section id="id2">
+<h2>2.12.1 功能描述<a class="headerlink" href="#id2" title="链接到此标题。"></a></h2>
+<p>查找设备功能提供了双向查找能力：</p>
+<ul class="simple">
+<li><p><strong>手机查找设备</strong>：手机发送命令到设备，设备发出声响，帮助用户找到设备</p></li>
+<li><p><strong>设备查找手机</strong>：设备发送命令到手机，手机播放音频，帮助用户找到手机</p></li>
+</ul>
+<p>该功能适用于 TWS 耳机、音箱等设备，方便用户在丢失设备时快速定位。</p>
+</section>
+<section id="id3">
+<h2>2.12.2 数据模型<a class="headerlink" href="#id3" title="链接到此标题。"></a></h2>
+<section id="jlfinddeviceoperation">
+<h3>2.12.2.1 JLFindDeviceOperation - 查找设备参数<a class="headerlink" href="#jlfinddeviceoperation" title="链接到此标题。"></a></h3>
+<div class="highlight-objectivec notranslate"><div class="highlight"><pre><span></span><span class="c1">/// 查找设备参数</span>
+<span class="k">@interface</span> <span class="nc">JLFindDeviceOperation</span> : <span class="bp">NSObject</span>
+
+<span class="c1">/// 播放方式 way:</span>
+<span class="c1">///   0. 全部播放</span>
+<span class="c1">///   1. 左侧播放</span>
+<span class="c1">///   2. 右侧播放</span>
+<span class="c1">///   3. 全部暂停</span>
+<span class="k">@property</span><span class="p">(</span><span class="k">nonatomic</span><span class="p">,</span><span class="k">assign</span><span class="p">)</span><span class="kt">uint8_t</span><span class="w"> </span><span class="n">playWay</span><span class="p">;</span>
+
+<span class="c1">/// 超时时间</span>
+<span class="c1">/// 0 表示不限制时间</span>
+<span class="c1">/// 默认时间 60</span>
+<span class="k">@property</span><span class="p">(</span><span class="k">nonatomic</span><span class="p">,</span><span class="k">assign</span><span class="p">)</span><span class="kt">uint16_t</span><span class="w"> </span><span class="n">timeout</span><span class="p">;</span>
+
+<span class="c1">/// 铃声操作</span>
+<span class="c1">/// 0x00: 关闭铃声</span>
+<span class="c1">/// 0x01: 播放铃声</span>
+<span class="k">@property</span><span class="p">(</span><span class="k">nonatomic</span><span class="p">,</span><span class="k">assign</span><span class="p">)</span><span class="kt">uint8_t</span><span class="w"> </span><span class="n">sound</span><span class="p">;</span>
+
+<span class="k">@end</span>
+</pre></div>
+</div>
+</section>
+<section id="jlfindphonemodel">
+<h3>2.12.2.2 JLFindPhoneModel - 查找手机参数<a class="headerlink" href="#jlfindphonemodel" title="链接到此标题。"></a></h3>
+<div class="highlight-objectivec notranslate"><div class="highlight"><pre><span></span><span class="c1">/// 查找手机参数</span>
+<span class="k">@interface</span> <span class="nc">JLFindPhoneModel</span> : <span class="bp">NSObject</span>
+
+<span class="c1">/// 铃声操作</span>
+<span class="c1">/// 0x00: 关闭铃声</span>
+<span class="c1">/// 0x01: 播放铃声</span>
+<span class="k">@property</span><span class="p">(</span><span class="k">nonatomic</span><span class="p">,</span><span class="k">assign</span><span class="p">)</span><span class="kt">uint8_t</span><span class="w"> </span><span class="n">sound</span><span class="p">;</span>
+
+<span class="c1">/// 超时时间</span>
+<span class="c1">/// 0 表示不限制时间</span>
+<span class="c1">/// 默认时间 10</span>
+<span class="k">@property</span><span class="p">(</span><span class="k">nonatomic</span><span class="p">,</span><span class="k">assign</span><span class="p">)</span><span class="kt">uint16_t</span><span class="w"> </span><span class="n">timeout</span><span class="p">;</span>
+
+<span class="k">@end</span>
+</pre></div>
+</div>
+</section>
+<section id="jl-finddevicedelegate">
+<h3>2.12.2.3 JL_FindDeviceDelegate - 查找设备代理协议<a class="headerlink" href="#jl-finddevicedelegate" title="链接到此标题。"></a></h3>
+<div class="highlight-objectivec notranslate"><div class="highlight"><pre><span></span><span class="k">@protocol</span> <span class="nc">JL_FindDeviceDelegate</span> <span class="o">&lt;</span><span class="bp">NSObject</span><span class="o">&gt;</span>
+
+<span class="c1">/// 设备查找手机回调</span>
+<span class="c1">/// - Parameter model: JLFindPhoneModel</span>
+<span class="o">-</span><span class="p">(</span><span class="kt">void</span><span class="p">)</span><span class="n">findDeviceStartFindMyPhone</span><span class="o">:</span><span class="p">(</span><span class="n">JLFindPhoneModel</span><span class="w"> </span><span class="o">*</span><span class="p">)</span><span class="n">model</span><span class="p">;</span>
+
+<span class="c1">/// 查询设备当前状态</span>
+<span class="c1">/// 当前回调需要先查询设备状态 cmdFindDeviceCheckStatus</span>
+<span class="c1">/// - Parameter model: JLFindDeviceOperation</span>
+<span class="p">-(</span><span class="kt">void</span><span class="p">)</span><span class="nf">findDeviceCheckStatus:</span><span class="p">(</span><span class="n">JLFindDeviceOperation</span><span class="w"> </span><span class="o">*</span><span class="p">)</span><span class="nv">model</span><span class="p">;</span>
+
+<span class="k">@end</span>
+</pre></div>
+</div>
+</section>
+</section>
+<section id="api">
+<h2>2.12.3 API 接口<a class="headerlink" href="#api" title="链接到此标题。"></a></h2>
+<section id="id4">
+<h3>2.12.3.1 通知常量<a class="headerlink" href="#id4" title="链接到此标题。"></a></h3>
+<div class="highlight-objectivec notranslate"><div class="highlight"><pre><span></span><span class="c1">/// 设备查找手机的通知</span>
+<span class="c1">/// 携带了响铃时长</span>
+<span class="c1">/// dict = @{@&quot;op&quot;:@(操作类型), @&quot;timeout&quot;:@(超时时间)};</span>
+<span class="k">extern</span><span class="w"> </span><span class="bp">NSString</span><span class="w"> </span><span class="o">*</span><span class="n">kJL_MANAGER_FIND_PHONE</span><span class="p">;</span>
+
+<span class="c1">/// 手机查找设备</span>
+<span class="c1">/// 携带是否停止响铃</span>
+<span class="c1">/// dict = @{@&quot;op&quot;:@(操作类型), @&quot;timeout&quot;:@(超时时间)};</span>
+<span class="k">extern</span><span class="w"> </span><span class="bp">NSString</span><span class="w"> </span><span class="o">*</span><span class="n">kJL_MANAGER_FIND_DEVICE</span><span class="p">;</span>
+
+<span class="c1">/// 查询固件设备查找状态回调</span>
+<span class="c1">/// JLFindDeviceOperation 作为回调对象</span>
+<span class="k">extern</span><span class="w"> </span><span class="bp">NSString</span><span class="w"> </span><span class="o">*</span><span class="n">kJL_MANAGER_FIND_DEVICE_STATUS</span><span class="p">;</span>
+</pre></div>
+</div>
+</section>
+<section id="id5">
+<h3>2.12.3.2 查找设备命令（已弃用）<a class="headerlink" href="#id5" title="链接到此标题。"></a></h3>
+<div class="highlight-objectivec notranslate"><div class="highlight"><pre><span></span><span class="c1">/// 查找设备命令（已弃用，建议使用 cmdFindDeviceWith:）</span>
+<span class="c1">/// @param isVoice 是否发声</span>
+<span class="c1">/// @param timeout 超时时间</span>
+<span class="c1">/// @param isIphone 是否设备查找手机（默认是手机找设备）</span>
+<span class="c1">/// @param opDict 这是一个可选项，若tws未连接，则该值无效，默认是全部播放</span>
+<span class="c1">/// 字典键值对说明：</span>
+<span class="c1">/// 播放方式 way: 0  全部播放</span>
+<span class="c1">///             1  左侧播放</span>
+<span class="c1">///             2  右侧播放</span>
+<span class="c1">/// 播放源 player: 0 APP端播放</span>
+<span class="c1">///               1 设备端播放</span>
+<span class="c1">/// etc.全部播放&amp;APP播放音效</span>
+<span class="c1">/// opDict：@{@&quot;way&quot;:@&quot;0&quot;, @&quot;player&quot;:@&quot;0&quot;}</span>
+<span class="p">-(</span><span class="kt">void</span><span class="p">)</span><span class="nf">cmdFindDevice:</span><span class="p">(</span><span class="kt">BOOL</span><span class="p">)</span><span class="nv">isVoice</span>
+<span class="w">             </span><span class="nl">timeOut</span><span class="p">:(</span><span class="kt">uint16_t</span><span class="p">)</span><span class="nv">timeout</span>
+<span class="w">          </span><span class="nl">findIphone</span><span class="p">:(</span><span class="kt">BOOL</span><span class="p">)</span><span class="nv">isIphone</span>
+<span class="w">           </span><span class="nl">Operation</span><span class="p">:(</span><span class="bp">NSDictionary</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">_Nullable</span><span class="p">)</span><span class="nv">opDict</span>
+<span class="w">  </span><span class="bp">__attribute__</span><span class="p">((</span><span class="n">deprecated</span><span class="p">(</span><span class="s">&quot;This method will be replaced with subcommands cmdFindDeviceWith and proxy etc.&quot;</span><span class="p">)));</span>
+</pre></div>
+</div>
+</section>
+<section id="id6">
+<h3>2.12.3.3 查找设备命令（推荐）<a class="headerlink" href="#id6" title="链接到此标题。"></a></h3>
+<div class="highlight-objectivec notranslate"><div class="highlight"><pre><span></span><span class="c1">/// 查找设备命令</span>
+<span class="c1">/// - Parameter operation: 查找设备对象</span>
+<span class="p">-(</span><span class="kt">void</span><span class="p">)</span><span class="nf">cmdFindDeviceWith:</span><span class="p">(</span><span class="n">JLFindDeviceOperation</span><span class="w"> </span><span class="o">*</span><span class="p">)</span><span class="nv">operation</span><span class="p">;</span>
+</pre></div>
+</div>
+</section>
+<section id="id7">
+<h3>2.12.3.4 查询设备查找状态<a class="headerlink" href="#id7" title="链接到此标题。"></a></h3>
+<div class="highlight-objectivec notranslate"><div class="highlight"><pre><span></span><span class="k">typedef</span><span class="w"> </span><span class="kt">void</span><span class="p">(</span><span class="o">^</span><span class="n">JL_FIND_DEVICE_CHECK_RESPOND</span><span class="p">)(</span><span class="n">JL_CMDStatus</span><span class="w"> </span><span class="n">status</span><span class="p">,</span><span class="w"> </span><span class="n">JLFindDeviceOperation</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">_Nullable</span><span class="w"> </span><span class="n">model</span><span class="p">);</span>
+
+<span class="c1">/// 查询一次固件查找设备的状态</span>
+<span class="c1">/// - Parameter result: 状态回调</span>
+<span class="p">-(</span><span class="kt">void</span><span class="p">)</span><span class="nf">cmdFindDeviceCheckStatus:</span><span class="p">(</span><span class="n">JL_FIND_DEVICE_CHECK_RESPOND</span><span class="w"> </span><span class="n">_Nullable</span><span class="p">)</span><span class="nv">result</span><span class="p">;</span>
+</pre></div>
+</div>
+</section>
+</section>
+<section id="id8">
+<h2>2.12.4 使用示例<a class="headerlink" href="#id8" title="链接到此标题。"></a></h2>
+<section id="id9">
+<h3>2.12.4.1 设置代理<a class="headerlink" href="#id9" title="链接到此标题。"></a></h3>
+<div class="highlight-objectivec notranslate"><div class="highlight"><pre><span></span><span class="k">@interface</span> <span class="nc">MyViewController</span><span class="w"> </span><span class="p">()</span><span class="w"> </span><span class="o">&lt;</span><span class="n">JL_FindDeviceDelegate</span><span class="o">&gt;</span>
+<span class="k">@end</span>
+
+<span class="k">@implementation</span> <span class="nc">MyViewController</span>
+
+<span class="p">-</span> <span class="p">(</span><span class="kt">void</span><span class="p">)</span><span class="nf">viewDidLoad</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="p">[</span><span class="nb">super</span><span class="w"> </span><span class="n">viewDidLoad</span><span class="p">];</span>
+<span class="w">    </span>
+<span class="w">    </span><span class="c1">// 设置查找设备代理</span>
+<span class="w">    </span><span class="n">JL_RunSDK</span><span class="w"> </span><span class="o">*</span><span class="n">bleSDK</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">[</span><span class="n">JL_RunSDK</span><span class="w"> </span><span class="n">sharedMe</span><span class="p">];</span>
+<span class="w">    </span><span class="n">bleSDK</span><span class="p">.</span><span class="n">mBleEntityM</span><span class="p">.</span><span class="n">mCmdManager</span><span class="p">.</span><span class="n">mFindDeviceManager</span><span class="p">.</span><span class="n">delegate</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nb">self</span><span class="p">;</span>
+<span class="p">}</span>
+
+<span class="cp">#pragma mark - JL_FindDeviceDelegate</span>
+
+<span class="c1">/// 设备查找手机回调</span>
+<span class="p">-</span> <span class="p">(</span><span class="kt">void</span><span class="p">)</span><span class="nf">findDeviceStartFindMyPhone:</span><span class="p">(</span><span class="n">JLFindPhoneModel</span><span class="w"> </span><span class="o">*</span><span class="p">)</span><span class="nv">model</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">model</span><span class="p">.</span><span class="n">sound</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="mh">0x01</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="c1">// 播放铃声</span>
+<span class="w">        </span><span class="n">NSLog</span><span class="p">(</span><span class="s">@&quot;设备正在查找手机，播放铃声，超时时间: %d&quot;</span><span class="p">,</span><span class="w"> </span><span class="n">model</span><span class="p">.</span><span class="n">timeout</span><span class="p">);</span>
+<span class="w">        </span><span class="p">[</span><span class="nb">self</span><span class="w"> </span><span class="n">playRingtone</span><span class="p">];</span>
+<span class="w">    </span><span class="p">}</span><span class="w"> </span><span class="k">else</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="c1">// 停止铃声</span>
+<span class="w">        </span><span class="n">NSLog</span><span class="p">(</span><span class="s">@&quot;停止播放铃声&quot;</span><span class="p">);</span>
+<span class="w">        </span><span class="p">[</span><span class="nb">self</span><span class="w"> </span><span class="n">stopRingtone</span><span class="p">];</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="p">}</span>
+
+<span class="c1">/// 查询设备当前状态回调</span>
+<span class="p">-</span> <span class="p">(</span><span class="kt">void</span><span class="p">)</span><span class="nf">findDeviceCheckStatus:</span><span class="p">(</span><span class="n">JLFindDeviceOperation</span><span class="w"> </span><span class="o">*</span><span class="p">)</span><span class="nv">model</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="n">NSLog</span><span class="p">(</span><span class="s">@&quot;设备查找状态 - 播放方式: %d, 超时: %d, 铃声: %d&quot;</span><span class="p">,</span><span class="w"> </span>
+<span class="w">          </span><span class="n">model</span><span class="p">.</span><span class="n">playWay</span><span class="p">,</span><span class="w"> </span><span class="n">model</span><span class="p">.</span><span class="n">timeout</span><span class="p">,</span><span class="w"> </span><span class="n">model</span><span class="p">.</span><span class="n">sound</span><span class="p">);</span>
+<span class="p">}</span>
+
+<span class="p">-</span> <span class="p">(</span><span class="kt">void</span><span class="p">)</span><span class="nf">playRingtone</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="c1">// 实现播放铃声逻辑</span>
+<span class="p">}</span>
+
+<span class="p">-</span> <span class="p">(</span><span class="kt">void</span><span class="p">)</span><span class="nf">stopRingtone</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="c1">// 实现停止铃声逻辑</span>
+<span class="p">}</span>
+
+<span class="k">@end</span>
+</pre></div>
+</div>
+</section>
+<section id="id10">
+<h3>2.12.4.2 手机查找设备<a class="headerlink" href="#id10" title="链接到此标题。"></a></h3>
+<div class="highlight-objectivec notranslate"><div class="highlight"><pre><span></span><span class="c1">// 方式1：使用旧接口（已弃用）</span>
+<span class="n">JL_RunSDK</span><span class="w"> </span><span class="o">*</span><span class="n">bleSDK</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">[</span><span class="n">JL_RunSDK</span><span class="w"> </span><span class="n">sharedMe</span><span class="p">];</span>
+<span class="p">[[</span><span class="n">bleSDK</span><span class="p">.</span><span class="n">mBleEntityM</span><span class="w"> </span><span class="n">mCmdManager</span><span class="p">].</span><span class="n">mFindDeviceManager</span><span class="w"> </span><span class="n">cmdFindDevice</span><span class="o">:</span><span class="nb">NO</span><span class="w"> </span>
+<span class="w">                                                           </span><span class="nl">timeOut</span><span class="p">:</span><span class="mi">10</span><span class="w"> </span>
+<span class="w">                                                        </span><span class="nl">findIphone</span><span class="p">:</span><span class="nb">NO</span><span class="w"> </span>
+<span class="w">                                                         </span><span class="nl">Operation</span><span class="p">:</span><span class="nb">nil</span><span class="p">];</span>
+
+<span class="c1">// 方式2：使用新接口（推荐）</span>
+<span class="n">JLFindDeviceOperation</span><span class="w"> </span><span class="o">*</span><span class="n">operation</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">[[</span><span class="n">JLFindDeviceOperation</span><span class="w"> </span><span class="n">alloc</span><span class="p">]</span><span class="w"> </span><span class="n">init</span><span class="p">];</span>
+<span class="n">operation</span><span class="p">.</span><span class="n">playWay</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span><span class="w">    </span><span class="c1">// 全部播放</span>
+<span class="n">operation</span><span class="p">.</span><span class="n">timeout</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">10</span><span class="p">;</span><span class="w">   </span><span class="c1">// 超时时间10秒</span>
+<span class="n">operation</span><span class="p">.</span><span class="n">sound</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mh">0x01</span><span class="p">;</span><span class="w">   </span><span class="c1">// 播放铃声</span>
+
+<span class="p">[[</span><span class="n">bleSDK</span><span class="p">.</span><span class="n">mBleEntityM</span><span class="w"> </span><span class="n">mCmdManager</span><span class="p">].</span><span class="n">mFindDeviceManager</span><span class="w"> </span><span class="n">cmdFindDeviceWith</span><span class="o">:</span><span class="n">operation</span><span class="p">];</span>
+</pre></div>
+</div>
+</section>
+<section id="id11">
+<h3>2.12.4.3 查询设备查找状态<a class="headerlink" href="#id11" title="链接到此标题。"></a></h3>
+<div class="highlight-objectivec notranslate"><div class="highlight"><pre><span></span><span class="n">JL_RunSDK</span><span class="w"> </span><span class="o">*</span><span class="n">bleSDK</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">[</span><span class="n">JL_RunSDK</span><span class="w"> </span><span class="n">sharedMe</span><span class="p">];</span>
+<span class="p">[[</span><span class="n">bleSDK</span><span class="p">.</span><span class="n">mBleEntityM</span><span class="w"> </span><span class="n">mCmdManager</span><span class="p">].</span><span class="n">mFindDeviceManager</span><span class="w"> </span><span class="n">cmdFindDeviceCheckStatus</span><span class="o">:^</span><span class="p">(</span><span class="n">JL_CMDStatus</span><span class="w"> </span><span class="n">status</span><span class="p">,</span><span class="w"> </span><span class="n">JLFindDeviceOperation</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">_Nullable</span><span class="w"> </span><span class="n">model</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">status</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="n">JL_CMDStatusSuccess</span><span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="n">model</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="n">NSLog</span><span class="p">(</span><span class="s">@&quot;查询成功&quot;</span><span class="p">);</span>
+<span class="w">        </span><span class="n">NSLog</span><span class="p">(</span><span class="s">@&quot;播放方式: %d&quot;</span><span class="p">,</span><span class="w"> </span><span class="n">model</span><span class="p">.</span><span class="n">playWay</span><span class="p">);</span>
+<span class="w">        </span><span class="n">NSLog</span><span class="p">(</span><span class="s">@&quot;超时时间: %d&quot;</span><span class="p">,</span><span class="w"> </span><span class="n">model</span><span class="p">.</span><span class="n">timeout</span><span class="p">);</span>
+<span class="w">        </span><span class="n">NSLog</span><span class="p">(</span><span class="s">@&quot;铃声状态: %d&quot;</span><span class="p">,</span><span class="w"> </span><span class="n">model</span><span class="p">.</span><span class="n">sound</span><span class="p">);</span>
+<span class="w">    </span><span class="p">}</span><span class="w"> </span><span class="k">else</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="n">NSLog</span><span class="p">(</span><span class="s">@&quot;查询失败&quot;</span><span class="p">);</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="p">}];</span>
+</pre></div>
+</div>
+</section>
+<section id="id12">
+<h3>2.12.4.4 监听设备查找手机通知<a class="headerlink" href="#id12" title="链接到此标题。"></a></h3>
+<div class="highlight-objectivec notranslate"><div class="highlight"><pre><span></span><span class="c1">// 在 viewDidLoad 中添加监听</span>
+<span class="p">-</span> <span class="p">(</span><span class="kt">void</span><span class="p">)</span><span class="nf">viewDidLoad</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="p">[</span><span class="nb">super</span><span class="w"> </span><span class="n">viewDidLoad</span><span class="p">];</span>
+<span class="w">    </span>
+<span class="w">    </span><span class="p">[[</span><span class="bp">NSNotificationCenter</span><span class="w"> </span><span class="n">defaultCenter</span><span class="p">]</span><span class="w"> </span><span class="n">addObserver</span><span class="o">:</span><span class="nb">self</span><span class="w"> </span>
+<span class="w">                                             </span><span class="nl">selector</span><span class="p">:</span><span class="k">@selector</span><span class="p">(</span><span class="n">handleFindPhone</span><span class="o">:</span><span class="p">)</span><span class="w"> </span>
+<span class="w">                                                 </span><span class="nl">name</span><span class="p">:</span><span class="n">kJL_MANAGER_FIND_PHONE</span><span class="w"> </span>
+<span class="w">                                               </span><span class="nl">object</span><span class="p">:</span><span class="nb">nil</span><span class="p">];</span>
+<span class="p">}</span>
+
+<span class="c1">// 处理设备查找手机通知</span>
+<span class="p">-</span> <span class="p">(</span><span class="kt">void</span><span class="p">)</span><span class="nf">handleFindPhone:</span><span class="p">(</span><span class="bp">NSNotification</span><span class="w"> </span><span class="o">*</span><span class="p">)</span><span class="nv">notification</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="bp">NSDictionary</span><span class="w"> </span><span class="o">*</span><span class="n">dict</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">notification</span><span class="p">.</span><span class="n">object</span><span class="p">;</span>
+<span class="w">    </span><span class="kt">uint8_t</span><span class="w"> </span><span class="n">op</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">[</span><span class="n">dict</span><span class="p">[</span><span class="s">@&quot;op&quot;</span><span class="p">]</span><span class="w"> </span><span class="n">unsignedIntValue</span><span class="p">];</span>
+<span class="w">    </span><span class="kt">uint16_t</span><span class="w"> </span><span class="n">timeout</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">[</span><span class="n">dict</span><span class="p">[</span><span class="s">@&quot;timeout&quot;</span><span class="p">]</span><span class="w"> </span><span class="n">unsignedIntValue</span><span class="p">];</span>
+<span class="w">    </span>
+<span class="w">    </span><span class="n">NSLog</span><span class="p">(</span><span class="s">@&quot;设备查找手机 - 操作: %d, 超时: %d&quot;</span><span class="p">,</span><span class="w"> </span><span class="n">op</span><span class="p">,</span><span class="w"> </span><span class="n">timeout</span><span class="p">);</span>
+<span class="w">    </span>
+<span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">op</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="mh">0x01</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="c1">// 开始播放铃声</span>
+<span class="w">        </span><span class="p">[</span><span class="nb">self</span><span class="w"> </span><span class="n">playRingtone</span><span class="p">];</span>
+<span class="w">    </span><span class="p">}</span><span class="w"> </span><span class="k">else</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="c1">// 停止播放铃声</span>
+<span class="w">        </span><span class="p">[</span><span class="nb">self</span><span class="w"> </span><span class="n">stopRingtone</span><span class="p">];</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="p">}</span>
+
+<span class="c1">// 移除监听</span>
+<span class="p">-</span> <span class="p">(</span><span class="kt">void</span><span class="p">)</span><span class="nf">dealloc</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="p">[[</span><span class="bp">NSNotificationCenter</span><span class="w"> </span><span class="n">defaultCenter</span><span class="p">]</span><span class="w"> </span><span class="n">removeObserver</span><span class="o">:</span><span class="nb">self</span><span class="p">];</span>
+<span class="p">}</span>
+</pre></div>
+</div>
+</section>
+<section id="id13">
+<h3>2.12.4.5 监听手机查找设备通知<a class="headerlink" href="#id13" title="链接到此标题。"></a></h3>
+<div class="highlight-objectivec notranslate"><div class="highlight"><pre><span></span><span class="c1">// 添加监听</span>
+<span class="p">[[</span><span class="bp">NSNotificationCenter</span><span class="w"> </span><span class="n">defaultCenter</span><span class="p">]</span><span class="w"> </span><span class="n">addObserver</span><span class="o">:</span><span class="nb">self</span><span class="w"> </span>
+<span class="w">                                         </span><span class="nl">selector</span><span class="p">:</span><span class="k">@selector</span><span class="p">(</span><span class="n">handleFindDevice</span><span class="o">:</span><span class="p">)</span><span class="w"> </span>
+<span class="w">                                             </span><span class="nl">name</span><span class="p">:</span><span class="n">kJL_MANAGER_FIND_DEVICE</span><span class="w"> </span>
+<span class="w">                                           </span><span class="nl">object</span><span class="p">:</span><span class="nb">nil</span><span class="p">];</span>
+
+<span class="c1">// 处理手机查找设备通知</span>
+<span class="p">-</span> <span class="p">(</span><span class="kt">void</span><span class="p">)</span><span class="nf">handleFindDevice:</span><span class="p">(</span><span class="bp">NSNotification</span><span class="w"> </span><span class="o">*</span><span class="p">)</span><span class="nv">notification</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="bp">NSDictionary</span><span class="w"> </span><span class="o">*</span><span class="n">dict</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">notification</span><span class="p">.</span><span class="n">object</span><span class="p">;</span>
+<span class="w">    </span><span class="kt">uint8_t</span><span class="w"> </span><span class="n">op</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">[</span><span class="n">dict</span><span class="p">[</span><span class="s">@&quot;op&quot;</span><span class="p">]</span><span class="w"> </span><span class="n">unsignedIntValue</span><span class="p">];</span>
+<span class="w">    </span><span class="kt">uint16_t</span><span class="w"> </span><span class="n">timeout</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">[</span><span class="n">dict</span><span class="p">[</span><span class="s">@&quot;timeout&quot;</span><span class="p">]</span><span class="w"> </span><span class="n">unsignedIntValue</span><span class="p">];</span>
+<span class="w">    </span>
+<span class="w">    </span><span class="n">NSLog</span><span class="p">(</span><span class="s">@&quot;手机查找设备 - 操作: %d, 超时: %d&quot;</span><span class="p">,</span><span class="w"> </span><span class="n">op</span><span class="p">,</span><span class="w"> </span><span class="n">timeout</span><span class="p">);</span>
+<span class="p">}</span>
+</pre></div>
+</div>
+</section>
+<section id="id14">
+<h3>2.12.4.6 完整示例：查找设备页面<a class="headerlink" href="#id14" title="链接到此标题。"></a></h3>
+<div class="highlight-objectivec notranslate"><div class="highlight"><pre><span></span><span class="k">@interface</span> <span class="nc">FindDeviceViewController</span><span class="w"> </span><span class="p">()</span><span class="w"> </span><span class="o">&lt;</span><span class="n">JL_FindDeviceDelegate</span><span class="o">&gt;</span>
+<span class="k">@property</span><span class="w"> </span><span class="p">(</span><span class="k">nonatomic</span><span class="p">,</span><span class="w"> </span><span class="k">strong</span><span class="p">)</span><span class="w"> </span><span class="n">AVAudioPlayer</span><span class="w"> </span><span class="o">*</span><span class="n">audioPlayer</span><span class="p">;</span>
+<span class="k">@end</span>
+
+<span class="k">@implementation</span> <span class="nc">FindDeviceViewController</span>
+
+<span class="p">-</span> <span class="p">(</span><span class="kt">void</span><span class="p">)</span><span class="nf">viewDidLoad</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="p">[</span><span class="nb">super</span><span class="w"> </span><span class="n">viewDidLoad</span><span class="p">];</span>
+<span class="w">    </span>
+<span class="w">    </span><span class="c1">// 设置代理</span>
+<span class="w">    </span><span class="n">JL_RunSDK</span><span class="w"> </span><span class="o">*</span><span class="n">bleSDK</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">[</span><span class="n">JL_RunSDK</span><span class="w"> </span><span class="n">sharedMe</span><span class="p">];</span>
+<span class="w">    </span><span class="n">bleSDK</span><span class="p">.</span><span class="n">mBleEntityM</span><span class="p">.</span><span class="n">mCmdManager</span><span class="p">.</span><span class="n">mFindDeviceManager</span><span class="p">.</span><span class="n">delegate</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nb">self</span><span class="p">;</span>
+<span class="w">    </span>
+<span class="w">    </span><span class="c1">// 添加通知监听</span>
+<span class="w">    </span><span class="p">[[</span><span class="bp">NSNotificationCenter</span><span class="w"> </span><span class="n">defaultCenter</span><span class="p">]</span><span class="w"> </span><span class="n">addObserver</span><span class="o">:</span><span class="nb">self</span><span class="w"> </span>
+<span class="w">                                             </span><span class="nl">selector</span><span class="p">:</span><span class="k">@selector</span><span class="p">(</span><span class="n">handleFindPhone</span><span class="o">:</span><span class="p">)</span><span class="w"> </span>
+<span class="w">                                                 </span><span class="nl">name</span><span class="p">:</span><span class="n">kJL_MANAGER_FIND_PHONE</span><span class="w"> </span>
+<span class="w">                                               </span><span class="nl">object</span><span class="p">:</span><span class="nb">nil</span><span class="p">];</span>
+<span class="p">}</span>
+
+<span class="cp">#pragma mark - 按钮事件</span>
+
+<span class="c1">// 查找设备按钮</span>
+<span class="p">-</span> <span class="p">(</span><span class="kt">IBAction</span><span class="p">)</span><span class="nf">findDeviceButtonTapped:</span><span class="p">(</span><span class="kt">id</span><span class="p">)</span><span class="nv">sender</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="n">JLFindDeviceOperation</span><span class="w"> </span><span class="o">*</span><span class="n">operation</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">[[</span><span class="n">JLFindDeviceOperation</span><span class="w"> </span><span class="n">alloc</span><span class="p">]</span><span class="w"> </span><span class="n">init</span><span class="p">];</span>
+<span class="w">    </span><span class="n">operation</span><span class="p">.</span><span class="n">playWay</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span><span class="w">    </span><span class="c1">// 全部播放</span>
+<span class="w">    </span><span class="n">operation</span><span class="p">.</span><span class="n">timeout</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">15</span><span class="p">;</span><span class="w">   </span><span class="c1">// 15秒超时</span>
+<span class="w">    </span><span class="n">operation</span><span class="p">.</span><span class="n">sound</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mh">0x01</span><span class="p">;</span><span class="w">   </span><span class="c1">// 播放铃声</span>
+<span class="w">    </span>
+<span class="w">    </span><span class="n">JL_RunSDK</span><span class="w"> </span><span class="o">*</span><span class="n">bleSDK</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">[</span><span class="n">JL_RunSDK</span><span class="w"> </span><span class="n">sharedMe</span><span class="p">];</span>
+<span class="w">    </span><span class="p">[[</span><span class="n">bleSDK</span><span class="p">.</span><span class="n">mBleEntityM</span><span class="w"> </span><span class="n">mCmdManager</span><span class="p">].</span><span class="n">mFindDeviceManager</span><span class="w"> </span><span class="n">cmdFindDeviceWith</span><span class="o">:</span><span class="n">operation</span><span class="p">];</span>
+<span class="w">    </span>
+<span class="w">    </span><span class="n">NSLog</span><span class="p">(</span><span class="s">@&quot;开始查找设备...&quot;</span><span class="p">);</span>
+<span class="p">}</span>
+
+<span class="c1">// 停止查找按钮</span>
+<span class="p">-</span> <span class="p">(</span><span class="kt">IBAction</span><span class="p">)</span><span class="nf">stopFindDeviceButtonTapped:</span><span class="p">(</span><span class="kt">id</span><span class="p">)</span><span class="nv">sender</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="n">JLFindDeviceOperation</span><span class="w"> </span><span class="o">*</span><span class="n">operation</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">[[</span><span class="n">JLFindDeviceOperation</span><span class="w"> </span><span class="n">alloc</span><span class="p">]</span><span class="w"> </span><span class="n">init</span><span class="p">];</span>
+<span class="w">    </span><span class="n">operation</span><span class="p">.</span><span class="n">playWay</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">3</span><span class="p">;</span><span class="w">    </span><span class="c1">// 全部暂停</span>
+<span class="w">    </span><span class="n">operation</span><span class="p">.</span><span class="n">timeout</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span>
+<span class="w">    </span><span class="n">operation</span><span class="p">.</span><span class="n">sound</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mh">0x00</span><span class="p">;</span><span class="w">   </span><span class="c1">// 关闭铃声</span>
+<span class="w">    </span>
+<span class="w">    </span><span class="n">JL_RunSDK</span><span class="w"> </span><span class="o">*</span><span class="n">bleSDK</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">[</span><span class="n">JL_RunSDK</span><span class="w"> </span><span class="n">sharedMe</span><span class="p">];</span>
+<span class="w">    </span><span class="p">[[</span><span class="n">bleSDK</span><span class="p">.</span><span class="n">mBleEntityM</span><span class="w"> </span><span class="n">mCmdManager</span><span class="p">].</span><span class="n">mFindDeviceManager</span><span class="w"> </span><span class="n">cmdFindDeviceWith</span><span class="o">:</span><span class="n">operation</span><span class="p">];</span>
+<span class="w">    </span>
+<span class="w">    </span><span class="n">NSLog</span><span class="p">(</span><span class="s">@&quot;停止查找设备&quot;</span><span class="p">);</span>
+<span class="p">}</span>
+
+<span class="c1">// 查询设备状态按钮</span>
+<span class="p">-</span> <span class="p">(</span><span class="kt">IBAction</span><span class="p">)</span><span class="nf">checkStatusButtonTapped:</span><span class="p">(</span><span class="kt">id</span><span class="p">)</span><span class="nv">sender</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="n">JL_RunSDK</span><span class="w"> </span><span class="o">*</span><span class="n">bleSDK</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">[</span><span class="n">JL_RunSDK</span><span class="w"> </span><span class="n">sharedMe</span><span class="p">];</span>
+<span class="w">    </span><span class="p">[[</span><span class="n">bleSDK</span><span class="p">.</span><span class="n">mBleEntityM</span><span class="w"> </span><span class="n">mCmdManager</span><span class="p">].</span><span class="n">mFindDeviceManager</span><span class="w"> </span><span class="n">cmdFindDeviceCheckStatus</span><span class="o">:^</span><span class="p">(</span><span class="n">JL_CMDStatus</span><span class="w"> </span><span class="n">status</span><span class="p">,</span><span class="w"> </span><span class="n">JLFindDeviceOperation</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">_Nullable</span><span class="w"> </span><span class="n">model</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">status</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="n">JL_CMDStatusSuccess</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">            </span><span class="bp">NSString</span><span class="w"> </span><span class="o">*</span><span class="n">playWayStr</span><span class="p">;</span>
+<span class="w">            </span><span class="k">switch</span><span class="w"> </span><span class="p">(</span><span class="n">model</span><span class="p">.</span><span class="n">playWay</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">                </span><span class="k">case</span><span class="w"> </span><span class="mi">0</span><span class="p">:</span><span class="w"> </span><span class="n">playWayStr</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">@&quot;全部播放&quot;</span><span class="p">;</span><span class="w"> </span><span class="k">break</span><span class="p">;</span>
+<span class="w">                </span><span class="k">case</span><span class="w"> </span><span class="mi">1</span><span class="p">:</span><span class="w"> </span><span class="n">playWayStr</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">@&quot;左侧播放&quot;</span><span class="p">;</span><span class="w"> </span><span class="k">break</span><span class="p">;</span>
+<span class="w">                </span><span class="k">case</span><span class="w"> </span><span class="mi">2</span><span class="p">:</span><span class="w"> </span><span class="n">playWayStr</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">@&quot;右侧播放&quot;</span><span class="p">;</span><span class="w"> </span><span class="k">break</span><span class="p">;</span>
+<span class="w">                </span><span class="k">case</span><span class="w"> </span><span class="mi">3</span><span class="p">:</span><span class="w"> </span><span class="n">playWayStr</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">@&quot;全部暂停&quot;</span><span class="p">;</span><span class="w"> </span><span class="k">break</span><span class="p">;</span>
+<span class="w">                </span><span class="k">default</span><span class="o">:</span><span class="w"> </span><span class="n">playWayStr</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">@&quot;未知&quot;</span><span class="p">;</span><span class="w"> </span><span class="k">break</span><span class="p">;</span>
+<span class="w">            </span><span class="p">}</span>
+<span class="w">            </span>
+<span class="w">            </span><span class="n">NSLog</span><span class="p">(</span><span class="s">@&quot;设备状态 - 播放方式: %@, 超时: %d秒, 铃声: %@&quot;</span><span class="p">,</span><span class="w"> </span>
+<span class="w">                  </span><span class="n">playWayStr</span><span class="p">,</span><span class="w"> </span><span class="n">model</span><span class="p">.</span><span class="n">timeout</span><span class="p">,</span><span class="w"> </span><span class="n">model</span><span class="p">.</span><span class="n">sound</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="mh">0x01</span><span class="w"> </span><span class="o">?</span><span class="w"> </span><span class="s">@&quot;开启&quot;</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="s">@&quot;关闭&quot;</span><span class="p">);</span>
+<span class="w">        </span><span class="p">}</span>
+<span class="w">    </span><span class="p">}];</span>
+<span class="p">}</span>
+
+<span class="cp">#pragma mark - JL_FindDeviceDelegate</span>
+
+<span class="p">-</span> <span class="p">(</span><span class="kt">void</span><span class="p">)</span><span class="nf">findDeviceStartFindMyPhone:</span><span class="p">(</span><span class="n">JLFindPhoneModel</span><span class="w"> </span><span class="o">*</span><span class="p">)</span><span class="nv">model</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">model</span><span class="p">.</span><span class="n">sound</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="mh">0x01</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="p">[</span><span class="nb">self</span><span class="w"> </span><span class="n">playRingtone</span><span class="p">];</span>
+<span class="w">    </span><span class="p">}</span><span class="w"> </span><span class="k">else</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="p">[</span><span class="nb">self</span><span class="w"> </span><span class="n">stopRingtone</span><span class="p">];</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="p">}</span>
+
+<span class="p">-</span> <span class="p">(</span><span class="kt">void</span><span class="p">)</span><span class="nf">findDeviceCheckStatus:</span><span class="p">(</span><span class="n">JLFindDeviceOperation</span><span class="w"> </span><span class="o">*</span><span class="p">)</span><span class="nv">model</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="c1">// 处理状态查询结果</span>
+<span class="p">}</span>
+
+<span class="cp">#pragma mark - 通知处理</span>
+
+<span class="p">-</span> <span class="p">(</span><span class="kt">void</span><span class="p">)</span><span class="nf">handleFindPhone:</span><span class="p">(</span><span class="bp">NSNotification</span><span class="w"> </span><span class="o">*</span><span class="p">)</span><span class="nv">notification</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="bp">NSDictionary</span><span class="w"> </span><span class="o">*</span><span class="n">dict</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">notification</span><span class="p">.</span><span class="n">object</span><span class="p">;</span>
+<span class="w">    </span><span class="kt">uint8_t</span><span class="w"> </span><span class="n">op</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">[</span><span class="n">dict</span><span class="p">[</span><span class="s">@&quot;op&quot;</span><span class="p">]</span><span class="w"> </span><span class="n">unsignedIntValue</span><span class="p">];</span>
+<span class="w">    </span>
+<span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">op</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="mh">0x01</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="p">[</span><span class="nb">self</span><span class="w"> </span><span class="n">playRingtone</span><span class="p">];</span>
+<span class="w">    </span><span class="p">}</span><span class="w"> </span><span class="k">else</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="p">[</span><span class="nb">self</span><span class="w"> </span><span class="n">stopRingtone</span><span class="p">];</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="p">}</span>
+
+<span class="cp">#pragma mark - 铃声播放</span>
+
+<span class="p">-</span> <span class="p">(</span><span class="kt">void</span><span class="p">)</span><span class="nf">playRingtone</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="c1">// 实现铃声播放逻辑</span>
+<span class="w">    </span><span class="n">NSLog</span><span class="p">(</span><span class="s">@&quot;播放铃声...&quot;</span><span class="p">);</span>
+<span class="p">}</span>
+
+<span class="p">-</span> <span class="p">(</span><span class="kt">void</span><span class="p">)</span><span class="nf">stopRingtone</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="c1">// 实现停止铃声逻辑</span>
+<span class="w">    </span><span class="n">NSLog</span><span class="p">(</span><span class="s">@&quot;停止铃声&quot;</span><span class="p">);</span>
+<span class="p">}</span>
+
+<span class="p">-</span> <span class="p">(</span><span class="kt">void</span><span class="p">)</span><span class="nf">dealloc</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="p">[[</span><span class="bp">NSNotificationCenter</span><span class="w"> </span><span class="n">defaultCenter</span><span class="p">]</span><span class="w"> </span><span class="n">removeObserver</span><span class="o">:</span><span class="nb">self</span><span class="p">];</span>
+<span class="p">}</span>
+
+<span class="k">@end</span>
+</pre></div>
+</div>
+</section>
+</section>
+<section id="id15">
+<h2>2.12.5 注意事项<a class="headerlink" href="#id15" title="链接到此标题。"></a></h2>
+<ol class="arabic simple">
+<li><p><strong>代理设置</strong>：使用查找设备功能前必须先设置代理，以接收设备查找手机的回调。</p></li>
+<li><p><strong>超时时间</strong>：</p>
+<ul class="simple">
+<li><p>查找设备默认超时时间为 60 秒</p></li>
+<li><p>查找手机默认超时时间为 10 秒</p></li>
+<li><p>设置为 0 表示不限制时间</p></li>
+</ul>
+</li>
+<li><p><strong>播放方式</strong>：</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">0</span></code>：全部播放</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">1</span></code>：左侧播放（适用于 TWS 耳机）</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">2</span></code>：右侧播放（适用于 TWS 耳机）</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">3</span></code>：全部暂停</p></li>
+</ul>
+</li>
+<li><p><strong>接口选择</strong>：</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">cmdFindDevice:timeOut:findIphone:Operation:</span></code> 已弃用，建议使用 <code class="docutils literal notranslate"><span class="pre">cmdFindDeviceWith:</span></code></p></li>
+<li><p>新接口使用 <code class="docutils literal notranslate"><span class="pre">JLFindDeviceOperation</span></code> 对象封装参数，更加清晰</p></li>
+</ul>
+</li>
+<li><p><strong>通知与代理</strong>：</p>
+<ul class="simple">
+<li><p>设备查找手机可以通过代理方法 <code class="docutils literal notranslate"><span class="pre">findDeviceStartFindMyPhone:</span></code> 接收</p></li>
+<li><p>也可以通过监听 <code class="docutils literal notranslate"><span class="pre">kJL_MANAGER_FIND_PHONE</span></code> 通知接收</p></li>
+<li><p>建议同时使用两种方式，确保不遗漏消息</p></li>
+</ul>
+</li>
+<li><p><strong>线程安全</strong>：所有回调方法都在主线程执行，可直接更新 UI。</p></li>
+<li><p><strong>铃声播放</strong>：当设备查找手机时，APP 需要自行实现铃声播放逻辑，可以使用 <code class="docutils literal notranslate"><span class="pre">AVAudioPlayer</span></code> 或其他音频播放方式。</p></li>
+</ol>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="页脚">
+        <a href="cmd_device_soundcard.html" class="btn btn-neutral float-left" title="2.11 声卡功能配置" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> 上一页</a>
+        <a href="cmd_device_custom.html" class="btn btn-neutral float-right" title="2.13 用户自定义命令功能" accesskey="n" rel="next">下一页 <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; 版权所有 2026, 珠海市杰理科技股份有限公司。
+      <span class="lastupdated">最后更新于 12月 28, 2026.
+      </span></p>
+  </div>
+
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

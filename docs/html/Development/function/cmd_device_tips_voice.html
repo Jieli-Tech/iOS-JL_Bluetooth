@@ -1,0 +1,506 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="zh-CN" data-content_root="../../">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>2.15 设备提示音替换 &mdash; 杰理之家开发文档(iOS) 1.16.0 文档</title>
+      <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="../../_static/css/theme.css?v=9edc463e" />
+      <link rel="stylesheet" type="text/css" href="../../_static/graphviz.css?v=4ae1632d" />
+      <link rel="stylesheet" type="text/css" href="https://doc.zh-jieli.com/Apps/static/css/custom.css" />
+
+  
+      <script src="../../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../../_static/documentation_options.js?v=ba97674d"></script>
+      <script src="../../_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="../../_static/sphinx_highlight.js?v=6ffebe34"></script>
+      <script src="../../_static/translations.js?v=540d3cec"></script>
+      <script src="https://doc.zh-jieli.com/Apps/static/js/custom.js"></script>
+    <script src="../../_static/js/theme.js"></script>
+    <link rel="index" title="索引" href="../../genindex.html" />
+    <link rel="search" title="搜索" href="../../search.html" />
+    <link rel="next" title="2.16 彩屏充电仓功能" href="cmd_device_screen.html" />
+    <link rel="prev" title="2.14 OTA 升级功能" href="cmd_device_ota.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../../index.html">
+            
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../../search.html" method="get">
+    <input type="text" name="q" placeholder="搜索文档" aria-label="搜索文档" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="导航菜单">
+              <p class="caption" role="heading"><span class="caption-text">开发框架</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../Framework/framework.html">SDK架构</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">开发说明</span></p>
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="../import_desc.html">1. 接入流程</a></li>
+<li class="toctree-l1"><a class="reference internal" href="index.html">2.功能模块开发说明</a></li>
+<li class="toctree-l1"><a class="reference internal" href="cmd_system_device_info.html">2.1. 设备信息与系统信息</a></li>
+<li class="toctree-l1"><a class="reference internal" href="cmd_device_volume.html">2.2. 音量控制功能</a></li>
+<li class="toctree-l1"><a class="reference internal" href="cmd_device_media_controller.html">2.3 设备音乐控制</a></li>
+<li class="toctree-l1"><a class="reference internal" href="cmd_device_eq.html">2.4 均衡器调试功能</a></li>
+<li class="toctree-l1"><a class="reference internal" href="cmd_device_alarm.html">2.5 闹钟功能</a></li>
+<li class="toctree-l1"><a class="reference internal" href="cmd_device_linein.html">2.6 外接设备控制功能（LineIn）</a></li>
+<li class="toctree-l1"><a class="reference internal" href="cmd_device_fm.html">2.7 FM 控制功能</a></li>
+<li class="toctree-l1"><a class="reference internal" href="cmd_device_light.html">2.8 灯光控制功能</a></li>
+<li class="toctree-l1"><a class="reference internal" href="cmd_device_id3.html">2.9 ID3 信息控制功能</a></li>
+<li class="toctree-l1"><a class="reference internal" href="cmd_device_tws.html">2.10 TWS 耳机功能</a></li>
+<li class="toctree-l1"><a class="reference internal" href="cmd_device_soundcard.html">2.11 声卡功能配置</a></li>
+<li class="toctree-l1"><a class="reference internal" href="cmd_device_find.html">2.12 查找设备功能</a></li>
+<li class="toctree-l1"><a class="reference internal" href="cmd_device_custom.html">2.13 用户自定义命令功能</a></li>
+<li class="toctree-l1"><a class="reference internal" href="cmd_device_ota.html">2.14 OTA 升级功能</a></li>
+<li class="toctree-l1 current"><a class="current reference internal" href="#">2.15 设备提示音替换</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="#id2">2.15.1 功能描述</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#wts">2.15.2 音频文件转码 .WTS</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#id3">2.15.2.1 代码示例</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#id4">2.15.2.2 接口参考</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="#id5">2.15.3 打包/解包音频文件</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#id6">2.15.3.1 代码示例</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#id7">2.15.3.2 接口说明</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="#id8">2.15.4 获取设备的提示音信息</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#id9">2.15.4.1 代码示例</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#id10">2.15.4.2 接口说明</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="#id11">2.15.5 替换设备的提示音</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#id12">2.15.5.1 代码示例</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#id13">2.15.5.2 接口说明</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="#id14">2.15.6 传输状态说明</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#id15">2.15.7 注意事项</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="cmd_device_screen.html">2.16 彩屏充电仓功能</a></li>
+<li class="toctree-l1"><a class="reference internal" href="cmd_device_spdif.html">2.17 SPDIF/PC 模式</a></li>
+<li class="toctree-l1"><a class="reference internal" href="cmd_device_pc_server.html">2.18 PC 从机模式</a></li>
+<li class="toctree-l1"><a class="reference internal" href="cmd_device_record.html">2.19 设备录音传输</a></li>
+<li class="toctree-l1"><a class="reference internal" href="cmd_device_file_transport.html">2.20 普通文件传输</a></li>
+<li class="toctree-l1"><a class="reference internal" href="cmd_device_dial_transport.html">2.21  表盘文件（资源文件）传输</a></li>
+<li class="toctree-l1"><a class="reference internal" href="cmd_device_popup.html">2.22 弹窗逻辑接口使用</a></li>
+<li class="toctree-l1"><a class="reference internal" href="cmd_device_pid_vid.html">2.23 PID/VID 设备产品图与配置接口</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../browse_desc.html">3. 目录浏览</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../translation_desc.html">4. 翻译传输功能使用</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../auracast_desc.html">5. Auracast 设备广播与发射设置交互</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../gatt_over_edr_desc.html">6. GATT Over Edr 连接</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../JLStreamTransfer.html">7. 流媒体传输</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../av_control_desc.html">8. 音视频控制（拍照 / 录像 / 录音）</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">工程介绍</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../resource/index.html">1. SDK开发包介绍</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../resource/index.html#id1">2. 功能实现参考</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../resource/JLBmpConvertKit.html">3. 资源处理框架 (JLBmpConvertKit)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../resource/JLVideoTool.html">4. 图片处理与视频编码工具库 (JLVideoTool)</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">其他</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../Other/debug.html">测试调试</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../Other/faq.html">常见问题（FAQ）</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../Other/AccessorySetupKit.html">AccessorySetupKit 接入指南(<span class="xref std std-ref">🌟BETA🌟</span>)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../Other/version.html">发布记录</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../Other/openSourceCommunity.html">开源社区</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="移动版导航菜单" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../../index.html">杰理之家开发文档(iOS)</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="页面导航">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../../index.html" class="icon icon-home" aria-label="Home"></a></li>
+      <li class="breadcrumb-item active">2.15 设备提示音替换</li>
+      <li class="wy-breadcrumbs-aside">
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section class="tex2jax_ignore mathjax_ignore" id="id1">
+<h1>2.15 设备提示音替换<a class="headerlink" href="#id1" title="链接到此标题。"></a></h1>
+<section id="id2">
+<h2>2.15.1 功能描述<a class="headerlink" href="#id2" title="链接到此标题。"></a></h2>
+<p>对设备端的提示音进行批量更换。</p>
+<p><strong>当前功能仅经过部分客户使用验证，属于 Beta 版本 功能。</strong></p>
+</section>
+<hr class="docutils" />
+<section id="wts">
+<h2>2.15.2 音频文件转码 .WTS<a class="headerlink" href="#wts" title="链接到此标题。"></a></h2>
+<p>将 PCM 音频文件转换为 .WTS 特殊格式的文件，当前要求的 PCM 文件参数为：</p>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>参数</p></th>
+<th class="head"><p>值</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>采样率</p></td>
+<td><p>16000</p></td>
+</tr>
+<tr class="row-odd"><td><p>声道数</p></td>
+<td><p>1</p></td>
+</tr>
+<tr class="row-even"><td><p>位深</p></td>
+<td><p>16</p></td>
+</tr>
+<tr class="row-odd"><td><p>采样格式</p></td>
+<td><p>16位 PCM</p></td>
+</tr>
+</tbody>
+</table>
+<section id="id3">
+<h3>2.15.2.1 代码示例<a class="headerlink" href="#id3" title="链接到此标题。"></a></h3>
+<div class="highlight-swift notranslate"><div class="highlight"><pre><span></span><span class="c1">// 这里是先从本地的沙盒中读取文件，然后转换为 WTS 格式</span>
+<span class="kd">let</span><span class="w"> </span><span class="nv">wtsPath</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="n">R</span><span class="p">.</span><span class="n">path</span><span class="p">.</span><span class="n">tipsVoice</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="s">&quot;/&quot;</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">model</span><span class="p">.</span><span class="n">fileName</span>
+<span class="k">try</span><span class="p">?</span><span class="w"> </span><span class="n">FileManager</span><span class="p">.</span><span class="k">default</span><span class="p">.</span><span class="n">removeItem</span><span class="p">(</span><span class="n">atPath</span><span class="p">:</span><span class="w"> </span><span class="n">wtsPath</span><span class="p">)</span>
+<span class="n">JLPcmToWts</span><span class="p">.</span><span class="n">share</span><span class="p">().</span><span class="n">pcm</span><span class="p">(</span><span class="n">toWts</span><span class="p">:</span><span class="w"> </span><span class="n">R</span><span class="p">.</span><span class="n">path</span><span class="p">.</span><span class="n">library</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="s">&quot;/temp.pcm&quot;</span><span class="p">,</span>
+<span class="w">                       </span><span class="n">bitOutFileName</span><span class="p">:</span><span class="w"> </span><span class="n">wtsPath</span><span class="p">,</span>
+<span class="w">                       </span><span class="n">targetRate</span><span class="p">:</span><span class="w"> </span><span class="mi">20000</span><span class="p">,</span>
+<span class="w">                       </span><span class="n">sr_in</span><span class="p">:</span><span class="w"> </span><span class="mi">16000</span><span class="p">,</span>
+<span class="w">                       </span><span class="n">vadthr</span><span class="p">:</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span>
+<span class="w">                       </span><span class="n">usesavemodef</span><span class="p">:</span><span class="w"> </span><span class="mi">0</span><span class="p">)</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">status</span><span class="p">,</span><span class="w"> </span><span class="n">data</span><span class="p">,</span><span class="w"> </span><span class="n">path</span><span class="w"> </span><span class="k">in</span>
+<span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="n">status</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="bp">print</span><span class="p">(</span><span class="s">&quot;pcm2wts success&quot;</span><span class="p">)</span>
+<span class="w">        </span><span class="kc">self</span><span class="p">.</span><span class="n">view</span><span class="p">.</span><span class="n">makeToast</span><span class="p">(</span><span class="s">&quot;生成成功&quot;</span><span class="p">)</span>
+<span class="w">        </span><span class="kc">self</span><span class="p">.</span><span class="n">finishIndex</span><span class="w"> </span><span class="o">+=</span><span class="w"> </span><span class="mi">1</span>
+<span class="w">        </span><span class="kd">let</span><span class="w"> </span><span class="nv">md</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="n">TipsVoiceModel</span><span class="p">(</span><span class="n">name</span><span class="p">:</span><span class="w"> </span><span class="n">model</span><span class="p">.</span><span class="n">nickName</span><span class="p">,</span>
+<span class="w">                                </span><span class="n">file</span><span class="p">:</span><span class="w"> </span><span class="n">model</span><span class="p">.</span><span class="n">fileName</span><span class="p">,</span>
+<span class="w">                                </span><span class="n">path</span><span class="p">:</span><span class="w"> </span><span class="n">wtsPath</span><span class="p">,</span>
+<span class="w">                                </span><span class="n">type</span><span class="p">:</span><span class="w"> </span><span class="kc">false</span><span class="p">)</span>
+<span class="w">        </span><span class="kc">self</span><span class="p">.</span><span class="n">tipsVoiceInfos</span><span class="p">.</span><span class="n">append</span><span class="p">(</span><span class="n">md</span><span class="p">)</span>
+<span class="w">        </span><span class="kc">self</span><span class="p">.</span><span class="n">subTable</span><span class="p">.</span><span class="n">reloadData</span><span class="p">()</span>
+<span class="w">        </span><span class="kc">self</span><span class="p">.</span><span class="n">tipsView</span><span class="p">.</span><span class="n">isHidden</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="kc">true</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="p">}</span>
+</pre></div>
+</div>
+</section>
+<section id="id4">
+<h3>2.15.2.2 接口参考<a class="headerlink" href="#id4" title="链接到此标题。"></a></h3>
+<div class="highlight-objectivec notranslate"><div class="highlight"><pre><span></span><span class="c1">/// PCM 转换 WTS</span>
+<span class="k">@interface</span> <span class="nc">JLPcmToWts</span> : <span class="bp">NSObject</span>
+
+<span class="c1">/// 单例</span>
+<span class="p">+</span> <span class="p">(</span><span class="kt">instancetype</span><span class="p">)</span><span class="nf">share</span><span class="p">;</span>
+
+<span class="c1">/// PCM 文件编码 WTS 文件</span>
+<span class="c1">/// - Parameters:</span>
+<span class="c1">///   - speechInFileName: PCM 文件路径</span>
+<span class="c1">///   - bitOutFileName: WTS 文件路径</span>
+<span class="c1">///   - targetRate: wts 文件的目标码率</span>
+<span class="c1">///   - sr_in: pcm 文件的采样率</span>
+<span class="c1">///   - vadthr: vad 阈值</span>
+<span class="c1">///   - usesavemodef: 0:位流优先 1:质量优先</span>
+<span class="c1">///   - block: 数据回调</span>
+<span class="p">-</span> <span class="p">(</span><span class="kt">void</span><span class="p">)</span><span class="nf">pcmToWts:</span><span class="p">(</span><span class="bp">NSString</span><span class="w"> </span><span class="o">*</span><span class="p">)</span><span class="nv">speechInFileName</span>
+<span class="w">    </span><span class="nl">bitOutFileName</span><span class="p">:(</span><span class="bp">NSString</span><span class="w"> </span><span class="o">*</span><span class="p">)</span><span class="nv">bitOutFileName</span>
+<span class="w">        </span><span class="nl">targetRate</span><span class="p">:(</span><span class="kt">int</span><span class="p">)</span><span class="nv">targetRate</span>
+<span class="w">             </span><span class="nl">sr_in</span><span class="p">:(</span><span class="kt">int</span><span class="p">)</span><span class="nv">sr_in</span>
+<span class="w">            </span><span class="nl">vadthr</span><span class="p">:(</span><span class="kt">float</span><span class="p">)</span><span class="nv">vadthr</span>
+<span class="w">      </span><span class="nl">usesavemodef</span><span class="p">:(</span><span class="kt">int</span><span class="p">)</span><span class="nv">usesavemodef</span>
+<span class="w">            </span><span class="nl">Result</span><span class="p">:(</span><span class="n">wtsResultBlock</span><span class="p">)</span><span class="nv">block</span><span class="p">;</span>
+
+<span class="k">@end</span>
+</pre></div>
+</div>
+</section>
+</section>
+<hr class="docutils" />
+<section id="id5">
+<h2>2.15.3 打包/解包音频文件<a class="headerlink" href="#id5" title="链接到此标题。"></a></h2>
+<p>提示音替换时，需要对多个 WTS 文件进行打包，然后传输给到设备。</p>
+<p><strong>注意</strong>：打包后的文件不能超过设备所支持的最大空间值，具体可以参考查询命令 <code class="docutils literal notranslate"><span class="pre">voicesReplaceGetVoiceInfo</span></code> 的返回值。</p>
+<section id="id6">
+<h3>2.15.3.1 代码示例<a class="headerlink" href="#id6" title="链接到此标题。"></a></h3>
+<div class="highlight-swift notranslate"><div class="highlight"><pre><span></span><span class="kd">var</span><span class="w"> </span><span class="nv">paths</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="p">[</span><span class="nb">String</span><span class="p">]()</span><span class="w">  </span><span class="c1">// 存放 WTS 文件的路径</span>
+<span class="kd">var</span><span class="w"> </span><span class="nv">names</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="p">[</span><span class="nb">String</span><span class="p">]()</span><span class="w">  </span><span class="c1">// 存放 WTS 文件的名字</span>
+
+<span class="k">for</span><span class="w"> </span><span class="n">item</span><span class="w"> </span><span class="k">in</span><span class="w"> </span><span class="kc">self</span><span class="p">.</span><span class="n">items</span><span class="p">.</span><span class="n">value</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="n">item</span><span class="p">.</span><span class="n">type</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="n">paths</span><span class="p">.</span><span class="n">append</span><span class="p">(</span><span class="n">item</span><span class="p">.</span><span class="n">path</span><span class="p">)</span>
+<span class="w">        </span><span class="n">names</span><span class="p">.</span><span class="n">append</span><span class="p">(</span><span class="n">item</span><span class="p">.</span><span class="n">nickName</span><span class="p">)</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="p">}</span>
+
+<span class="k">if</span><span class="w"> </span><span class="n">paths</span><span class="p">.</span><span class="bp">count</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="mi">0</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="kc">self</span><span class="p">.</span><span class="n">statusLab</span><span class="p">.</span><span class="n">text</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="s">&quot;正在生成...&quot;</span>
+<span class="w">    </span>
+<span class="w">    </span><span class="kd">let</span><span class="w"> </span><span class="nv">dt</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="n">JLVoicePackageManager</span><span class="p">.</span><span class="n">makePks</span><span class="p">(</span><span class="n">paths</span><span class="p">,</span><span class="w"> </span><span class="n">fileNames</span><span class="p">:</span><span class="w"> </span><span class="n">names</span><span class="p">,</span><span class="w"> </span><span class="n">info</span><span class="p">:</span><span class="w"> </span><span class="n">info</span><span class="p">)</span>
+<span class="w">    </span>
+<span class="w">    </span><span class="kc">self</span><span class="p">.</span><span class="n">statusLab</span><span class="p">.</span><span class="n">text</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="s">&quot;生成成功&quot;</span>
+<span class="w">    </span><span class="kd">let</span><span class="w"> </span><span class="nv">filePath</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="n">R</span><span class="p">.</span><span class="n">path</span><span class="p">.</span><span class="n">document</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="s">&quot;/tone.cfg&quot;</span>
+<span class="w">    </span><span class="k">try</span><span class="p">?</span><span class="w"> </span><span class="n">FileManager</span><span class="p">.</span><span class="k">default</span><span class="p">.</span><span class="n">removeItem</span><span class="p">(</span><span class="n">atPath</span><span class="p">:</span><span class="w"> </span><span class="n">filePath</span><span class="p">)</span>
+<span class="w">    </span><span class="n">FileManager</span><span class="p">.</span><span class="k">default</span><span class="p">.</span><span class="n">createFile</span><span class="p">(</span><span class="n">atPath</span><span class="p">:</span><span class="w"> </span><span class="n">filePath</span><span class="p">,</span><span class="w"> </span><span class="n">contents</span><span class="p">:</span><span class="w"> </span><span class="n">dt</span><span class="p">)</span>
+<span class="p">}</span>
+</pre></div>
+</div>
+</section>
+<section id="id7">
+<h3>2.15.3.2 接口说明<a class="headerlink" href="#id7" title="链接到此标题。"></a></h3>
+<div class="highlight-objectivec notranslate"><div class="highlight"><pre><span></span><span class="k">@interface</span> <span class="nc">JLVoicePackageManager</span> : <span class="bp">NSObject</span>
+
+<span class="c1">/// 打包多个 .wts 文件成 tone.cfg 数据</span>
+<span class="c1">/// - Parameters:</span>
+<span class="c1">///   - paths: 文件存放路径</span>
+<span class="c1">///   - names: 文件在设备端使用时的名称</span>
+<span class="c1">///   - info: 设备限制的信息</span>
+<span class="p">+</span> <span class="p">(</span><span class="bp">NSData</span><span class="w"> </span><span class="o">*</span><span class="p">)</span><span class="nf">makePks:</span><span class="p">(</span><span class="bp">NSArray</span><span class="w"> </span><span class="o">*</span><span class="p">)</span><span class="nv">paths</span>
+<span class="w">          </span><span class="nl">FileNames</span><span class="p">:(</span><span class="bp">NSArray</span><span class="w"> </span><span class="o">*</span><span class="p">)</span><span class="nv">names</span>
+<span class="w">               </span><span class="nl">Info</span><span class="p">:(</span><span class="n">JLVoiceReplaceInfo</span><span class="w"> </span><span class="o">*</span><span class="p">)</span><span class="nv">info</span><span class="p">;</span>
+
+<span class="c1">/// 解包 tone.cfg 数据</span>
+<span class="c1">/// - Parameter data: tone.cfg 数据</span>
+<span class="p">+</span> <span class="p">(</span><span class="bp">NSArray</span><span class="o">&lt;</span><span class="n">JLToneCfgModel</span><span class="w"> </span><span class="o">*&gt;</span><span class="w"> </span><span class="o">*</span><span class="p">)</span><span class="nf">parsePks:</span><span class="p">(</span><span class="bp">NSData</span><span class="w"> </span><span class="o">*</span><span class="p">)</span><span class="nv">data</span><span class="p">;</span>
+
+<span class="c1">/// 当前 SDK 版本</span>
+<span class="p">+</span> <span class="p">(</span><span class="bp">NSString</span><span class="w"> </span><span class="o">*</span><span class="p">)</span><span class="nf">getVersion</span><span class="p">;</span>
+
+<span class="k">@end</span>
+</pre></div>
+</div>
+</section>
+</section>
+<hr class="docutils" />
+<section id="id8">
+<h2>2.15.4 获取设备的提示音信息<a class="headerlink" href="#id8" title="链接到此标题。"></a></h2>
+<p>获取设备的提示音信息，用于提示音替换。</p>
+<section id="id9">
+<h3>2.15.4.1 代码示例<a class="headerlink" href="#id9" title="链接到此标题。"></a></h3>
+<div class="highlight-swift notranslate"><div class="highlight"><pre><span></span><span class="k">guard</span><span class="w"> </span><span class="kd">let</span><span class="w"> </span><span class="nv">cmdMgr</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="n">BleManager</span><span class="p">.</span><span class="n">shared</span><span class="p">.</span><span class="n">currentCmdMgr</span><span class="w"> </span><span class="k">else</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">return</span><span class="w"> </span><span class="p">}</span>
+
+<span class="kd">let</span><span class="w"> </span><span class="nv">voiceReplace</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="n">JLVoicePackageManager</span><span class="p">.</span><span class="n">share</span><span class="p">()</span>
+<span class="n">voiceReplace</span><span class="p">.</span><span class="n">voicesReplaceGetVoiceInfo</span><span class="p">(</span><span class="n">cmdMgr</span><span class="p">)</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">cmdStatus</span><span class="p">,</span><span class="w"> </span><span class="n">info</span><span class="w"> </span><span class="k">in</span>
+<span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="n">cmdStatus</span><span class="w"> </span><span class="o">!=</span><span class="w"> </span><span class="p">.</span><span class="n">success</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="kc">self</span><span class="p">.</span><span class="n">view</span><span class="p">.</span><span class="n">makeToast</span><span class="p">(</span><span class="s">&quot;请求设备信息错误：</span><span class="si">\(</span><span class="n">cmdStatus</span><span class="si">)</span><span class="s">&quot;</span><span class="p">)</span>
+<span class="w">        </span><span class="k">return</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="w">    </span>
+<span class="w">    </span><span class="kc">self</span><span class="p">.</span><span class="n">voiceInfo</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="n">info</span>
+<span class="w">    </span><span class="k">guard</span><span class="w"> </span><span class="kd">let</span><span class="w"> </span><span class="nv">info</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="n">info</span><span class="w"> </span><span class="k">else</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">return</span><span class="w"> </span><span class="p">}</span>
+<span class="w">    </span>
+<span class="w">    </span><span class="kc">self</span><span class="p">.</span><span class="n">infoLab</span><span class="p">.</span><span class="n">text</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="s">&quot;文件数目：&quot;</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="nb">String</span><span class="p">(</span><span class="n">info</span><span class="p">.</span><span class="n">maxNum</span><span class="p">)</span><span class="w"> </span><span class="o">+</span>
+<span class="w">                        </span><span class="s">&quot;</span><span class="se">\n</span><span class="s">文件名称：&quot;</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">info</span><span class="p">.</span><span class="n">fileName</span><span class="w"> </span><span class="o">+</span>
+<span class="w">                        </span><span class="s">&quot;</span><span class="se">\n</span><span class="s">预留区域大小：&quot;</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="nb">String</span><span class="p">(</span><span class="n">info</span><span class="p">.</span><span class="n">blockSize</span><span class="p">)</span>
+<span class="w">    </span><span class="kc">self</span><span class="p">.</span><span class="n">items</span><span class="p">.</span><span class="n">accept</span><span class="p">(</span><span class="n">info</span><span class="p">.</span><span class="n">infoArray</span><span class="p">)</span>
+<span class="p">}</span>
+</pre></div>
+</div>
+</section>
+<section id="id10">
+<h3>2.15.4.2 接口说明<a class="headerlink" href="#id10" title="链接到此标题。"></a></h3>
+<div class="highlight-objectivec notranslate"><div class="highlight"><pre><span></span><span class="k">@interface</span> <span class="nc">JLVoicePackageManager</span> : <span class="bp">NSObject</span>
+
+<span class="c1">/// 单例</span>
+<span class="p">+</span> <span class="p">(</span><span class="kt">instancetype</span><span class="p">)</span><span class="nf">share</span><span class="p">;</span>
+
+<span class="c1">/// 是否处于替换中</span>
+<span class="p">-</span> <span class="p">(</span><span class="kt">BOOL</span><span class="p">)</span><span class="nf">isReplacing</span><span class="p">;</span>
+
+<span class="c1">/// 是否支持提示音替换查询</span>
+<span class="c1">/// - Parameters:</span>
+<span class="c1">///   - manager: 设备</span>
+<span class="c1">///   - result: 回调结果</span>
+<span class="p">-</span> <span class="p">(</span><span class="kt">void</span><span class="p">)</span><span class="nf">isSupportTipsVoiceReplace:</span><span class="p">(</span><span class="n">JL_ManagerM</span><span class="w"> </span><span class="o">*</span><span class="p">)</span><span class="nv">manager</span>
+<span class="w">                           </span><span class="nl">result</span><span class="p">:(</span><span class="n">JLConfigTwsRsp</span><span class="p">)</span><span class="nv">result</span><span class="p">;</span>
+
+<span class="c1">/// 获取设备端提示音的信息</span>
+<span class="c1">/// - Parameters:</span>
+<span class="c1">///   - manager: 设备</span>
+<span class="c1">///   - result: 回调</span>
+<span class="p">-</span> <span class="p">(</span><span class="kt">void</span><span class="p">)</span><span class="nf">voicesReplaceGetVoiceInfo:</span><span class="p">(</span><span class="n">JL_ManagerM</span><span class="w"> </span><span class="o">*</span><span class="p">)</span><span class="nv">manager</span>
+<span class="w">                           </span><span class="nl">Result</span><span class="p">:(</span><span class="n">JLTipsVoiceBlock</span><span class="p">)</span><span class="nv">result</span><span class="p">;</span>
+
+<span class="k">@end</span>
+</pre></div>
+</div>
+</section>
+</section>
+<hr class="docutils" />
+<section id="id11">
+<h2>2.15.5 替换设备的提示音<a class="headerlink" href="#id11" title="链接到此标题。"></a></h2>
+<section id="id12">
+<h3>2.15.5.1 代码示例<a class="headerlink" href="#id12" title="链接到此标题。"></a></h3>
+<div class="highlight-swift notranslate"><div class="highlight"><pre><span></span><span class="k">guard</span><span class="w"> </span><span class="kd">let</span><span class="w"> </span><span class="nv">cmdMgr</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="n">BleManager</span><span class="p">.</span><span class="n">shared</span><span class="p">.</span><span class="n">currentCmdMgr</span><span class="w"> </span><span class="k">else</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">return</span><span class="w"> </span><span class="p">}</span>
+
+<span class="kd">let</span><span class="w"> </span><span class="nv">filePath</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="n">R</span><span class="p">.</span><span class="n">path</span><span class="p">.</span><span class="n">document</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="s">&quot;/tone.cfg&quot;</span>
+<span class="kd">let</span><span class="w"> </span><span class="nv">url</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="n">URL</span><span class="p">(</span><span class="n">fileURLWithPath</span><span class="p">:</span><span class="w"> </span><span class="n">filePath</span><span class="p">)</span>
+<span class="k">guard</span><span class="w"> </span><span class="kd">let</span><span class="w"> </span><span class="nv">dt</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="k">try</span><span class="p">?</span><span class="w"> </span><span class="n">Data</span><span class="p">(</span><span class="n">contentsOf</span><span class="p">:</span><span class="w"> </span><span class="n">url</span><span class="p">)</span><span class="w"> </span><span class="k">else</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">return</span><span class="w"> </span><span class="p">}</span>
+
+<span class="kd">let</span><span class="w"> </span><span class="nv">model</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="n">cmdMgr</span><span class="p">.</span><span class="n">getDeviceModel</span><span class="p">()</span>
+
+<span class="kc">self</span><span class="p">.</span><span class="n">voiceManager</span><span class="p">.</span><span class="n">voicesReplacePushDataRequest</span><span class="p">(</span><span class="n">cmdMgr</span><span class="p">,</span>
+<span class="w">                                               </span><span class="n">devHandle</span><span class="p">:</span><span class="w"> </span><span class="n">model</span><span class="p">.</span><span class="n">cardInfo</span><span class="p">.</span><span class="n">flashHandle</span><span class="p">,</span>
+<span class="w">                                               </span><span class="n">tonePath</span><span class="p">:</span><span class="w"> </span><span class="n">filePath</span><span class="p">,</span>
+<span class="w">                                               </span><span class="n">isReborn</span><span class="p">:</span><span class="w"> </span><span class="kc">true</span><span class="p">)</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">transportStatus</span><span class="p">,</span><span class="w"> </span><span class="n">progress</span><span class="w"> </span><span class="k">in</span>
+<span class="w">    </span><span class="k">switch</span><span class="w"> </span><span class="n">transportStatus</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="k">case</span><span class="w"> </span><span class="p">.</span><span class="n">transferStart</span><span class="p">:</span>
+<span class="w">        </span><span class="bp">print</span><span class="p">(</span><span class="s">&quot;开始传输&quot;</span><span class="p">)</span>
+<span class="w">    </span><span class="k">case</span><span class="w"> </span><span class="p">.</span><span class="n">transferDownload</span><span class="p">:</span>
+<span class="w">        </span><span class="bp">print</span><span class="p">(</span><span class="s">&quot;传输中&quot;</span><span class="p">)</span>
+<span class="w">        </span><span class="kc">self</span><span class="p">.</span><span class="n">progressView</span><span class="p">.</span><span class="n">progress</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="n">progress</span>
+<span class="w">        </span><span class="kc">self</span><span class="p">.</span><span class="n">statusLab</span><span class="p">.</span><span class="n">text</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="s">&quot;</span><span class="si">\(</span><span class="n">progress</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="mi">100</span><span class="si">)</span><span class="s">%&quot;</span>
+<span class="w">    </span><span class="k">case</span><span class="w"> </span><span class="p">.</span><span class="n">transferEnd</span><span class="p">:</span>
+<span class="w">        </span><span class="bp">print</span><span class="p">(</span><span class="s">&quot;传输完成&quot;</span><span class="p">)</span>
+<span class="w">        </span><span class="kc">self</span><span class="p">.</span><span class="n">view</span><span class="p">.</span><span class="n">makeToast</span><span class="p">(</span><span class="s">&quot;传输完成&quot;</span><span class="p">,</span><span class="w"> </span><span class="n">position</span><span class="p">:</span><span class="w"> </span><span class="p">.</span><span class="n">center</span><span class="p">)</span>
+<span class="w">    </span><span class="k">case</span><span class="w"> </span><span class="p">.</span><span class="n">transferOutOfRange</span><span class="p">:</span>
+<span class="w">        </span><span class="bp">print</span><span class="p">(</span><span class="s">&quot;超出范围&quot;</span><span class="p">)</span>
+<span class="w">        </span><span class="kc">self</span><span class="p">.</span><span class="n">view</span><span class="p">.</span><span class="n">makeToast</span><span class="p">(</span><span class="s">&quot;超出范围&quot;</span><span class="p">,</span><span class="w"> </span><span class="n">position</span><span class="p">:</span><span class="w"> </span><span class="p">.</span><span class="n">center</span><span class="p">)</span>
+<span class="w">    </span><span class="k">case</span><span class="w"> </span><span class="p">.</span><span class="n">transferFail</span><span class="p">:</span>
+<span class="w">        </span><span class="bp">print</span><span class="p">(</span><span class="s">&quot;传输失败&quot;</span><span class="p">)</span>
+<span class="w">        </span><span class="kc">self</span><span class="p">.</span><span class="n">view</span><span class="p">.</span><span class="n">makeToast</span><span class="p">(</span><span class="s">&quot;传输失败&quot;</span><span class="p">,</span><span class="w"> </span><span class="n">position</span><span class="p">:</span><span class="w"> </span><span class="p">.</span><span class="n">center</span><span class="p">)</span>
+<span class="w">    </span><span class="k">case</span><span class="w"> </span><span class="p">.</span><span class="n">crcError</span><span class="p">:</span>
+<span class="w">        </span><span class="bp">print</span><span class="p">(</span><span class="s">&quot;CRC错误&quot;</span><span class="p">)</span>
+<span class="w">        </span><span class="kc">self</span><span class="p">.</span><span class="n">view</span><span class="p">.</span><span class="n">makeToast</span><span class="p">(</span><span class="s">&quot;CRC错误&quot;</span><span class="p">,</span><span class="w"> </span><span class="n">position</span><span class="p">:</span><span class="w"> </span><span class="p">.</span><span class="n">center</span><span class="p">)</span>
+<span class="w">    </span><span class="k">case</span><span class="w"> </span><span class="p">.</span><span class="n">outOfMemory</span><span class="p">:</span>
+<span class="w">        </span><span class="bp">print</span><span class="p">(</span><span class="s">&quot;内存不足&quot;</span><span class="p">)</span>
+<span class="w">        </span><span class="kc">self</span><span class="p">.</span><span class="n">view</span><span class="p">.</span><span class="n">makeToast</span><span class="p">(</span><span class="s">&quot;内存不足&quot;</span><span class="p">,</span><span class="w"> </span><span class="n">position</span><span class="p">:</span><span class="w"> </span><span class="p">.</span><span class="n">center</span><span class="p">)</span>
+<span class="w">    </span><span class="k">case</span><span class="w"> </span><span class="p">.</span><span class="n">transferCancel</span><span class="p">:</span>
+<span class="w">        </span><span class="bp">print</span><span class="p">(</span><span class="s">&quot;取消传输&quot;</span><span class="p">)</span>
+<span class="w">    </span><span class="k">case</span><span class="w"> </span><span class="p">.</span><span class="n">transferNoResponse</span><span class="p">:</span>
+<span class="w">        </span><span class="bp">print</span><span class="p">(</span><span class="s">&quot;没有响应&quot;</span><span class="p">)</span>
+<span class="w">    </span><span class="p">@</span><span class="n">unknown</span><span class="w"> </span><span class="k">default</span><span class="p">:</span>
+<span class="w">        </span><span class="k">break</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="p">}</span>
+</pre></div>
+</div>
+</section>
+<section id="id13">
+<h3>2.15.5.2 接口说明<a class="headerlink" href="#id13" title="链接到此标题。"></a></h3>
+<div class="highlight-objectivec notranslate"><div class="highlight"><pre><span></span><span class="k">@interface</span> <span class="nc">JLVoicePackageManager</span> : <span class="bp">NSObject</span>
+
+<span class="c1">/// 推送提示音数据到设备</span>
+<span class="c1">/// - Parameters:</span>
+<span class="c1">///   - mgr: 设备</span>
+<span class="c1">///   - devhandle: 设备句柄，当前句柄需要通过获取设备存储信息获得，</span>
+<span class="c1">///                可参考 JLModel_Device 类的 cardInfo 属性，</span>
+<span class="c1">///                当设备不作要求时，此值填 0xffffffff</span>
+<span class="c1">///   - path: 提示音本地存放路径</span>
+<span class="c1">///   - isReborn: 完成后是否重启设备</span>
+<span class="c1">///   - result: 回调结果</span>
+<span class="p">-</span> <span class="p">(</span><span class="kt">void</span><span class="p">)</span><span class="nf">voicesReplacePushDataRequest:</span><span class="p">(</span><span class="n">JL_ManagerM</span><span class="w"> </span><span class="o">*</span><span class="p">)</span><span class="nv">mgr</span>
+<span class="w">                           </span><span class="nl">DevHandle</span><span class="p">:(</span><span class="bp">NSData</span><span class="w"> </span><span class="o">*</span><span class="p">)</span><span class="nv">devhandle</span>
+<span class="w">                            </span><span class="nl">TonePath</span><span class="p">:(</span><span class="bp">NSString</span><span class="w"> </span><span class="o">*</span><span class="p">)</span><span class="nv">path</span>
+<span class="w">                            </span><span class="nl">IsReborn</span><span class="p">:(</span><span class="kt">BOOL</span><span class="p">)</span><span class="nv">isReborn</span>
+<span class="w">                              </span><span class="nl">Result</span><span class="p">:(</span><span class="n">JL_BIGFILE_RT</span><span class="w"> </span><span class="n">__nullable</span><span class="p">)</span><span class="nv">result</span><span class="p">;</span>
+
+<span class="k">@end</span>
+</pre></div>
+</div>
+</section>
+</section>
+<hr class="docutils" />
+<section id="id14">
+<h2>2.15.6 传输状态说明<a class="headerlink" href="#id14" title="链接到此标题。"></a></h2>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>状态</p></th>
+<th class="head"><p>说明</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">transferStart</span></code></p></td>
+<td><p>开始传输</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">transferDownload</span></code></p></td>
+<td><p>传输中</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">transferEnd</span></code></p></td>
+<td><p>传输完成</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">transferOutOfRange</span></code></p></td>
+<td><p>超出范围</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">transferFail</span></code></p></td>
+<td><p>传输失败</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">crcError</span></code></p></td>
+<td><p>CRC 错误</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">outOfMemory</span></code></p></td>
+<td><p>内存不足</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">transferCancel</span></code></p></td>
+<td><p>取消传输</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">transferNoResponse</span></code></p></td>
+<td><p>没有响应</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+<hr class="docutils" />
+<section id="id15">
+<h2>2.15.7 注意事项<a class="headerlink" href="#id15" title="链接到此标题。"></a></h2>
+<ol class="arabic simple">
+<li><p><strong>PCM 文件参数</strong>：采样率 16000、声道数 1、位深 16、16位 PCM 格式</p></li>
+<li><p><strong>文件大小限制</strong>：打包后的文件不能超过设备所支持的最大空间值</p></li>
+<li><p><strong>设备句柄</strong>：<code class="docutils literal notranslate"><span class="pre">devhandle</span></code> 可通过 <code class="docutils literal notranslate"><span class="pre">JLModel_Device</span></code> 类的 <code class="docutils literal notranslate"><span class="pre">cardInfo</span></code> 属性获取，设备无要求时填 <code class="docutils literal notranslate"><span class="pre">0xffffffff</span></code></p></li>
+<li><p><strong>重启设备</strong>：根据需求设置 <code class="docutils literal notranslate"><span class="pre">isReborn</span></code> 参数，决定是否在完成替换后重启设备</p></li>
+</ol>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="页脚">
+        <a href="cmd_device_ota.html" class="btn btn-neutral float-left" title="2.14 OTA 升级功能" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> 上一页</a>
+        <a href="cmd_device_screen.html" class="btn btn-neutral float-right" title="2.16 彩屏充电仓功能" accesskey="n" rel="next">下一页 <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; 版权所有 2026, 珠海市杰理科技股份有限公司。
+      <span class="lastupdated">最后更新于 12月 28, 2026.
+      </span></p>
+  </div>
+
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

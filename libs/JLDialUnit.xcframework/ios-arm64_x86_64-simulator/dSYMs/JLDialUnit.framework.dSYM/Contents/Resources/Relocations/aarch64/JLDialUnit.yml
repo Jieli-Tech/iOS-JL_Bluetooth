@@ -1,0 +1,807 @@
+---
+triple:          'arm64-apple-darwin'
+binary-path:     '/Volumes/O/AGit/iOS/JL_PiHome/JL_BLEKit/TempBuild/JLDialUnit/iphonesimulator/Build/Products/Release-iphonesimulator/JLDialUnit.framework/JLDialUnit'
+relocations:
+  - { offset: 0xE0378, size: 0x8, addend: 0x0, symName: _JLDialUnitVersionString, symObjAddr: 0x0, symBinAddr: 0x257F0, symSize: 0x0 }
+  - { offset: 0xE03AD, size: 0x8, addend: 0x0, symName: _JLDialUnitVersionNumber, symObjAddr: 0x30, symBinAddr: 0x25820, symSize: 0x0 }
+  - { offset: 0xE03F8, size: 0x8, addend: 0x0, symName: _ZZErrorDomain, symObjAddr: 0x68, symBinAddr: 0x30000, symSize: 0x0 }
+  - { offset: 0xE0418, size: 0x8, addend: 0x0, symName: _ZZEntryIndexKey, symObjAddr: 0x70, symBinAddr: 0x30008, symSize: 0x0 }
+  - { offset: 0xE0450, size: 0x8, addend: 0x0, symName: '-[ZZDeflateOutputStream initWithChannelOutput:compressionLevel:]', symObjAddr: 0x0, symBinAddr: 0xFC0, symSize: 0xD8 }
+  - { offset: 0xE0557, size: 0x8, addend: 0x0, symName: '-[ZZDeflateOutputStream initWithChannelOutput:compressionLevel:]', symObjAddr: 0x0, symBinAddr: 0xFC0, symSize: 0xD8 }
+  - { offset: 0xE05AE, size: 0x8, addend: 0x0, symName: '-[ZZDeflateOutputStream compressedSize]', symObjAddr: 0xD8, symBinAddr: 0x1098, symSize: 0x14 }
+  - { offset: 0xE05E5, size: 0x8, addend: 0x0, symName: '-[ZZDeflateOutputStream uncompressedSize]', symObjAddr: 0xEC, symBinAddr: 0x10AC, symSize: 0x14 }
+  - { offset: 0xE061C, size: 0x8, addend: 0x0, symName: '-[ZZDeflateOutputStream streamStatus]', symObjAddr: 0x100, symBinAddr: 0x10C0, symSize: 0x10 }
+  - { offset: 0xE0653, size: 0x8, addend: 0x0, symName: '-[ZZDeflateOutputStream streamError]', symObjAddr: 0x110, symBinAddr: 0x10D0, symSize: 0x10 }
+  - { offset: 0xE068A, size: 0x8, addend: 0x0, symName: '-[ZZDeflateOutputStream open]', symObjAddr: 0x120, symBinAddr: 0x10E0, symSize: 0x64 }
+  - { offset: 0xE0725, size: 0x8, addend: 0x0, symName: '-[ZZDeflateOutputStream close]', symObjAddr: 0x184, symBinAddr: 0x1144, symSize: 0x140 }
+  - { offset: 0xE07EF, size: 0x8, addend: 0x0, symName: '-[ZZDeflateOutputStream write:maxLength:]', symObjAddr: 0x2C4, symBinAddr: 0x1284, symSize: 0x12C }
+  - { offset: 0xE0923, size: 0x8, addend: 0x0, symName: '-[ZZDeflateOutputStream hasSpaceAvailable]', symObjAddr: 0x3F0, symBinAddr: 0x13B0, symSize: 0x8 }
+  - { offset: 0xE0956, size: 0x8, addend: 0x0, symName: '-[ZZDeflateOutputStream crc32]', symObjAddr: 0x3F8, symBinAddr: 0x13B8, symSize: 0x10 }
+  - { offset: 0xE098D, size: 0x8, addend: 0x0, symName: '-[ZZDeflateOutputStream .cxx_destruct]', symObjAddr: 0x408, symBinAddr: 0x13C8, symSize: 0x40 }
+  - { offset: 0xE0A45, size: 0x8, addend: 0x0, symName: '+[ZZInflateInputStream decompressData:withUncompressedSize:]', symObjAddr: 0x0, symBinAddr: 0x1408, symSize: 0xF8 }
+  - { offset: 0xE0AF4, size: 0x8, addend: 0x0, symName: '+[ZZInflateInputStream decompressData:withUncompressedSize:]', symObjAddr: 0x0, symBinAddr: 0x1408, symSize: 0xF8 }
+  - { offset: 0xE0C1C, size: 0x8, addend: 0x0, symName: '-[ZZInflateInputStream initWithStream:]', symObjAddr: 0xF8, symBinAddr: 0x1500, symSize: 0xEC }
+  - { offset: 0xE0C63, size: 0x8, addend: 0x0, symName: '-[ZZInflateInputStream streamStatus]', symObjAddr: 0x1E4, symBinAddr: 0x15EC, symSize: 0x10 }
+  - { offset: 0xE0C9A, size: 0x8, addend: 0x0, symName: '-[ZZInflateInputStream streamError]', symObjAddr: 0x1F4, symBinAddr: 0x15FC, symSize: 0x10 }
+  - { offset: 0xE0CD1, size: 0x8, addend: 0x0, symName: '-[ZZInflateInputStream open]', symObjAddr: 0x204, symBinAddr: 0x160C, symSize: 0x58 }
+  - { offset: 0xE0D1A, size: 0x8, addend: 0x0, symName: '-[ZZInflateInputStream close]', symObjAddr: 0x25C, symBinAddr: 0x1664, symSize: 0x4C }
+  - { offset: 0xE0D5B, size: 0x8, addend: 0x0, symName: '-[ZZInflateInputStream read:maxLength:]', symObjAddr: 0x2A8, symBinAddr: 0x16B0, symSize: 0x128 }
+  - { offset: 0xE0DDE, size: 0x8, addend: 0x0, symName: '-[ZZInflateInputStream getBuffer:length:]', symObjAddr: 0x3D0, symBinAddr: 0x17D8, symSize: 0x8 }
+  - { offset: 0xE0E29, size: 0x8, addend: 0x0, symName: '-[ZZInflateInputStream hasBytesAvailable]', symObjAddr: 0x3D8, symBinAddr: 0x17E0, symSize: 0x8 }
+  - { offset: 0xE0E5C, size: 0x8, addend: 0x0, symName: '-[ZZInflateInputStream .cxx_destruct]', symObjAddr: 0x3E0, symBinAddr: 0x17E8, symSize: 0x54 }
+  - { offset: 0xE0F43, size: 0x8, addend: 0x0, symName: '-[ZZFileChannel initWithURL:]', symObjAddr: 0x0, symBinAddr: 0x183C, symSize: 0x78 }
+  - { offset: 0xE0F81, size: 0x8, addend: 0x0, symName: '-[ZZFileChannel initWithURL:]', symObjAddr: 0x0, symBinAddr: 0x183C, symSize: 0x78 }
+  - { offset: 0xE0FC8, size: 0x8, addend: 0x0, symName: '-[ZZFileChannel URL]', symObjAddr: 0x78, symBinAddr: 0x18B4, symSize: 0x8 }
+  - { offset: 0xE0FFF, size: 0x8, addend: 0x0, symName: '-[ZZFileChannel temporaryChannel:]', symObjAddr: 0x80, symBinAddr: 0x18BC, symSize: 0xE8 }
+  - { offset: 0xE1056, size: 0x8, addend: 0x0, symName: '-[ZZFileChannel replaceWithChannel:error:]', symObjAddr: 0x168, symBinAddr: 0x19A4, symSize: 0xBC }
+  - { offset: 0xE10BD, size: 0x8, addend: 0x0, symName: '-[ZZFileChannel removeAsTemporary]', symObjAddr: 0x224, symBinAddr: 0x1A60, symSize: 0x64 }
+  - { offset: 0xE10F0, size: 0x8, addend: 0x0, symName: '-[ZZFileChannel newInput:]', symObjAddr: 0x288, symBinAddr: 0x1AC4, symSize: 0x38 }
+  - { offset: 0xE1137, size: 0x8, addend: 0x0, symName: '-[ZZFileChannel newOutput:]', symObjAddr: 0x2C0, symBinAddr: 0x1AFC, symSize: 0xD4 }
+  - { offset: 0xE11F9, size: 0x8, addend: 0x0, symName: '-[ZZFileChannel .cxx_destruct]', symObjAddr: 0x394, symBinAddr: 0x1BD0, symSize: 0xC }
+  - { offset: 0xE12BF, size: 0x8, addend: 0x0, symName: '+[ZZArchive archiveWithURL:error:]', symObjAddr: 0x0, symBinAddr: 0x1BDC, symSize: 0xA8 }
+  - { offset: 0xE2B75, size: 0x8, addend: 0x0, symName: '+[ZZArchive archiveWithURL:error:]', symObjAddr: 0x0, symBinAddr: 0x1BDC, symSize: 0xA8 }
+  - { offset: 0xE2BCC, size: 0x8, addend: 0x0, symName: '+[ZZArchive archiveWithData:error:]', symObjAddr: 0xA8, symBinAddr: 0x1C84, symSize: 0xA8 }
+  - { offset: 0xE2C23, size: 0x8, addend: 0x0, symName: '-[ZZArchive initWithURL:options:error:]', symObjAddr: 0x150, symBinAddr: 0x1D2C, symSize: 0xC8 }
+  - { offset: 0xE2C8A, size: 0x8, addend: 0x0, symName: '-[ZZArchive initWithData:options:error:]', symObjAddr: 0x218, symBinAddr: 0x1DF4, symSize: 0xC8 }
+  - { offset: 0xE2CF1, size: 0x8, addend: 0x0, symName: '-[ZZArchive initWithChannel:options:error:]', symObjAddr: 0x2E0, symBinAddr: 0x1EBC, symSize: 0x138 }
+  - { offset: 0xE2D77, size: 0x8, addend: 0x0, symName: '-[ZZArchive URL]', symObjAddr: 0x418, symBinAddr: 0x1FF4, symSize: 0x8 }
+  - { offset: 0xE2FAB, size: 0x8, addend: 0x0, symName: '-[ZZArchive loadCanMiss:error:]', symObjAddr: 0x420, symBinAddr: 0x1FFC, symSize: 0x524 }
+  - { offset: 0xE33EB, size: 0x8, addend: 0x0, symName: __ZL14ZZRaiseErrorNoPU15__autoreleasingP7NSError11ZZErrorCodeP12NSDictionary, symObjAddr: 0x944, symBinAddr: 0x2520, symSize: 0x80 }
+  - { offset: 0xE353F, size: 0x8, addend: 0x0, symName: '-[ZZArchive updateEntries:error:]', symObjAddr: 0x9C4, symBinAddr: 0x25A0, symSize: 0xE88 }
+  - { offset: 0xE3AC7, size: 0x8, addend: 0x0, symName: __ZN12ZZScopeGuardD2Ev, symObjAddr: 0x1914, symBinAddr: 0x34F0, symSize: 0x38 }
+  - { offset: 0xE3B02, size: 0x8, addend: 0x0, symName: '___33-[ZZArchive updateEntries:error:]_block_invoke', symObjAddr: 0x184C, symBinAddr: 0x3428, symSize: 0x54 }
+  - { offset: 0xE3B79, size: 0x8, addend: 0x0, symName: ___copy_helper_block_ea8_32s, symObjAddr: 0x18A0, symBinAddr: 0x347C, symSize: 0x8 }
+  - { offset: 0xE3BA0, size: 0x8, addend: 0x0, symName: ___destroy_helper_block_ea8_32s, symObjAddr: 0x18A8, symBinAddr: 0x3484, symSize: 0x8 }
+  - { offset: 0xE3BBF, size: 0x8, addend: 0x0, symName: '___33-[ZZArchive updateEntries:error:]_block_invoke.8', symObjAddr: 0x18B0, symBinAddr: 0x348C, symSize: 0x8 }
+  - { offset: 0xE3BFA, size: 0x8, addend: 0x0, symName: '___33-[ZZArchive updateEntries:error:]_block_invoke.10', symObjAddr: 0x18B8, symBinAddr: 0x3494, symSize: 0x8 }
+  - { offset: 0xE3C35, size: 0x8, addend: 0x0, symName: '___33-[ZZArchive updateEntries:error:]_block_invoke_2', symObjAddr: 0x18C0, symBinAddr: 0x349C, symSize: 0x8 }
+  - { offset: 0xE3C70, size: 0x8, addend: 0x0, symName: '-[ZZArchive contents]', symObjAddr: 0x18C8, symBinAddr: 0x34A4, symSize: 0x8 }
+  - { offset: 0xE3CA7, size: 0x8, addend: 0x0, symName: '-[ZZArchive entries]', symObjAddr: 0x18D0, symBinAddr: 0x34AC, symSize: 0x8 }
+  - { offset: 0xE3CDE, size: 0x8, addend: 0x0, symName: '-[ZZArchive .cxx_destruct]', symObjAddr: 0x18D8, symBinAddr: 0x34B4, symSize: 0x3C }
+  - { offset: 0xE628C, size: 0x8, addend: 0x0, symName: '-[ZZOldArchiveEntryWriter initWithCentralFileHeader:localFileHeader:shouldSkipLocalFile:]', symObjAddr: 0x0, symBinAddr: 0x3538, symSize: 0x14C }
+  - { offset: 0xE63BC, size: 0x8, addend: 0x0, symName: '-[ZZOldArchiveEntryWriter initWithCentralFileHeader:localFileHeader:shouldSkipLocalFile:]', symObjAddr: 0x0, symBinAddr: 0x3538, symSize: 0x14C }
+  - { offset: 0xE6536, size: 0x8, addend: 0x0, symName: '-[ZZOldArchiveEntryWriter offsetToLocalFileEnd]', symObjAddr: 0x14C, symBinAddr: 0x3684, symSize: 0x40 }
+  - { offset: 0xE656D, size: 0x8, addend: 0x0, symName: '-[ZZOldArchiveEntryWriter writeLocalFileToChannelOutput:withInitialSkip:error:]', symObjAddr: 0x18C, symBinAddr: 0x36C4, symSize: 0xA4 }
+  - { offset: 0xE65D4, size: 0x8, addend: 0x0, symName: '-[ZZOldArchiveEntryWriter writeCentralFileHeaderToChannelOutput:error:]', symObjAddr: 0x230, symBinAddr: 0x3768, symSize: 0x10 }
+  - { offset: 0xE6629, size: 0x8, addend: 0x0, symName: '-[ZZOldArchiveEntryWriter .cxx_destruct]', symObjAddr: 0x240, symBinAddr: 0x3778, symSize: 0x30 }
+  - { offset: 0xE685E, size: 0x8, addend: 0x0, symName: '-[ZZNewArchiveEntryWriter initWithFileName:fileMode:lastModified:compressionLevel:dataBlock:streamBlock:dataConsumerBlock:]', symObjAddr: 0x0, symBinAddr: 0x37A8, symSize: 0x3F0 }
+  - { offset: 0xE687E, size: 0x8, addend: 0x0, symName: __ZN14ZZDataConsumerL9callbacksE, symObjAddr: 0xFB0, symBinAddr: 0x371F8, symSize: 0x0 }
+  - { offset: 0xE688C, size: 0x8, addend: 0x0, symName: __ZN14ZZDataConsumerL8putBytesEPvPKvm, symObjAddr: 0xB7C, symBinAddr: 0x4314, symSize: 0xC }
+  - { offset: 0xE6CC7, size: 0x8, addend: 0x0, symName: '-[ZZNewArchiveEntryWriter initWithFileName:fileMode:lastModified:compressionLevel:dataBlock:streamBlock:dataConsumerBlock:]', symObjAddr: 0x0, symBinAddr: 0x37A8, symSize: 0x3F0 }
+  - { offset: 0xE6E53, size: 0x8, addend: 0x0, symName: '-[ZZNewArchiveEntryWriter centralFileHeader]', symObjAddr: 0x3F0, symBinAddr: 0x3B98, symSize: 0x8 }
+  - { offset: 0xE6E8A, size: 0x8, addend: 0x0, symName: '-[ZZNewArchiveEntryWriter localFileHeader]', symObjAddr: 0x3F8, symBinAddr: 0x3BA0, symSize: 0x8 }
+  - { offset: 0xE6EC1, size: 0x8, addend: 0x0, symName: '-[ZZNewArchiveEntryWriter offsetToLocalFileEnd]', symObjAddr: 0x400, symBinAddr: 0x3BA8, symSize: 0x8 }
+  - { offset: 0xE6FCC, size: 0x8, addend: 0x0, symName: '-[ZZNewArchiveEntryWriter writeLocalFileToChannelOutput:withInitialSkip:error:]', symObjAddr: 0x408, symBinAddr: 0x3BB0, symSize: 0x67C }
+  - { offset: 0xE7786, size: 0x8, addend: 0x0, symName: '___79-[ZZNewArchiveEntryWriter writeLocalFileToChannelOutput:withInitialSkip:error:]_block_invoke', symObjAddr: 0xA84, symBinAddr: 0x422C, symSize: 0x64 }
+  - { offset: 0xE77C1, size: 0x8, addend: 0x0, symName: '___79-[ZZNewArchiveEntryWriter writeLocalFileToChannelOutput:withInitialSkip:error:]_block_invoke_2', symObjAddr: 0xAE8, symBinAddr: 0x4290, symSize: 0x8 }
+  - { offset: 0xE77FC, size: 0x8, addend: 0x0, symName: '___79-[ZZNewArchiveEntryWriter writeLocalFileToChannelOutput:withInitialSkip:error:]_block_invoke.4', symObjAddr: 0xB00, symBinAddr: 0x4298, symSize: 0x8 }
+  - { offset: 0xE7853, size: 0x8, addend: 0x0, symName: '___79-[ZZNewArchiveEntryWriter writeLocalFileToChannelOutput:withInitialSkip:error:]_block_invoke_2.6', symObjAddr: 0xB08, symBinAddr: 0x42A0, symSize: 0x8 }
+  - { offset: 0xE7891, size: 0x8, addend: 0x0, symName: '___79-[ZZNewArchiveEntryWriter writeLocalFileToChannelOutput:withInitialSkip:error:]_block_invoke_3', symObjAddr: 0xB10, symBinAddr: 0x42A8, symSize: 0x8 }
+  - { offset: 0xE78DD, size: 0x8, addend: 0x0, symName: '-[ZZNewArchiveEntryWriter writeCentralFileHeaderToChannelOutput:error:]', symObjAddr: 0xB18, symBinAddr: 0x42B0, symSize: 0x10 }
+  - { offset: 0xE7935, size: 0x8, addend: 0x0, symName: '-[ZZNewArchiveEntryWriter .cxx_destruct]', symObjAddr: 0xB28, symBinAddr: 0x42C0, symSize: 0x54 }
+  - { offset: 0xE828F, size: 0x8, addend: 0x0, symName: '-[ZZAESDecryptInputStream initWithStream:password:header:strength:error:]', symObjAddr: 0x0, symBinAddr: 0x4320, symSize: 0x2B0 }
+  - { offset: 0xE854E, size: 0x8, addend: 0x0, symName: '-[ZZAESDecryptInputStream streamStatus]', symObjAddr: 0x2B0, symBinAddr: 0x45D0, symSize: 0x10 }
+  - { offset: 0xE8585, size: 0x8, addend: 0x0, symName: '-[ZZAESDecryptInputStream streamError]', symObjAddr: 0x2C0, symBinAddr: 0x45E0, symSize: 0x10 }
+  - { offset: 0xE85BC, size: 0x8, addend: 0x0, symName: '-[ZZAESDecryptInputStream open]', symObjAddr: 0x2D0, symBinAddr: 0x45F0, symSize: 0x10 }
+  - { offset: 0xE85EF, size: 0x8, addend: 0x0, symName: '-[ZZAESDecryptInputStream close]', symObjAddr: 0x2E0, symBinAddr: 0x4600, symSize: 0x10 }
+  - { offset: 0xE8622, size: 0x8, addend: 0x0, symName: '-[ZZAESDecryptInputStream read:maxLength:]', symObjAddr: 0x2F0, symBinAddr: 0x4610, symSize: 0xEC }
+  - { offset: 0xE8722, size: 0x8, addend: 0x0, symName: '-[ZZAESDecryptInputStream getBuffer:length:]', symObjAddr: 0x3DC, symBinAddr: 0x46FC, symSize: 0x8 }
+  - { offset: 0xE876D, size: 0x8, addend: 0x0, symName: '-[ZZAESDecryptInputStream hasBytesAvailable]', symObjAddr: 0x3E4, symBinAddr: 0x4704, symSize: 0x8 }
+  - { offset: 0xE87A0, size: 0x8, addend: 0x0, symName: '-[ZZAESDecryptInputStream dealloc]', symObjAddr: 0x3EC, symBinAddr: 0x470C, symSize: 0x80 }
+  - { offset: 0xE87F4, size: 0x8, addend: 0x0, symName: '-[ZZAESDecryptInputStream .cxx_destruct]', symObjAddr: 0x47C, symBinAddr: 0x478C, symSize: 0x14 }
+  - { offset: 0xE8A13, size: 0x8, addend: 0x0, symName: '+[ZZArchiveEntry archiveEntryWithFileName:compress:dataBlock:]', symObjAddr: 0x0, symBinAddr: 0x47A0, symSize: 0xBC }
+  - { offset: 0xE8AD9, size: 0x8, addend: 0x0, symName: '+[ZZArchiveEntry archiveEntryWithFileName:compress:dataBlock:]', symObjAddr: 0x0, symBinAddr: 0x47A0, symSize: 0xBC }
+  - { offset: 0xE8B40, size: 0x8, addend: 0x0, symName: '+[ZZArchiveEntry archiveEntryWithFileName:compress:streamBlock:]', symObjAddr: 0xBC, symBinAddr: 0x485C, symSize: 0xBC }
+  - { offset: 0xE8BA7, size: 0x8, addend: 0x0, symName: '+[ZZArchiveEntry archiveEntryWithFileName:compress:dataConsumerBlock:]', symObjAddr: 0x178, symBinAddr: 0x4918, symSize: 0xBC }
+  - { offset: 0xE8C0E, size: 0x8, addend: 0x0, symName: '+[ZZArchiveEntry archiveEntryWithDirectoryName:]', symObjAddr: 0x234, symBinAddr: 0x49D4, symSize: 0x98 }
+  - { offset: 0xE8C55, size: 0x8, addend: 0x0, symName: '+[ZZArchiveEntry archiveEntryWithFileName:fileMode:lastModified:compressionLevel:dataBlock:streamBlock:dataConsumerBlock:]', symObjAddr: 0x2CC, symBinAddr: 0x4A6C, symSize: 0xEC }
+  - { offset: 0xE8CF7, size: 0x8, addend: 0x0, symName: '-[ZZArchiveEntry compressed]', symObjAddr: 0x3B8, symBinAddr: 0x4B58, symSize: 0x8 }
+  - { offset: 0xE8D2A, size: 0x8, addend: 0x0, symName: '-[ZZArchiveEntry encrypted]', symObjAddr: 0x3C0, symBinAddr: 0x4B60, symSize: 0x8 }
+  - { offset: 0xE8D5D, size: 0x8, addend: 0x0, symName: '-[ZZArchiveEntry lastModified]', symObjAddr: 0x3C8, symBinAddr: 0x4B68, symSize: 0x8 }
+  - { offset: 0xE8D90, size: 0x8, addend: 0x0, symName: '-[ZZArchiveEntry crc32]', symObjAddr: 0x3D0, symBinAddr: 0x4B70, symSize: 0x8 }
+  - { offset: 0xE8DC3, size: 0x8, addend: 0x0, symName: '-[ZZArchiveEntry compressedSize]', symObjAddr: 0x3D8, symBinAddr: 0x4B78, symSize: 0x8 }
+  - { offset: 0xE8DF6, size: 0x8, addend: 0x0, symName: '-[ZZArchiveEntry uncompressedSize]', symObjAddr: 0x3E0, symBinAddr: 0x4B80, symSize: 0x8 }
+  - { offset: 0xE8E29, size: 0x8, addend: 0x0, symName: '-[ZZArchiveEntry fileMode]', symObjAddr: 0x3E8, symBinAddr: 0x4B88, symSize: 0x8 }
+  - { offset: 0xE8E5C, size: 0x8, addend: 0x0, symName: '-[ZZArchiveEntry fileName]', symObjAddr: 0x3F0, symBinAddr: 0x4B90, symSize: 0x28 }
+  - { offset: 0xE8E93, size: 0x8, addend: 0x0, symName: '-[ZZArchiveEntry rawFileName]', symObjAddr: 0x418, symBinAddr: 0x4BB8, symSize: 0x8 }
+  - { offset: 0xE8EC6, size: 0x8, addend: 0x0, symName: '-[ZZArchiveEntry encoding]', symObjAddr: 0x420, symBinAddr: 0x4BC0, symSize: 0x8 }
+  - { offset: 0xE8EF9, size: 0x8, addend: 0x0, symName: '-[ZZArchiveEntry newStreamWithError:]', symObjAddr: 0x428, symBinAddr: 0x4BC8, symSize: 0xC }
+  - { offset: 0xE8F3E, size: 0x8, addend: 0x0, symName: '-[ZZArchiveEntry newStreamWithPassword:error:]', symObjAddr: 0x434, symBinAddr: 0x4BD4, symSize: 0x8 }
+  - { offset: 0xE8F89, size: 0x8, addend: 0x0, symName: '-[ZZArchiveEntry check:]', symObjAddr: 0x43C, symBinAddr: 0x4BDC, symSize: 0x8 }
+  - { offset: 0xE8FC8, size: 0x8, addend: 0x0, symName: '-[ZZArchiveEntry fileNameWithEncoding:]', symObjAddr: 0x444, symBinAddr: 0x4BE4, symSize: 0x8 }
+  - { offset: 0xE9007, size: 0x8, addend: 0x0, symName: '-[ZZArchiveEntry newDataWithError:]', symObjAddr: 0x44C, symBinAddr: 0x4BEC, symSize: 0xC }
+  - { offset: 0xE904C, size: 0x8, addend: 0x0, symName: '-[ZZArchiveEntry newDataWithPassword:error:]', symObjAddr: 0x458, symBinAddr: 0x4BF8, symSize: 0x8 }
+  - { offset: 0xE9097, size: 0x8, addend: 0x0, symName: '-[ZZArchiveEntry newDataProviderWithError:]', symObjAddr: 0x460, symBinAddr: 0x4C00, symSize: 0xC }
+  - { offset: 0xE90DC, size: 0x8, addend: 0x0, symName: '-[ZZArchiveEntry newDataProviderWithPassword:error:]', symObjAddr: 0x46C, symBinAddr: 0x4C0C, symSize: 0x8 }
+  - { offset: 0xE9127, size: 0x8, addend: 0x0, symName: '-[ZZArchiveEntry newWriterCanSkipLocalFile:]', symObjAddr: 0x474, symBinAddr: 0x4C14, symSize: 0x8 }
+  - { offset: 0xE932C, size: 0x8, addend: 0x0, symName: '-[ZZFileChannelOutput initWithFileDescriptor:]', symObjAddr: 0x0, symBinAddr: 0x4C1C, symSize: 0x48 }
+  - { offset: 0xE9396, size: 0x8, addend: 0x0, symName: '-[ZZFileChannelOutput initWithFileDescriptor:]', symObjAddr: 0x0, symBinAddr: 0x4C1C, symSize: 0x48 }
+  - { offset: 0xE93DD, size: 0x8, addend: 0x0, symName: '-[ZZFileChannelOutput offset]', symObjAddr: 0x48, symBinAddr: 0x4C64, symSize: 0x20 }
+  - { offset: 0xE9453, size: 0x8, addend: 0x0, symName: '-[ZZFileChannelOutput seekToOffset:error:]', symObjAddr: 0x68, symBinAddr: 0x4C84, symSize: 0x88 }
+  - { offset: 0xE94E6, size: 0x8, addend: 0x0, symName: '-[ZZFileChannelOutput writeData:error:]', symObjAddr: 0xF0, symBinAddr: 0x4D0C, symSize: 0xE8 }
+  - { offset: 0xE95F4, size: 0x8, addend: 0x0, symName: '-[ZZFileChannelOutput truncateAtOffset:error:]', symObjAddr: 0x1D8, symBinAddr: 0x4DF4, symSize: 0x84 }
+  - { offset: 0xE9688, size: 0x8, addend: 0x0, symName: '-[ZZFileChannelOutput close]', symObjAddr: 0x25C, symBinAddr: 0x4E78, symSize: 0x8 }
+  - { offset: 0xE96E0, size: 0x8, addend: 0x0, symName: '-[ZZFileChannelOutput setOffset:]', symObjAddr: 0x264, symBinAddr: 0x4E80, symSize: 0x8 }
+  - { offset: 0xE97B7, size: 0x8, addend: 0x0, symName: __ZN22ZZStandardCryptoEngine9CRC_TABLEE, symObjAddr: 0x0, symBinAddr: 0x37268, symSize: 0x0 }
+  - { offset: 0xE9F74, size: 0x8, addend: 0x0, symName: '-[ZZOldArchiveEntry initWithCentralFileHeader:localFileHeader:]', symObjAddr: 0x0, symBinAddr: 0x4E88, symSize: 0xE4 }
+  - { offset: 0xEA11E, size: 0x8, addend: 0x0, symName: '-[ZZOldArchiveEntry fileData]', symObjAddr: 0xE4, symBinAddr: 0x4F6C, symSize: 0xC0 }
+  - { offset: 0xEA2AA, size: 0x8, addend: 0x0, symName: '-[ZZOldArchiveEntry compressionMethod]', symObjAddr: 0x1A4, symBinAddr: 0x502C, symSize: 0x70 }
+  - { offset: 0xEA37B, size: 0x8, addend: 0x0, symName: '-[ZZOldArchiveEntry compressed]', symObjAddr: 0x214, symBinAddr: 0x509C, symSize: 0x1C }
+  - { offset: 0xEA3DC, size: 0x8, addend: 0x0, symName: '-[ZZOldArchiveEntry encrypted]', symObjAddr: 0x230, symBinAddr: 0x50B8, symSize: 0x18 }
+  - { offset: 0xEA430, size: 0x8, addend: 0x0, symName: '-[ZZOldArchiveEntry lastModified]', symObjAddr: 0x248, symBinAddr: 0x50D0, symSize: 0x120 }
+  - { offset: 0xEA477, size: 0x8, addend: 0x0, symName: '-[ZZOldArchiveEntry crc32]', symObjAddr: 0x368, symBinAddr: 0x51F0, symSize: 0x14 }
+  - { offset: 0xEA4AE, size: 0x8, addend: 0x0, symName: '-[ZZOldArchiveEntry compressedSize]', symObjAddr: 0x37C, symBinAddr: 0x5204, symSize: 0x14 }
+  - { offset: 0xEA4E5, size: 0x8, addend: 0x0, symName: '-[ZZOldArchiveEntry uncompressedSize]', symObjAddr: 0x390, symBinAddr: 0x5218, symSize: 0x14 }
+  - { offset: 0xEA51C, size: 0x8, addend: 0x0, symName: '-[ZZOldArchiveEntry fileMode]', symObjAddr: 0x3A4, symBinAddr: 0x522C, symSize: 0x58 }
+  - { offset: 0xEA579, size: 0x8, addend: 0x0, symName: '-[ZZOldArchiveEntry rawFileName]', symObjAddr: 0x3FC, symBinAddr: 0x5284, symSize: 0x24 }
+  - { offset: 0xEA5CE, size: 0x8, addend: 0x0, symName: '-[ZZOldArchiveEntry encoding]', symObjAddr: 0x420, symBinAddr: 0x52A8, symSize: 0x24 }
+  - { offset: 0xEA6A2, size: 0x8, addend: 0x0, symName: '-[ZZOldArchiveEntry check:]', symObjAddr: 0x444, symBinAddr: 0x52CC, symSize: 0x22C }
+  - { offset: 0xEA91D, size: 0x8, addend: 0x0, symName: '-[ZZOldArchiveEntry fileNameWithEncoding:]', symObjAddr: 0x670, symBinAddr: 0x54F8, symSize: 0x48 }
+  - { offset: 0xEA982, size: 0x8, addend: 0x0, symName: '-[ZZOldArchiveEntry checkEncryptionAndCompression:]', symObjAddr: 0x6B8, symBinAddr: 0x5540, symSize: 0x9C }
+  - { offset: 0xEAA2B, size: 0x8, addend: 0x0, symName: '-[ZZOldArchiveEntry streamForData:withPassword:error:]', symObjAddr: 0x754, symBinAddr: 0x55DC, symSize: 0x214 }
+  - { offset: 0xEABE7, size: 0x8, addend: 0x0, symName: '-[ZZOldArchiveEntry newStreamWithPassword:error:]', symObjAddr: 0x968, symBinAddr: 0x57F0, symSize: 0xBC }
+  - { offset: 0xEAD2A, size: 0x8, addend: 0x0, symName: '-[ZZOldArchiveEntry newDataWithPassword:error:]', symObjAddr: 0xA24, symBinAddr: 0x58AC, symSize: 0x2F0 }
+  - { offset: 0xEAEE7, size: 0x8, addend: 0x0, symName: '___47-[ZZOldArchiveEntry newDataWithPassword:error:]_block_invoke', symObjAddr: 0xD14, symBinAddr: 0x5B9C, symSize: 0x8 }
+  - { offset: 0xEAF25, size: 0x8, addend: 0x0, symName: '-[ZZOldArchiveEntry newDataProviderWithPassword:error:]', symObjAddr: 0xD2C, symBinAddr: 0x5BA4, symSize: 0x194 }
+  - { offset: 0xEAFB4, size: 0x8, addend: 0x0, symName: __ZN14ZZDataProvider6createEU13block_pointerFP13NSInputStreamvE, symObjAddr: 0xEC0, symBinAddr: 0x5D38, symSize: 0x78 }
+  - { offset: 0xEB281, size: 0x8, addend: 0x0, symName: '___55-[ZZOldArchiveEntry newDataProviderWithPassword:error:]_block_invoke', symObjAddr: 0xF38, symBinAddr: 0x5DB0, symSize: 0x14 }
+  - { offset: 0xEB2E9, size: 0x8, addend: 0x0, symName: ___copy_helper_block_ea8_32s40s48s, symObjAddr: 0xF4C, symBinAddr: 0x5DC4, symSize: 0x30 }
+  - { offset: 0xEB312, size: 0x8, addend: 0x0, symName: ___destroy_helper_block_ea8_32s40s48s, symObjAddr: 0xF7C, symBinAddr: 0x5DF4, symSize: 0x30 }
+  - { offset: 0xEB331, size: 0x8, addend: 0x0, symName: '-[ZZOldArchiveEntry newWriterCanSkipLocalFile:]', symObjAddr: 0xFAC, symBinAddr: 0x5E24, symSize: 0x48 }
+  - { offset: 0xEB3C7, size: 0x8, addend: 0x0, symName: __ZZN14ZZDataProvider6createEU13block_pointerFP13NSInputStreamvEENUlPvS4_mE_8__invokeES4_S4_m, symObjAddr: 0x103C, symBinAddr: 0x5E6C, symSize: 0x4 }
+  - { offset: 0xEB409, size: 0x8, addend: 0x0, symName: __ZZN14ZZDataProvider6createEU13block_pointerFP13NSInputStreamvEENUlPvS4_mE_8__invokeES4_S4_m, symObjAddr: 0x103C, symBinAddr: 0x5E6C, symSize: 0x4 }
+  - { offset: 0xEB437, size: 0x8, addend: 0x0, symName: __ZZN14ZZDataProvider6createEU13block_pointerFP13NSInputStreamvEENUlPvS4_mE_8__invokeES4_S4_m, symObjAddr: 0x103C, symBinAddr: 0x5E6C, symSize: 0x4 }
+  - { offset: 0xEB45B, size: 0x8, addend: 0x0, symName: __ZN14ZZDataProvider8getBytesEPvm, symObjAddr: 0x1084, symBinAddr: 0x5EB4, symSize: 0x8C }
+  - { offset: 0xEB51E, size: 0x8, addend: 0x0, symName: __ZZN14ZZDataProvider6createEU13block_pointerFP13NSInputStreamvEENUlPvxE_8__invokeES4_x, symObjAddr: 0x1040, symBinAddr: 0x5E70, symSize: 0x4 }
+  - { offset: 0xEB554, size: 0x8, addend: 0x0, symName: __ZZN14ZZDataProvider6createEU13block_pointerFP13NSInputStreamvEENUlPvxE_8__invokeES4_x, symObjAddr: 0x1040, symBinAddr: 0x5E70, symSize: 0x4 }
+  - { offset: 0xEB57A, size: 0x8, addend: 0x0, symName: __ZZN14ZZDataProvider6createEU13block_pointerFP13NSInputStreamvEENUlPvxE_8__invokeES4_x, symObjAddr: 0x1040, symBinAddr: 0x5E70, symSize: 0x4 }
+  - { offset: 0xEB596, size: 0x8, addend: 0x0, symName: __ZN14ZZDataProvider16skipForwardBytesEx, symObjAddr: 0x1110, symBinAddr: 0x5F40, symSize: 0xE0 }
+  - { offset: 0xEB69C, size: 0x8, addend: 0x0, symName: __ZZN14ZZDataProvider6createEU13block_pointerFP13NSInputStreamvEENUlPvE_8__invokeES4_, symObjAddr: 0x1044, symBinAddr: 0x5E74, symSize: 0x2C }
+  - { offset: 0xEB758, size: 0x8, addend: 0x0, symName: __ZZN14ZZDataProvider6createEU13block_pointerFP13NSInputStreamvEENUlPvE0_8__invokeES4_, symObjAddr: 0x1070, symBinAddr: 0x5EA0, symSize: 0x14 }
+  - { offset: 0xEB7E0, size: 0x8, addend: 0x0, symName: __ZN14ZZDataProviderD2Ev, symObjAddr: 0x11F0, symBinAddr: 0x6020, symSize: 0x40 }
+  - { offset: 0xEBF80, size: 0x8, addend: 0x0, symName: '-[JLDialUnitMgr initWithManager:completion:]', symObjAddr: 0x0, symBinAddr: 0x6060, symSize: 0x108 }
+  - { offset: 0xEC0BE, size: 0x8, addend: 0x0, symName: '-[JLDialUnitMgr initWithManager:completion:]', symObjAddr: 0x0, symBinAddr: 0x6060, symSize: 0x108 }
+  - { offset: 0xEC115, size: 0x8, addend: 0x0, symName: '-[JLDialUnitMgr dealloc]', symObjAddr: 0x108, symBinAddr: 0x6168, symSize: 0x74 }
+  - { offset: 0xEC148, size: 0x8, addend: 0x0, symName: '-[JLDialUnitMgr addNote]', symObjAddr: 0x17C, symBinAddr: 0x61DC, symSize: 0x54 }
+  - { offset: 0xEC17B, size: 0x8, addend: 0x0, symName: '-[JLDialUnitMgr recivedDeviceData:]', symObjAddr: 0x1D0, symBinAddr: 0x6230, symSize: 0x68 }
+  - { offset: 0xEC1DE, size: 0x8, addend: 0x0, symName: '-[JLDialUnitMgr inputPKG:]', symObjAddr: 0x238, symBinAddr: 0x6298, symSize: 0x300 }
+  - { offset: 0xEC319, size: 0x8, addend: 0x0, symName: '-[JLDialUnitMgr currentFlaghOpMgr]', symObjAddr: 0x538, symBinAddr: 0x6598, symSize: 0x8 }
+  - { offset: 0xEC350, size: 0x8, addend: 0x0, symName: '-[JLDialUnitMgr initDialSystem:]', symObjAddr: 0x540, symBinAddr: 0x65A0, symSize: 0x180 }
+  - { offset: 0xEC3B3, size: 0x8, addend: 0x0, symName: '___32-[JLDialUnitMgr initDialSystem:]_block_invoke', symObjAddr: 0x6C0, symBinAddr: 0x6720, symSize: 0xAC }
+  - { offset: 0xEC429, size: 0x8, addend: 0x0, symName: '___32-[JLDialUnitMgr initDialSystem:]_block_invoke_2', symObjAddr: 0x76C, symBinAddr: 0x67CC, symSize: 0x14 }
+  - { offset: 0xEC48E, size: 0x8, addend: 0x0, symName: ___copy_helper_block_e8_32b, symObjAddr: 0x780, symBinAddr: 0x67E0, symSize: 0x10 }
+  - { offset: 0xEC4B7, size: 0x8, addend: 0x0, symName: ___destroy_helper_block_e8_32s, symObjAddr: 0x790, symBinAddr: 0x67F0, symSize: 0x8 }
+  - { offset: 0xEC4D6, size: 0x8, addend: 0x0, symName: ___copy_helper_block_e8_32w, symObjAddr: 0x798, symBinAddr: 0x67F8, symSize: 0xC }
+  - { offset: 0xEC4FF, size: 0x8, addend: 0x0, symName: ___destroy_helper_block_e8_32w, symObjAddr: 0x7A4, symBinAddr: 0x6804, symSize: 0x8 }
+  - { offset: 0xEC51E, size: 0x8, addend: 0x0, symName: '___32-[JLDialUnitMgr initDialSystem:]_block_invoke.18', symObjAddr: 0x7AC, symBinAddr: 0x680C, symSize: 0x19C }
+  - { offset: 0xEC5FC, size: 0x8, addend: 0x0, symName: '___32-[JLDialUnitMgr initDialSystem:]_block_invoke_2.22', symObjAddr: 0x948, symBinAddr: 0x69A8, symSize: 0x7C }
+  - { offset: 0xEC666, size: 0x8, addend: 0x0, symName: '___32-[JLDialUnitMgr initDialSystem:]_block_invoke_2.29', symObjAddr: 0x9C4, symBinAddr: 0x6A24, symSize: 0xBC }
+  - { offset: 0xEC6CD, size: 0x8, addend: 0x0, symName: '-[JLDialUnitMgr getFileList:count:completion:]', symObjAddr: 0xA80, symBinAddr: 0x6AE0, symSize: 0x310 }
+  - { offset: 0xEC7C2, size: 0x8, addend: 0x0, symName: '___46-[JLDialUnitMgr getFileList:count:completion:]_block_invoke', symObjAddr: 0xD90, symBinAddr: 0x6DF0, symSize: 0x64 }
+  - { offset: 0xEC84C, size: 0x8, addend: 0x0, symName: ___copy_helper_block_e8_32b40w, symObjAddr: 0xDF4, symBinAddr: 0x6E54, symSize: 0x38 }
+  - { offset: 0xEC875, size: 0x8, addend: 0x0, symName: ___destroy_helper_block_e8_32s40w, symObjAddr: 0xE2C, symBinAddr: 0x6E8C, symSize: 0x28 }
+  - { offset: 0xEC894, size: 0x8, addend: 0x0, symName: '-[JLDialUnitMgr updateFileSources:completion:]', symObjAddr: 0xE54, symBinAddr: 0x6EB4, symSize: 0x39C }
+  - { offset: 0xEC97C, size: 0x8, addend: 0x0, symName: '___46-[JLDialUnitMgr updateFileSources:completion:]_block_invoke', symObjAddr: 0x11F0, symBinAddr: 0x7250, symSize: 0x154 }
+  - { offset: 0xECA22, size: 0x8, addend: 0x0, symName: '___46-[JLDialUnitMgr updateFileSources:completion:]_block_invoke_2', symObjAddr: 0x1344, symBinAddr: 0x73A4, symSize: 0x8C }
+  - { offset: 0xECAC0, size: 0x8, addend: 0x0, symName: ___copy_helper_block_e8_32s40s48b, symObjAddr: 0x13D0, symBinAddr: 0x7430, symSize: 0x3C }
+  - { offset: 0xECAE9, size: 0x8, addend: 0x0, symName: ___destroy_helper_block_e8_32s40s48s, symObjAddr: 0x140C, symBinAddr: 0x746C, symSize: 0x30 }
+  - { offset: 0xECB08, size: 0x8, addend: 0x0, symName: ___copy_helper_block_e8_32s40s48s, symObjAddr: 0x143C, symBinAddr: 0x749C, symSize: 0x30 }
+  - { offset: 0xECB31, size: 0x8, addend: 0x0, symName: '___46-[JLDialUnitMgr updateFileSources:completion:]_block_invoke.48', symObjAddr: 0x146C, symBinAddr: 0x74CC, symSize: 0xD0 }
+  - { offset: 0xECBD3, size: 0x8, addend: 0x0, symName: ___copy_helper_block_e8_32s40b48w, symObjAddr: 0x153C, symBinAddr: 0x759C, symSize: 0x40 }
+  - { offset: 0xECBFC, size: 0x8, addend: 0x0, symName: ___destroy_helper_block_e8_32s40s48w, symObjAddr: 0x157C, symBinAddr: 0x75DC, symSize: 0x30 }
+  - { offset: 0xECC1B, size: 0x8, addend: 0x0, symName: '-[JLDialUnitMgr cleanFileList]', symObjAddr: 0x15AC, symBinAddr: 0x760C, symSize: 0x70 }
+  - { offset: 0xECC4E, size: 0x8, addend: 0x0, symName: '-[JLDialUnitMgr updateFileToDevice:Data:FilePath:completion:]', symObjAddr: 0x161C, symBinAddr: 0x767C, symSize: 0x408 }
+  - { offset: 0xECD25, size: 0x8, addend: 0x0, symName: '___61-[JLDialUnitMgr updateFileToDevice:Data:FilePath:completion:]_block_invoke', symObjAddr: 0x1A24, symBinAddr: 0x7A84, symSize: 0xBC }
+  - { offset: 0xECDA7, size: 0x8, addend: 0x0, symName: '___61-[JLDialUnitMgr updateFileToDevice:Data:FilePath:completion:]_block_invoke_2', symObjAddr: 0x1AE0, symBinAddr: 0x7B40, symSize: 0x10 }
+  - { offset: 0xECE1C, size: 0x8, addend: 0x0, symName: '___61-[JLDialUnitMgr updateFileToDevice:Data:FilePath:completion:]_block_invoke_3', symObjAddr: 0x1AF0, symBinAddr: 0x7B50, symSize: 0xD0 }
+  - { offset: 0xECE7C, size: 0x8, addend: 0x0, symName: '___61-[JLDialUnitMgr updateFileToDevice:Data:FilePath:completion:]_block_invoke_4', symObjAddr: 0x1BC0, symBinAddr: 0x7C20, symSize: 0x7C }
+  - { offset: 0xECF38, size: 0x8, addend: 0x0, symName: ___copy_helper_block_e8_32s, symObjAddr: 0x1C3C, symBinAddr: 0x7C9C, symSize: 0x8 }
+  - { offset: 0xECF5F, size: 0x8, addend: 0x0, symName: '___61-[JLDialUnitMgr updateFileToDevice:Data:FilePath:completion:]_block_invoke.72', symObjAddr: 0x1C44, symBinAddr: 0x7CA4, symSize: 0xCC }
+  - { offset: 0xED003, size: 0x8, addend: 0x0, symName: '___61-[JLDialUnitMgr updateFileToDevice:Data:FilePath:completion:]_block_invoke_2.73', symObjAddr: 0x1D10, symBinAddr: 0x7D70, symSize: 0x3FC }
+  - { offset: 0xED13C, size: 0x8, addend: 0x0, symName: ___copy_helper_block_e8_32b40b, symObjAddr: 0x210C, symBinAddr: 0x816C, symSize: 0x3C }
+  - { offset: 0xED165, size: 0x8, addend: 0x0, symName: ___destroy_helper_block_e8_32s40s, symObjAddr: 0x2148, symBinAddr: 0x81A8, symSize: 0x28 }
+  - { offset: 0xED184, size: 0x8, addend: 0x0, symName: ___copy_helper_block_e8_32s40s48s56b, symObjAddr: 0x2170, symBinAddr: 0x81D0, symSize: 0x44 }
+  - { offset: 0xED1AD, size: 0x8, addend: 0x0, symName: ___destroy_helper_block_e8_32s40s48s56s, symObjAddr: 0x21B4, symBinAddr: 0x8214, symSize: 0x38 }
+  - { offset: 0xED1CC, size: 0x8, addend: 0x0, symName: '___61-[JLDialUnitMgr updateFileToDevice:Data:FilePath:completion:]_block_invoke.95', symObjAddr: 0x21EC, symBinAddr: 0x824C, symSize: 0xE8 }
+  - { offset: 0xED252, size: 0x8, addend: 0x0, symName: '___61-[JLDialUnitMgr updateFileToDevice:Data:FilePath:completion:]_block_invoke_2.96', symObjAddr: 0x22D4, symBinAddr: 0x8334, symSize: 0x6C }
+  - { offset: 0xED2CB, size: 0x8, addend: 0x0, symName: ___copy_helper_block_e8_32s40b, symObjAddr: 0x2340, symBinAddr: 0x83A0, symSize: 0x34 }
+  - { offset: 0xED2F4, size: 0x8, addend: 0x0, symName: '___61-[JLDialUnitMgr updateFileToDevice:Data:FilePath:completion:]_block_invoke.97', symObjAddr: 0x2374, symBinAddr: 0x83D4, symSize: 0xAC }
+  - { offset: 0xED365, size: 0x8, addend: 0x0, symName: '___61-[JLDialUnitMgr updateFileToDevice:Data:FilePath:completion:]_block_invoke_2.98', symObjAddr: 0x2420, symBinAddr: 0x8480, symSize: 0x70 }
+  - { offset: 0xED3D4, size: 0x8, addend: 0x0, symName: '___61-[JLDialUnitMgr updateFileToDevice:Data:FilePath:completion:]_block_invoke.102', symObjAddr: 0x2490, symBinAddr: 0x84F0, symSize: 0xC4 }
+  - { offset: 0xED440, size: 0x8, addend: 0x0, symName: '-[JLDialUnitMgr getCardType:]', symObjAddr: 0x2554, symBinAddr: 0x85B4, symSize: 0x28 }
+  - { offset: 0xED483, size: 0x8, addend: 0x0, symName: '-[JLDialUnitMgr deleteFile:getFileList:Completion:]', symObjAddr: 0x257C, symBinAddr: 0x85DC, symSize: 0x51C }
+  - { offset: 0xED5A5, size: 0x8, addend: 0x0, symName: '___51-[JLDialUnitMgr deleteFile:getFileList:Completion:]_block_invoke', symObjAddr: 0x2A98, symBinAddr: 0x8AF8, symSize: 0xCC }
+  - { offset: 0xED632, size: 0x8, addend: 0x0, symName: '___51-[JLDialUnitMgr deleteFile:getFileList:Completion:]_block_invoke_2', symObjAddr: 0x2B64, symBinAddr: 0x8BC4, symSize: 0x15C }
+  - { offset: 0xED6BB, size: 0x8, addend: 0x0, symName: ___copy_helper_block_e8_32s40w, symObjAddr: 0x2CC0, symBinAddr: 0x8D20, symSize: 0x30 }
+  - { offset: 0xED6E4, size: 0x8, addend: 0x0, symName: '___51-[JLDialUnitMgr deleteFile:getFileList:Completion:]_block_invoke.122', symObjAddr: 0x2CF0, symBinAddr: 0x8D50, symSize: 0xB4 }
+  - { offset: 0xED771, size: 0x8, addend: 0x0, symName: '___51-[JLDialUnitMgr deleteFile:getFileList:Completion:]_block_invoke_2.123', symObjAddr: 0x2DA4, symBinAddr: 0x8E04, symSize: 0x15C }
+  - { offset: 0xED82D, size: 0x8, addend: 0x0, symName: '___51-[JLDialUnitMgr deleteFile:getFileList:Completion:]_block_invoke_3', symObjAddr: 0x2F00, symBinAddr: 0x8F60, symSize: 0xB0 }
+  - { offset: 0xED8A9, size: 0x8, addend: 0x0, symName: '___51-[JLDialUnitMgr deleteFile:getFileList:Completion:]_block_invoke_4', symObjAddr: 0x2FB0, symBinAddr: 0x9010, symSize: 0x90 }
+  - { offset: 0xED918, size: 0x8, addend: 0x0, symName: '___51-[JLDialUnitMgr deleteFile:getFileList:Completion:]_block_invoke_5', symObjAddr: 0x3040, symBinAddr: 0x90A0, symSize: 0x1C }
+  - { offset: 0xED998, size: 0x8, addend: 0x0, symName: '-[JLDialUnitMgr deleteFiles:Completion:]', symObjAddr: 0x305C, symBinAddr: 0x90BC, symSize: 0x18C }
+  - { offset: 0xEDA28, size: 0x8, addend: 0x0, symName: '___40-[JLDialUnitMgr deleteFiles:Completion:]_block_invoke', symObjAddr: 0x31E8, symBinAddr: 0x9248, symSize: 0xE4 }
+  - { offset: 0xEDAD7, size: 0x8, addend: 0x0, symName: '___40-[JLDialUnitMgr deleteFiles:Completion:]_block_invoke_2', symObjAddr: 0x32CC, symBinAddr: 0x932C, symSize: 0x18 }
+  - { offset: 0xEDB4A, size: 0x8, addend: 0x0, symName: '___40-[JLDialUnitMgr deleteFiles:Completion:]_block_invoke.128', symObjAddr: 0x32E4, symBinAddr: 0x9344, symSize: 0x7C }
+  - { offset: 0xEDBB6, size: 0x8, addend: 0x0, symName: '-[JLDialUnitMgr getRemainingSpace:]', symObjAddr: 0x3360, symBinAddr: 0x93C0, symSize: 0x90 }
+  - { offset: 0xEDBFB, size: 0x8, addend: 0x0, symName: '___35-[JLDialUnitMgr getRemainingSpace:]_block_invoke', symObjAddr: 0x33F0, symBinAddr: 0x9450, symSize: 0xB0 }
+  - { offset: 0xEDC67, size: 0x8, addend: 0x0, symName: '-[JLDialUnitMgr getFlashRemainingSpace:]', symObjAddr: 0x34A0, symBinAddr: 0x9500, symSize: 0x90 }
+  - { offset: 0xEDCAC, size: 0x8, addend: 0x0, symName: '___40-[JLDialUnitMgr getFlashRemainingSpace:]_block_invoke', symObjAddr: 0x3530, symBinAddr: 0x9590, symSize: 0xD4 }
+  - { offset: 0xEDD40, size: 0x8, addend: 0x0, symName: '-[JLDialUnitMgr dialGetCurrent:]', symObjAddr: 0x3604, symBinAddr: 0x9664, symSize: 0xF0 }
+  - { offset: 0xEDD96, size: 0x8, addend: 0x0, symName: '___32-[JLDialUnitMgr dialGetCurrent:]_block_invoke', symObjAddr: 0x36F4, symBinAddr: 0x9754, symSize: 0x3E4 }
+  - { offset: 0xEDEE8, size: 0x8, addend: 0x0, symName: '-[JLDialUnitMgr dialSetCurrent:Completion:]', symObjAddr: 0x3AD8, symBinAddr: 0x9B38, symSize: 0x110 }
+  - { offset: 0xEDF4F, size: 0x8, addend: 0x0, symName: '___43-[JLDialUnitMgr dialSetCurrent:Completion:]_block_invoke', symObjAddr: 0x3BE8, symBinAddr: 0x9C48, symSize: 0xC8 }
+  - { offset: 0xEDFCC, size: 0x8, addend: 0x0, symName: '-[JLDialUnitMgr dialActiveCustomBackground:Completion:]', symObjAddr: 0x3CB0, symBinAddr: 0x9D10, symSize: 0x13C }
+  - { offset: 0xEE033, size: 0x8, addend: 0x0, symName: '___55-[JLDialUnitMgr dialActiveCustomBackground:Completion:]_block_invoke', symObjAddr: 0x3DEC, symBinAddr: 0x9E4C, symSize: 0xD0 }
+  - { offset: 0xEE0D6, size: 0x8, addend: 0x0, symName: '-[JLDialUnitMgr dialResetCustomBackground:]', symObjAddr: 0x3EBC, symBinAddr: 0x9F1C, symSize: 0x9C }
+  - { offset: 0xEE12C, size: 0x8, addend: 0x0, symName: '___43-[JLDialUnitMgr dialResetCustomBackground:]_block_invoke', symObjAddr: 0x3F58, symBinAddr: 0x9FB8, symSize: 0xD4 }
+  - { offset: 0xEE1BE, size: 0x8, addend: 0x0, symName: '-[JLDialUnitMgr dialGetDial:BackgroundInfo:]', symObjAddr: 0x402C, symBinAddr: 0xA08C, symSize: 0x10C }
+  - { offset: 0xEE225, size: 0x8, addend: 0x0, symName: '___44-[JLDialUnitMgr dialGetDial:BackgroundInfo:]_block_invoke', symObjAddr: 0x4138, symBinAddr: 0xA198, symSize: 0x308 }
+  - { offset: 0xEE34A, size: 0x8, addend: 0x0, symName: '-[JLDialUnitMgr fileArray]', symObjAddr: 0x4440, symBinAddr: 0xA4A0, symSize: 0x8 }
+  - { offset: 0xEE381, size: 0x8, addend: 0x0, symName: '-[JLDialUnitMgr setFileArray:]', symObjAddr: 0x4448, symBinAddr: 0xA4A8, symSize: 0xC }
+  - { offset: 0xEE3C2, size: 0x8, addend: 0x0, symName: '-[JLDialUnitMgr setCurrentFlaghOpMgr:]', symObjAddr: 0x4454, symBinAddr: 0xA4B4, symSize: 0xC }
+  - { offset: 0xEE403, size: 0x8, addend: 0x0, symName: '-[JLDialUnitMgr currentFileSource]', symObjAddr: 0x4460, symBinAddr: 0xA4C0, symSize: 0x8 }
+  - { offset: 0xEE43A, size: 0x8, addend: 0x0, symName: '-[JLDialUnitMgr setCurrentFileSource:]', symObjAddr: 0x4468, symBinAddr: 0xA4C8, symSize: 0xC }
+  - { offset: 0xEE47B, size: 0x8, addend: 0x0, symName: '-[JLDialUnitMgr currentBackground]', symObjAddr: 0x4474, symBinAddr: 0xA4D4, symSize: 0x8 }
+  - { offset: 0xEE4B2, size: 0x8, addend: 0x0, symName: '-[JLDialUnitMgr setCurrentBackground:]', symObjAddr: 0x447C, symBinAddr: 0xA4DC, symSize: 0xC }
+  - { offset: 0xEE4F3, size: 0x8, addend: 0x0, symName: '-[JLDialUnitMgr .cxx_destruct]', symObjAddr: 0x4488, symBinAddr: 0xA4E8, symSize: 0x6C }
+  - { offset: 0xEF9E2, size: 0x8, addend: 0x0, symName: '-[JLSourceInfo fileData]', symObjAddr: 0x0, symBinAddr: 0xA554, symSize: 0x54 }
+  - { offset: 0xEFC03, size: 0x8, addend: 0x0, symName: '-[JLSourceInfo fileData]', symObjAddr: 0x0, symBinAddr: 0xA554, symSize: 0x54 }
+  - { offset: 0xEFC4A, size: 0x8, addend: 0x0, symName: '-[JLSourceInfo fileName]', symObjAddr: 0x54, symBinAddr: 0xA5A8, symSize: 0x44 }
+  - { offset: 0xEFC81, size: 0x8, addend: 0x0, symName: '-[JLSourceInfo filePath]', symObjAddr: 0x98, symBinAddr: 0xA5EC, symSize: 0x8 }
+  - { offset: 0xEFCB8, size: 0x8, addend: 0x0, symName: '-[JLSourceInfo setFilePath:]', symObjAddr: 0xA0, symBinAddr: 0xA5F4, symSize: 0xC }
+  - { offset: 0xEFCF9, size: 0x8, addend: 0x0, symName: '-[JLSourceInfo index]', symObjAddr: 0xAC, symBinAddr: 0xA600, symSize: 0x8 }
+  - { offset: 0xEFD30, size: 0x8, addend: 0x0, symName: '-[JLSourceInfo setIndex:]', symObjAddr: 0xB4, symBinAddr: 0xA608, symSize: 0x8 }
+  - { offset: 0xEFD6D, size: 0x8, addend: 0x0, symName: '-[JLSourceInfo .cxx_destruct]', symObjAddr: 0xBC, symBinAddr: 0xA610, symSize: 0xC }
+  - { offset: 0xEFDA0, size: 0x8, addend: 0x0, symName: '-[JLSourceUpdate initWithManager:HandleType:DialMgr:delegate:]', symObjAddr: 0xC8, symBinAddr: 0xA61C, symSize: 0x12C }
+  - { offset: 0xEFE17, size: 0x8, addend: 0x0, symName: '-[JLSourceUpdate updateSources:DialUnitMgr:]', symObjAddr: 0x1F4, symBinAddr: 0xA748, symSize: 0x2E8 }
+  - { offset: 0xEFEB9, size: 0x8, addend: 0x0, symName: '___44-[JLSourceUpdate updateSources:DialUnitMgr:]_block_invoke', symObjAddr: 0x4DC, symBinAddr: 0xAA30, symSize: 0xAC }
+  - { offset: 0xEFF2F, size: 0x8, addend: 0x0, symName: '___44-[JLSourceUpdate updateSources:DialUnitMgr:]_block_invoke_2', symObjAddr: 0x588, symBinAddr: 0xAADC, symSize: 0xE4 }
+  - { offset: 0xEFFE4, size: 0x8, addend: 0x0, symName: '___44-[JLSourceUpdate updateSources:DialUnitMgr:]_block_invoke.42', symObjAddr: 0x698, symBinAddr: 0xABC0, symSize: 0x2EC }
+  - { offset: 0xF0112, size: 0x8, addend: 0x0, symName: '___44-[JLSourceUpdate updateSources:DialUnitMgr:]_block_invoke_2.51', symObjAddr: 0x984, symBinAddr: 0xAEAC, symSize: 0x10 }
+  - { offset: 0xF0182, size: 0x8, addend: 0x0, symName: '___44-[JLSourceUpdate updateSources:DialUnitMgr:]_block_invoke.53', symObjAddr: 0x994, symBinAddr: 0xAEBC, symSize: 0x14C }
+  - { offset: 0xF0217, size: 0x8, addend: 0x0, symName: '-[JLSourceUpdate updateSourcesV2:DialUnitMgr:]', symObjAddr: 0xAE0, symBinAddr: 0xB008, symSize: 0x3D4 }
+  - { offset: 0xF02F7, size: 0x8, addend: 0x0, symName: '___46-[JLSourceUpdate updateSourcesV2:DialUnitMgr:]_block_invoke', symObjAddr: 0xEB4, symBinAddr: 0xB3DC, symSize: 0xB0 }
+  - { offset: 0xF036D, size: 0x8, addend: 0x0, symName: '___46-[JLSourceUpdate updateSourcesV2:DialUnitMgr:]_block_invoke_2', symObjAddr: 0xF64, symBinAddr: 0xB48C, symSize: 0x90 }
+  - { offset: 0xF03D7, size: 0x8, addend: 0x0, symName: '___46-[JLSourceUpdate updateSourcesV2:DialUnitMgr:]_block_invoke_3', symObjAddr: 0xFF4, symBinAddr: 0xB51C, symSize: 0xAC }
+  - { offset: 0xF044D, size: 0x8, addend: 0x0, symName: '___46-[JLSourceUpdate updateSourcesV2:DialUnitMgr:]_block_invoke_4', symObjAddr: 0x10A0, symBinAddr: 0xB5C8, symSize: 0xE4 }
+  - { offset: 0xF0502, size: 0x8, addend: 0x0, symName: '___46-[JLSourceUpdate updateSourcesV2:DialUnitMgr:]_block_invoke_5', symObjAddr: 0x1184, symBinAddr: 0xB6AC, symSize: 0x34C }
+  - { offset: 0xF0664, size: 0x8, addend: 0x0, symName: '___46-[JLSourceUpdate updateSourcesV2:DialUnitMgr:]_block_invoke_6', symObjAddr: 0x14D0, symBinAddr: 0xB9F8, symSize: 0x44 }
+  - { offset: 0xF06AF, size: 0x8, addend: 0x0, symName: ___copy_helper_block_e8_32s40s, symObjAddr: 0x1514, symBinAddr: 0xBA3C, symSize: 0x28 }
+  - { offset: 0xF06D8, size: 0x8, addend: 0x0, symName: '___46-[JLSourceUpdate updateSourcesV2:DialUnitMgr:]_block_invoke.85', symObjAddr: 0x1564, symBinAddr: 0xBA64, symSize: 0x84 }
+  - { offset: 0xF0733, size: 0x8, addend: 0x0, symName: '___46-[JLSourceUpdate updateSourcesV2:DialUnitMgr:]_block_invoke.86', symObjAddr: 0x1648, symBinAddr: 0xBAE8, symSize: 0x74 }
+  - { offset: 0xF07A9, size: 0x8, addend: 0x0, symName: '-[JLSourceUpdate unZipFile:]', symObjAddr: 0x16BC, symBinAddr: 0xBB5C, symSize: 0xB4C }
+  - { offset: 0xF0A00, size: 0x8, addend: 0x0, symName: '-[JLSourceUpdate updateAciton:Result:]', symObjAddr: 0x2208, symBinAddr: 0xC6A8, symSize: 0x310 }
+  - { offset: 0xF0A90, size: 0x8, addend: 0x0, symName: '___38-[JLSourceUpdate updateAciton:Result:]_block_invoke', symObjAddr: 0x2518, symBinAddr: 0xC9B8, symSize: 0xB0 }
+  - { offset: 0xF0B0C, size: 0x8, addend: 0x0, symName: '___38-[JLSourceUpdate updateAciton:Result:]_block_invoke_2', symObjAddr: 0x25C8, symBinAddr: 0xCA68, symSize: 0x90 }
+  - { offset: 0xF0B7B, size: 0x8, addend: 0x0, symName: '___38-[JLSourceUpdate updateAciton:Result:]_block_invoke_3', symObjAddr: 0x2658, symBinAddr: 0xCAF8, symSize: 0x194 }
+  - { offset: 0xF0C19, size: 0x8, addend: 0x0, symName: '___38-[JLSourceUpdate updateAciton:Result:]_block_invoke_4', symObjAddr: 0x27EC, symBinAddr: 0xCC8C, symSize: 0xB0 }
+  - { offset: 0xF0CB8, size: 0x8, addend: 0x0, symName: '___38-[JLSourceUpdate updateAciton:Result:]_block_invoke.133', symObjAddr: 0x2908, symBinAddr: 0xCD3C, symSize: 0xB0 }
+  - { offset: 0xF0D34, size: 0x8, addend: 0x0, symName: '___38-[JLSourceUpdate updateAciton:Result:]_block_invoke_2.134', symObjAddr: 0x29B8, symBinAddr: 0xCDEC, symSize: 0x90 }
+  - { offset: 0xF0DA3, size: 0x8, addend: 0x0, symName: '___38-[JLSourceUpdate updateAciton:Result:]_block_invoke_3.135', symObjAddr: 0x2A48, symBinAddr: 0xCE7C, symSize: 0x10C }
+  - { offset: 0xF0E3C, size: 0x8, addend: 0x0, symName: '-[JLSourceUpdate countFlashSizeLess:]', symObjAddr: 0x2B8C, symBinAddr: 0xCF88, symSize: 0x490 }
+  - { offset: 0xF0F42, size: 0x8, addend: 0x0, symName: '-[JLSourceUpdate sizeOfFile:OnPath:]', symObjAddr: 0x301C, symBinAddr: 0xD418, symSize: 0x74 }
+  - { offset: 0xF0FBA, size: 0x8, addend: 0x0, symName: '-[JLSourceUpdate sizeOfAllFiles:MiddlePath:]', symObjAddr: 0x3090, symBinAddr: 0xD48C, symSize: 0x174 }
+  - { offset: 0xF106A, size: 0x8, addend: 0x0, symName: '-[JLSourceUpdate delegate]', symObjAddr: 0x3204, symBinAddr: 0xD600, symSize: 0x18 }
+  - { offset: 0xF10A1, size: 0x8, addend: 0x0, symName: '-[JLSourceUpdate setDelegate:]', symObjAddr: 0x321C, symBinAddr: 0xD618, symSize: 0xC }
+  - { offset: 0xF10E2, size: 0x8, addend: 0x0, symName: '-[JLSourceUpdate .cxx_destruct]', symObjAddr: 0x3228, symBinAddr: 0xD624, symSize: 0x80 }
+  - { offset: 0xF1ACC, size: 0x8, addend: 0x0, symName: '-[ZZDataChannelOutput initWithData:]', symObjAddr: 0x0, symBinAddr: 0xD6A4, symSize: 0x7C }
+  - { offset: 0xF1B12, size: 0x8, addend: 0x0, symName: '-[ZZDataChannelOutput initWithData:]', symObjAddr: 0x0, symBinAddr: 0xD6A4, symSize: 0x7C }
+  - { offset: 0xF1B59, size: 0x8, addend: 0x0, symName: '-[ZZDataChannelOutput offset]', symObjAddr: 0x7C, symBinAddr: 0xD720, symSize: 0x8 }
+  - { offset: 0xF1B90, size: 0x8, addend: 0x0, symName: '-[ZZDataChannelOutput seekToOffset:error:]', symObjAddr: 0x84, symBinAddr: 0xD728, symSize: 0xC }
+  - { offset: 0xF1BE1, size: 0x8, addend: 0x0, symName: '-[ZZDataChannelOutput writeData:error:]', symObjAddr: 0x90, symBinAddr: 0xD734, symSize: 0xC0 }
+  - { offset: 0xF1C64, size: 0x8, addend: 0x0, symName: '-[ZZDataChannelOutput truncateAtOffset:error:]', symObjAddr: 0x150, symBinAddr: 0xD7F4, symSize: 0x20 }
+  - { offset: 0xF1CB7, size: 0x8, addend: 0x0, symName: '-[ZZDataChannelOutput close]', symObjAddr: 0x170, symBinAddr: 0xD814, symSize: 0x4 }
+  - { offset: 0xF1CE6, size: 0x8, addend: 0x0, symName: '-[ZZDataChannelOutput .cxx_destruct]', symObjAddr: 0x174, symBinAddr: 0xD818, symSize: 0xC }
+  - { offset: 0xF1DB3, size: 0x8, addend: 0x0, symName: '-[ZZDataChannel initWithData:]', symObjAddr: 0x0, symBinAddr: 0xD824, symSize: 0x78 }
+  - { offset: 0xF1DFB, size: 0x8, addend: 0x0, symName: '-[ZZDataChannel initWithData:]', symObjAddr: 0x0, symBinAddr: 0xD824, symSize: 0x78 }
+  - { offset: 0xF1E42, size: 0x8, addend: 0x0, symName: '-[ZZDataChannel URL]', symObjAddr: 0x78, symBinAddr: 0xD89C, symSize: 0x8 }
+  - { offset: 0xF1E75, size: 0x8, addend: 0x0, symName: '-[ZZDataChannel temporaryChannel:]', symObjAddr: 0x80, symBinAddr: 0xD8A4, symSize: 0x5C }
+  - { offset: 0xF1EB4, size: 0x8, addend: 0x0, symName: '-[ZZDataChannel replaceWithChannel:error:]', symObjAddr: 0xDC, symBinAddr: 0xD900, symSize: 0x20 }
+  - { offset: 0xF1F07, size: 0x8, addend: 0x0, symName: '-[ZZDataChannel removeAsTemporary]', symObjAddr: 0xFC, symBinAddr: 0xD920, symSize: 0x10 }
+  - { offset: 0xF1F3A, size: 0x8, addend: 0x0, symName: '-[ZZDataChannel newInput:]', symObjAddr: 0x10C, symBinAddr: 0xD930, symSize: 0x78 }
+  - { offset: 0xF1F81, size: 0x8, addend: 0x0, symName: '-[ZZDataChannel newOutput:]', symObjAddr: 0x184, symBinAddr: 0xD9A8, symSize: 0x2C }
+  - { offset: 0xF1FC4, size: 0x8, addend: 0x0, symName: '-[ZZDataChannel .cxx_destruct]', symObjAddr: 0x1B0, symBinAddr: 0xD9D4, symSize: 0xC }
+  - { offset: 0xF2080, size: 0x8, addend: 0x0, symName: '-[ZZNewArchiveEntry initWithFileName:fileMode:lastModified:compressionLevel:dataBlock:streamBlock:dataConsumerBlock:]', symObjAddr: 0x0, symBinAddr: 0xD9E0, symSize: 0x1C0 }
+  - { offset: 0xF228D, size: 0x8, addend: 0x0, symName: '-[ZZNewArchiveEntry initWithFileName:fileMode:lastModified:compressionLevel:dataBlock:streamBlock:dataConsumerBlock:]', symObjAddr: 0x0, symBinAddr: 0xD9E0, symSize: 0x1C0 }
+  - { offset: 0xF2333, size: 0x8, addend: 0x0, symName: '-[ZZNewArchiveEntry compressed]', symObjAddr: 0x1C0, symBinAddr: 0xDBA0, symSize: 0x18 }
+  - { offset: 0xF236A, size: 0x8, addend: 0x0, symName: '-[ZZNewArchiveEntry lastModified]', symObjAddr: 0x1D8, symBinAddr: 0xDBB8, symSize: 0x10 }
+  - { offset: 0xF23A1, size: 0x8, addend: 0x0, symName: '-[ZZNewArchiveEntry fileMode]', symObjAddr: 0x1E8, symBinAddr: 0xDBC8, symSize: 0x10 }
+  - { offset: 0xF23D8, size: 0x8, addend: 0x0, symName: '-[ZZNewArchiveEntry rawFileName]', symObjAddr: 0x1F8, symBinAddr: 0xDBD8, symSize: 0x14 }
+  - { offset: 0xF240F, size: 0x8, addend: 0x0, symName: '-[ZZNewArchiveEntry encoding]', symObjAddr: 0x20C, symBinAddr: 0xDBEC, symSize: 0x8 }
+  - { offset: 0xF2442, size: 0x8, addend: 0x0, symName: '-[ZZNewArchiveEntry newWriterCanSkipLocalFile:]', symObjAddr: 0x214, symBinAddr: 0xDBF4, symSize: 0x8C }
+  - { offset: 0xF2485, size: 0x8, addend: 0x0, symName: '-[ZZNewArchiveEntry fileNameWithEncoding:]', symObjAddr: 0x2A0, symBinAddr: 0xDC80, symSize: 0x10 }
+  - { offset: 0xF24C8, size: 0x8, addend: 0x0, symName: '-[ZZNewArchiveEntry .cxx_destruct]', symObjAddr: 0x2B0, symBinAddr: 0xDC90, symSize: 0x7C }
+  - { offset: 0xF26D6, size: 0x8, addend: 0x0, symName: '-[ZZStoreOutputStream initWithChannelOutput:]', symObjAddr: 0x0, symBinAddr: 0xDD0C, symSize: 0xB8 }
+  - { offset: 0xF2790, size: 0x8, addend: 0x0, symName: '-[ZZStoreOutputStream initWithChannelOutput:]', symObjAddr: 0x0, symBinAddr: 0xDD0C, symSize: 0xB8 }
+  - { offset: 0xF27D7, size: 0x8, addend: 0x0, symName: '-[ZZStoreOutputStream streamStatus]', symObjAddr: 0xB8, symBinAddr: 0xDDC4, symSize: 0x10 }
+  - { offset: 0xF280E, size: 0x8, addend: 0x0, symName: '-[ZZStoreOutputStream streamError]', symObjAddr: 0xC8, symBinAddr: 0xDDD4, symSize: 0x10 }
+  - { offset: 0xF2845, size: 0x8, addend: 0x0, symName: '-[ZZStoreOutputStream open]', symObjAddr: 0xD8, symBinAddr: 0xDDE4, symSize: 0x14 }
+  - { offset: 0xF2876, size: 0x8, addend: 0x0, symName: '-[ZZStoreOutputStream close]', symObjAddr: 0xEC, symBinAddr: 0xDDF8, symSize: 0x14 }
+  - { offset: 0xF28A7, size: 0x8, addend: 0x0, symName: '-[ZZStoreOutputStream write:maxLength:]', symObjAddr: 0x100, symBinAddr: 0xDE0C, symSize: 0xE8 }
+  - { offset: 0xF2960, size: 0x8, addend: 0x0, symName: '-[ZZStoreOutputStream hasSpaceAvailable]', symObjAddr: 0x1E8, symBinAddr: 0xDEF4, symSize: 0x8 }
+  - { offset: 0xF2993, size: 0x8, addend: 0x0, symName: '-[ZZStoreOutputStream crc32]', symObjAddr: 0x1F0, symBinAddr: 0xDEFC, symSize: 0x10 }
+  - { offset: 0xF29CA, size: 0x8, addend: 0x0, symName: '-[ZZStoreOutputStream size]', symObjAddr: 0x200, symBinAddr: 0xDF0C, symSize: 0x10 }
+  - { offset: 0xF2A01, size: 0x8, addend: 0x0, symName: '-[ZZStoreOutputStream .cxx_destruct]', symObjAddr: 0x210, symBinAddr: 0xDF1C, symSize: 0x40 }
+  - { offset: 0xF2AB5, size: 0x8, addend: 0x0, symName: _ZZOpenOptionsCreateIfMissingKey, symObjAddr: 0x40, symBinAddr: 0x30628, symSize: 0x0 }
+  - { offset: 0xF2AF7, size: 0x8, addend: 0x0, symName: '-[ZZStandardDecryptInputStream initWithStream:password:header:check:version:error:]', symObjAddr: 0x0, symBinAddr: 0xDF5C, symSize: 0x224 }
+  - { offset: 0xF2C2E, size: 0x8, addend: 0x0, symName: '-[ZZStandardDecryptInputStream initWithStream:password:header:check:version:error:]', symObjAddr: 0x0, symBinAddr: 0xDF5C, symSize: 0x224 }
+  - { offset: 0xF2DF3, size: 0x8, addend: 0x0, symName: __ZN22ZZStandardCryptoEngine8initKeysEPh, symObjAddr: 0x224, symBinAddr: 0xE180, symSize: 0x88 }
+  - { offset: 0xF2EA6, size: 0x8, addend: 0x0, symName: '-[ZZStandardDecryptInputStream streamStatus]', symObjAddr: 0x2AC, symBinAddr: 0xE208, symSize: 0x10 }
+  - { offset: 0xF2EDD, size: 0x8, addend: 0x0, symName: '-[ZZStandardDecryptInputStream streamError]', symObjAddr: 0x2BC, symBinAddr: 0xE218, symSize: 0x10 }
+  - { offset: 0xF2F14, size: 0x8, addend: 0x0, symName: '-[ZZStandardDecryptInputStream open]', symObjAddr: 0x2CC, symBinAddr: 0xE228, symSize: 0x10 }
+  - { offset: 0xF2F47, size: 0x8, addend: 0x0, symName: '-[ZZStandardDecryptInputStream close]', symObjAddr: 0x2DC, symBinAddr: 0xE238, symSize: 0x10 }
+  - { offset: 0xF2F7A, size: 0x8, addend: 0x0, symName: '-[ZZStandardDecryptInputStream read:maxLength:]', symObjAddr: 0x2EC, symBinAddr: 0xE248, symSize: 0xB4 }
+  - { offset: 0xF30C1, size: 0x8, addend: 0x0, symName: '-[ZZStandardDecryptInputStream getBuffer:length:]', symObjAddr: 0x3A0, symBinAddr: 0xE2FC, symSize: 0x8 }
+  - { offset: 0xF310C, size: 0x8, addend: 0x0, symName: '-[ZZStandardDecryptInputStream hasBytesAvailable]', symObjAddr: 0x3A8, symBinAddr: 0xE304, symSize: 0x8 }
+  - { offset: 0xF313F, size: 0x8, addend: 0x0, symName: '-[ZZStandardDecryptInputStream .cxx_destruct]', symObjAddr: 0x3B0, symBinAddr: 0xE30C, symSize: 0x14 }
+  - { offset: 0xF3172, size: 0x8, addend: 0x0, symName: '-[ZZStandardDecryptInputStream .cxx_construct]', symObjAddr: 0x3C4, symBinAddr: 0xE320, symSize: 0x4 }
+  - { offset: 0xF33A4, size: 0x8, addend: 0x0, symName: __ZL17dialCreateFile_BK, symObjAddr: 0x31D30, symBinAddr: 0x37670, symSize: 0x0 }
+  - { offset: 0xF3431, size: 0x8, addend: 0x0, symName: __ZL18dialReplaceFile_BK, symObjAddr: 0x31D38, symBinAddr: 0x37678, symSize: 0x0 }
+  - { offset: 0xF3456, size: 0x8, addend: 0x0, symName: _JLCmdManager, symObjAddr: 0x31D88, symBinAddr: 0x37748, symSize: 0x0 }
+  - { offset: 0xF5726, size: 0x8, addend: 0x0, symName: _m_fatFs, symObjAddr: 0x31D90, symBinAddr: 0x37750, symSize: 0x0 }
+  - { offset: 0xF5876, size: 0x8, addend: 0x0, symName: __ZL6diskOp, symObjAddr: 0x31D70, symBinAddr: 0x376B0, symSize: 0x0 }
+  - { offset: 0xFA3C2, size: 0x8, addend: 0x0, symName: __ZNSt3__115allocate_sharedB9nqe220106I6DiskOpNS_9allocatorIS1_EEJRjNS_10shared_ptrI15RealIoOpeartionEEELi0EEENS5_IT_EERKT0_DpOT1_, symObjAddr: 0x2098, symBinAddr: 0x1036C, symSize: 0x60 }
+  - { offset: 0xFAB53, size: 0x8, addend: 0x0, symName: __ZNSt3__112construct_atB9nqe220106I6DiskOpJRjNS_10shared_ptrI15RealIoOpeartionEEEPS1_EEPT_S8_DpOT0_, symObjAddr: 0x2188, symBinAddr: 0x1045C, symSize: 0x84 }
+  - { offset: 0xFBF03, size: 0x8, addend: 0x0, symName: __ZL10mFatsArray, symObjAddr: 0x31D80, symBinAddr: 0x376C0, symSize: 0x0 }
+  - { offset: 0xFBF1D, size: 0x8, addend: 0x0, symName: __ZL12isAddOperate, symObjAddr: 0x31D40, symBinAddr: 0x37680, symSize: 0x0 }
+  - { offset: 0xFBF3E, size: 0x8, addend: 0x0, symName: __ZL13addSentLength, symObjAddr: 0x31D48, symBinAddr: 0x37688, symSize: 0x0 }
+  - { offset: 0xFBF58, size: 0x8, addend: 0x0, symName: __ZL12addAllLength, symObjAddr: 0x31D50, symBinAddr: 0x37690, symSize: 0x0 }
+  - { offset: 0xFBF72, size: 0x8, addend: 0x0, symName: __ZL16isReplaceOperate, symObjAddr: 0x31D58, symBinAddr: 0x37698, symSize: 0x0 }
+  - { offset: 0xFBF93, size: 0x8, addend: 0x0, symName: __ZL17replaceSentLength, symObjAddr: 0x31D60, symBinAddr: 0x376A0, symSize: 0x0 }
+  - { offset: 0xFBFAD, size: 0x8, addend: 0x0, symName: __ZL16replaceAllLength, symObjAddr: 0x31D68, symBinAddr: 0x376A8, symSize: 0x0 }
+  - { offset: 0xFBFC2, size: 0x8, addend: 0x0, symName: __ZTVNSt3__120__shared_ptr_emplaceI15RealIoOpeartionNS_9allocatorIS1_EEEE, symObjAddr: 0x2F60, symBinAddr: 0x30630, symSize: 0x0 }
+  - { offset: 0xFC0FF, size: 0x8, addend: 0x0, symName: __ZTV15RealIoOpeartion, symObjAddr: 0x2FB0, symBinAddr: 0x30680, symSize: 0x0 }
+  - { offset: 0xFC114, size: 0x8, addend: 0x0, symName: __ZTVNSt3__120__shared_ptr_emplaceI6DiskOpNS_9allocatorIS1_EEEE, symObjAddr: 0x30D8, symBinAddr: 0x307A8, symSize: 0x0 }
+  - { offset: 0xFC508, size: 0x8, addend: 0x0, symName: __Z23update_operate_Progressj, symObjAddr: 0x0, symBinAddr: 0xE324, symSize: 0xDC }
+  - { offset: 0xFC5A9, size: 0x8, addend: 0x0, symName: __ZNSt3__110shared_ptrI6DiskOpED1B9nqe220106Ev, symObjAddr: 0xDC, symBinAddr: 0xE400, symSize: 0x4 }
+  - { offset: 0xFC5CD, size: 0x8, addend: 0x0, symName: __ZNSt3__110shared_ptrI6DiskOpED1B9nqe220106Ev, symObjAddr: 0xDC, symBinAddr: 0xE400, symSize: 0x4 }
+  - { offset: 0xFC5E1, size: 0x8, addend: 0x0, symName: __ZNSt3__110shared_ptrI6DiskOpED2B9nqe220106Ev, symObjAddr: 0x176C, symBinAddr: 0xFA90, symSize: 0x50 }
+  - { offset: 0xFC6A4, size: 0x8, addend: 0x0, symName: _do_test_disk_io_read, symObjAddr: 0xE0, symBinAddr: 0xE404, symSize: 0x2C }
+  - { offset: 0xFC71B, size: 0x8, addend: 0x0, symName: _do_test_disk_io_write, symObjAddr: 0x10C, symBinAddr: 0xE430, symSize: 0x2C }
+  - { offset: 0xFCB64, size: 0x8, addend: 0x0, symName: __Z17initDiskIoContextj, symObjAddr: 0x138, symBinAddr: 0xE45C, symSize: 0x11C }
+  - { offset: 0xFCFDA, size: 0x8, addend: 0x0, symName: __ZNSt3__110shared_ptrI6DiskOpEaSB9nqe220106EOS2_, symObjAddr: 0x254, symBinAddr: 0xE578, symSize: 0x5C }
+  - { offset: 0xFD21D, size: 0x8, addend: 0x0, symName: '+[FatfsObject makeCmdManager:]', symObjAddr: 0x2B0, symBinAddr: 0xE5D4, symSize: 0x10 }
+  - { offset: 0xFD25C, size: 0x8, addend: 0x0, symName: '+[FatfsObject outputCmdManager]', symObjAddr: 0x2C0, symBinAddr: 0xE5E4, symSize: 0xC }
+  - { offset: 0xFD2A5, size: 0x8, addend: 0x0, symName: '+[FatfsObject makeFlashSize:FatsSize:]', symObjAddr: 0x2CC, symBinAddr: 0xE5F0, symSize: 0x17C }
+  - { offset: 0xFD4D8, size: 0x8, addend: 0x0, symName: '+[FatfsObject makeListPath:]', symObjAddr: 0x448, symBinAddr: 0xE76C, symSize: 0x84 }
+  - { offset: 0xFD539, size: 0x8, addend: 0x0, symName: __Z11on_list_dirPKc, symObjAddr: 0x4CC, symBinAddr: 0xE7F0, symSize: 0x200 }
+  - { offset: 0xFD9FC, size: 0x8, addend: 0x0, symName: '+[FatfsObject makeCreateFile:Content:Result:]', symObjAddr: 0x6CC, symBinAddr: 0xE9F0, symSize: 0x124 }
+  - { offset: 0xFDA7D, size: 0x8, addend: 0x0, symName: '+[FatfsObject closeAddProgress:]', symObjAddr: 0x7F0, symBinAddr: 0xEB14, symSize: 0x48 }
+  - { offset: 0xFDACA, size: 0x8, addend: 0x0, symName: '+[FatfsObject makeReplaceFile:Content:Result:]', symObjAddr: 0x838, symBinAddr: 0xEB5C, symSize: 0x124 }
+  - { offset: 0xFDB4B, size: 0x8, addend: 0x0, symName: '+[FatfsObject closeReplaceProgress:]', symObjAddr: 0x95C, symBinAddr: 0xEC80, symSize: 0x48 }
+  - { offset: 0xFDB98, size: 0x8, addend: 0x0, symName: '+[FatfsObject makeRemoveFile:]', symObjAddr: 0x9A4, symBinAddr: 0xECC8, symSize: 0x64 }
+  - { offset: 0xFDBF3, size: 0x8, addend: 0x0, symName: '+[FatfsObject makeGetFree]', symObjAddr: 0xA08, symBinAddr: 0xED2C, symSize: 0x34 }
+  - { offset: 0xFDC8D, size: 0x8, addend: 0x0, symName: '+[FatfsObject makeFileHead:]', symObjAddr: 0xA3C, symBinAddr: 0xED60, symSize: 0x140 }
+  - { offset: 0xFDE6A, size: 0x8, addend: 0x0, symName: '+[FatfsObject makeFileContent:]', symObjAddr: 0xB7C, symBinAddr: 0xEEA0, symSize: 0x1B4 }
+  - { offset: 0xFE02D, size: 0x8, addend: 0x0, symName: '+[FatfsObject makeWatchTypeJson:Path:]', symObjAddr: 0xD30, symBinAddr: 0xF054, symSize: 0x274 }
+  - { offset: 0xFE2BC, size: 0x8, addend: 0x0, symName: '+[FatfsObject makeVersionWatch:]', symObjAddr: 0xFA4, symBinAddr: 0xF2C8, symSize: 0x1B4 }
+  - { offset: 0xFE35A, size: 0x8, addend: 0x0, symName: '+[FatfsObject jsonWithData:]', symObjAddr: 0x1158, symBinAddr: 0xF47C, symSize: 0x74 }
+  - { offset: 0xFE3AC, size: 0x8, addend: 0x0, symName: '+[FatfsObject unzipFileAtPath:toDestination:]', symObjAddr: 0x11CC, symBinAddr: 0xF4F0, symSize: 0x580 }
+  - { offset: 0xFE505, size: 0x8, addend: 0x0, symName: '+[FatfsObject makeResetFlash]', symObjAddr: 0x174C, symBinAddr: 0xFA70, symSize: 0x20 }
+  - { offset: 0xFE56F, size: 0x8, addend: 0x0, symName: __ZNSt3__120__shared_ptr_emplaceI15RealIoOpeartionNS_9allocatorIS1_EEED1Ev, symObjAddr: 0x17BC, symBinAddr: 0xFAE0, symSize: 0x14 }
+  - { offset: 0xFE593, size: 0x8, addend: 0x0, symName: __ZNSt3__120__shared_ptr_emplaceI15RealIoOpeartionNS_9allocatorIS1_EEED1Ev, symObjAddr: 0x17BC, symBinAddr: 0xFAE0, symSize: 0x14 }
+  - { offset: 0xFE5CE, size: 0x8, addend: 0x0, symName: __ZNSt3__120__shared_ptr_emplaceI15RealIoOpeartionNS_9allocatorIS1_EEED0Ev, symObjAddr: 0x17D0, symBinAddr: 0xFAF4, symSize: 0x24 }
+  - { offset: 0xFE6A2, size: 0x8, addend: 0x0, symName: __ZNSt3__120__shared_ptr_emplaceI15RealIoOpeartionNS_9allocatorIS1_EEE16__on_zero_sharedEv, symObjAddr: 0x17F4, symBinAddr: 0xFB18, symSize: 0xC }
+  - { offset: 0xFE6CC, size: 0x8, addend: 0x0, symName: __ZNSt3__120__shared_ptr_emplaceI15RealIoOpeartionNS_9allocatorIS1_EEE16__on_zero_sharedEv, symObjAddr: 0x17F4, symBinAddr: 0xFB18, symSize: 0xC }
+  - { offset: 0xFE6EB, size: 0x8, addend: 0x0, symName: __ZNSt3__120__shared_ptr_emplaceI15RealIoOpeartionNS_9allocatorIS1_EEE16__on_zero_sharedEv, symObjAddr: 0x17F4, symBinAddr: 0xFB18, symSize: 0xC }
+  - { offset: 0xFE70A, size: 0x8, addend: 0x0, symName: __ZNSt3__120__shared_ptr_emplaceI15RealIoOpeartionNS_9allocatorIS1_EEE16__on_zero_sharedEv, symObjAddr: 0x17F4, symBinAddr: 0xFB18, symSize: 0xC }
+  - { offset: 0xFE798, size: 0x8, addend: 0x0, symName: __ZNSt3__120__shared_ptr_emplaceI15RealIoOpeartionNS_9allocatorIS1_EEE21__on_zero_shared_weakEv, symObjAddr: 0x1800, symBinAddr: 0xFB24, symSize: 0x4 }
+  - { offset: 0xFE7CC, size: 0x8, addend: 0x0, symName: __ZNSt3__120__shared_ptr_emplaceI15RealIoOpeartionNS_9allocatorIS1_EEE21__on_zero_shared_weakEv, symObjAddr: 0x1800, symBinAddr: 0xFB24, symSize: 0x4 }
+  - { offset: 0xFE7F0, size: 0x8, addend: 0x0, symName: __ZNSt3__120__shared_ptr_emplaceI15RealIoOpeartionNS_9allocatorIS1_EEE21__on_zero_shared_weakEv, symObjAddr: 0x1800, symBinAddr: 0xFB24, symSize: 0x4 }
+  - { offset: 0xFE815, size: 0x8, addend: 0x0, symName: __ZNSt3__120__shared_ptr_emplaceI15RealIoOpeartionNS_9allocatorIS1_EEE21__on_zero_shared_weakEv, symObjAddr: 0x1800, symBinAddr: 0xFB24, symSize: 0x4 }
+  - { offset: 0xFE857, size: 0x8, addend: 0x0, symName: __ZN15RealIoOpeartionD1Ev, symObjAddr: 0x1804, symBinAddr: 0xFB28, symSize: 0x4 }
+  - { offset: 0xFE884, size: 0x8, addend: 0x0, symName: __ZN15RealIoOpeartionD0Ev, symObjAddr: 0x1808, symBinAddr: 0xFB2C, symSize: 0x4 }
+  - { offset: 0xFE8AD, size: 0x8, addend: 0x0, symName: __ZN15RealIoOpeartion4readEPvjj, symObjAddr: 0x180C, symBinAddr: 0xFB30, symSize: 0x1C8 }
+  - { offset: 0xFE94E, size: 0x8, addend: 0x0, symName: __ZN15RealIoOpeartion5writeEPKvjj, symObjAddr: 0x19D4, symBinAddr: 0xFCF8, symSize: 0x1F0 }
+  - { offset: 0xFE9E9, size: 0x8, addend: 0x0, symName: __ZN15RealIoOpeartion9writeFlagEb, symObjAddr: 0x1BC4, symBinAddr: 0xFEE8, symSize: 0x16C }
+  - { offset: 0xFEA40, size: 0x8, addend: 0x0, symName: __ZN15RealIoOpeartion8readFlagERb, symObjAddr: 0x1D30, symBinAddr: 0x10054, symSize: 0x1AC }
+  - { offset: 0xFEA9B, size: 0x8, addend: 0x0, symName: ____ZN15RealIoOpeartion4readEPvjj_block_invoke, symObjAddr: 0x1EDC, symBinAddr: 0x10200, symSize: 0x88 }
+  - { offset: 0xFEB45, size: 0x8, addend: 0x0, symName: ___copy_helper_block_ea8_32r40r, symObjAddr: 0x1F64, symBinAddr: 0x10288, symSize: 0x3C }
+  - { offset: 0xFEB6E, size: 0x8, addend: 0x0, symName: ___destroy_helper_block_ea8_32r40r, symObjAddr: 0x1FA0, symBinAddr: 0x102C4, symSize: 0x30 }
+  - { offset: 0xFEB8D, size: 0x8, addend: 0x0, symName: ____ZN15RealIoOpeartion5writeEPKvjj_block_invoke, symObjAddr: 0x1FD0, symBinAddr: 0x102F4, symSize: 0x14 }
+  - { offset: 0xFEBFD, size: 0x8, addend: 0x0, symName: ___copy_helper_block_ea8_32r, symObjAddr: 0x1FE4, symBinAddr: 0x10308, symSize: 0x10 }
+  - { offset: 0xFEC26, size: 0x8, addend: 0x0, symName: ___destroy_helper_block_ea8_32r, symObjAddr: 0x1FF4, symBinAddr: 0x10318, symSize: 0xC }
+  - { offset: 0xFEC45, size: 0x8, addend: 0x0, symName: ____ZN15RealIoOpeartion9writeFlagEb_block_invoke, symObjAddr: 0x2000, symBinAddr: 0x10324, symSize: 0x10 }
+  - { offset: 0xFEC94, size: 0x8, addend: 0x0, symName: ____ZN15RealIoOpeartion9writeFlagEb_block_invoke.65, symObjAddr: 0x2010, symBinAddr: 0x10334, symSize: 0x10 }
+  - { offset: 0xFECE3, size: 0x8, addend: 0x0, symName: ___Block_byref_object_copy_, symObjAddr: 0x2020, symBinAddr: 0x10344, symSize: 0x10 }
+  - { offset: 0xFED08, size: 0x8, addend: 0x0, symName: ___Block_byref_object_dispose_, symObjAddr: 0x2030, symBinAddr: 0x10354, symSize: 0x8 }
+  - { offset: 0xFED27, size: 0x8, addend: 0x0, symName: ____ZN15RealIoOpeartion8readFlagERb_block_invoke, symObjAddr: 0x2038, symBinAddr: 0x1035C, symSize: 0x10 }
+  - { offset: 0xFEFD1, size: 0x8, addend: 0x0, symName: __ZNSt3__120__shared_ptr_emplaceI6DiskOpNS_9allocatorIS1_EEEC2B9nqe220106IJRjNS_10shared_ptrI15RealIoOpeartionEEES3_Li0EEES3_DpOT_, symObjAddr: 0x20F8, symBinAddr: 0x103CC, symSize: 0x4C }
+  - { offset: 0xFF1B8, size: 0x8, addend: 0x0, symName: __ZNSt3__120__shared_ptr_emplaceI6DiskOpNS_9allocatorIS1_EEED1Ev, symObjAddr: 0x2144, symBinAddr: 0x10418, symSize: 0x14 }
+  - { offset: 0xFF1DC, size: 0x8, addend: 0x0, symName: __ZNSt3__120__shared_ptr_emplaceI6DiskOpNS_9allocatorIS1_EEED1Ev, symObjAddr: 0x2144, symBinAddr: 0x10418, symSize: 0x14 }
+  - { offset: 0xFF217, size: 0x8, addend: 0x0, symName: __ZNSt3__120__shared_ptr_emplaceI6DiskOpNS_9allocatorIS1_EEED0Ev, symObjAddr: 0x2158, symBinAddr: 0x1042C, symSize: 0x24 }
+  - { offset: 0xFF2EB, size: 0x8, addend: 0x0, symName: __ZNSt3__120__shared_ptr_emplaceI6DiskOpNS_9allocatorIS1_EEE16__on_zero_sharedEv, symObjAddr: 0x217C, symBinAddr: 0x10450, symSize: 0x8 }
+  - { offset: 0xFF315, size: 0x8, addend: 0x0, symName: __ZNSt3__120__shared_ptr_emplaceI6DiskOpNS_9allocatorIS1_EEE16__on_zero_sharedEv, symObjAddr: 0x217C, symBinAddr: 0x10450, symSize: 0x8 }
+  - { offset: 0xFF334, size: 0x8, addend: 0x0, symName: __ZNSt3__120__shared_ptr_emplaceI6DiskOpNS_9allocatorIS1_EEE16__on_zero_sharedEv, symObjAddr: 0x217C, symBinAddr: 0x10450, symSize: 0x8 }
+  - { offset: 0xFF37C, size: 0x8, addend: 0x0, symName: __ZNSt3__120__shared_ptr_emplaceI6DiskOpNS_9allocatorIS1_EEE21__on_zero_shared_weakEv, symObjAddr: 0x2184, symBinAddr: 0x10458, symSize: 0x4 }
+  - { offset: 0xFF3B0, size: 0x8, addend: 0x0, symName: __ZNSt3__120__shared_ptr_emplaceI6DiskOpNS_9allocatorIS1_EEE21__on_zero_shared_weakEv, symObjAddr: 0x2184, symBinAddr: 0x10458, symSize: 0x4 }
+  - { offset: 0xFF3D4, size: 0x8, addend: 0x0, symName: __ZNSt3__120__shared_ptr_emplaceI6DiskOpNS_9allocatorIS1_EEE21__on_zero_shared_weakEv, symObjAddr: 0x2184, symBinAddr: 0x10458, symSize: 0x4 }
+  - { offset: 0xFF3F9, size: 0x8, addend: 0x0, symName: __ZNSt3__120__shared_ptr_emplaceI6DiskOpNS_9allocatorIS1_EEE21__on_zero_shared_weakEv, symObjAddr: 0x2184, symBinAddr: 0x10458, symSize: 0x4 }
+  - { offset: 0xFF547, size: 0x8, addend: 0x0, symName: __GLOBAL__sub_I_FatfsObject.mm, symObjAddr: 0x26C0, symBinAddr: 0x104E0, symSize: 0x40 }
+  - { offset: 0x1017DB, size: 0x8, addend: 0x0, symName: '+[DialManager sharedMe]', symObjAddr: 0x0, symBinAddr: 0x10520, symSize: 0x74 }
+  - { offset: 0x1017F5, size: 0x8, addend: 0x0, symName: _operate, symObjAddr: 0x2A1A8, symBinAddr: 0x376C8, symSize: 0x0 }
+  - { offset: 0x1019CE, size: 0x8, addend: 0x0, symName: '+[DialManager sharedMe]', symObjAddr: 0x0, symBinAddr: 0x10520, symSize: 0x74 }
+  - { offset: 0x1019F8, size: 0x8, addend: 0x0, symName: _sharedMe.predicate, symObjAddr: 0x2A1B0, symBinAddr: 0x376D0, symSize: 0x0 }
+  - { offset: 0x101A69, size: 0x8, addend: 0x0, symName: _mFileSizeInfo, symObjAddr: 0x2A1C0, symBinAddr: 0x376E0, symSize: 0x0 }
+  - { offset: 0x101A84, size: 0x8, addend: 0x0, symName: _pQueue, symObjAddr: 0x2A1B8, symBinAddr: 0x376D8, symSize: 0x0 }
+  - { offset: 0x101B39, size: 0x8, addend: 0x0, symName: '___23+[DialManager sharedMe]_block_invoke', symObjAddr: 0x74, symBinAddr: 0x10594, symSize: 0x190 }
+  - { offset: 0x101B78, size: 0x8, addend: 0x0, symName: '-[DialManager init]', symObjAddr: 0x204, symBinAddr: 0x10724, symSize: 0x9C }
+  - { offset: 0x101BE1, size: 0x8, addend: 0x0, symName: '+[DialManager getQueue]', symObjAddr: 0x2A0, symBinAddr: 0x107C0, symSize: 0x2C }
+  - { offset: 0x101C14, size: 0x8, addend: 0x0, symName: '+[DialManager resetTimeout:]', symObjAddr: 0x2CC, symBinAddr: 0x107EC, symSize: 0x118 }
+  - { offset: 0x101C53, size: 0x8, addend: 0x0, symName: '+[DialManager openDialFileSystemWithCmdManager:withResult:]', symObjAddr: 0x3E4, symBinAddr: 0x10904, symSize: 0x1F8 }
+  - { offset: 0x101D2C, size: 0x8, addend: 0x0, symName: '___59+[DialManager openDialFileSystemWithCmdManager:withResult:]_block_invoke', symObjAddr: 0x5DC, symBinAddr: 0x10AFC, symSize: 0xF4 }
+  - { offset: 0x101D8B, size: 0x8, addend: 0x0, symName: '___59+[DialManager openDialFileSystemWithCmdManager:withResult:]_block_invoke_2', symObjAddr: 0x6D0, symBinAddr: 0x10BF0, symSize: 0xC4 }
+  - { offset: 0x101DFA, size: 0x8, addend: 0x0, symName: '___59+[DialManager openDialFileSystemWithCmdManager:withResult:]_block_invoke_3', symObjAddr: 0x794, symBinAddr: 0x10CB4, symSize: 0x1F4 }
+  - { offset: 0x101EC1, size: 0x8, addend: 0x0, symName: '___59+[DialManager openDialFileSystemWithCmdManager:withResult:]_block_invoke_4', symObjAddr: 0x988, symBinAddr: 0x10EA8, symSize: 0x150 }
+  - { offset: 0x101F47, size: 0x8, addend: 0x0, symName: '___59+[DialManager openDialFileSystemWithCmdManager:withResult:]_block_invoke_5', symObjAddr: 0xAD8, symBinAddr: 0x10FF8, symSize: 0x68 }
+  - { offset: 0x101FB8, size: 0x8, addend: 0x0, symName: '___59+[DialManager openDialFileSystemWithCmdManager:withResult:]_block_invoke_2.31', symObjAddr: 0xB58, symBinAddr: 0x11060, symSize: 0x1C }
+  - { offset: 0x102006, size: 0x8, addend: 0x0, symName: '+[DialManager resetDialFileSystemWithCmdManager:withResult:]', symObjAddr: 0xC3C, symBinAddr: 0x1107C, symSize: 0xDC }
+  - { offset: 0x102076, size: 0x8, addend: 0x0, symName: '___60+[DialManager resetDialFileSystemWithCmdManager:withResult:]_block_invoke', symObjAddr: 0xD18, symBinAddr: 0x11158, symSize: 0xD4 }
+  - { offset: 0x1020D5, size: 0x8, addend: 0x0, symName: '___60+[DialManager resetDialFileSystemWithCmdManager:withResult:]_block_invoke_2', symObjAddr: 0xDEC, symBinAddr: 0x1122C, symSize: 0xB0 }
+  - { offset: 0x102134, size: 0x8, addend: 0x0, symName: '___60+[DialManager resetDialFileSystemWithCmdManager:withResult:]_block_invoke_3', symObjAddr: 0xE9C, symBinAddr: 0x112DC, symSize: 0x188 }
+  - { offset: 0x1021EB, size: 0x8, addend: 0x0, symName: '___60+[DialManager resetDialFileSystemWithCmdManager:withResult:]_block_invoke_4', symObjAddr: 0x1024, symBinAddr: 0x11464, symSize: 0x160 }
+  - { offset: 0x102283, size: 0x8, addend: 0x0, symName: '___60+[DialManager resetDialFileSystemWithCmdManager:withResult:]_block_invoke_5', symObjAddr: 0x1184, symBinAddr: 0x115C4, symSize: 0x68 }
+  - { offset: 0x1022F4, size: 0x8, addend: 0x0, symName: '___60+[DialManager resetDialFileSystemWithCmdManager:withResult:]_block_invoke_6', symObjAddr: 0x11EC, symBinAddr: 0x1162C, symSize: 0x1C }
+  - { offset: 0x102342, size: 0x8, addend: 0x0, symName: '+[DialManager listFile:]', symObjAddr: 0x1208, symBinAddr: 0x11648, symSize: 0x168 }
+  - { offset: 0x102402, size: 0x8, addend: 0x0, symName: '___24+[DialManager listFile:]_block_invoke', symObjAddr: 0x1370, symBinAddr: 0x117B0, symSize: 0xBC }
+  - { offset: 0x10245C, size: 0x8, addend: 0x0, symName: '___24+[DialManager listFile:]_block_invoke_2', symObjAddr: 0x142C, symBinAddr: 0x1186C, symSize: 0x20 }
+  - { offset: 0x1024BA, size: 0x8, addend: 0x0, symName: '+[DialManager onRcspList:]', symObjAddr: 0x144C, symBinAddr: 0x1188C, symSize: 0x15C }
+  - { offset: 0x10253E, size: 0x8, addend: 0x0, symName: '___26+[DialManager onRcspList:]_block_invoke', symObjAddr: 0x15A8, symBinAddr: 0x119E8, symSize: 0xC }
+  - { offset: 0x1025B7, size: 0x8, addend: 0x0, symName: '-[DialManager addFilesMonitor]', symObjAddr: 0x15BC, symBinAddr: 0x119F4, symSize: 0xB4 }
+  - { offset: 0x1025FC, size: 0x8, addend: 0x0, symName: '___30-[DialManager addFilesMonitor]_block_invoke', symObjAddr: 0x1670, symBinAddr: 0x11AA8, symSize: 0x3E4 }
+  - { offset: 0x1026F4, size: 0x8, addend: 0x0, symName: '+[DialManager loadFileWithCmdManager:]', symObjAddr: 0x1A7C, symBinAddr: 0x11E8C, symSize: 0x19C }
+  - { offset: 0x102768, size: 0x8, addend: 0x0, symName: '___38+[DialManager loadFileWithCmdManager:]_block_invoke', symObjAddr: 0x1C18, symBinAddr: 0x12028, symSize: 0x90 }
+  - { offset: 0x1027BF, size: 0x8, addend: 0x0, symName: '+[DialManager addFile:Content:Result:]', symObjAddr: 0x1CA8, symBinAddr: 0x120B8, symSize: 0x1EC }
+  - { offset: 0x102883, size: 0x8, addend: 0x0, symName: '___38+[DialManager addFile:Content:Result:]_block_invoke', symObjAddr: 0x1E94, symBinAddr: 0x122A4, symSize: 0x4E4 }
+  - { offset: 0x102955, size: 0x8, addend: 0x0, symName: '___38+[DialManager addFile:Content:Result:]_block_invoke_2', symObjAddr: 0x2378, symBinAddr: 0x12788, symSize: 0x10 }
+  - { offset: 0x1029A8, size: 0x8, addend: 0x0, symName: ___copy_helper_block_e8_32r, symObjAddr: 0x2388, symBinAddr: 0x12798, symSize: 0x10 }
+  - { offset: 0x1029D1, size: 0x8, addend: 0x0, symName: ___destroy_helper_block_e8_32r, symObjAddr: 0x2398, symBinAddr: 0x127A8, symSize: 0xC }
+  - { offset: 0x1029F0, size: 0x8, addend: 0x0, symName: '___38+[DialManager addFile:Content:Result:]_block_invoke_2.72', symObjAddr: 0x23A4, symBinAddr: 0x127B4, symSize: 0x1C }
+  - { offset: 0x102A41, size: 0x8, addend: 0x0, symName: '___38+[DialManager addFile:Content:Result:]_block_invoke_3', symObjAddr: 0x23C0, symBinAddr: 0x127D0, symSize: 0x10 }
+  - { offset: 0x102A94, size: 0x8, addend: 0x0, symName: '___38+[DialManager addFile:Content:Result:]_block_invoke_4', symObjAddr: 0x23D0, symBinAddr: 0x127E0, symSize: 0x1C }
+  - { offset: 0x102AE5, size: 0x8, addend: 0x0, symName: '___38+[DialManager addFile:Content:Result:]_block_invoke_5', symObjAddr: 0x23EC, symBinAddr: 0x127FC, symSize: 0x1C }
+  - { offset: 0x102B36, size: 0x8, addend: 0x0, symName: '___38+[DialManager addFile:Content:Result:]_block_invoke_6', symObjAddr: 0x2408, symBinAddr: 0x12818, symSize: 0x84 }
+  - { offset: 0x102B85, size: 0x8, addend: 0x0, symName: '___38+[DialManager addFile:Content:Result:]_block_invoke_7', symObjAddr: 0x248C, symBinAddr: 0x1289C, symSize: 0x20 }
+  - { offset: 0x102BE7, size: 0x8, addend: 0x0, symName: '___38+[DialManager addFile:Content:Result:]_block_invoke_2.84', symObjAddr: 0x24AC, symBinAddr: 0x128BC, symSize: 0x3C }
+  - { offset: 0x102C5C, size: 0x8, addend: 0x0, symName: '___38+[DialManager addFile:Content:Result:]_block_invoke.85', symObjAddr: 0x2564, symBinAddr: 0x128F8, symSize: 0x10 }
+  - { offset: 0x102CD1, size: 0x8, addend: 0x0, symName: '+[DialManager onRcspAddFile:Content:Result:]', symObjAddr: 0x2574, symBinAddr: 0x12908, symSize: 0x4BC }
+  - { offset: 0x102DB9, size: 0x8, addend: 0x0, symName: '___44+[DialManager onRcspAddFile:Content:Result:]_block_invoke', symObjAddr: 0x2A30, symBinAddr: 0x12DC4, symSize: 0x10 }
+  - { offset: 0x102E0C, size: 0x8, addend: 0x0, symName: '___44+[DialManager onRcspAddFile:Content:Result:]_block_invoke_2', symObjAddr: 0x2A40, symBinAddr: 0x12DD4, symSize: 0x1C }
+  - { offset: 0x102E5D, size: 0x8, addend: 0x0, symName: '___44+[DialManager onRcspAddFile:Content:Result:]_block_invoke_3', symObjAddr: 0x2A5C, symBinAddr: 0x12DF0, symSize: 0x5C }
+  - { offset: 0x102E9B, size: 0x8, addend: 0x0, symName: '___44+[DialManager onRcspAddFile:Content:Result:]_block_invoke_4', symObjAddr: 0x2AB8, symBinAddr: 0x12E4C, symSize: 0x6C }
+  - { offset: 0x102F35, size: 0x8, addend: 0x0, symName: ___copy_helper_block_e8_32s40r, symObjAddr: 0x2B24, symBinAddr: 0x12EB8, symSize: 0x34 }
+  - { offset: 0x102F5E, size: 0x8, addend: 0x0, symName: ___destroy_helper_block_e8_32s40r, symObjAddr: 0x2B58, symBinAddr: 0x12EEC, symSize: 0x2C }
+  - { offset: 0x102F7D, size: 0x8, addend: 0x0, symName: '___44+[DialManager onRcspAddFile:Content:Result:]_block_invoke.96', symObjAddr: 0x2B84, symBinAddr: 0x12F18, symSize: 0x1C }
+  - { offset: 0x102FCE, size: 0x8, addend: 0x0, symName: '___44+[DialManager onRcspAddFile:Content:Result:]_block_invoke_2.97', symObjAddr: 0x2BA0, symBinAddr: 0x12F34, symSize: 0x90 }
+  - { offset: 0x103043, size: 0x8, addend: 0x0, symName: '___44+[DialManager onRcspAddFile:Content:Result:]_block_invoke_3.98', symObjAddr: 0x2C30, symBinAddr: 0x12FC4, symSize: 0x184 }
+  - { offset: 0x103104, size: 0x8, addend: 0x0, symName: '___44+[DialManager onRcspAddFile:Content:Result:]_block_invoke_4.103', symObjAddr: 0x2DB4, symBinAddr: 0x13148, symSize: 0x6C }
+  - { offset: 0x103157, size: 0x8, addend: 0x0, symName: '___44+[DialManager onRcspAddFile:Content:Result:]_block_invoke_5', symObjAddr: 0x2E20, symBinAddr: 0x131B4, symSize: 0x78 }
+  - { offset: 0x1031B3, size: 0x8, addend: 0x0, symName: '___44+[DialManager onRcspAddFile:Content:Result:]_block_invoke_6', symObjAddr: 0x2E98, symBinAddr: 0x1322C, symSize: 0x38 }
+  - { offset: 0x103228, size: 0x8, addend: 0x0, symName: '+[DialManager deleteFile:Result:]', symObjAddr: 0x2ED0, symBinAddr: 0x13264, symSize: 0x1F8 }
+  - { offset: 0x1032EC, size: 0x8, addend: 0x0, symName: '___33+[DialManager deleteFile:Result:]_block_invoke', symObjAddr: 0x30C8, symBinAddr: 0x1345C, symSize: 0x3F0 }
+  - { offset: 0x103393, size: 0x8, addend: 0x0, symName: '___33+[DialManager deleteFile:Result:]_block_invoke_2', symObjAddr: 0x34B8, symBinAddr: 0x1384C, symSize: 0x10 }
+  - { offset: 0x1033E6, size: 0x8, addend: 0x0, symName: '___33+[DialManager deleteFile:Result:]_block_invoke_3', symObjAddr: 0x34C8, symBinAddr: 0x1385C, symSize: 0x1C }
+  - { offset: 0x103437, size: 0x8, addend: 0x0, symName: '___33+[DialManager deleteFile:Result:]_block_invoke_4', symObjAddr: 0x34E4, symBinAddr: 0x13878, symSize: 0x10 }
+  - { offset: 0x10348A, size: 0x8, addend: 0x0, symName: '___33+[DialManager deleteFile:Result:]_block_invoke_5', symObjAddr: 0x34F4, symBinAddr: 0x13888, symSize: 0x1C }
+  - { offset: 0x1034DB, size: 0x8, addend: 0x0, symName: '___33+[DialManager deleteFile:Result:]_block_invoke_6', symObjAddr: 0x3510, symBinAddr: 0x138A4, symSize: 0x6C }
+  - { offset: 0x10354B, size: 0x8, addend: 0x0, symName: '___33+[DialManager deleteFile:Result:]_block_invoke.120', symObjAddr: 0x357C, symBinAddr: 0x13910, symSize: 0x6F4 }
+  - { offset: 0x103657, size: 0x8, addend: 0x0, symName: '___33+[DialManager deleteFile:Result:]_block_invoke_2.123', symObjAddr: 0x3C70, symBinAddr: 0x14004, symSize: 0x10 }
+  - { offset: 0x1036AA, size: 0x8, addend: 0x0, symName: '___33+[DialManager deleteFile:Result:]_block_invoke_3.126', symObjAddr: 0x3C80, symBinAddr: 0x14014, symSize: 0x1C }
+  - { offset: 0x1036FB, size: 0x8, addend: 0x0, symName: '___33+[DialManager deleteFile:Result:]_block_invoke_4.131', symObjAddr: 0x3C9C, symBinAddr: 0x14030, symSize: 0x1C }
+  - { offset: 0x10374C, size: 0x8, addend: 0x0, symName: '___33+[DialManager deleteFile:Result:]_block_invoke_5.132', symObjAddr: 0x3CB8, symBinAddr: 0x1404C, symSize: 0x5C }
+  - { offset: 0x10378A, size: 0x8, addend: 0x0, symName: '___33+[DialManager deleteFile:Result:]_block_invoke_6.135', symObjAddr: 0x3D14, symBinAddr: 0x140A8, symSize: 0x6C }
+  - { offset: 0x103804, size: 0x8, addend: 0x0, symName: '___33+[DialManager deleteFile:Result:]_block_invoke_7', symObjAddr: 0x3D80, symBinAddr: 0x14114, symSize: 0x1C }
+  - { offset: 0x103855, size: 0x8, addend: 0x0, symName: '___33+[DialManager deleteFile:Result:]_block_invoke_8', symObjAddr: 0x3D9C, symBinAddr: 0x14130, symSize: 0x6C }
+  - { offset: 0x1038A8, size: 0x8, addend: 0x0, symName: '___33+[DialManager deleteFile:Result:]_block_invoke_9', symObjAddr: 0x3E08, symBinAddr: 0x1419C, symSize: 0x78 }
+  - { offset: 0x103904, size: 0x8, addend: 0x0, symName: '___33+[DialManager deleteFile:Result:]_block_invoke_10', symObjAddr: 0x3E80, symBinAddr: 0x14214, symSize: 0x38 }
+  - { offset: 0x103979, size: 0x8, addend: 0x0, symName: '+[DialManager deleteDialResourceWithFileModel:Result:]', symObjAddr: 0x3EB8, symBinAddr: 0x1424C, symSize: 0x25C }
+  - { offset: 0x103A4E, size: 0x8, addend: 0x0, symName: '___54+[DialManager deleteDialResourceWithFileModel:Result:]_block_invoke', symObjAddr: 0x4114, symBinAddr: 0x144A8, symSize: 0x3F0 }
+  - { offset: 0x103AF5, size: 0x8, addend: 0x0, symName: '___54+[DialManager deleteDialResourceWithFileModel:Result:]_block_invoke_2', symObjAddr: 0x4504, symBinAddr: 0x14898, symSize: 0x10 }
+  - { offset: 0x103B48, size: 0x8, addend: 0x0, symName: '___54+[DialManager deleteDialResourceWithFileModel:Result:]_block_invoke_3', symObjAddr: 0x4514, symBinAddr: 0x148A8, symSize: 0x1C }
+  - { offset: 0x103B99, size: 0x8, addend: 0x0, symName: '___54+[DialManager deleteDialResourceWithFileModel:Result:]_block_invoke_4', symObjAddr: 0x4530, symBinAddr: 0x148C4, symSize: 0x10 }
+  - { offset: 0x103BEC, size: 0x8, addend: 0x0, symName: '___54+[DialManager deleteDialResourceWithFileModel:Result:]_block_invoke_5', symObjAddr: 0x4540, symBinAddr: 0x148D4, symSize: 0x1C }
+  - { offset: 0x103C3D, size: 0x8, addend: 0x0, symName: '___54+[DialManager deleteDialResourceWithFileModel:Result:]_block_invoke_6', symObjAddr: 0x455C, symBinAddr: 0x148F0, symSize: 0x6C }
+  - { offset: 0x103CAD, size: 0x8, addend: 0x0, symName: '___54+[DialManager deleteDialResourceWithFileModel:Result:]_block_invoke_7', symObjAddr: 0x45C8, symBinAddr: 0x1495C, symSize: 0x3CC }
+  - { offset: 0x103D62, size: 0x8, addend: 0x0, symName: '___54+[DialManager deleteDialResourceWithFileModel:Result:]_block_invoke_8', symObjAddr: 0x4994, symBinAddr: 0x14D28, symSize: 0x10 }
+  - { offset: 0x103DB5, size: 0x8, addend: 0x0, symName: '___54+[DialManager deleteDialResourceWithFileModel:Result:]_block_invoke_9', symObjAddr: 0x49A4, symBinAddr: 0x14D38, symSize: 0x4 }
+  - { offset: 0x103DEB, size: 0x8, addend: 0x0, symName: '___54+[DialManager deleteDialResourceWithFileModel:Result:]_block_invoke_10', symObjAddr: 0x49A8, symBinAddr: 0x14D3C, symSize: 0x1C }
+  - { offset: 0x103E3C, size: 0x8, addend: 0x0, symName: '___54+[DialManager deleteDialResourceWithFileModel:Result:]_block_invoke_11', symObjAddr: 0x49C4, symBinAddr: 0x14D58, symSize: 0x1C }
+  - { offset: 0x103E8D, size: 0x8, addend: 0x0, symName: '___54+[DialManager deleteDialResourceWithFileModel:Result:]_block_invoke_12', symObjAddr: 0x49E0, symBinAddr: 0x14D74, symSize: 0x5C }
+  - { offset: 0x103ECB, size: 0x8, addend: 0x0, symName: '___54+[DialManager deleteDialResourceWithFileModel:Result:]_block_invoke_13', symObjAddr: 0x4A3C, symBinAddr: 0x14DD0, symSize: 0x6C }
+  - { offset: 0x103F45, size: 0x8, addend: 0x0, symName: '___54+[DialManager deleteDialResourceWithFileModel:Result:]_block_invoke_14', symObjAddr: 0x4AA8, symBinAddr: 0x14E3C, symSize: 0x1C }
+  - { offset: 0x103F96, size: 0x8, addend: 0x0, symName: '___54+[DialManager deleteDialResourceWithFileModel:Result:]_block_invoke_15', symObjAddr: 0x4AC4, symBinAddr: 0x14E58, symSize: 0x78 }
+  - { offset: 0x103FFF, size: 0x8, addend: 0x0, symName: '___54+[DialManager deleteDialResourceWithFileModel:Result:]_block_invoke_16', symObjAddr: 0x4B3C, symBinAddr: 0x14ED0, symSize: 0x2C }
+  - { offset: 0x10407A, size: 0x8, addend: 0x0, symName: ___copy_helper_block_e8_32s40s48s56s64b, symObjAddr: 0x4B68, symBinAddr: 0x14EFC, symSize: 0x4C }
+  - { offset: 0x1040A3, size: 0x8, addend: 0x0, symName: ___destroy_helper_block_e8_32s40s48s56s64s, symObjAddr: 0x4BB4, symBinAddr: 0x14F48, symSize: 0x40 }
+  - { offset: 0x1040C2, size: 0x8, addend: 0x0, symName: '+[DialManager repaceFile:Content:Result:]', symObjAddr: 0x4BF4, symBinAddr: 0x14F88, symSize: 0x1EC }
+  - { offset: 0x104186, size: 0x8, addend: 0x0, symName: '___41+[DialManager repaceFile:Content:Result:]_block_invoke', symObjAddr: 0x4DE0, symBinAddr: 0x15174, symSize: 0x4E0 }
+  - { offset: 0x104258, size: 0x8, addend: 0x0, symName: '___41+[DialManager repaceFile:Content:Result:]_block_invoke_2', symObjAddr: 0x52C0, symBinAddr: 0x15654, symSize: 0x10 }
+  - { offset: 0x1042AB, size: 0x8, addend: 0x0, symName: '___41+[DialManager repaceFile:Content:Result:]_block_invoke_3', symObjAddr: 0x52D0, symBinAddr: 0x15664, symSize: 0x1C }
+  - { offset: 0x1042FC, size: 0x8, addend: 0x0, symName: '___41+[DialManager repaceFile:Content:Result:]_block_invoke_4', symObjAddr: 0x52EC, symBinAddr: 0x15680, symSize: 0x10 }
+  - { offset: 0x10434F, size: 0x8, addend: 0x0, symName: '___41+[DialManager repaceFile:Content:Result:]_block_invoke_5', symObjAddr: 0x52FC, symBinAddr: 0x15690, symSize: 0x1C }
+  - { offset: 0x1043A0, size: 0x8, addend: 0x0, symName: '___41+[DialManager repaceFile:Content:Result:]_block_invoke_6', symObjAddr: 0x5318, symBinAddr: 0x156AC, symSize: 0x1C }
+  - { offset: 0x1043F1, size: 0x8, addend: 0x0, symName: '___41+[DialManager repaceFile:Content:Result:]_block_invoke_7', symObjAddr: 0x5334, symBinAddr: 0x156C8, symSize: 0x84 }
+  - { offset: 0x104440, size: 0x8, addend: 0x0, symName: '___41+[DialManager repaceFile:Content:Result:]_block_invoke_8', symObjAddr: 0x53B8, symBinAddr: 0x1574C, symSize: 0x20 }
+  - { offset: 0x1044A2, size: 0x8, addend: 0x0, symName: '___41+[DialManager repaceFile:Content:Result:]_block_invoke_9', symObjAddr: 0x53D8, symBinAddr: 0x1576C, symSize: 0x3C }
+  - { offset: 0x104517, size: 0x8, addend: 0x0, symName: '___41+[DialManager repaceFile:Content:Result:]_block_invoke_10', symObjAddr: 0x5414, symBinAddr: 0x157A8, symSize: 0x10 }
+  - { offset: 0x10458C, size: 0x8, addend: 0x0, symName: '+[DialManager formatFlash:Result:]', symObjAddr: 0x5424, symBinAddr: 0x157B8, symSize: 0x120 }
+  - { offset: 0x1045F3, size: 0x8, addend: 0x0, symName: '___34+[DialManager formatFlash:Result:]_block_invoke', symObjAddr: 0x5544, symBinAddr: 0x158D8, symSize: 0x11C }
+  - { offset: 0x1046A9, size: 0x8, addend: 0x0, symName: '___34+[DialManager formatFlash:Result:]_block_invoke_2', symObjAddr: 0x5660, symBinAddr: 0x159F4, symSize: 0x1F0 }
+  - { offset: 0x104794, size: 0x8, addend: 0x0, symName: '___34+[DialManager formatFlash:Result:]_block_invoke_3', symObjAddr: 0x5850, symBinAddr: 0x15BE4, symSize: 0x1C }
+  - { offset: 0x1047E5, size: 0x8, addend: 0x0, symName: '___34+[DialManager formatFlash:Result:]_block_invoke_4', symObjAddr: 0x586C, symBinAddr: 0x15C00, symSize: 0x4C }
+  - { offset: 0x10486B, size: 0x8, addend: 0x0, symName: '+[DialManager readFileOnDevice:]', symObjAddr: 0x58B8, symBinAddr: 0x15C4C, symSize: 0x240 }
+  - { offset: 0x1048F9, size: 0x8, addend: 0x0, symName: '___32+[DialManager readFileOnDevice:]_block_invoke', symObjAddr: 0x5AF8, symBinAddr: 0x15E8C, symSize: 0x6C }
+  - { offset: 0x104948, size: 0x8, addend: 0x0, symName: '___32+[DialManager readFileOnDevice:]_block_invoke.168', symObjAddr: 0x5B64, symBinAddr: 0x15EF8, symSize: 0x230 }
+  - { offset: 0x1049F5, size: 0x8, addend: 0x0, symName: ___copy_helper_block_e8_32s40s48s56r, symObjAddr: 0x5D94, symBinAddr: 0x16128, symSize: 0x44 }
+  - { offset: 0x104A1E, size: 0x8, addend: 0x0, symName: ___destroy_helper_block_e8_32s40s48s56r, symObjAddr: 0x5DD8, symBinAddr: 0x1616C, symSize: 0x3C }
+  - { offset: 0x104A3D, size: 0x8, addend: 0x0, symName: '+[DialManager writeFile:Path:]', symObjAddr: 0x5E14, symBinAddr: 0x161A8, symSize: 0x33C }
+  - { offset: 0x104ACB, size: 0x8, addend: 0x0, symName: '___30+[DialManager writeFile:Path:]_block_invoke', symObjAddr: 0x6150, symBinAddr: 0x164E4, symSize: 0x6C }
+  - { offset: 0x104B1A, size: 0x8, addend: 0x0, symName: '___30+[DialManager writeFile:Path:]_block_invoke_2', symObjAddr: 0x61BC, symBinAddr: 0x16550, symSize: 0x6C }
+  - { offset: 0x104BB4, size: 0x8, addend: 0x0, symName: '___30+[DialManager writeFile:Path:]_block_invoke_3', symObjAddr: 0x6228, symBinAddr: 0x165BC, symSize: 0x6C }
+  - { offset: 0x104C03, size: 0x8, addend: 0x0, symName: '___30+[DialManager writeFile:Path:]_block_invoke_4', symObjAddr: 0x6294, symBinAddr: 0x16628, symSize: 0x244 }
+  - { offset: 0x104C85, size: 0x8, addend: 0x0, symName: ___copy_helper_block_e8_32s40s48r, symObjAddr: 0x64D8, symBinAddr: 0x1686C, symSize: 0x3C }
+  - { offset: 0x104CAE, size: 0x8, addend: 0x0, symName: ___destroy_helper_block_e8_32s40s48r, symObjAddr: 0x6514, symBinAddr: 0x168A8, symSize: 0x34 }
+  - { offset: 0x104CCD, size: 0x8, addend: 0x0, symName: '+[DialManager cmdFormat:]', symObjAddr: 0x6548, symBinAddr: 0x168DC, symSize: 0x1F8 }
+  - { offset: 0x104D4A, size: 0x8, addend: 0x0, symName: '___25+[DialManager cmdFormat:]_block_invoke', symObjAddr: 0x6740, symBinAddr: 0x16AD4, symSize: 0x5C }
+  - { offset: 0x104D88, size: 0x8, addend: 0x0, symName: '___25+[DialManager cmdFormat:]_block_invoke_2', symObjAddr: 0x679C, symBinAddr: 0x16B30, symSize: 0x6C }
+  - { offset: 0x104E22, size: 0x8, addend: 0x0, symName: '+[DialManager makePathName:WithData:]', symObjAddr: 0x6808, symBinAddr: 0x16B9C, symSize: 0xCC }
+  - { offset: 0x104E89, size: 0x8, addend: 0x0, symName: '+[DialManager getFatfsFree]', symObjAddr: 0x68D4, symBinAddr: 0x16C68, symSize: 0x20 }
+  - { offset: 0x104EDF, size: 0x8, addend: 0x0, symName: '+[DialManager getFatfsFree:]', symObjAddr: 0x68F4, symBinAddr: 0x16C88, symSize: 0xAC }
+  - { offset: 0x104F41, size: 0x8, addend: 0x0, symName: '___28+[DialManager getFatfsFree:]_block_invoke', symObjAddr: 0x69A0, symBinAddr: 0x16D34, symSize: 0x30 }
+  - { offset: 0x104FC0, size: 0x8, addend: 0x0, symName: '+[DialManager updateResourcePath:List:Result:]', symObjAddr: 0x69D0, symBinAddr: 0x16D64, symSize: 0x1BD8 }
+  - { offset: 0x1057DF, size: 0x8, addend: 0x0, symName: '___46+[DialManager updateResourcePath:List:Result:]_block_invoke', symObjAddr: 0x85A8, symBinAddr: 0x1893C, symSize: 0x84 }
+  - { offset: 0x105861, size: 0x8, addend: 0x0, symName: '___46+[DialManager updateResourcePath:List:Result:]_block_invoke.249', symObjAddr: 0x862C, symBinAddr: 0x189C0, symSize: 0x14 }
+  - { offset: 0x1058B4, size: 0x8, addend: 0x0, symName: '___46+[DialManager updateResourcePath:List:Result:]_block_invoke.265', symObjAddr: 0x8640, symBinAddr: 0x189D4, symSize: 0x24 }
+  - { offset: 0x105948, size: 0x8, addend: 0x0, symName: '___46+[DialManager updateResourcePath:List:Result:]_block_invoke.270', symObjAddr: 0x8664, symBinAddr: 0x189F8, symSize: 0x24 }
+  - { offset: 0x1059DC, size: 0x8, addend: 0x0, symName: '___46+[DialManager updateResourcePath:List:Result:]_block_invoke_2', symObjAddr: 0x8688, symBinAddr: 0x18A1C, symSize: 0x24 }
+  - { offset: 0x105A70, size: 0x8, addend: 0x0, symName: '___46+[DialManager updateResourcePath:List:Result:]_block_invoke_3', symObjAddr: 0x86AC, symBinAddr: 0x18A40, symSize: 0x6C }
+  - { offset: 0x105ABF, size: 0x8, addend: 0x0, symName: '___46+[DialManager updateResourcePath:List:Result:]_block_invoke_4', symObjAddr: 0x8718, symBinAddr: 0x18AAC, symSize: 0x9C }
+  - { offset: 0x105B76, size: 0x8, addend: 0x0, symName: '___46+[DialManager updateResourcePath:List:Result:]_block_invoke.284', symObjAddr: 0x87B4, symBinAddr: 0x18B48, symSize: 0x6C }
+  - { offset: 0x105BC5, size: 0x8, addend: 0x0, symName: '___46+[DialManager updateResourcePath:List:Result:]_block_invoke_2.287', symObjAddr: 0x8820, symBinAddr: 0x18BB4, symSize: 0x9C }
+  - { offset: 0x105C7C, size: 0x8, addend: 0x0, symName: '+[DialManager setFileSize:FileName:]', symObjAddr: 0x88BC, symBinAddr: 0x18C50, symSize: 0xB0 }
+  - { offset: 0x105CDF, size: 0x8, addend: 0x0, symName: '+[DialManager getSizeOfFileName:]', symObjAddr: 0x896C, symBinAddr: 0x18D00, symSize: 0x6C }
+  - { offset: 0x105D46, size: 0x8, addend: 0x0, symName: '+[DialManager sizeOfAllFiles:MiddlePath:]', symObjAddr: 0x89D8, symBinAddr: 0x18D6C, symSize: 0x174 }
+  - { offset: 0x105DF6, size: 0x8, addend: 0x0, symName: '+[DialManager sizeOfFile:OnPath:]', symObjAddr: 0x8B4C, symBinAddr: 0x18EE0, symSize: 0x74 }
+  - { offset: 0x105E6E, size: 0x8, addend: 0x0, symName: '+[DialManager createFile:Content:Result:]', symObjAddr: 0x8BC0, symBinAddr: 0x18F54, symSize: 0x2A0 }
+  - { offset: 0x105F0C, size: 0x8, addend: 0x0, symName: '___41+[DialManager createFile:Content:Result:]_block_invoke', symObjAddr: 0x8E60, symBinAddr: 0x191F4, symSize: 0x10 }
+  - { offset: 0x105F5F, size: 0x8, addend: 0x0, symName: '+[DialManager removeFile:]', symObjAddr: 0x8E70, symBinAddr: 0x19204, symSize: 0x238 }
+  - { offset: 0x105FDB, size: 0x8, addend: 0x0, symName: '___26+[DialManager removeFile:]_block_invoke', symObjAddr: 0x90A8, symBinAddr: 0x1943C, symSize: 0x10 }
+  - { offset: 0x10602E, size: 0x8, addend: 0x0, symName: '+[DialManager typeOfCmdManager:]', symObjAddr: 0x90B8, symBinAddr: 0x1944C, symSize: 0x60 }
+  - { offset: 0x1060A6, size: 0x8, addend: 0x0, symName: '+[DialManager releaseThread]', symObjAddr: 0x9118, symBinAddr: 0x194AC, symSize: 0x170 }
+  - { offset: 0x1060E7, size: 0x8, addend: 0x0, symName: '-[DialManager dialList_BK]', symObjAddr: 0x9288, symBinAddr: 0x1961C, symSize: 0x8 }
+  - { offset: 0x10611E, size: 0x8, addend: 0x0, symName: '-[DialManager setDialList_BK:]', symObjAddr: 0x9290, symBinAddr: 0x19624, symSize: 0x8 }
+  - { offset: 0x10615D, size: 0x8, addend: 0x0, symName: '-[DialManager mFileArray]', symObjAddr: 0x9298, symBinAddr: 0x1962C, symSize: 0x8 }
+  - { offset: 0x106194, size: 0x8, addend: 0x0, symName: '-[DialManager setMFileArray:]', symObjAddr: 0x92A0, symBinAddr: 0x19634, symSize: 0xC }
+  - { offset: 0x1061D5, size: 0x8, addend: 0x0, symName: '-[DialManager timerList]', symObjAddr: 0x92AC, symBinAddr: 0x19640, symSize: 0x8 }
+  - { offset: 0x10620C, size: 0x8, addend: 0x0, symName: '-[DialManager setTimerList:]', symObjAddr: 0x92B4, symBinAddr: 0x19648, symSize: 0xC }
+  - { offset: 0x10624D, size: 0x8, addend: 0x0, symName: '-[DialManager timerDelete]', symObjAddr: 0x92C0, symBinAddr: 0x19654, symSize: 0x8 }
+  - { offset: 0x106284, size: 0x8, addend: 0x0, symName: '-[DialManager setTimerDelete:]', symObjAddr: 0x92C8, symBinAddr: 0x1965C, symSize: 0xC }
+  - { offset: 0x1062C5, size: 0x8, addend: 0x0, symName: '-[DialManager timerAdd]', symObjAddr: 0x92D4, symBinAddr: 0x19668, symSize: 0x8 }
+  - { offset: 0x1062FC, size: 0x8, addend: 0x0, symName: '-[DialManager setTimerAdd:]', symObjAddr: 0x92DC, symBinAddr: 0x19670, symSize: 0xC }
+  - { offset: 0x10633D, size: 0x8, addend: 0x0, symName: '-[DialManager timerFormat]', symObjAddr: 0x92E8, symBinAddr: 0x1967C, symSize: 0x8 }
+  - { offset: 0x106374, size: 0x8, addend: 0x0, symName: '-[DialManager setTimerFormat:]', symObjAddr: 0x92F0, symBinAddr: 0x19684, symSize: 0xC }
+  - { offset: 0x1063B5, size: 0x8, addend: 0x0, symName: '-[DialManager timerUpdate]', symObjAddr: 0x92FC, symBinAddr: 0x19690, symSize: 0x8 }
+  - { offset: 0x1063EC, size: 0x8, addend: 0x0, symName: '-[DialManager setTimerUpdate:]', symObjAddr: 0x9304, symBinAddr: 0x19698, symSize: 0xC }
+  - { offset: 0x10642D, size: 0x8, addend: 0x0, symName: '-[DialManager .cxx_destruct]', symObjAddr: 0x9310, symBinAddr: 0x196A4, symSize: 0x6C }
+  - { offset: 0x10D474, size: 0x8, addend: 0x0, symName: __ZNSt3__116__if_likely_elseB9nqe220106IZNS_6vectorIN13PackResFormat4InfoENS_9allocatorIS3_EEE12emplace_backIJRNS_12basic_stringIcNS_11char_traitsIcEENS4_IcEEEERjSE_EEERS3_DpOT_EUlvE_ZNS7_IJSD_SE_SE_EEESF_SI_EUlvE0_EEvbT_T0_, symObjAddr: 0x608, symBinAddr: 0x19D08, symSize: 0x48 }
+  - { offset: 0x10D708, size: 0x8, addend: 0x0, symName: __ZNSt3__120__throw_length_errorB9nqe220106EPKc, symObjAddr: 0x56C, symBinAddr: 0x19C6C, symSize: 0x50 }
+  - { offset: 0x10D8B3, size: 0x8, addend: 0x0, symName: __ZNSt3__119__allocate_at_leastB9nqe220106INS_9allocatorIN13PackResFormat4InfoEEENS_16allocator_traitsIS4_EEEENS_19__allocation_resultINT0_7pointerENS8_9size_typeEEERT_m, symObjAddr: 0x8A8, symBinAddr: 0x19FA8, symSize: 0x44 }
+  - { offset: 0x10D946, size: 0x8, addend: 0x0, symName: __ZNSt3__134__uninitialized_allocator_relocateB9nqe220106INS_9allocatorIN13PackResFormat4InfoEEEPS3_EEvRT_T0_S8_S8_, symObjAddr: 0x8EC, symBinAddr: 0x19FEC, symSize: 0xB8 }
+  - { offset: 0x10D965, size: 0x8, addend: 0x0, symName: __ZNSt3__134__uninitialized_allocator_relocateB9nqe220106INS_9allocatorIN13PackResFormat4InfoEEEPS3_EEvRT_T0_S8_S8_, symObjAddr: 0x8EC, symBinAddr: 0x19FEC, symSize: 0xB8 }
+  - { offset: 0x10EA47, size: 0x8, addend: 0x0, symName: __ZSt28__throw_bad_array_new_lengthB9nqe220106v, symObjAddr: 0x5E0, symBinAddr: 0x19CE0, symSize: 0x28 }
+  - { offset: 0x10ED03, size: 0x8, addend: 0x0, symName: __ZN12_GLOBAL__N_15CRC16EPKvj, symObjAddr: 0x270, symBinAddr: 0x19980, symSize: 0x4C }
+  - { offset: 0x10F01C, size: 0x8, addend: 0x0, symName: __ZN13PackResFormatC2Ev, symObjAddr: 0x0, symBinAddr: 0x19710, symSize: 0xC }
+  - { offset: 0x10F05E, size: 0x8, addend: 0x0, symName: __ZN13PackResFormatC1Ev, symObjAddr: 0xC, symBinAddr: 0x1971C, symSize: 0xC }
+  - { offset: 0x10F08C, size: 0x8, addend: 0x0, symName: __ZN13PackResFormatC1Ev, symObjAddr: 0xC, symBinAddr: 0x1971C, symSize: 0xC }
+  - { offset: 0x10F139, size: 0x8, addend: 0x0, symName: __ZN13PackResFormatD2Ev, symObjAddr: 0x18, symBinAddr: 0x19728, symSize: 0x34 }
+  - { offset: 0x10F200, size: 0x8, addend: 0x0, symName: __ZNSt3__16vectorIN13PackResFormat4InfoENS_9allocatorIS2_EEE16__destroy_vectorclB9nqe220106Ev, symObjAddr: 0x44C, symBinAddr: 0x19B4C, symSize: 0x40 }
+  - { offset: 0x10F2B7, size: 0x8, addend: 0x0, symName: __ZN13PackResFormatD1Ev, symObjAddr: 0x4C, symBinAddr: 0x1975C, symSize: 0x34 }
+  - { offset: 0x10F6C2, size: 0x8, addend: 0x0, symName: __ZN13PackResFormat5parseEPKvm, symObjAddr: 0x80, symBinAddr: 0x19790, symSize: 0x1F0 }
+  - { offset: 0x10FBC8, size: 0x8, addend: 0x0, symName: __ZNSt3__112basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEE22__init_internal_bufferB9nqe220106Em, symObjAddr: 0x4DC, symBinAddr: 0x19BDC, symSize: 0x7C }
+  - { offset: 0x10FD64, size: 0x8, addend: 0x0, symName: __ZNSt3__112basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEE20__throw_length_errorB9nqe220106Ev, symObjAddr: 0x558, symBinAddr: 0x19C58, symSize: 0x14 }
+  - { offset: 0x10FD6F, size: 0x8, addend: 0x0, symName: __ZNK13PackResFormat5infosEv, symObjAddr: 0x2BC, symBinAddr: 0x199CC, symSize: 0x4 }
+  - { offset: 0x10FDB1, size: 0x8, addend: 0x0, symName: __ZNK13PackResFormat11getFileSizeERKNSt3__112basic_stringIcNS0_11char_traitsIcEENS0_9allocatorIcEEEE, symObjAddr: 0x2C0, symBinAddr: 0x199D0, symSize: 0xA0 }
+  - { offset: 0x11005F, size: 0x8, addend: 0x0, symName: __ZNK13PackResFormat14getFileContentERKNSt3__112basic_stringIcNS0_11char_traitsIcEENS0_9allocatorIcEEEEPvm, symObjAddr: 0x360, symBinAddr: 0x19A70, symSize: 0xDC }
+  - { offset: 0x110319, size: 0x8, addend: 0x0, symName: __ZNSt3__16vectorIN13PackResFormat4InfoENS_9allocatorIS2_EEE5clearB9nqe220106Ev, symObjAddr: 0x48C, symBinAddr: 0x19B8C, symSize: 0x50 }
+  - { offset: 0x1106E2, size: 0x8, addend: 0x0, symName: __ZNSt3__112basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEE20__throw_length_errorB9nqe220106Ev, symObjAddr: 0x558, symBinAddr: 0x19C58, symSize: 0x14 }
+  - { offset: 0x1106FA, size: 0x8, addend: 0x0, symName: __ZNSt3__120__throw_length_errorB9nqe220106EPKc, symObjAddr: 0x56C, symBinAddr: 0x19C6C, symSize: 0x50 }
+  - { offset: 0x110705, size: 0x8, addend: 0x0, symName: __ZNSt12length_errorC1B9nqe220106EPKc, symObjAddr: 0x5BC, symBinAddr: 0x19CBC, symSize: 0x24 }
+  - { offset: 0x1107C0, size: 0x8, addend: 0x0, symName: __ZNSt3__16vectorIN13PackResFormat4InfoENS_9allocatorIS2_EEE30__emplace_back_assume_capacityB9nqe220106IJRNS_12basic_stringIcNS_11char_traitsIcEENS3_IcEEEERjSD_EEEvDpOT_, symObjAddr: 0x684, symBinAddr: 0x19D84, symSize: 0x70 }
+  - { offset: 0x110AD1, size: 0x8, addend: 0x0, symName: __ZZNSt3__16vectorIN13PackResFormat4InfoENS_9allocatorIS2_EEE12emplace_backIJRNS_12basic_stringIcNS_11char_traitsIcEENS3_IcEEEERjSD_EEERS2_DpOT_ENKUlvE0_clEv, symObjAddr: 0x650, symBinAddr: 0x19D50, symSize: 0x34 }
+  - { offset: 0x110B0A, size: 0x8, addend: 0x0, symName: __ZNSt3__16vectorIN13PackResFormat4InfoENS_9allocatorIS2_EEE24__emplace_back_slow_pathIJRNS_12basic_stringIcNS_11char_traitsIcEENS3_IcEEEERjSD_EEEPS2_DpOT_, symObjAddr: 0x724, symBinAddr: 0x19E24, symSize: 0x170 }
+  - { offset: 0x11115C, size: 0x8, addend: 0x0, symName: __ZNSt3__112basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEE25__init_copy_ctor_externalEPKcm, symObjAddr: 0x6F4, symBinAddr: 0x19DF4, symSize: 0x30 }
+  - { offset: 0x11136C, size: 0x8, addend: 0x0, symName: __ZNSt3__114__split_bufferIN13PackResFormat4InfoERNS_9allocatorIS2_EEED2Ev, symObjAddr: 0xA1C, symBinAddr: 0x1A11C, symSize: 0x34 }
+  - { offset: 0x111436, size: 0x8, addend: 0x0, symName: __ZNSt3__16vectorIN13PackResFormat4InfoENS_9allocatorIS2_EEE20__throw_length_errorB9nqe220106Ev, symObjAddr: 0x894, symBinAddr: 0x19F94, symSize: 0x14 }
+  - { offset: 0x11144E, size: 0x8, addend: 0x0, symName: __ZNSt3__119__allocate_at_leastB9nqe220106INS_9allocatorIN13PackResFormat4InfoEEENS_16allocator_traitsIS4_EEEENS_19__allocation_resultINT0_7pointerENS8_9size_typeEEERT_m, symObjAddr: 0x8A8, symBinAddr: 0x19FA8, symSize: 0x44 }
+  - { offset: 0x111595, size: 0x8, addend: 0x0, symName: __ZNSt3__128__exception_guard_exceptionsINS_29_AllocatorDestroyRangeReverseINS_9allocatorIN13PackResFormat4InfoEEEPS4_EEED2B9nqe220106Ev, symObjAddr: 0x9A4, symBinAddr: 0x1A0A4, symSize: 0x34 }
+  - { offset: 0x1115DA, size: 0x8, addend: 0x0, symName: __ZNKSt3__129_AllocatorDestroyRangeReverseINS_9allocatorIN13PackResFormat4InfoEEEPS3_EclB9nqe220106Ev, symObjAddr: 0x9D8, symBinAddr: 0x1A0D8, symSize: 0x44 }
+  - { offset: 0x1117E0, size: 0x8, addend: 0x0, symName: __ZNSt3__114__split_bufferIN13PackResFormat4InfoERNS_9allocatorIS2_EEE17__destruct_at_endB9nqe220106EPS2_, symObjAddr: 0xA50, symBinAddr: 0x1A150, symSize: 0x54 }
+  - { offset: 0x11181A, size: 0x8, addend: 0x0, symName: __ZNSt3__114__split_bufferIN13PackResFormat4InfoERNS_9allocatorIS2_EEE17__destruct_at_endB9nqe220106EPS2_, symObjAddr: 0xA50, symBinAddr: 0x1A150, symSize: 0x54 }
+  - { offset: 0x113737, size: 0x8, addend: 0x0, symName: _f_mount, symObjAddr: 0x0, symBinAddr: 0x1A1A4, symSize: 0x98 }
+  - { offset: 0x113745, size: 0x8, addend: 0x0, symName: _f_setlabel, symObjAddr: 0x3514, symBinAddr: 0x1D6B8, symSize: 0x254 }
+  - { offset: 0x113970, size: 0x8, addend: 0x0, symName: _f_mkfs, symObjAddr: 0x3CF8, symBinAddr: 0x1DE9C, symSize: 0x90C }
+  - { offset: 0x11437E, size: 0x8, addend: 0x0, symName: _FatFs.0, symObjAddr: 0x1A308, symBinAddr: 0x376E8, symSize: 0x0 }
+  - { offset: 0x1144DA, size: 0x8, addend: 0x0, symName: _Fsid, symObjAddr: 0x1A310, symBinAddr: 0x376F0, symSize: 0x0 }
+  - { offset: 0x114639, size: 0x8, addend: 0x0, symName: _f_mount, symObjAddr: 0x0, symBinAddr: 0x1A1A4, symSize: 0x98 }
+  - { offset: 0x114733, size: 0x8, addend: 0x0, symName: _find_volume, symObjAddr: 0xFC, symBinAddr: 0x1A2A0, symSize: 0x374 }
+  - { offset: 0x114BA0, size: 0x8, addend: 0x0, symName: _get_ldnumber, symObjAddr: 0x98, symBinAddr: 0x1A23C, symSize: 0x64 }
+  - { offset: 0x114C72, size: 0x8, addend: 0x0, symName: _check_fs, symObjAddr: 0x4C40, symBinAddr: 0x1EDE4, symSize: 0xD8 }
+  - { offset: 0x114D6B, size: 0x8, addend: 0x0, symName: _move_window, symObjAddr: 0xCD0, symBinAddr: 0x1AE74, symSize: 0x68 }
+  - { offset: 0x114F06, size: 0x8, addend: 0x0, symName: _f_open, symObjAddr: 0x470, symBinAddr: 0x1A614, symSize: 0x338 }
+  - { offset: 0x11530C, size: 0x8, addend: 0x0, symName: _follow_path, symObjAddr: 0x7A8, symBinAddr: 0x1A94C, symSize: 0x3CC }
+  - { offset: 0x1155CD, size: 0x8, addend: 0x0, symName: _dir_register, symObjAddr: 0xB74, symBinAddr: 0x1AD18, symSize: 0x78 }
+  - { offset: 0x1156C3, size: 0x8, addend: 0x0, symName: _remove_chain, symObjAddr: 0xBEC, symBinAddr: 0x1AD90, symSize: 0xE4 }
+  - { offset: 0x11579B, size: 0x8, addend: 0x0, symName: _get_fat, symObjAddr: 0xD38, symBinAddr: 0x1AEDC, symSize: 0x134 }
+  - { offset: 0x115B4F, size: 0x8, addend: 0x0, symName: _dir_sdi, symObjAddr: 0x1BF4, symBinAddr: 0x1BD98, symSize: 0x118 }
+  - { offset: 0x115C01, size: 0x8, addend: 0x0, symName: _dir_next, symObjAddr: 0x1DC0, symBinAddr: 0x1BF64, symSize: 0x158 }
+  - { offset: 0x115D2A, size: 0x8, addend: 0x0, symName: _dir_alloc, symObjAddr: 0x3768, symBinAddr: 0x1D90C, symSize: 0x78 }
+  - { offset: 0x115DE8, size: 0x8, addend: 0x0, symName: _put_fat, symObjAddr: 0x39A0, symBinAddr: 0x1DB44, symSize: 0x17C }
+  - { offset: 0x115F33, size: 0x8, addend: 0x0, symName: _sync_window, symObjAddr: 0x4D18, symBinAddr: 0x1EEBC, symSize: 0x84 }
+  - { offset: 0x116099, size: 0x8, addend: 0x0, symName: _f_read, symObjAddr: 0xE6C, symBinAddr: 0x1B010, symSize: 0x2A0 }
+  - { offset: 0x11630F, size: 0x8, addend: 0x0, symName: _validate, symObjAddr: 0x110C, symBinAddr: 0x1B2B0, symSize: 0x68 }
+  - { offset: 0x11638D, size: 0x8, addend: 0x0, symName: _f_write, symObjAddr: 0x1174, symBinAddr: 0x1B318, symSize: 0x2E4 }
+  - { offset: 0x1165EA, size: 0x8, addend: 0x0, symName: _create_chain, symObjAddr: 0x1458, symBinAddr: 0x1B5FC, symSize: 0x1DC }
+  - { offset: 0x116715, size: 0x8, addend: 0x0, symName: _f_sync, symObjAddr: 0x1634, symBinAddr: 0x1B7D8, symSize: 0x124 }
+  - { offset: 0x1168DB, size: 0x8, addend: 0x0, symName: _sync_fs, symObjAddr: 0x1758, symBinAddr: 0x1B8FC, symSize: 0x118 }
+  - { offset: 0x116A4F, size: 0x8, addend: 0x0, symName: _f_close, symObjAddr: 0x1870, symBinAddr: 0x1BA14, symSize: 0x40 }
+  - { offset: 0x116AD2, size: 0x8, addend: 0x0, symName: _f_chdrive, symObjAddr: 0x18B0, symBinAddr: 0x1BA54, symSize: 0x58 }
+  - { offset: 0x116B0F, size: 0x8, addend: 0x0, symName: _f_chdrive, symObjAddr: 0x18B0, symBinAddr: 0x1BA54, symSize: 0x58 }
+  - { offset: 0x116B50, size: 0x8, addend: 0x0, symName: _f_chdir, symObjAddr: 0x1908, symBinAddr: 0x1BAAC, symSize: 0xDC }
+  - { offset: 0x116C71, size: 0x8, addend: 0x0, symName: _f_getcwd, symObjAddr: 0x19E4, symBinAddr: 0x1BB88, symSize: 0x210 }
+  - { offset: 0x116F00, size: 0x8, addend: 0x0, symName: _dir_read, symObjAddr: 0x1D0C, symBinAddr: 0x1BEB0, symSize: 0xB4 }
+  - { offset: 0x116FB4, size: 0x8, addend: 0x0, symName: _get_fileinfo, symObjAddr: 0x1F18, symBinAddr: 0x1C0BC, symSize: 0xC4 }
+  - { offset: 0x11709E, size: 0x8, addend: 0x0, symName: _dir_clear, symObjAddr: 0x2E4C, symBinAddr: 0x1CFF0, symSize: 0xEC }
+  - { offset: 0x1171B0, size: 0x8, addend: 0x0, symName: _f_lseek, symObjAddr: 0x1FDC, symBinAddr: 0x1C180, symSize: 0x3B8 }
+  - { offset: 0x117435, size: 0x8, addend: 0x0, symName: _f_opendir, symObjAddr: 0x2394, symBinAddr: 0x1C538, symSize: 0xCC }
+  - { offset: 0x117573, size: 0x8, addend: 0x0, symName: _f_closedir, symObjAddr: 0x2460, symBinAddr: 0x1C604, symSize: 0x34 }
+  - { offset: 0x1175E0, size: 0x8, addend: 0x0, symName: _f_readdir, symObjAddr: 0x2494, symBinAddr: 0x1C638, symSize: 0x88 }
+  - { offset: 0x1176C8, size: 0x8, addend: 0x0, symName: _f_findnext, symObjAddr: 0x251C, symBinAddr: 0x1C6C0, symSize: 0x64 }
+  - { offset: 0x117756, size: 0x8, addend: 0x0, symName: _pattern_matching, symObjAddr: 0x2580, symBinAddr: 0x1C724, symSize: 0x110 }
+  - { offset: 0x11788A, size: 0x8, addend: 0x0, symName: _get_achar, symObjAddr: 0x4D9C, symBinAddr: 0x1EF40, symSize: 0x70 }
+  - { offset: 0x117909, size: 0x8, addend: 0x0, symName: _f_findfirst, symObjAddr: 0x2690, symBinAddr: 0x1C834, symSize: 0x44 }
+  - { offset: 0x1179A7, size: 0x8, addend: 0x0, symName: _f_stat, symObjAddr: 0x26D4, symBinAddr: 0x1C878, symSize: 0x9C }
+  - { offset: 0x117A5C, size: 0x8, addend: 0x0, symName: _f_getfree, symObjAddr: 0x2770, symBinAddr: 0x1C914, symSize: 0x190 }
+  - { offset: 0x117BE1, size: 0x8, addend: 0x0, symName: _f_truncate, symObjAddr: 0x2900, symBinAddr: 0x1CAA4, symSize: 0x150 }
+  - { offset: 0x117CFA, size: 0x8, addend: 0x0, symName: _f_unlink, symObjAddr: 0x2A50, symBinAddr: 0x1CBF4, symSize: 0x19C }
+  - { offset: 0x117EF2, size: 0x8, addend: 0x0, symName: _f_mkdir, symObjAddr: 0x2BEC, symBinAddr: 0x1CD90, symSize: 0x260 }
+  - { offset: 0x1182C3, size: 0x8, addend: 0x0, symName: _f_rename, symObjAddr: 0x2F38, symBinAddr: 0x1D0DC, symSize: 0x29C }
+  - { offset: 0x11864B, size: 0x8, addend: 0x0, symName: _f_chmod, symObjAddr: 0x31D4, symBinAddr: 0x1D378, symSize: 0x104 }
+  - { offset: 0x118713, size: 0x8, addend: 0x0, symName: _f_utime, symObjAddr: 0x32D8, symBinAddr: 0x1D47C, symSize: 0xF8 }
+  - { offset: 0x1187F5, size: 0x8, addend: 0x0, symName: _f_getlabel, symObjAddr: 0x33D0, symBinAddr: 0x1D574, symSize: 0x144 }
+  - { offset: 0x118945, size: 0x8, addend: 0x0, symName: _f_expand, symObjAddr: 0x37E0, symBinAddr: 0x1D984, symSize: 0x1C0 }
+  - { offset: 0x118A85, size: 0x8, addend: 0x0, symName: _f_forward, symObjAddr: 0x3B1C, symBinAddr: 0x1DCC0, symSize: 0x1DC }
+  - { offset: 0x118C2E, size: 0x8, addend: 0x0, symName: _f_gets, symObjAddr: 0x4604, symBinAddr: 0x1E7A8, symSize: 0xB8 }
+  - { offset: 0x118D77, size: 0x8, addend: 0x0, symName: _f_putc, symObjAddr: 0x46BC, symBinAddr: 0x1E860, symSize: 0x70 }
+  - { offset: 0x118E5E, size: 0x8, addend: 0x0, symName: _putc_bfd, symObjAddr: 0x472C, symBinAddr: 0x1E8D0, symSize: 0x88 }
+  - { offset: 0x118F04, size: 0x8, addend: 0x0, symName: _putc_flush, symObjAddr: 0x47B4, symBinAddr: 0x1E958, symSize: 0x64 }
+  - { offset: 0x118F58, size: 0x8, addend: 0x0, symName: _f_puts, symObjAddr: 0x4818, symBinAddr: 0x1E9BC, symSize: 0x88 }
+  - { offset: 0x119037, size: 0x8, addend: 0x0, symName: _f_printf, symObjAddr: 0x48A0, symBinAddr: 0x1EA44, symSize: 0x3A0 }
+  - { offset: 0x11C3DB, size: 0x8, addend: 0x0, symName: __ZNSt3__111__introsortINS_17_ClassicAlgPolicyERZN10DiskOpImpl14endTranscationEvEUljjE_PjLb0EEEvT1_S6_T0_NS_15iterator_traitsIS6_E15difference_typeEb, symObjAddr: 0x1764, symBinAddr: 0x205A8, symSize: 0x664 }
+  - { offset: 0x11DF0B, size: 0x8, addend: 0x0, symName: __ZNSt3__131__partition_with_equals_on_leftB9nqe220106INS_17_ClassicAlgPolicyEPjRZN10DiskOpImpl14endTranscationEvEUljjE_EET0_S6_S6_T1_, symObjAddr: 0x1DC8, symBinAddr: 0x20C0C, symSize: 0xB0 }
+  - { offset: 0x11E045, size: 0x8, addend: 0x0, symName: __ZNSt3__132__partition_with_equals_on_rightB9nqe220106INS_17_ClassicAlgPolicyEPjRZN10DiskOpImpl14endTranscationEvEUljjE_EENS_4pairIT0_bEES7_S7_T1_, symObjAddr: 0x1E78, symBinAddr: 0x20CBC, symSize: 0xC8 }
+  - { offset: 0x11E192, size: 0x8, addend: 0x0, symName: __ZNSt3__127__insertion_sort_incompleteB9nqe220106INS_17_ClassicAlgPolicyERZN10DiskOpImpl14endTranscationEvEUljjE_PjEEbT1_S6_T0_, symObjAddr: 0x1F40, symBinAddr: 0x20D84, symSize: 0x314 }
+  - { offset: 0x1219D2, size: 0x8, addend: 0x0, symName: __ZNSt3__125__try_key_extraction_implB9nqe220106IjNS_4pairINS_15__tree_iteratorIjPNS_11__tree_nodeIjPvEElEEbEEZNS_6__treeIjNS_4lessIjEENS_9allocatorIjEEE16__emplace_uniqueB9nqe220106IJRKjEEES8_DpOT_EUlSH_SH_E_ZNSF_IJSH_EEES8_SK_EUlSH_E_SH_Li0EEET0_NS_14__priority_tagILm1EEET1_T2_OT3_, symObjAddr: 0x101C, symBinAddr: 0x1FF10, symSize: 0xB0 }
+  - { offset: 0x121EEA, size: 0x8, addend: 0x0, symName: __ZNSt3__116__if_likely_elseB9nqe220106IZNS_6vectorI11WriteParamsNS_9allocatorIS2_EEE12emplace_backIJRjjPhEEERS2_DpOT_EUlvE_ZNS6_IJS7_jS8_EEES9_SC_EUlvE0_EEvbT_T0_, symObjAddr: 0x26B8, symBinAddr: 0x214FC, symSize: 0x7C }
+  - { offset: 0x122523, size: 0x8, addend: 0x0, symName: __ZNSt3__127__tree_balance_after_insertB9nqe220106IPNS_16__tree_node_baseIPvEEEEvT_S5_, symObjAddr: 0x1144, symBinAddr: 0x20010, symSize: 0x1C8 }
+  - { offset: 0x122F80, size: 0x8, addend: 0x0, symName: __ZNSt3__119__allocate_at_leastB9nqe220106INS_9allocatorIjEENS_16allocator_traitsIS2_EEEENS_19__allocation_resultINT0_7pointerENS6_9size_typeEEERT_m, symObjAddr: 0x1730, symBinAddr: 0x20574, symSize: 0x34 }
+  - { offset: 0x123013, size: 0x8, addend: 0x0, symName: __ZNSt3__111__introsortINS_17_ClassicAlgPolicyERZN10DiskOpImpl14endTranscationEvEUljjE_PjLb0EEEvT1_S6_T0_NS_15iterator_traitsIS6_E15difference_typeEb, symObjAddr: 0x1764, symBinAddr: 0x205A8, symSize: 0x664 }
+  - { offset: 0x123032, size: 0x8, addend: 0x0, symName: __ZNSt3__19__advanceB9nqe220106INS_21__tree_const_iteratorIjPNS_11__tree_nodeIjPvEElEEEEvRT_NS_15iterator_traitsIS7_E15difference_typeENS_26bidirectional_iterator_tagE, symObjAddr: 0x15C0, symBinAddr: 0x2048C, symSize: 0x8C }
+  - { offset: 0x12317D, size: 0x8, addend: 0x0, symName: __ZNSt3__18__copy_nB9nqe220106INS_17_ClassicAlgPolicyENS_21__tree_const_iteratorIjPNS_11__tree_nodeIjPvEElEEPjLi0EEENS_4pairIT0_T1_EESA_NS_8_IterOpsIT_E17__difference_typeISA_EESB_, symObjAddr: 0x164C, symBinAddr: 0x20518, symSize: 0x5C }
+  - { offset: 0x12371D, size: 0x8, addend: 0x0, symName: __ZNSt3__119__partial_sort_implB9nqe220106INS_17_ClassicAlgPolicyERZN10DiskOpImpl14endTranscationEvEUljjE_PjS5_EET1_S6_S6_T2_OT0_, symObjAddr: 0x2254, symBinAddr: 0x21098, symSize: 0x220 }
+  - { offset: 0x123D27, size: 0x8, addend: 0x0, symName: __ZNSt3__111__sift_downB9nqe220106INS_17_ClassicAlgPolicyELb1ERZN10DiskOpImpl14endTranscationEvEUljjE_PjEEvT2_OT1_NS_15iterator_traitsIS6_E15difference_typeESB_, symObjAddr: 0x250C, symBinAddr: 0x21350, symSize: 0x94 }
+  - { offset: 0x123E23, size: 0x8, addend: 0x0, symName: __ZNSt3__111__sift_downB9nqe220106INS_17_ClassicAlgPolicyELb0ERZN10DiskOpImpl14endTranscationEvEUljjE_PjEEvT2_OT1_NS_15iterator_traitsIS6_E15difference_typeESB_, symObjAddr: 0x2474, symBinAddr: 0x212B8, symSize: 0x98 }
+  - { offset: 0x12403D, size: 0x8, addend: 0x0, symName: __ZNSt3__119__allocate_at_leastB9nqe220106INS_9allocatorI11WriteParamsEENS_16allocator_traitsIS3_EEEENS_19__allocation_resultINT0_7pointerENS7_9size_typeEEERT_m, symObjAddr: 0x28C0, symBinAddr: 0x216F0, symSize: 0x44 }
+  - { offset: 0x1240D0, size: 0x8, addend: 0x0, symName: __ZNSt3__134__uninitialized_allocator_relocateB9nqe220106INS_9allocatorI11WriteParamsEEPS2_EEvRT_T0_S7_S7_, symObjAddr: 0x2904, symBinAddr: 0x21734, symSize: 0x64 }
+  - { offset: 0x1240EF, size: 0x8, addend: 0x0, symName: __ZNSt3__134__uninitialized_allocator_relocateB9nqe220106INS_9allocatorI11WriteParamsEEPS2_EEvRT_T0_S7_S7_, symObjAddr: 0x2904, symBinAddr: 0x21734, symSize: 0x64 }
+  - { offset: 0x12414E, size: 0x8, addend: 0x0, symName: __ZNSt3__134__uninitialized_allocator_relocateB9nqe220106INS_9allocatorI11WriteParamsEEPS2_EEvRT_T0_S7_S7_, symObjAddr: 0x2904, symBinAddr: 0x21734, symSize: 0x64 }
+  - { offset: 0x12548F, size: 0x8, addend: 0x0, symName: '__ZTVNSt3__120__shared_ptr_pointerIPhZN11WriteParamsC1EjjS1_E3$_0NS_9allocatorIhEEEE', symObjAddr: 0x2E98, symBinAddr: 0x30E08, symSize: 0x0 }
+  - { offset: 0x1255C3, size: 0x8, addend: 0x0, symName: __ZN11WriteParamsC1EjjPh, symObjAddr: 0xC90, symBinAddr: 0x1FBE4, symSize: 0x4 }
+  - { offset: 0x12561D, size: 0x8, addend: 0x0, symName: __ZN11WriteParamsC1EjjPh, symObjAddr: 0xC90, symBinAddr: 0x1FBE4, symSize: 0x4 }
+  - { offset: 0x1261C7, size: 0x8, addend: 0x0, symName: __ZN6DiskOpC2EjNSt3__110shared_ptrI11IoOperationEE, symObjAddr: 0x0, symBinAddr: 0x1EFB0, symSize: 0x60 }
+  - { offset: 0x1262B0, size: 0x8, addend: 0x0, symName: __ZN10DiskOpImplC2EjRNSt3__110shared_ptrI11IoOperationEE, symObjAddr: 0xC94, symBinAddr: 0x1FBE8, symSize: 0x1C4 }
+  - { offset: 0x126BCA, size: 0x8, addend: 0x0, symName: __ZN6DiskOpC1EjNSt3__110shared_ptrI11IoOperationEE, symObjAddr: 0x60, symBinAddr: 0x1F010, symSize: 0x4 }
+  - { offset: 0x126C18, size: 0x8, addend: 0x0, symName: __ZN6DiskOpC1EjNSt3__110shared_ptrI11IoOperationEE, symObjAddr: 0x60, symBinAddr: 0x1F010, symSize: 0x4 }
+  - { offset: 0x126C78, size: 0x8, addend: 0x0, symName: __ZN6DiskOpD2Ev, symObjAddr: 0x64, symBinAddr: 0x1F014, symSize: 0x28 }
+  - { offset: 0x126CF6, size: 0x8, addend: 0x0, symName: __ZNSt3__110unique_ptrI10DiskOpImplNS_14default_deleteIS1_EEE5resetB9nqe220106EPS1_, symObjAddr: 0x2A7C, symBinAddr: 0x2185C, symSize: 0x28 }
+  - { offset: 0x126DB0, size: 0x8, addend: 0x0, symName: __ZN6DiskOpD1Ev, symObjAddr: 0x8C, symBinAddr: 0x1F03C, symSize: 0x28 }
+  - { offset: 0x126E77, size: 0x8, addend: 0x0, symName: __ZN6DiskOp6backupEv, symObjAddr: 0xB4, symBinAddr: 0x1F064, symSize: 0x8 }
+  - { offset: 0x126EA4, size: 0x8, addend: 0x0, symName: __ZN6DiskOp6backupEv, symObjAddr: 0xB4, symBinAddr: 0x1F064, symSize: 0x8 }
+  - { offset: 0x126ECE, size: 0x8, addend: 0x0, symName: __ZN10DiskOpImpl6backupEv, symObjAddr: 0xBC, symBinAddr: 0x1F06C, symSize: 0x4C }
+  - { offset: 0x126F74, size: 0x8, addend: 0x0, symName: __ZN10DiskOpImpl11ensure_syncEjj, symObjAddr: 0xF30, symBinAddr: 0x1FE24, symSize: 0xEC }
+  - { offset: 0x1270D9, size: 0x8, addend: 0x0, symName: __ZNSt3__125__try_key_extraction_implB9nqe220106IjNS_4pairINS_15__tree_iteratorIjPNS_11__tree_nodeIjPvEElEEbEEZNS_6__treeIjNS_4lessIjEENS_9allocatorIjEEE16__emplace_uniqueB9nqe220106IJRKjEEES8_DpOT_EUlSH_SH_E_ZNSF_IJSH_EEES8_SK_EUlSH_E_SH_Li0EEET0_NS_14__priority_tagILm1EEET1_T2_OT3_, symObjAddr: 0x101C, symBinAddr: 0x1FF10, symSize: 0xB0 }
+  - { offset: 0x1270E4, size: 0x8, addend: 0x0, symName: __ZN10DiskOpImpl5writeEPKvjj, symObjAddr: 0x24C, symBinAddr: 0x1F1FC, symSize: 0x130 }
+  - { offset: 0x1272C9, size: 0x8, addend: 0x0, symName: __ZN6DiskOp5beginEv, symObjAddr: 0x37C, symBinAddr: 0x1F32C, symSize: 0x48 }
+  - { offset: 0x1272D4, size: 0x8, addend: 0x0, symName: __ZN6DiskOp8recoveryEv, symObjAddr: 0x108, symBinAddr: 0x1F0B8, symSize: 0x8 }
+  - { offset: 0x127301, size: 0x8, addend: 0x0, symName: __ZN6DiskOp8recoveryEv, symObjAddr: 0x108, symBinAddr: 0x1F0B8, symSize: 0x8 }
+  - { offset: 0x12732B, size: 0x8, addend: 0x0, symName: __ZN10DiskOpImpl8recoveryEv, symObjAddr: 0x110, symBinAddr: 0x1F0C0, symSize: 0x4C }
+  - { offset: 0x1273B6, size: 0x8, addend: 0x0, symName: __ZN6DiskOp7destroyEv, symObjAddr: 0x15C, symBinAddr: 0x1F10C, symSize: 0x8 }
+  - { offset: 0x1273E3, size: 0x8, addend: 0x0, symName: __ZN6DiskOp7destroyEv, symObjAddr: 0x15C, symBinAddr: 0x1F10C, symSize: 0x8 }
+  - { offset: 0x12740D, size: 0x8, addend: 0x0, symName: __ZN10DiskOpImpl7destroyEv, symObjAddr: 0x164, symBinAddr: 0x1F114, symSize: 0x68 }
+  - { offset: 0x127618, size: 0x8, addend: 0x0, symName: __ZN10DiskOpImpl17cancelTranscationEv, symObjAddr: 0x5D8, symBinAddr: 0x1F588, symSize: 0x7C }
+  - { offset: 0x1277AE, size: 0x8, addend: 0x0, symName: __ZN6DiskOp4readEPvjj, symObjAddr: 0x1CC, symBinAddr: 0x1F17C, symSize: 0x78 }
+  - { offset: 0x12789D, size: 0x8, addend: 0x0, symName: __ZN6DiskOp5writeEPKvjj, symObjAddr: 0x244, symBinAddr: 0x1F1F4, symSize: 0x8 }
+  - { offset: 0x1278F7, size: 0x8, addend: 0x0, symName: __ZN6DiskOp5writeEPKvjj, symObjAddr: 0x244, symBinAddr: 0x1F1F4, symSize: 0x8 }
+  - { offset: 0x127A58, size: 0x8, addend: 0x0, symName: __ZN10DiskOpImpl5writeEPKvjj.cold.1, symObjAddr: 0x2BE8, symBinAddr: 0x21E4C, symSize: 0x28 }
+  - { offset: 0x127ABC, size: 0x8, addend: 0x0, symName: __ZN6DiskOp5beginEv, symObjAddr: 0x37C, symBinAddr: 0x1F32C, symSize: 0x48 }
+  - { offset: 0x127B9D, size: 0x8, addend: 0x0, symName: __ZN6DiskOp4syncEv, symObjAddr: 0x3C4, symBinAddr: 0x1F374, symSize: 0x8 }
+  - { offset: 0x127BCA, size: 0x8, addend: 0x0, symName: __ZN6DiskOp4syncEv, symObjAddr: 0x3C4, symBinAddr: 0x1F374, symSize: 0x8 }
+  - { offset: 0x127BF4, size: 0x8, addend: 0x0, symName: __ZN10DiskOpImpl9syncReadsEv, symObjAddr: 0x3CC, symBinAddr: 0x1F37C, symSize: 0x104 }
+  - { offset: 0x128038, size: 0x8, addend: 0x0, symName: __ZNSt3__16__treeIjNS_4lessIjEENS_9allocatorIjEEE7destroyEPNS_11__tree_nodeIjPvEE, symObjAddr: 0xEB8, symBinAddr: 0x1FDAC, symSize: 0x2C }
+  - { offset: 0x1280FC, size: 0x8, addend: 0x0, symName: __ZN6DiskOp3endEv, symObjAddr: 0x4D0, symBinAddr: 0x1F480, symSize: 0x8 }
+  - { offset: 0x128129, size: 0x8, addend: 0x0, symName: __ZN6DiskOp3endEv, symObjAddr: 0x4D0, symBinAddr: 0x1F480, symSize: 0x8 }
+  - { offset: 0x128153, size: 0x8, addend: 0x0, symName: __ZN10DiskOpImpl14endTranscationEv, symObjAddr: 0x4D8, symBinAddr: 0x1F488, symSize: 0x7C }
+  - { offset: 0x12847E, size: 0x8, addend: 0x0, symName: __ZNSt3__16vectorIjNS_9allocatorIjEEE6insertB9nqe220106INS_21__tree_const_iteratorIjPNS_11__tree_nodeIjPvEElEELi0EEENS_11__wrap_iterIPjEENSB_IPKjEET_SH_, symObjAddr: 0x130C, symBinAddr: 0x201D8, symSize: 0x58 }
+  - { offset: 0x1284D3, size: 0x8, addend: 0x0, symName: __ZNSt3__16vectorIjNS_9allocatorIjEEE6insertB9nqe220106INS_21__tree_const_iteratorIjPNS_11__tree_nodeIjPvEElEELi0EEENS_11__wrap_iterIPjEENSB_IPKjEET_SH_, symObjAddr: 0x130C, symBinAddr: 0x201D8, symSize: 0x58 }
+  - { offset: 0x1284F9, size: 0x8, addend: 0x0, symName: __ZNSt3__16vectorIjNS_9allocatorIjEEE6insertB9nqe220106INS_21__tree_const_iteratorIjPNS_11__tree_nodeIjPvEElEELi0EEENS_11__wrap_iterIPjEENSB_IPKjEET_SH_, symObjAddr: 0x130C, symBinAddr: 0x201D8, symSize: 0x58 }
+  - { offset: 0x1285D0, size: 0x8, addend: 0x0, symName: __ZN10DiskOpImpl10contWritesEv, symObjAddr: 0x55C, symBinAddr: 0x1F50C, symSize: 0x74 }
+  - { offset: 0x128748, size: 0x8, addend: 0x0, symName: __ZN6DiskOp4contEv, symObjAddr: 0x554, symBinAddr: 0x1F504, symSize: 0x8 }
+  - { offset: 0x128775, size: 0x8, addend: 0x0, symName: __ZN6DiskOp4contEv, symObjAddr: 0x554, symBinAddr: 0x1F504, symSize: 0x8 }
+  - { offset: 0x128816, size: 0x8, addend: 0x0, symName: __ZN6DiskOp5abortEv, symObjAddr: 0x5D0, symBinAddr: 0x1F580, symSize: 0x8 }
+  - { offset: 0x128843, size: 0x8, addend: 0x0, symName: __ZN6DiskOp5abortEv, symObjAddr: 0x5D0, symBinAddr: 0x1F580, symSize: 0x8 }
+  - { offset: 0x128899, size: 0x8, addend: 0x0, symName: __ZN6DiskOp8opCountsEv, symObjAddr: 0x654, symBinAddr: 0x1F604, symSize: 0xC }
+  - { offset: 0x1288C6, size: 0x8, addend: 0x0, symName: __ZN6DiskOp8opCountsEv, symObjAddr: 0x654, symBinAddr: 0x1F604, symSize: 0xC }
+  - { offset: 0x128942, size: 0x8, addend: 0x0, symName: __ZN6DiskOp4initEv, symObjAddr: 0x660, symBinAddr: 0x1F610, symSize: 0x8 }
+  - { offset: 0x12896F, size: 0x8, addend: 0x0, symName: __ZN6DiskOp4initEv, symObjAddr: 0x660, symBinAddr: 0x1F610, symSize: 0x8 }
+  - { offset: 0x128999, size: 0x8, addend: 0x0, symName: __ZN10DiskOpImpl4initEv, symObjAddr: 0x668, symBinAddr: 0x1F618, symSize: 0xB8 }
+  - { offset: 0x128B34, size: 0x8, addend: 0x0, symName: __ZN6DiskOp10deleteFileEPKc, symObjAddr: 0x720, symBinAddr: 0x1F6D0, symSize: 0x8 }
+  - { offset: 0x128B70, size: 0x8, addend: 0x0, symName: __ZN6DiskOp10deleteFileEPKc, symObjAddr: 0x720, symBinAddr: 0x1F6D0, symSize: 0x8 }
+  - { offset: 0x128BA3, size: 0x8, addend: 0x0, symName: __ZN10DiskOpImpl10deleteFileEPKc, symObjAddr: 0x728, symBinAddr: 0x1F6D8, symSize: 0x50 }
+  - { offset: 0x128C3D, size: 0x8, addend: 0x0, symName: __ZN10DiskOpImpl13doUpdateBeginEv, symObjAddr: 0x25A0, symBinAddr: 0x213E4, symSize: 0xA8 }
+  - { offset: 0x128C7F, size: 0x8, addend: 0x0, symName: __ZN10DiskOpImpl13doUpdateBeginEv, symObjAddr: 0x25A0, symBinAddr: 0x213E4, symSize: 0xA8 }
+  - { offset: 0x128C9E, size: 0x8, addend: 0x0, symName: __ZN10DiskOpImpl13doUpdateBeginEv, symObjAddr: 0x25A0, symBinAddr: 0x213E4, symSize: 0xA8 }
+  - { offset: 0x128E27, size: 0x8, addend: 0x0, symName: __ZN10DiskOpImpl11doUpdateEndEv, symObjAddr: 0x2648, symBinAddr: 0x2148C, symSize: 0x70 }
+  - { offset: 0x128EFB, size: 0x8, addend: 0x0, symName: __ZN6DiskOp10insertFileEPKcPKvm, symObjAddr: 0x778, symBinAddr: 0x1F728, symSize: 0x8 }
+  - { offset: 0x128F55, size: 0x8, addend: 0x0, symName: __ZN6DiskOp10insertFileEPKcPKvm, symObjAddr: 0x778, symBinAddr: 0x1F728, symSize: 0x8 }
+  - { offset: 0x128F98, size: 0x8, addend: 0x0, symName: __ZN10DiskOpImpl10insertFileEPKcPKvm, symObjAddr: 0x780, symBinAddr: 0x1F730, symSize: 0x110 }
+  - { offset: 0x12914F, size: 0x8, addend: 0x0, symName: __ZN6DiskOp11replaceFileEPKcPKvm, symObjAddr: 0x890, symBinAddr: 0x1F840, symSize: 0x8 }
+  - { offset: 0x1291A9, size: 0x8, addend: 0x0, symName: __ZN6DiskOp11replaceFileEPKcPKvm, symObjAddr: 0x890, symBinAddr: 0x1F840, symSize: 0x8 }
+  - { offset: 0x1291EC, size: 0x8, addend: 0x0, symName: __ZN10DiskOpImpl11replaceFileEPKcPKvm, symObjAddr: 0x898, symBinAddr: 0x1F848, symSize: 0x1C8 }
+  - { offset: 0x1293A1, size: 0x8, addend: 0x0, symName: __ZN6DiskOp16unfinishedWritesEv, symObjAddr: 0xA60, symBinAddr: 0x1FA10, symSize: 0x8 }
+  - { offset: 0x1293CE, size: 0x8, addend: 0x0, symName: __ZN6DiskOp16unfinishedWritesEv, symObjAddr: 0xA60, symBinAddr: 0x1FA10, symSize: 0x8 }
+  - { offset: 0x129401, size: 0x8, addend: 0x0, symName: __ZN10DiskOpImpl19getUnfinishedWritesEv, symObjAddr: 0xA68, symBinAddr: 0x1FA18, symSize: 0xE0 }
+  - { offset: 0x129802, size: 0x8, addend: 0x0, symName: __ZNSt3__16vectorI11WriteParamsNS_9allocatorIS1_EEE16__destroy_vectorclB9nqe220106Ev, symObjAddr: 0x29B8, symBinAddr: 0x217E8, symSize: 0x74 }
+  - { offset: 0x129C6D, size: 0x8, addend: 0x0, symName: __ZN11WriteParamsC2EjjPh, symObjAddr: 0xB48, symBinAddr: 0x1FAF8, symSize: 0xEC }
+  - { offset: 0x12A4F9, size: 0x8, addend: 0x0, symName: __ZNSt3__16__treeIjNS_4lessIjEENS_9allocatorIjEEE14__tree_deleterclB9nqe220106EPNS_11__tree_nodeIjPvEE, symObjAddr: 0xEE4, symBinAddr: 0x1FDD8, symSize: 0x4C }
+  - { offset: 0x12A643, size: 0x8, addend: 0x0, symName: __ZN10DiskOpImpl11ensure_syncEjj.cold.1, symObjAddr: 0x2C10, symBinAddr: 0x21E74, symSize: 0x28 }
+  - { offset: 0x12A963, size: 0x8, addend: 0x0, symName: __ZNSt3__16__treeIjNS_4lessIjEENS_9allocatorIjEEE16__insert_node_atEPNS_15__tree_end_nodeIPNS_16__tree_node_baseIPvEEEERSA_SA_, symObjAddr: 0x10CC, symBinAddr: 0x1FFC0, symSize: 0x50 }
+  - { offset: 0x12AA0B, size: 0x8, addend: 0x0, symName: __ZNSt3__16vectorIjNS_9allocatorIjEEE18__insert_with_sizeB9nqe220106INS_17_ClassicAlgPolicyENS_21__tree_const_iteratorIjPNS_11__tree_nodeIjPvEElEESB_EENS_11__wrap_iterIPjEENSC_IPKjEET0_T1_l, symObjAddr: 0x1364, symBinAddr: 0x20230, symSize: 0x25C }
+  - { offset: 0x12B626, size: 0x8, addend: 0x0, symName: __ZNSt3__19__advanceB9nqe220106INS_21__tree_const_iteratorIjPNS_11__tree_nodeIjPvEElEEEEvRT_NS_15iterator_traitsIS7_E15difference_typeENS_26bidirectional_iterator_tagE, symObjAddr: 0x15C0, symBinAddr: 0x2048C, symSize: 0x8C }
+  - { offset: 0x12BF16, size: 0x8, addend: 0x0, symName: __ZZNSt3__16vectorI11WriteParamsNS_9allocatorIS1_EEE12emplace_backIJRjjPhEEERS1_DpOT_ENKUlvE0_clEv, symObjAddr: 0x2734, symBinAddr: 0x21578, symSize: 0x34 }
+  - { offset: 0x12BF4F, size: 0x8, addend: 0x0, symName: __ZNSt3__16vectorI11WriteParamsNS_9allocatorIS1_EEE24__emplace_back_slow_pathIJRjjPhEEEPS1_DpOT_, symObjAddr: 0x2768, symBinAddr: 0x215AC, symSize: 0x144 }
+  - { offset: 0x12C462, size: 0x8, addend: 0x0, symName: __ZNSt3__114__split_bufferI11WriteParamsRNS_9allocatorIS1_EEED2Ev, symObjAddr: 0x2968, symBinAddr: 0x21798, symSize: 0x50 }
+  - { offset: 0x12C5EF, size: 0x8, addend: 0x0, symName: __ZNSt3__119__allocate_at_leastB9nqe220106INS_9allocatorI11WriteParamsEENS_16allocator_traitsIS3_EEEENS_19__allocation_resultINT0_7pointerENS7_9size_typeEEERT_m, symObjAddr: 0x28C0, symBinAddr: 0x216F0, symSize: 0x44 }
+  - { offset: 0x12C881, size: 0x8, addend: 0x0, symName: __ZN10DiskOpImplD2Ev, symObjAddr: 0x2AA4, symBinAddr: 0x21884, symSize: 0x90 }
+  - { offset: 0x12CD4C, size: 0x8, addend: 0x0, symName: '__ZNSt3__120__shared_ptr_pointerIPhZN11WriteParamsC1EjjS1_E3$_0NS_9allocatorIhEEED1Ev', symObjAddr: 0x2B34, symBinAddr: 0x21914, symSize: 0x4 }
+  - { offset: 0x12CD70, size: 0x8, addend: 0x0, symName: '__ZNSt3__120__shared_ptr_pointerIPhZN11WriteParamsC1EjjS1_E3$_0NS_9allocatorIhEEED1Ev', symObjAddr: 0x2B34, symBinAddr: 0x21914, symSize: 0x4 }
+  - { offset: 0x12CDAB, size: 0x8, addend: 0x0, symName: '__ZNSt3__120__shared_ptr_pointerIPhZN11WriteParamsC1EjjS1_E3$_0NS_9allocatorIhEEED0Ev', symObjAddr: 0x2B38, symBinAddr: 0x21918, symSize: 0x14 }
+  - { offset: 0x12CE12, size: 0x8, addend: 0x0, symName: '__ZNSt3__120__shared_ptr_pointerIPhZN11WriteParamsC1EjjS1_E3$_0NS_9allocatorIhEEE16__on_zero_sharedEv', symObjAddr: 0x2B4C, symBinAddr: 0x2192C, symSize: 0x10 }
+  - { offset: 0x12CE57, size: 0x8, addend: 0x0, symName: '__ZNKSt3__120__shared_ptr_pointerIPhZN11WriteParamsC1EjjS1_E3$_0NS_9allocatorIhEEE13__get_deleterERKSt9type_info', symObjAddr: 0x2B5C, symBinAddr: 0x2193C, symSize: 0x3C }
+  - { offset: 0x12CEA5, size: 0x8, addend: 0x0, symName: __ZNKSt9type_infoeqB9nqe220106ERKS_, symObjAddr: 0x2B9C, symBinAddr: 0x2197C, symSize: 0x4C }
+  - { offset: 0x12CF87, size: 0x8, addend: 0x0, symName: '__ZNSt3__120__shared_ptr_pointerIPhZN11WriteParamsC1EjjS1_E3$_0NS_9allocatorIhEEE21__on_zero_shared_weakEv', symObjAddr: 0x2B98, symBinAddr: 0x21978, symSize: 0x4 }
+  - { offset: 0x12CFBB, size: 0x8, addend: 0x0, symName: '__ZNSt3__120__shared_ptr_pointerIPhZN11WriteParamsC1EjjS1_E3$_0NS_9allocatorIhEEE21__on_zero_shared_weakEv', symObjAddr: 0x2B98, symBinAddr: 0x21978, symSize: 0x4 }
+  - { offset: 0x12CFDF, size: 0x8, addend: 0x0, symName: '__ZNSt3__120__shared_ptr_pointerIPhZN11WriteParamsC1EjjS1_E3$_0NS_9allocatorIhEEE21__on_zero_shared_weakEv', symObjAddr: 0x2B98, symBinAddr: 0x21978, symSize: 0x4 }
+  - { offset: 0x12EE08, size: 0x8, addend: 0x0, symName: '+[JLDialSourceModel createModel:]', symObjAddr: 0x0, symBinAddr: 0x219C8, symSize: 0x128 }
+  - { offset: 0x12EE73, size: 0x8, addend: 0x0, symName: '+[JLDialSourceModel createModel:]', symObjAddr: 0x0, symBinAddr: 0x219C8, symSize: 0x128 }
+  - { offset: 0x12EEC6, size: 0x8, addend: 0x0, symName: '-[JLDialSourceModel size]', symObjAddr: 0x128, symBinAddr: 0x21AF0, symSize: 0x10 }
+  - { offset: 0x12EEFD, size: 0x8, addend: 0x0, symName: '-[JLDialSourceModel setSize:]', symObjAddr: 0x138, symBinAddr: 0x21B00, symSize: 0x10 }
+  - { offset: 0x12EF3A, size: 0x8, addend: 0x0, symName: '-[JLDialSourceModel crc]', symObjAddr: 0x148, symBinAddr: 0x21B10, symSize: 0x10 }
+  - { offset: 0x12EF71, size: 0x8, addend: 0x0, symName: '-[JLDialSourceModel setCrc:]', symObjAddr: 0x158, symBinAddr: 0x21B20, symSize: 0x10 }
+  - { offset: 0x12F023, size: 0x8, addend: 0x0, symName: _diskio_initialization, symObjAddr: 0x0, symBinAddr: 0x21B30, symSize: 0xC }
+  - { offset: 0x12F03D, size: 0x8, addend: 0x0, symName: _SZ_RAMDISK, symObjAddr: 0x2AE0, symBinAddr: 0x37988, symSize: 0x0 }
+  - { offset: 0x12F059, size: 0x8, addend: 0x0, symName: _static_init, symObjAddr: 0x7C, symBinAddr: 0x21BAC, symSize: 0x48 }
+  - { offset: 0x12F07F, size: 0x8, addend: 0x0, symName: _static_init.is_inited, symObjAddr: 0x2B40, symBinAddr: 0x37744, symSize: 0x0 }
+  - { offset: 0x12F0BC, size: 0x8, addend: 0x0, symName: _Stat, symObjAddr: 0x2AF0, symBinAddr: 0x376F4, symSize: 0x0 }
+  - { offset: 0x12F158, size: 0x8, addend: 0x0, symName: _Buffer, symObjAddr: 0x2AE8, symBinAddr: 0x37990, symSize: 0x0 }
+  - { offset: 0x12F1A9, size: 0x8, addend: 0x0, symName: _diskio_initialization, symObjAddr: 0x0, symBinAddr: 0x21B30, symSize: 0xC }
+  - { offset: 0x12F1CE, size: 0x8, addend: 0x0, symName: _diskio_destroy, symObjAddr: 0xC, symBinAddr: 0x21B3C, symSize: 0xC }
+  - { offset: 0x12F1E4, size: 0x8, addend: 0x0, symName: _get_ram_disk_size, symObjAddr: 0x18, symBinAddr: 0x21B48, symSize: 0xC }
+  - { offset: 0x12F1FE, size: 0x8, addend: 0x0, symName: _get_status, symObjAddr: 0x24, symBinAddr: 0x21B54, symSize: 0x58 }
+  - { offset: 0x12F241, size: 0x8, addend: 0x0, symName: _static_close, symObjAddr: 0xC4, symBinAddr: 0x21BF4, symSize: 0x8 }
+  - { offset: 0x12F25B, size: 0x8, addend: 0x0, symName: _static_fini, symObjAddr: 0xCC, symBinAddr: 0x21BFC, symSize: 0x8 }
+  - { offset: 0x12F2A0, size: 0x8, addend: 0x0, symName: _disk_initialize, symObjAddr: 0xD4, symBinAddr: 0x21C04, symSize: 0x58 }
+  - { offset: 0x12F2F0, size: 0x8, addend: 0x0, symName: _disk_status, symObjAddr: 0x12C, symBinAddr: 0x21C5C, symSize: 0x18 }
+  - { offset: 0x12F32B, size: 0x8, addend: 0x0, symName: _disk_read, symObjAddr: 0x144, symBinAddr: 0x21C74, symSize: 0x68 }
+  - { offset: 0x12F3E0, size: 0x8, addend: 0x0, symName: _disk_write, symObjAddr: 0x1AC, symBinAddr: 0x21CDC, symSize: 0x8C }
+  - { offset: 0x12F49B, size: 0x8, addend: 0x0, symName: _disk_ioctl, symObjAddr: 0x238, symBinAddr: 0x21D68, symSize: 0x7C }
+  - { offset: 0x12F4F2, size: 0x8, addend: 0x0, symName: _get_fattime, symObjAddr: 0x2B4, symBinAddr: 0x21DE4, symSize: 0x68 }
+...

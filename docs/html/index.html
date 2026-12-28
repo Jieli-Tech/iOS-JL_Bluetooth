@@ -6,7 +6,7 @@
   <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>欢迎使用杰理之家SDK(IOS)开发说明 &mdash; 杰理之家开发文档(IOS) 1.14.0 文档</title>
+  <title>欢迎使用杰理之家SDK(iOS)开发说明 &mdash; 杰理之家开发文档(iOS) 1.16.0 文档</title>
       <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=b86133f3" />
       <link rel="stylesheet" type="text/css" href="_static/css/theme.css?v=9edc463e" />
       <link rel="stylesheet" type="text/css" href="_static/graphviz.css?v=4ae1632d" />
@@ -15,7 +15,7 @@
   
       <script src="_static/jquery.js?v=5d32c60e"></script>
       <script src="_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
-      <script src="_static/documentation_options.js?v=5f634838"></script>
+      <script src="_static/documentation_options.js?v=ba97674d"></script>
       <script src="_static/doctools.js?v=fd6eb6e6"></script>
       <script src="_static/sphinx_highlight.js?v=6ffebe34"></script>
       <script src="_static/translations.js?v=540d3cec"></script>
@@ -51,21 +51,50 @@
 </ul>
 <p class="caption" role="heading"><span class="caption-text">开发说明</span></p>
 <ul>
-<li class="toctree-l1"><a class="reference internal" href="Development/import_desc.html">1.接入流程</a></li>
-<li class="toctree-l1"><a class="reference internal" href="Development/function.html">2.功能模块说明</a></li>
-<li class="toctree-l1"><a class="reference internal" href="Development/browse_desc.html">3 目录浏览</a></li>
+<li class="toctree-l1"><a class="reference internal" href="Development/import_desc.html">1. 接入流程</a></li>
+<li class="toctree-l1"><a class="reference internal" href="Development/function/index.html">2.功能模块开发说明</a></li>
+<li class="toctree-l1"><a class="reference internal" href="Development/function/cmd_system_device_info.html">2.1. 设备信息与系统信息</a></li>
+<li class="toctree-l1"><a class="reference internal" href="Development/function/cmd_device_volume.html">2.2. 音量控制功能</a></li>
+<li class="toctree-l1"><a class="reference internal" href="Development/function/cmd_device_media_controller.html">2.3 设备音乐控制</a></li>
+<li class="toctree-l1"><a class="reference internal" href="Development/function/cmd_device_eq.html">2.4 均衡器调试功能</a></li>
+<li class="toctree-l1"><a class="reference internal" href="Development/function/cmd_device_alarm.html">2.5 闹钟功能</a></li>
+<li class="toctree-l1"><a class="reference internal" href="Development/function/cmd_device_linein.html">2.6 外接设备控制功能（LineIn）</a></li>
+<li class="toctree-l1"><a class="reference internal" href="Development/function/cmd_device_fm.html">2.7 FM 控制功能</a></li>
+<li class="toctree-l1"><a class="reference internal" href="Development/function/cmd_device_light.html">2.8 灯光控制功能</a></li>
+<li class="toctree-l1"><a class="reference internal" href="Development/function/cmd_device_id3.html">2.9 ID3 信息控制功能</a></li>
+<li class="toctree-l1"><a class="reference internal" href="Development/function/cmd_device_tws.html">2.10 TWS 耳机功能</a></li>
+<li class="toctree-l1"><a class="reference internal" href="Development/function/cmd_device_soundcard.html">2.11 声卡功能配置</a></li>
+<li class="toctree-l1"><a class="reference internal" href="Development/function/cmd_device_find.html">2.12 查找设备功能</a></li>
+<li class="toctree-l1"><a class="reference internal" href="Development/function/cmd_device_custom.html">2.13 用户自定义命令功能</a></li>
+<li class="toctree-l1"><a class="reference internal" href="Development/function/cmd_device_ota.html">2.14 OTA 升级功能</a></li>
+<li class="toctree-l1"><a class="reference internal" href="Development/function/cmd_device_tips_voice.html">2.15 设备提示音替换</a></li>
+<li class="toctree-l1"><a class="reference internal" href="Development/function/cmd_device_screen.html">2.16 彩屏充电仓功能</a></li>
+<li class="toctree-l1"><a class="reference internal" href="Development/function/cmd_device_spdif.html">2.17 SPDIF/PC 模式</a></li>
+<li class="toctree-l1"><a class="reference internal" href="Development/function/cmd_device_pc_server.html">2.18 PC 从机模式</a></li>
+<li class="toctree-l1"><a class="reference internal" href="Development/function/cmd_device_record.html">2.19 设备录音传输</a></li>
+<li class="toctree-l1"><a class="reference internal" href="Development/function/cmd_device_file_transport.html">2.20 普通文件传输</a></li>
+<li class="toctree-l1"><a class="reference internal" href="Development/function/cmd_device_dial_transport.html">2.21  表盘文件（资源文件）传输</a></li>
+<li class="toctree-l1"><a class="reference internal" href="Development/function/cmd_device_popup.html">2.22 弹窗逻辑接口使用</a></li>
+<li class="toctree-l1"><a class="reference internal" href="Development/function/cmd_device_pid_vid.html">2.23 PID/VID 设备产品图与配置接口</a></li>
+<li class="toctree-l1"><a class="reference internal" href="Development/browse_desc.html">3. 目录浏览</a></li>
 <li class="toctree-l1"><a class="reference internal" href="Development/translation_desc.html">4. 翻译传输功能使用</a></li>
 <li class="toctree-l1"><a class="reference internal" href="Development/auracast_desc.html">5. Auracast 设备广播与发射设置交互</a></li>
 <li class="toctree-l1"><a class="reference internal" href="Development/gatt_over_edr_desc.html">6. GATT Over Edr 连接</a></li>
+<li class="toctree-l1"><a class="reference internal" href="Development/JLStreamTransfer.html">7. 流媒体传输</a></li>
+<li class="toctree-l1"><a class="reference internal" href="Development/av_control_desc.html">8. 音视频控制（拍照 / 录像 / 录音）</a></li>
 </ul>
 <p class="caption" role="heading"><span class="caption-text">工程介绍</span></p>
 <ul>
 <li class="toctree-l1"><a class="reference internal" href="resource/index.html">1. SDK开发包介绍</a></li>
 <li class="toctree-l1"><a class="reference internal" href="resource/index.html#id1">2. 功能实现参考</a></li>
+<li class="toctree-l1"><a class="reference internal" href="resource/JLBmpConvertKit.html">3. 资源处理框架 (JLBmpConvertKit)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="resource/JLVideoTool.html">4. 图片处理与视频编码工具库 (JLVideoTool)</a></li>
 </ul>
 <p class="caption" role="heading"><span class="caption-text">其他</span></p>
 <ul>
 <li class="toctree-l1"><a class="reference internal" href="Other/debug.html">测试调试</a></li>
+<li class="toctree-l1"><a class="reference internal" href="Other/faq.html">常见问题（FAQ）</a></li>
+<li class="toctree-l1"><a class="reference internal" href="Other/AccessorySetupKit.html">AccessorySetupKit 接入指南(<span class="xref std std-ref">🌟BETA🌟</span>)</a></li>
 <li class="toctree-l1"><a class="reference internal" href="Other/version.html">发布记录</a></li>
 <li class="toctree-l1"><a class="reference internal" href="Other/openSourceCommunity.html">开源社区</a></li>
 </ul>
@@ -76,7 +105,7 @@
 
     <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="移动版导航菜单" >
           <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
-          <a href="#">杰理之家开发文档(IOS)</a>
+          <a href="#">杰理之家开发文档(iOS)</a>
       </nav>
 
       <div class="wy-nav-content">
@@ -84,7 +113,7 @@
           <div role="navigation" aria-label="页面导航">
   <ul class="wy-breadcrumbs">
       <li><a href="#" class="icon icon-home" aria-label="Home"></a></li>
-      <li class="breadcrumb-item active">欢迎使用杰理之家SDK(IOS)开发说明</li>
+      <li class="breadcrumb-item active">欢迎使用杰理之家SDK(iOS)开发说明</li>
       <li class="wy-breadcrumbs-aside">
       </li>
   </ul>
@@ -98,7 +127,7 @@
 </a>
 </figure>
 <section id="sdk-ios">
-<h1>欢迎使用杰理之家SDK(IOS)开发说明<a class="headerlink" href="#sdk-ios" title="链接到此标题。"></a></h1>
+<h1>欢迎使用杰理之家SDK(iOS)开发说明<a class="headerlink" href="#sdk-ios" title="链接到此标题。"></a></h1>
 <div class="admonition note">
 <p class="admonition-title">备注</p>
 <p>本开源项目文档由杰理官方推出，从 <code class="docutils literal notranslate"><span class="pre">开发框架</span></code> / <code class="docutils literal notranslate"><span class="pre">开发说明</span></code> / <code class="docutils literal notranslate"><span class="pre">其他</span></code> 等一系列文档帮助开发者快速进行蓝牙开发。</p>
@@ -112,12 +141,296 @@
 <div class="toctree-wrapper compound">
 <p class="caption" role="heading"><span class="caption-text">开发说明</span></p>
 <ul>
-<li class="toctree-l1"><a class="reference internal" href="Development/import_desc.html">1.接入流程</a></li>
-<li class="toctree-l1"><a class="reference internal" href="Development/function.html">2.功能模块说明</a></li>
-<li class="toctree-l1"><a class="reference internal" href="Development/browse_desc.html">3 目录浏览</a></li>
-<li class="toctree-l1"><a class="reference internal" href="Development/translation_desc.html">4. 翻译传输功能使用</a></li>
-<li class="toctree-l1"><a class="reference internal" href="Development/auracast_desc.html">5. Auracast 设备广播与发射设置交互</a></li>
-<li class="toctree-l1"><a class="reference internal" href="Development/gatt_over_edr_desc.html">6. GATT Over Edr 连接</a></li>
+<li class="toctree-l1"><a class="reference internal" href="Development/import_desc.html">1. 接入流程</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="Development/import_desc.html#id2">1.1 支持环境</a></li>
+<li class="toctree-l2"><a class="reference internal" href="Development/import_desc.html#id3">1.2 库导入</a></li>
+<li class="toctree-l2"><a class="reference internal" href="Development/import_desc.html#id7">1.3 快速开始</a></li>
+<li class="toctree-l2"><a class="reference internal" href="Development/import_desc.html#sdk">1.4 SDK 使用的两种方式</a></li>
+<li class="toctree-l2"><a class="reference internal" href="Development/import_desc.html#jl-pihome">1.5 JL_PiHome 工程接入现状</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="Development/function/index.html">2.功能模块开发说明</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="Development/function/index.html#id2">目录</a></li>
+<li class="toctree-l2"><a class="reference internal" href="Development/function/index.html#id3">快速导航</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="Development/function/cmd_system_device_info.html">2.1. 设备信息与系统信息</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="Development/function/cmd_system_device_info.html#id2">2.1.1 概述</a></li>
+<li class="toctree-l2"><a class="reference internal" href="Development/function/cmd_system_device_info.html#id3">2.1.2 核心数据模型</a></li>
+<li class="toctree-l2"><a class="reference internal" href="Development/function/cmd_system_device_info.html#id19">2.1.3 设备灯光相关枚举</a></li>
+<li class="toctree-l2"><a class="reference internal" href="Development/function/cmd_system_device_info.html#id20">2.1.4 常用接口示例</a></li>
+<li class="toctree-l2"><a class="reference internal" href="Development/function/cmd_system_device_info.html#id29">2.1.5 已废弃属性说明</a></li>
+<li class="toctree-l2"><a class="reference internal" href="Development/function/cmd_system_device_info.html#id30">2.1.6 注意事项</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="Development/function/cmd_device_volume.html">2.2. 音量控制功能</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="Development/function/cmd_device_volume.html#id2">2.2.1 概述</a></li>
+<li class="toctree-l2"><a class="reference internal" href="Development/function/cmd_device_volume.html#id3">2.2.2 核心功能</a></li>
+<li class="toctree-l2"><a class="reference internal" href="Development/function/cmd_device_volume.html#id4">2.2.3 技术栈</a></li>
+<li class="toctree-l2"><a class="reference internal" href="Development/function/cmd_device_volume.html#id5">2.2.4 实现步骤</a></li>
+<li class="toctree-l2"><a class="reference internal" href="Development/function/cmd_device_volume.html#api">2.2.5 相关 API</a></li>
+<li class="toctree-l2"><a class="reference internal" href="Development/function/cmd_device_volume.html#id15">2.2.6 注意事项</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="Development/function/cmd_device_media_controller.html">2.3 设备音乐控制</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="Development/function/cmd_device_media_controller.html#id2">2.3.1 功能描述</a></li>
+<li class="toctree-l2"><a class="reference internal" href="Development/function/cmd_device_media_controller.html#id3">2.3.2 示例代码</a></li>
+<li class="toctree-l2"><a class="reference internal" href="Development/function/cmd_device_media_controller.html#id4">2.3.3 相关接口</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="Development/function/cmd_device_eq.html">2.4 均衡器调试功能</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="Development/function/cmd_device_eq.html#id2">2.4.1 功能描述</a></li>
+<li class="toctree-l2"><a class="reference internal" href="Development/function/cmd_device_eq.html#id3">2.4.2 数据结构</a></li>
+<li class="toctree-l2"><a class="reference internal" href="Development/function/cmd_device_eq.html#api">2.4.3 API 接口</a></li>
+<li class="toctree-l2"><a class="reference internal" href="Development/function/cmd_device_eq.html#id5">2.4.4 使用示例</a></li>
+<li class="toctree-l2"><a class="reference internal" href="Development/function/cmd_device_eq.html#eq-slider">2.4.5 动态 EQ Slider 实现</a></li>
+<li class="toctree-l2"><a class="reference internal" href="Development/function/cmd_device_eq.html#id9">2.4.6 监听 EQ 变化</a></li>
+<li class="toctree-l2"><a class="reference internal" href="Development/function/cmd_device_eq.html#id13">2.4.7 混响/限幅设置（可选）</a></li>
+<li class="toctree-l2"><a class="reference internal" href="Development/function/cmd_device_eq.html#id17">2.4.8 注意事项</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="Development/function/cmd_device_alarm.html">2.5 闹钟功能</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="Development/function/cmd_device_alarm.html#id2">2.5.1 功能描述</a></li>
+<li class="toctree-l2"><a class="reference internal" href="Development/function/cmd_device_alarm.html#id3">2.5.2 数据模型</a></li>
+<li class="toctree-l2"><a class="reference internal" href="Development/function/cmd_device_alarm.html#api">2.5.3 API 接口</a></li>
+<li class="toctree-l2"><a class="reference internal" href="Development/function/cmd_device_alarm.html#id12">2.5.4 使用示例</a></li>
+<li class="toctree-l2"><a class="reference internal" href="Development/function/cmd_device_alarm.html#id27">2.5.5 监听闹钟事件</a></li>
+<li class="toctree-l2"><a class="reference internal" href="Development/function/cmd_device_alarm.html#id30">2.5.6 完整示例代码</a></li>
+<li class="toctree-l2"><a class="reference internal" href="Development/function/cmd_device_alarm.html#id31">2.5.7 注意事项</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="Development/function/cmd_device_linein.html">2.6 外接设备控制功能（LineIn）</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="Development/function/cmd_device_linein.html#id1">2.6.1 功能描述</a></li>
+<li class="toctree-l2"><a class="reference internal" href="Development/function/cmd_device_linein.html#id2">2.6.2 数据模型</a></li>
+<li class="toctree-l2"><a class="reference internal" href="Development/function/cmd_device_linein.html#api">2.6.3 API 接口</a></li>
+<li class="toctree-l2"><a class="reference internal" href="Development/function/cmd_device_linein.html#id6">2.6.4 使用示例</a></li>
+<li class="toctree-l2"><a class="reference internal" href="Development/function/cmd_device_linein.html#id10">2.6.5 获取 LineIn 状态</a></li>
+<li class="toctree-l2"><a class="reference internal" href="Development/function/cmd_device_linein.html#id12">2.6.6 注意事项</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="Development/function/cmd_device_fm.html">2.7 FM 控制功能</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="Development/function/cmd_device_fm.html#id1">2.7.1 功能描述</a></li>
+<li class="toctree-l2"><a class="reference internal" href="Development/function/cmd_device_fm.html#id2">2.7.2 数据模型</a></li>
+<li class="toctree-l2"><a class="reference internal" href="Development/function/cmd_device_fm.html#api">2.7.3 API 接口</a></li>
+<li class="toctree-l2"><a class="reference internal" href="Development/function/cmd_device_fm.html#id3">2.7.4 使用示例</a></li>
+<li class="toctree-l2"><a class="reference internal" href="Development/function/cmd_device_fm.html#id15">2.7.5 获取 FM 信息</a></li>
+<li class="toctree-l2"><a class="reference internal" href="Development/function/cmd_device_fm.html#id17">2.7.6 注意事项</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="Development/function/cmd_device_light.html">2.8 灯光控制功能</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="Development/function/cmd_device_light.html#id2">2.8.1 功能描述</a></li>
+<li class="toctree-l2"><a class="reference internal" href="Development/function/cmd_device_light.html#id3">2.8.2 数据模型</a></li>
+<li class="toctree-l2"><a class="reference internal" href="Development/function/cmd_device_light.html#api">2.8.3 API 接口</a></li>
+<li class="toctree-l2"><a class="reference internal" href="Development/function/cmd_device_light.html#id4">2.8.4 使用示例</a></li>
+<li class="toctree-l2"><a class="reference internal" href="Development/function/cmd_device_light.html#id9">2.8.5 参数说明</a></li>
+<li class="toctree-l2"><a class="reference internal" href="Development/function/cmd_device_light.html#id10">2.8.6 注意事项</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="Development/function/cmd_device_id3.html">2.9 ID3 信息控制功能</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="Development/function/cmd_device_id3.html#id1">2.9.1 功能描述</a></li>
+<li class="toctree-l2"><a class="reference internal" href="Development/function/cmd_device_id3.html#api">2.9.2 控制类 API 接口</a></li>
+<li class="toctree-l2"><a class="reference internal" href="Development/function/cmd_device_id3.html#id8">2.9.3 使用示例</a></li>
+<li class="toctree-l2"><a class="reference internal" href="Development/function/cmd_device_id3.html#id14">2.9.4 监听 ID3 信息</a></li>
+<li class="toctree-l2"><a class="reference internal" href="Development/function/cmd_device_id3.html#id18">2.9.5 ID3 信息属性</a></li>
+<li class="toctree-l2"><a class="reference internal" href="Development/function/cmd_device_id3.html#lrc">2.9.6 设备 LRC 歌词显示</a></li>
+<li class="toctree-l2"><a class="reference internal" href="Development/function/cmd_device_id3.html#id24">2.9.7 完整示例代码</a></li>
+<li class="toctree-l2"><a class="reference internal" href="Development/function/cmd_device_id3.html#id26">2.9.8 注意事项</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="Development/function/cmd_device_tws.html">2.10 TWS 耳机功能</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="Development/function/cmd_device_tws.html#id1">2.10.1 功能描述</a></li>
+<li class="toctree-l2"><a class="reference internal" href="Development/function/cmd_device_tws.html#id2">2.10.2 数据模型</a></li>
+<li class="toctree-l2"><a class="reference internal" href="Development/function/cmd_device_tws.html#api">2.10.3 API 接口</a></li>
+<li class="toctree-l2"><a class="reference internal" href="Development/function/cmd_device_tws.html#id30">2.10.4 使用示例</a></li>
+<li class="toctree-l2"><a class="reference internal" href="Development/function/cmd_device_tws.html#id50">2.10.5 注意事项</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="Development/function/cmd_device_soundcard.html">2.11 声卡功能配置</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="Development/function/cmd_device_soundcard.html#id2">2.11.1 功能描述</a></li>
+<li class="toctree-l2"><a class="reference internal" href="Development/function/cmd_device_soundcard.html#id3">2.11.2 数据模型</a></li>
+<li class="toctree-l2"><a class="reference internal" href="Development/function/cmd_device_soundcard.html#api">2.11.3 API 接口</a></li>
+<li class="toctree-l2"><a class="reference internal" href="Development/function/cmd_device_soundcard.html#id4">2.11.4 使用示例</a></li>
+<li class="toctree-l2"><a class="reference internal" href="Development/function/cmd_device_soundcard.html#id8">2.11.5 配置文档</a></li>
+<li class="toctree-l2"><a class="reference internal" href="Development/function/cmd_device_soundcard.html#id11">2.11.6 注意事项</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="Development/function/cmd_device_find.html">2.12 查找设备功能</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="Development/function/cmd_device_find.html#id2">2.12.1 功能描述</a></li>
+<li class="toctree-l2"><a class="reference internal" href="Development/function/cmd_device_find.html#id3">2.12.2 数据模型</a></li>
+<li class="toctree-l2"><a class="reference internal" href="Development/function/cmd_device_find.html#api">2.12.3 API 接口</a></li>
+<li class="toctree-l2"><a class="reference internal" href="Development/function/cmd_device_find.html#id8">2.12.4 使用示例</a></li>
+<li class="toctree-l2"><a class="reference internal" href="Development/function/cmd_device_find.html#id15">2.12.5 注意事项</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="Development/function/cmd_device_custom.html">2.13 用户自定义命令功能</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="Development/function/cmd_device_custom.html#id2">2.13.1 功能描述</a></li>
+<li class="toctree-l2"><a class="reference internal" href="Development/function/cmd_device_custom.html#id3">2.13.2 数据模型</a></li>
+<li class="toctree-l2"><a class="reference internal" href="Development/function/cmd_device_custom.html#api">2.13.3 API 接口</a></li>
+<li class="toctree-l2"><a class="reference internal" href="Development/function/cmd_device_custom.html#id8">2.13.4 使用示例</a></li>
+<li class="toctree-l2"><a class="reference internal" href="Development/function/cmd_device_custom.html#id14">2.13.5 注意事项</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="Development/function/cmd_device_ota.html">2.14 OTA 升级功能</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="Development/function/cmd_device_ota.html#id1">2.14.1 功能描述</a></li>
+<li class="toctree-l2"><a class="reference internal" href="Development/function/cmd_device_ota.html#id2">⚠️ 重要提醒：OTA 升级前置条件</a></li>
+<li class="toctree-l2"><a class="reference internal" href="Development/function/cmd_device_ota.html#id4">2.14.2 核心组件</a></li>
+<li class="toctree-l2"><a class="reference internal" href="Development/function/cmd_device_ota.html#id6">2.14.3 枚举类型</a></li>
+<li class="toctree-l2"><a class="reference internal" href="Development/function/cmd_device_ota.html#id7">2.14.4 OTA 返回结果</a></li>
+<li class="toctree-l2"><a class="reference internal" href="Development/function/cmd_device_ota.html#api">2.14.5 API 接口</a></li>
+<li class="toctree-l2"><a class="reference internal" href="Development/function/cmd_device_ota.html#id15">2.14.6 OTA 升级文件下载</a></li>
+<li class="toctree-l2"><a class="reference internal" href="Development/function/cmd_device_ota.html#id18">2.14.7 使用示例</a></li>
+<li class="toctree-l2"><a class="reference internal" href="Development/function/cmd_device_ota.html#id22">2.14.8 单备份回连详解</a></li>
+<li class="toctree-l2"><a class="reference internal" href="Development/function/cmd_device_ota.html#id28">2.14.9 OTA 失败原因分析</a></li>
+<li class="toctree-l2"><a class="reference internal" href="Development/function/cmd_device_ota.html#id33">2.14.10 调试技巧</a></li>
+<li class="toctree-l2"><a class="reference internal" href="Development/function/cmd_device_ota.html#id36">2.14.11 相关链接</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="Development/function/cmd_device_tips_voice.html">2.15 设备提示音替换</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="Development/function/cmd_device_tips_voice.html#id2">2.15.1 功能描述</a></li>
+<li class="toctree-l2"><a class="reference internal" href="Development/function/cmd_device_tips_voice.html#wts">2.15.2 音频文件转码 .WTS</a></li>
+<li class="toctree-l2"><a class="reference internal" href="Development/function/cmd_device_tips_voice.html#id5">2.15.3 打包/解包音频文件</a></li>
+<li class="toctree-l2"><a class="reference internal" href="Development/function/cmd_device_tips_voice.html#id8">2.15.4 获取设备的提示音信息</a></li>
+<li class="toctree-l2"><a class="reference internal" href="Development/function/cmd_device_tips_voice.html#id11">2.15.5 替换设备的提示音</a></li>
+<li class="toctree-l2"><a class="reference internal" href="Development/function/cmd_device_tips_voice.html#id14">2.15.6 传输状态说明</a></li>
+<li class="toctree-l2"><a class="reference internal" href="Development/function/cmd_device_tips_voice.html#id15">2.15.7 注意事项</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="Development/function/cmd_device_screen.html">2.16 彩屏充电仓功能</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="Development/function/cmd_device_screen.html#id2">2.16.1 功能描述</a></li>
+<li class="toctree-l2"><a class="reference internal" href="Development/function/cmd_device_screen.html#id3">2.16.2 屏幕亮度设置/获取</a></li>
+<li class="toctree-l2"><a class="reference internal" href="Development/function/cmd_device_screen.html#id6">2.16.3 手电筒设置/获取</a></li>
+<li class="toctree-l2"><a class="reference internal" href="Development/function/cmd_device_screen.html#id8">2.16.4 当前设备使用的屏显信息获取</a></li>
+<li class="toctree-l2"><a class="reference internal" href="Development/function/cmd_device_screen.html#id12">2.16.5 屏幕保护程序背景获取</a></li>
+<li class="toctree-l2"><a class="reference internal" href="Development/function/cmd_device_screen.html#id14">2.16.6 屏幕图片设置</a></li>
+<li class="toctree-l2"><a class="reference internal" href="Development/function/cmd_device_screen.html#id18">2.16.7 同步天气到设备</a></li>
+<li class="toctree-l2"><a class="reference internal" href="Development/function/cmd_device_screen.html#id19">2.16.8 芯片型号对照表</a></li>
+<li class="toctree-l2"><a class="reference internal" href="Development/function/cmd_device_screen.html#id20">2.16.9 注意事项</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="Development/function/cmd_device_spdif.html">2.17 SPDIF/PC 模式</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="Development/function/cmd_device_spdif.html#id1">2.17.1 功能描述</a></li>
+<li class="toctree-l2"><a class="reference internal" href="Development/function/cmd_device_spdif.html#spdif">2.17.2 更新 SPDIF 模式</a></li>
+<li class="toctree-l2"><a class="reference internal" href="Development/function/cmd_device_spdif.html#id3">2.17.3 获取 SPDIF 模式的状态</a></li>
+<li class="toctree-l2"><a class="reference internal" href="Development/function/cmd_device_spdif.html#id7">2.17.4 设置 SPDIF 模式的播放状态</a></li>
+<li class="toctree-l2"><a class="reference internal" href="Development/function/cmd_device_spdif.html#id11">2.17.5 设置 SPDIF 模式音源</a></li>
+<li class="toctree-l2"><a class="reference internal" href="Development/function/cmd_device_spdif.html#id16">2.17.6 注意事项</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="Development/function/cmd_device_pc_server.html">2.18 PC 从机模式</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="Development/function/cmd_device_pc_server.html#id1">2.18.1 功能描述</a></li>
+<li class="toctree-l2"><a class="reference internal" href="Development/function/cmd_device_pc_server.html#id2">2.18.2 更新 PC 从机模式</a></li>
+<li class="toctree-l2"><a class="reference internal" href="Development/function/cmd_device_pc_server.html#id4">2.18.3 获取 PC 从机模式的状态</a></li>
+<li class="toctree-l2"><a class="reference internal" href="Development/function/cmd_device_pc_server.html#id7">2.18.4 设置 PC 从机模式的播放状态</a></li>
+<li class="toctree-l2"><a class="reference internal" href="Development/function/cmd_device_pc_server.html#id11">2.18.5 设置 PC 从机模式的操作类型</a></li>
+<li class="toctree-l2"><a class="reference internal" href="Development/function/cmd_device_pc_server.html#usb">2.18.6 USB 在线状态</a></li>
+<li class="toctree-l2"><a class="reference internal" href="Development/function/cmd_device_pc_server.html#id16">2.18.7 注意事项</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="Development/function/cmd_device_record.html">2.19 设备录音传输</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="Development/function/cmd_device_record.html#id2">2.19.1 功能描述</a></li>
+<li class="toctree-l2"><a class="reference internal" href="Development/function/cmd_device_record.html#id3">2.19.2 类说明</a></li>
+<li class="toctree-l2"><a class="reference internal" href="Development/function/cmd_device_record.html#id4">2.19.3 代理协议</a></li>
+<li class="toctree-l2"><a class="reference internal" href="Development/function/cmd_device_record.html#id5">2.19.4 数据模型</a></li>
+<li class="toctree-l2"><a class="reference internal" href="Development/function/cmd_device_record.html#id6">2.19.5 使用步骤</a></li>
+<li class="toctree-l2"><a class="reference internal" href="Development/function/cmd_device_record.html#id10">2.19.6 完整示例代码</a></li>
+<li class="toctree-l2"><a class="reference internal" href="Development/function/cmd_device_record.html#id11">2.19.7 旧版接口兼容</a></li>
+<li class="toctree-l2"><a class="reference internal" href="Development/function/cmd_device_record.html#id12">2.19.8 注意事项</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="Development/function/cmd_device_file_transport.html">2.20 普通文件传输</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="Development/function/cmd_device_file_transport.html#id2">2.20.1 功能描述</a></li>
+<li class="toctree-l2"><a class="reference internal" href="Development/function/cmd_device_file_transport.html#id3">2.20.2 使用步骤</a></li>
+<li class="toctree-l2"><a class="reference internal" href="Development/function/cmd_device_file_transport.html#id7">2.20.3 使用示例</a></li>
+<li class="toctree-l2"><a class="reference internal" href="Development/function/cmd_device_file_transport.html#swift">2.20.4 Swift 完整示例</a></li>
+<li class="toctree-l2"><a class="reference internal" href="Development/function/cmd_device_file_transport.html#api">2.20.5 API 参考</a></li>
+<li class="toctree-l2"><a class="reference internal" href="Development/function/cmd_device_file_transport.html#id20">2.20.6 数据模型</a></li>
+<li class="toctree-l2"><a class="reference internal" href="Development/function/cmd_device_file_transport.html#id21">2.20.7 注意事项</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="Development/function/cmd_device_dial_transport.html">2.21  表盘文件（资源文件）传输</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="Development/function/cmd_device_dial_transport.html#id2">2.21.1 功能描述</a></li>
+<li class="toctree-l2"><a class="reference internal" href="Development/function/cmd_device_dial_transport.html#id3">2.21.2 使用步骤</a></li>
+<li class="toctree-l2"><a class="reference internal" href="Development/function/cmd_device_dial_transport.html#id5">2.21.3 使用示例</a></li>
+<li class="toctree-l2"><a class="reference internal" href="Development/function/cmd_device_dial_transport.html#swift">2.21.4 Swift 完整示例</a></li>
+<li class="toctree-l2"><a class="reference internal" href="Development/function/cmd_device_dial_transport.html#api">2.21.5 API 参考</a></li>
+<li class="toctree-l2"><a class="reference internal" href="Development/function/cmd_device_dial_transport.html#id17">2.21.6 数据模型</a></li>
+<li class="toctree-l2"><a class="reference internal" href="Development/function/cmd_device_dial_transport.html#id18">2.21.7 注意事项</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="Development/function/cmd_device_popup.html">2.22 弹窗逻辑接口使用</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="Development/function/cmd_device_popup.html#id2">2.22.1 接口概述</a></li>
+<li class="toctree-l2"><a class="reference internal" href="Development/function/cmd_device_popup.html#id7">2.22.2 接口使用指南</a></li>
+<li class="toctree-l2"><a class="reference internal" href="Development/function/cmd_device_popup.html#id13">2.22.3 示例代码</a></li>
+<li class="toctree-l2"><a class="reference internal" href="Development/function/cmd_device_popup.html#id17">2.22.4 注意事项</a></li>
+<li class="toctree-l2"><a class="reference internal" href="Development/function/cmd_device_popup.html#jl-advparse">2.22.5 设备广播包解析详解（JL_AdvParse）</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="Development/function/cmd_device_pid_vid.html">2.23 PID/VID 设备产品图与配置接口</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="Development/function/cmd_device_pid_vid.html#id1">2.23.1 概述</a></li>
+<li class="toctree-l2"><a class="reference internal" href="Development/function/cmd_device_pid_vid.html#id2">2.23.2 获取 pid/vid</a></li>
+<li class="toctree-l2"><a class="reference internal" href="Development/function/cmd_device_pid_vid.html#api">2.23.3 API 签名</a></li>
+<li class="toctree-l2"><a class="reference internal" href="Development/function/cmd_device_pid_vid.html#id5">2.23.4 Scene 清单</a></li>
+<li class="toctree-l2"><a class="reference internal" href="Development/function/cmd_device_pid_vid.html#id6">2.23.5 内部流程</a></li>
+<li class="toctree-l2"><a class="reference internal" href="Development/function/cmd_device_pid_vid.html#id7">2.23.6 代码示例</a></li>
+<li class="toctree-l2"><a class="reference internal" href="Development/function/cmd_device_pid_vid.html#id12">2.23.7 注意事项</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="Development/browse_desc.html">3. 目录浏览</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="Development/browse_desc.html#id2">3.1 功能描述</a></li>
+<li class="toctree-l2"><a class="reference internal" href="Development/browse_desc.html#id4">3.2 数据模型与枚举</a></li>
+<li class="toctree-l2"><a class="reference internal" href="Development/browse_desc.html#id5">3.3 功能流程</a></li>
+<li class="toctree-l2"><a class="reference internal" href="Development/browse_desc.html#objective-c">3.4 示例代码（Objective-C，完整封装示例）</a></li>
+<li class="toctree-l2"><a class="reference internal" href="Development/browse_desc.html#swift">3.5 示例代码（Swift）</a></li>
+<li class="toctree-l2"><a class="reference internal" href="Development/browse_desc.html#id21">3.6 相关接口速查</a></li>
+<li class="toctree-l2"><a class="reference internal" href="Development/browse_desc.html#id22">3.7 注意事项</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="Development/translation_desc.html">4. 翻译传输功能使用</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="Development/translation_desc.html#id2">4.1. 概述</a></li>
+<li class="toctree-l2"><a class="reference internal" href="Development/translation_desc.html#ble">4.1.7 BLE 发送流控与缓存额度</a></li>
+<li class="toctree-l2"><a class="reference internal" href="Development/translation_desc.html#id14">4.2. 高级使用场景</a></li>
+<li class="toctree-l2"><a class="reference internal" href="Development/translation_desc.html#id25">4.3. 编解码器详细使用指南</a></li>
+<li class="toctree-l2"><a class="reference internal" href="Development/translation_desc.html#id26">4.4. 编解码器选择和配置建议</a></li>
+<li class="toctree-l2"><a class="reference internal" href="Development/translation_desc.html#id28">4.5. 错误处理和调试</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="Development/auracast_desc.html">5. Auracast 设备广播与发射设置交互</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="Development/auracast_desc.html#id1">5.1 前置条件（设备能力）</a></li>
+<li class="toctree-l2"><a class="reference internal" href="Development/auracast_desc.html#id2">5.2 使用步骤</a></li>
+<li class="toctree-l2"><a class="reference internal" href="Development/auracast_desc.html#id3">5.3 完整示例代码</a></li>
+<li class="toctree-l2"><a class="reference internal" href="Development/auracast_desc.html#id4">5.4 注意事项</a></li>
+<li class="toctree-l2"><a class="reference internal" href="Development/auracast_desc.html#id5">5.5 参数说明</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="Development/gatt_over_edr_desc.html">6. GATT Over Edr 连接</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="Development/gatt_over_edr_desc.html#id1">6.1 使用规则与示例</a></li>
+<li class="toctree-l2"><a class="reference internal" href="Development/gatt_over_edr_desc.html#id8">6.2 连接时序相关常见问题</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="Development/JLStreamTransfer.html">7. 流媒体传输</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="Development/JLStreamTransfer.html#id2">1. 模块简介</a></li>
+<li class="toctree-l2"><a class="reference internal" href="Development/JLStreamTransfer.html#id3">2. 快速开始</a></li>
+<li class="toctree-l2"><a class="reference internal" href="Development/JLStreamTransfer.html#id6">3. 使用示例</a></li>
+<li class="toctree-l2"><a class="reference internal" href="Development/JLStreamTransfer.html#swift">4. Swift 完整示例</a></li>
+<li class="toctree-l2"><a class="reference internal" href="Development/JLStreamTransfer.html#id29">5. 核心概念说明</a></li>
+<li class="toctree-l2"><a class="reference internal" href="Development/JLStreamTransfer.html#api">6. 详细 API 参考</a></li>
+<li class="toctree-l2"><a class="reference internal" href="Development/JLStreamTransfer.html#id36">7. 数据模型详细定义</a></li>
+<li class="toctree-l2"><a class="reference internal" href="Development/JLStreamTransfer.html#id49">8. 注意事项</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="Development/av_control_desc.html">8. 音视频控制（拍照 / 录像 / 录音）</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="Development/av_control_desc.html#id2">8.1 功能描述</a></li>
+<li class="toctree-l2"><a class="reference internal" href="Development/av_control_desc.html#id4">8.2 初始化</a></li>
+<li class="toctree-l2"><a class="reference internal" href="Development/av_control_desc.html#id5">8.3 实现回调</a></li>
+<li class="toctree-l2"><a class="reference internal" href="Development/av_control_desc.html#id6">8.4 拍照</a></li>
+<li class="toctree-l2"><a class="reference internal" href="Development/av_control_desc.html#id7">8.5 录像</a></li>
+<li class="toctree-l2"><a class="reference internal" href="Development/av_control_desc.html#id11">8.6 录音</a></li>
+<li class="toctree-l2"><a class="reference internal" href="Development/av_control_desc.html#id12">8.7 大文件回读</a></li>
+<li class="toctree-l2"><a class="reference internal" href="Development/av_control_desc.html#id13">8.8 数据模型</a></li>
+<li class="toctree-l2"><a class="reference internal" href="Development/av_control_desc.html#id14">8.9 多页面共享与操作去重</a></li>
+<li class="toctree-l2"><a class="reference internal" href="Development/av_control_desc.html#id15">8.10 注意事项</a></li>
+</ul>
+</li>
 </ul>
 </div>
 <div class="toctree-wrapper compound">
@@ -125,12 +438,42 @@
 <ul>
 <li class="toctree-l1"><a class="reference internal" href="resource/index.html">1. SDK开发包介绍</a></li>
 <li class="toctree-l1"><a class="reference internal" href="resource/index.html#id1">2. 功能实现参考</a></li>
+<li class="toctree-l1"><a class="reference internal" href="resource/JLBmpConvertKit.html">3. 资源处理框架 (JLBmpConvertKit)</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="resource/JLBmpConvertKit.html#id1">3.1 概述</a></li>
+<li class="toctree-l2"><a class="reference internal" href="resource/JLBmpConvertKit.html#id2">3.2 环境要求</a></li>
+<li class="toctree-l2"><a class="reference internal" href="resource/JLBmpConvertKit.html#id3">3.3 集成方式</a></li>
+<li class="toctree-l2"><a class="reference internal" href="resource/JLBmpConvertKit.html#id7">3.4 核心概念</a></li>
+<li class="toctree-l2"><a class="reference internal" href="resource/JLBmpConvertKit.html#id13">3.5 参数约束与兼容性（重要）</a></li>
+<li class="toctree-l2"><a class="reference internal" href="resource/JLBmpConvertKit.html#id17">3.6 使用步骤</a></li>
+<li class="toctree-l2"><a class="reference internal" href="resource/JLBmpConvertKit.html#id21">3.7 使用示例</a></li>
+<li class="toctree-l2"><a class="reference internal" href="resource/JLBmpConvertKit.html#swift">3.8 Swift 完整示例</a></li>
+<li class="toctree-l2"><a class="reference internal" href="resource/JLBmpConvertKit.html#api">3.9 API 参考</a></li>
+<li class="toctree-l2"><a class="reference internal" href="resource/JLBmpConvertKit.html#id27">3.10 注意事项</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="resource/JLVideoTool.html">4. 图片处理与视频编码工具库 (JLVideoTool)</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="resource/JLVideoTool.html#id1">4.1 概述</a></li>
+<li class="toctree-l2"><a class="reference internal" href="resource/JLVideoTool.html#id2">4.2 环境要求与集成</a></li>
+<li class="toctree-l2"><a class="reference internal" href="resource/JLVideoTool.html#jpeg">4.3 JPEG 编码模块</a></li>
+<li class="toctree-l2"><a class="reference internal" href="resource/JLVideoTool.html#jpegh264">4.4 JPEG→H264 转码模块</a></li>
+<li class="toctree-l2"><a class="reference internal" href="resource/JLVideoTool.html#sec-decoder">4.5 视频解码模块</a></li>
+<li class="toctree-l2"><a class="reference internal" href="resource/JLVideoTool.html#sec-player">4.6 播放器与流式预览</a></li>
+<li class="toctree-l2"><a class="reference internal" href="resource/JLVideoTool.html#sec-ani">4.7 动图与视频格式转换</a></li>
+<li class="toctree-l2"><a class="reference internal" href="resource/JLVideoTool.html#sec-media">4.8 图片/视频合成、滤镜与缩略图</a></li>
+<li class="toctree-l2"><a class="reference internal" href="resource/JLVideoTool.html#sec-local-player">4.9 本地文件播放</a></li>
+<li class="toctree-l2"><a class="reference internal" href="resource/JLVideoTool.html#sec-utils">4.10 辅助工具与版本信息</a></li>
+<li class="toctree-l2"><a class="reference internal" href="resource/JLVideoTool.html#id21">4.11 与流媒体传输的配合</a></li>
+<li class="toctree-l2"><a class="reference internal" href="resource/JLVideoTool.html#id22">4.12 注意事项</a></li>
+</ul>
+</li>
 </ul>
 </div>
 <div class="toctree-wrapper compound">
 <p class="caption" role="heading"><span class="caption-text">其他</span></p>
 <ul>
 <li class="toctree-l1"><a class="reference internal" href="Other/debug.html">测试调试</a></li>
+<li class="toctree-l1"><a class="reference internal" href="Other/faq.html">常见问题（FAQ）</a></li>
+<li class="toctree-l1"><a class="reference internal" href="Other/AccessorySetupKit.html">AccessorySetupKit 接入指南(<span class="xref std std-ref">🌟BETA🌟</span>)</a></li>
 <li class="toctree-l1"><a class="reference internal" href="Other/version.html">发布记录</a></li>
 <li class="toctree-l1"><a class="reference internal" href="Other/openSourceCommunity.html">开源社区</a></li>
 </ul>
@@ -147,8 +490,8 @@
   <hr/>
 
   <div role="contentinfo">
-    <p>&#169; 版权所有 2024, 珠海市杰理科技股份有限公司。
-      <span class="lastupdated">最后更新于 1月 27, 2026.
+    <p>&#169; 版权所有 2026, 珠海市杰理科技股份有限公司。
+      <span class="lastupdated">最后更新于 12月 28, 2026.
       </span></p>
   </div>
 

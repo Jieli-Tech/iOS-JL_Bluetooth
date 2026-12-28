@@ -1,0 +1,410 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="zh-CN" data-content_root="../../">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>2.18 PC 从机模式 &mdash; 杰理之家开发文档(iOS) 1.16.0 文档</title>
+      <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="../../_static/css/theme.css?v=9edc463e" />
+      <link rel="stylesheet" type="text/css" href="../../_static/graphviz.css?v=4ae1632d" />
+      <link rel="stylesheet" type="text/css" href="https://doc.zh-jieli.com/Apps/static/css/custom.css" />
+
+  
+      <script src="../../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../../_static/documentation_options.js?v=ba97674d"></script>
+      <script src="../../_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="../../_static/sphinx_highlight.js?v=6ffebe34"></script>
+      <script src="../../_static/translations.js?v=540d3cec"></script>
+      <script src="https://doc.zh-jieli.com/Apps/static/js/custom.js"></script>
+    <script src="../../_static/js/theme.js"></script>
+    <link rel="index" title="索引" href="../../genindex.html" />
+    <link rel="search" title="搜索" href="../../search.html" />
+    <link rel="next" title="2.19 设备录音传输" href="cmd_device_record.html" />
+    <link rel="prev" title="2.17 SPDIF/PC 模式" href="cmd_device_spdif.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../../index.html">
+            
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../../search.html" method="get">
+    <input type="text" name="q" placeholder="搜索文档" aria-label="搜索文档" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="导航菜单">
+              <p class="caption" role="heading"><span class="caption-text">开发框架</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../Framework/framework.html">SDK架构</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">开发说明</span></p>
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="../import_desc.html">1. 接入流程</a></li>
+<li class="toctree-l1"><a class="reference internal" href="index.html">2.功能模块开发说明</a></li>
+<li class="toctree-l1"><a class="reference internal" href="cmd_system_device_info.html">2.1. 设备信息与系统信息</a></li>
+<li class="toctree-l1"><a class="reference internal" href="cmd_device_volume.html">2.2. 音量控制功能</a></li>
+<li class="toctree-l1"><a class="reference internal" href="cmd_device_media_controller.html">2.3 设备音乐控制</a></li>
+<li class="toctree-l1"><a class="reference internal" href="cmd_device_eq.html">2.4 均衡器调试功能</a></li>
+<li class="toctree-l1"><a class="reference internal" href="cmd_device_alarm.html">2.5 闹钟功能</a></li>
+<li class="toctree-l1"><a class="reference internal" href="cmd_device_linein.html">2.6 外接设备控制功能（LineIn）</a></li>
+<li class="toctree-l1"><a class="reference internal" href="cmd_device_fm.html">2.7 FM 控制功能</a></li>
+<li class="toctree-l1"><a class="reference internal" href="cmd_device_light.html">2.8 灯光控制功能</a></li>
+<li class="toctree-l1"><a class="reference internal" href="cmd_device_id3.html">2.9 ID3 信息控制功能</a></li>
+<li class="toctree-l1"><a class="reference internal" href="cmd_device_tws.html">2.10 TWS 耳机功能</a></li>
+<li class="toctree-l1"><a class="reference internal" href="cmd_device_soundcard.html">2.11 声卡功能配置</a></li>
+<li class="toctree-l1"><a class="reference internal" href="cmd_device_find.html">2.12 查找设备功能</a></li>
+<li class="toctree-l1"><a class="reference internal" href="cmd_device_custom.html">2.13 用户自定义命令功能</a></li>
+<li class="toctree-l1"><a class="reference internal" href="cmd_device_ota.html">2.14 OTA 升级功能</a></li>
+<li class="toctree-l1"><a class="reference internal" href="cmd_device_tips_voice.html">2.15 设备提示音替换</a></li>
+<li class="toctree-l1"><a class="reference internal" href="cmd_device_screen.html">2.16 彩屏充电仓功能</a></li>
+<li class="toctree-l1"><a class="reference internal" href="cmd_device_spdif.html">2.17 SPDIF/PC 模式</a></li>
+<li class="toctree-l1 current"><a class="current reference internal" href="#">2.18 PC 从机模式</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="#id1">2.18.1 功能描述</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#id2">2.18.2 更新 PC 从机模式</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#id3">接口说明</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#viewmodel">ViewModel 调用代码示例</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#ui">UI 层调用代码示例</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="#id4">2.18.3 获取 PC 从机模式的状态</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#id5">接口说明</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#id6">ViewModel 调用代码示例</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="#id7">2.18.4 设置 PC 从机模式的播放状态</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#id8">接口说明</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#id9">ViewModel 调用代码示例</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#id10">UI 层调用代码示例</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="#id11">2.18.5 设置 PC 从机模式的操作类型</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#id12">接口说明</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#id13">操作类型</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#id14">ViewModel 调用代码示例</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#id15">UI 层调用代码示例</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="#usb">2.18.6 USB 在线状态</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#id16">2.18.7 注意事项</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="cmd_device_record.html">2.19 设备录音传输</a></li>
+<li class="toctree-l1"><a class="reference internal" href="cmd_device_file_transport.html">2.20 普通文件传输</a></li>
+<li class="toctree-l1"><a class="reference internal" href="cmd_device_dial_transport.html">2.21  表盘文件（资源文件）传输</a></li>
+<li class="toctree-l1"><a class="reference internal" href="cmd_device_popup.html">2.22 弹窗逻辑接口使用</a></li>
+<li class="toctree-l1"><a class="reference internal" href="cmd_device_pid_vid.html">2.23 PID/VID 设备产品图与配置接口</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../browse_desc.html">3. 目录浏览</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../translation_desc.html">4. 翻译传输功能使用</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../auracast_desc.html">5. Auracast 设备广播与发射设置交互</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../gatt_over_edr_desc.html">6. GATT Over Edr 连接</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../JLStreamTransfer.html">7. 流媒体传输</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../av_control_desc.html">8. 音视频控制（拍照 / 录像 / 录音）</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">工程介绍</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../resource/index.html">1. SDK开发包介绍</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../resource/index.html#id1">2. 功能实现参考</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../resource/JLBmpConvertKit.html">3. 资源处理框架 (JLBmpConvertKit)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../resource/JLVideoTool.html">4. 图片处理与视频编码工具库 (JLVideoTool)</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">其他</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../Other/debug.html">测试调试</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../Other/faq.html">常见问题（FAQ）</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../Other/AccessorySetupKit.html">AccessorySetupKit 接入指南(<span class="xref std std-ref">🌟BETA🌟</span>)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../Other/version.html">发布记录</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../Other/openSourceCommunity.html">开源社区</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="移动版导航菜单" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../../index.html">杰理之家开发文档(iOS)</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="页面导航">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../../index.html" class="icon icon-home" aria-label="Home"></a></li>
+      <li class="breadcrumb-item active">2.18 PC 从机模式</li>
+      <li class="wy-breadcrumbs-aside">
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section class="tex2jax_ignore mathjax_ignore" id="pc">
+<h1>2.18 PC 从机模式<a class="headerlink" href="#pc" title="链接到此标题。"></a></h1>
+<section id="id1">
+<h2>2.18.1 功能描述<a class="headerlink" href="#id1" title="链接到此标题。"></a></h2>
+<p>PC 从机模式功能可调用功能设置相关 RCSP 的底层接口，通过 0x07/0x08/0x09 等命令进行获取/设置和推送等，其功能在于控制设备端的播放状态、上下曲。</p>
+</section>
+<hr class="docutils" />
+<section id="id2">
+<h2>2.18.2 更新 PC 从机模式<a class="headerlink" href="#id2" title="链接到此标题。"></a></h2>
+<section id="id3">
+<h3>接口说明<a class="headerlink" href="#id3" title="链接到此标题。"></a></h3>
+<div class="highlight-objectivec notranslate"><div class="highlight"><pre><span></span><span class="c1">/// 更新PC从机模式</span>
+<span class="c1">/// - Parameter pcServerModel: PC Server</span>
+<span class="p">-</span> <span class="p">(</span><span class="kt">void</span><span class="p">)</span><span class="nf">updatePcServerModel:</span><span class="p">(</span><span class="n">JLModelPCServer</span><span class="w"> </span><span class="o">*</span><span class="p">)</span><span class="nv">pcServerModel</span><span class="p">;</span>
+</pre></div>
+</div>
+</section>
+<section id="viewmodel">
+<h3>ViewModel 调用代码示例<a class="headerlink" href="#viewmodel" title="链接到此标题。"></a></h3>
+<div class="highlight-swift notranslate"><div class="highlight"><pre><span></span><span class="kd">let</span><span class="w"> </span><span class="nv">pcServerModelListen</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="n">PublishSubject</span><span class="p">&lt;</span><span class="n">JLModelPCServer</span><span class="p">&gt;()</span>
+
+<span class="kd">extension</span><span class="w"> </span><span class="nc">SpdifPcViewModel</span><span class="p">:</span><span class="w"> </span><span class="n">JLSpdifPCProtocol</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="kd">func</span><span class="w"> </span><span class="nf">updatePcServerModel</span><span class="p">(</span><span class="kc">_</span><span class="w"> </span><span class="n">pcServerModel</span><span class="p">:</span><span class="w"> </span><span class="n">JLModelPCServer</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="kc">self</span><span class="p">.</span><span class="n">pcServerModelListen</span><span class="p">.</span><span class="n">onNext</span><span class="p">(</span><span class="n">pcServerModel</span><span class="p">)</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="p">}</span>
+</pre></div>
+</div>
+</section>
+<section id="ui">
+<h3>UI 层调用代码示例<a class="headerlink" href="#ui" title="链接到此标题。"></a></h3>
+<div class="highlight-swift notranslate"><div class="highlight"><pre><span></span><span class="n">SpdifPcViewModel</span><span class="p">.</span><span class="n">share</span><span class="p">.</span><span class="n">pcServerModelListen</span><span class="p">.</span><span class="n">subscribe</span><span class="p">()</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="p">[</span><span class="kr">weak</span><span class="w"> </span><span class="kc">self</span><span class="p">]</span><span class="w"> </span><span class="n">model</span><span class="w"> </span><span class="k">in</span>
+<span class="w">    </span><span class="k">guard</span><span class="w"> </span><span class="kd">let</span><span class="w"> </span><span class="p">`</span><span class="kc">self</span><span class="p">`</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="kc">self</span><span class="w"> </span><span class="k">else</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">return</span><span class="w"> </span><span class="p">}</span>
+<span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="n">model</span><span class="p">.</span><span class="n">playStatus</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="c1">// 更新播放暂停按钮，播放状态下的图片</span>
+<span class="w">    </span><span class="p">}</span><span class="w"> </span><span class="k">else</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="c1">// 更新播放暂停按钮，暂停状态下的图片</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="p">}.</span><span class="n">disposed</span><span class="p">(</span><span class="n">by</span><span class="p">:</span><span class="w"> </span><span class="n">disposeBag</span><span class="p">)</span>
+</pre></div>
+</div>
+</section>
+</section>
+<hr class="docutils" />
+<section id="id4">
+<h2>2.18.3 获取 PC 从机模式的状态<a class="headerlink" href="#id4" title="链接到此标题。"></a></h2>
+<section id="id5">
+<h3>接口说明<a class="headerlink" href="#id5" title="链接到此标题。"></a></h3>
+<div class="highlight-objectivec notranslate"><div class="highlight"><pre><span></span><span class="c1">/// 获取PC从机模式的状态</span>
+<span class="c1">/// - Parameter manager: 设备对象</span>
+<span class="c1">/// - Parameter callBack: 回调</span>
+<span class="p">-</span> <span class="p">(</span><span class="kt">void</span><span class="p">)</span><span class="nf">getPcServerStatus:</span><span class="p">(</span><span class="n">JL_ManagerM</span><span class="w"> </span><span class="o">*</span><span class="p">)</span><span class="nv">manager</span><span class="w"> </span><span class="nf">callBack:</span><span class="p">(</span><span class="n">JL_CMD_RESPOND</span><span class="p">)</span><span class="nv">callBack</span><span class="p">;</span>
+</pre></div>
+</div>
+</section>
+<section id="id6">
+<h3>ViewModel 调用代码示例<a class="headerlink" href="#id6" title="链接到此标题。"></a></h3>
+<div class="highlight-swift notranslate"><div class="highlight"><pre><span></span><span class="kd">let</span><span class="w"> </span><span class="nv">manager</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="n">JLSpdifPCManager</span><span class="p">()</span>
+
+<span class="kd">func</span><span class="w"> </span><span class="nf">getPcServiceStatus</span><span class="p">(</span><span class="kc">_</span><span class="w"> </span><span class="n">mgr</span><span class="p">:</span><span class="w"> </span><span class="n">JL_EntityM</span><span class="p">?</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="kc">nil</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="n">mgr</span><span class="w"> </span><span class="p">==</span><span class="w"> </span><span class="kc">nil</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="k">guard</span><span class="w"> </span><span class="kd">let</span><span class="w"> </span><span class="nv">mgr</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="n">JL_RunSDK</span><span class="p">.</span><span class="n">sharedMe</span><span class="p">().</span><span class="n">mBleEntityM</span><span class="p">?.</span><span class="n">mCmdManager</span><span class="w"> </span><span class="k">else</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">return</span><span class="w"> </span><span class="p">}</span>
+<span class="w">        </span><span class="n">manager</span><span class="p">.</span><span class="n">getPcServerStatus</span><span class="p">(</span><span class="n">mgr</span><span class="p">)</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="kc">_</span><span class="p">,</span><span class="w"> </span><span class="kc">_</span><span class="p">,</span><span class="w"> </span><span class="kc">_</span><span class="w"> </span><span class="k">in</span>
+<span class="w">        </span><span class="p">}</span>
+<span class="w">    </span><span class="p">}</span><span class="w"> </span><span class="k">else</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="n">manager</span><span class="p">.</span><span class="n">getPcServerStatus</span><span class="p">(</span><span class="n">mgr</span><span class="p">!.</span><span class="n">mCmdManager</span><span class="p">)</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="kc">_</span><span class="p">,</span><span class="w"> </span><span class="kc">_</span><span class="p">,</span><span class="w"> </span><span class="kc">_</span><span class="w"> </span><span class="k">in</span>
+<span class="w">        </span><span class="p">}</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="p">}</span>
+</pre></div>
+</div>
+</section>
+</section>
+<hr class="docutils" />
+<section id="id7">
+<h2>2.18.4 设置 PC 从机模式的播放状态<a class="headerlink" href="#id7" title="链接到此标题。"></a></h2>
+<section id="id8">
+<h3>接口说明<a class="headerlink" href="#id8" title="链接到此标题。"></a></h3>
+<div class="highlight-objectivec notranslate"><div class="highlight"><pre><span></span><span class="c1">/// 设置PC从机模式的播放状态</span>
+<span class="c1">/// - Parameter status: 播放状态</span>
+<span class="c1">/// - Parameter manager: 设备对象</span>
+<span class="c1">/// - Parameter callBack: 回调</span>
+<span class="p">-</span> <span class="p">(</span><span class="kt">void</span><span class="p">)</span><span class="nf">setPcServerPlayStatus:</span><span class="p">(</span><span class="kt">BOOL</span><span class="p">)</span><span class="nv">status</span><span class="w"> </span><span class="nf">Manager:</span><span class="p">(</span><span class="n">JL_ManagerM</span><span class="w"> </span><span class="o">*</span><span class="p">)</span><span class="nv">manager</span><span class="w"> </span><span class="nf">callBack:</span><span class="p">(</span><span class="n">JL_CMD_RESPOND</span><span class="p">)</span><span class="nv">callBack</span><span class="p">;</span>
+</pre></div>
+</div>
+</section>
+<section id="id9">
+<h3>ViewModel 调用代码示例<a class="headerlink" href="#id9" title="链接到此标题。"></a></h3>
+<div class="highlight-swift notranslate"><div class="highlight"><pre><span></span><span class="kd">func</span><span class="w"> </span><span class="nf">setPCPlayStatus</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="k">guard</span><span class="w"> </span><span class="kd">let</span><span class="w"> </span><span class="nv">mgr</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="n">JL_RunSDK</span><span class="p">.</span><span class="n">sharedMe</span><span class="p">().</span><span class="n">mBleEntityM</span><span class="p">?.</span><span class="n">mCmdManager</span><span class="w"> </span><span class="k">else</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">return</span><span class="w"> </span><span class="p">}</span>
+<span class="w">    </span><span class="kd">let</span><span class="w"> </span><span class="nv">manager</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="n">JLSpdifPCManager</span><span class="p">()</span>
+<span class="w">    </span><span class="kd">let</span><span class="w"> </span><span class="nv">status</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="n">manager</span><span class="p">.</span><span class="n">pcServerModel</span><span class="p">.</span><span class="n">playStatus</span>
+<span class="w">    </span><span class="n">manager</span><span class="p">.</span><span class="n">setPcServerPlayStatus</span><span class="p">(</span><span class="o">!</span><span class="n">status</span><span class="p">,</span><span class="w"> </span><span class="n">manager</span><span class="p">:</span><span class="w"> </span><span class="n">mgr</span><span class="p">)</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">status</span><span class="p">,</span><span class="w"> </span><span class="kc">_</span><span class="p">,</span><span class="w"> </span><span class="kc">_</span><span class="w"> </span><span class="k">in</span>
+<span class="w">        </span><span class="k">if</span><span class="w"> </span><span class="n">status</span><span class="w"> </span><span class="p">==</span><span class="w"> </span><span class="p">.</span><span class="n">success</span><span class="w"> </span><span class="p">{</span>
+<span class="w">            </span><span class="kc">self</span><span class="p">.</span><span class="n">manager</span><span class="p">.</span><span class="n">pcServerModel</span><span class="p">.</span><span class="n">playStatus</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="o">!</span><span class="kc">self</span><span class="p">.</span><span class="n">manager</span><span class="p">.</span><span class="n">pcServerModel</span><span class="p">.</span><span class="n">playStatus</span>
+<span class="w">            </span><span class="kc">self</span><span class="p">.</span><span class="n">pcServerModelListen</span><span class="p">.</span><span class="n">onNext</span><span class="p">(</span><span class="kc">self</span><span class="p">.</span><span class="n">manager</span><span class="p">.</span><span class="n">pcServerModel</span><span class="p">)</span>
+<span class="w">        </span><span class="p">}</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="p">}</span>
+</pre></div>
+</div>
+</section>
+<section id="id10">
+<h3>UI 层调用代码示例<a class="headerlink" href="#id10" title="链接到此标题。"></a></h3>
+<div class="highlight-swift notranslate"><div class="highlight"><pre><span></span><span class="kd">func</span><span class="w"> </span><span class="nf">pcPPState</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="n">SpdifPcViewModel</span><span class="p">.</span><span class="n">share</span><span class="p">.</span><span class="n">setPCPlayStatus</span><span class="p">()</span>
+<span class="p">}</span>
+</pre></div>
+</div>
+</section>
+</section>
+<hr class="docutils" />
+<section id="id11">
+<h2>2.18.5 设置 PC 从机模式的操作类型<a class="headerlink" href="#id11" title="链接到此标题。"></a></h2>
+<section id="id12">
+<h3>接口说明<a class="headerlink" href="#id12" title="链接到此标题。"></a></h3>
+<div class="highlight-objectivec notranslate"><div class="highlight"><pre><span></span><span class="c1">/// 设置PC从机模式的操作类型</span>
+<span class="c1">/// - Parameter type: 操作类型</span>
+<span class="c1">/// - Parameter manager: 设备对象</span>
+<span class="c1">/// - Parameter callBack: 回调</span>
+<span class="p">-</span> <span class="p">(</span><span class="kt">void</span><span class="p">)</span><span class="nf">setPcServerAction:</span><span class="p">(</span><span class="n">JLPcServerOpType</span><span class="p">)</span><span class="nv">type</span><span class="w"> </span><span class="nf">Manager:</span><span class="p">(</span><span class="n">JL_ManagerM</span><span class="w"> </span><span class="o">*</span><span class="p">)</span><span class="nv">manager</span><span class="w"> </span><span class="nf">callBack:</span><span class="p">(</span><span class="n">JL_CMD_RESPOND</span><span class="p">)</span><span class="nv">callBack</span><span class="p">;</span>
+</pre></div>
+</div>
+</section>
+<section id="id13">
+<h3>操作类型<a class="headerlink" href="#id13" title="链接到此标题。"></a></h3>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>类型</p></th>
+<th class="head"><p>说明</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">previous</span></code></p></td>
+<td><p>上一曲</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">next</span></code></p></td>
+<td><p>下一曲</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="id14">
+<h3>ViewModel 调用代码示例<a class="headerlink" href="#id14" title="链接到此标题。"></a></h3>
+<div class="highlight-swift notranslate"><div class="highlight"><pre><span></span><span class="kd">func</span><span class="w"> </span><span class="nf">pcNextOrPrivious</span><span class="p">(</span><span class="kc">_</span><span class="w"> </span><span class="n">type</span><span class="p">:</span><span class="w"> </span><span class="n">JLPcServerOpType</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="k">guard</span><span class="w"> </span><span class="kd">let</span><span class="w"> </span><span class="nv">mgr</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="n">JL_RunSDK</span><span class="p">.</span><span class="n">sharedMe</span><span class="p">().</span><span class="n">mBleEntityM</span><span class="p">?.</span><span class="n">mCmdManager</span><span class="w"> </span><span class="k">else</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">return</span><span class="w"> </span><span class="p">}</span>
+<span class="w">    </span><span class="kd">let</span><span class="w"> </span><span class="nv">manager</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="n">JLSpdifPCManager</span><span class="p">()</span>
+<span class="w">    </span><span class="n">manager</span><span class="p">.</span><span class="n">setPcServerAction</span><span class="p">(</span><span class="n">type</span><span class="p">,</span><span class="w"> </span><span class="n">manager</span><span class="p">:</span><span class="w"> </span><span class="n">mgr</span><span class="p">,</span><span class="w"> </span><span class="n">callBack</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">status</span><span class="p">,</span><span class="w"> </span><span class="kc">_</span><span class="p">,</span><span class="w"> </span><span class="kc">_</span><span class="w"> </span><span class="k">in</span>
+<span class="w">    </span><span class="p">})</span>
+<span class="p">}</span>
+</pre></div>
+</div>
+</section>
+<section id="id15">
+<h3>UI 层调用代码示例<a class="headerlink" href="#id15" title="链接到此标题。"></a></h3>
+<div class="highlight-swift notranslate"><div class="highlight"><pre><span></span><span class="kd">func</span><span class="w"> </span><span class="nf">pcPrivious</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="n">SpdifPcViewModel</span><span class="p">.</span><span class="n">share</span><span class="p">.</span><span class="n">pcNextOrPrivious</span><span class="p">(.</span><span class="n">previous</span><span class="p">)</span>
+<span class="p">}</span>
+
+<span class="kd">func</span><span class="w"> </span><span class="nf">pcNext</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="n">SpdifPcViewModel</span><span class="p">.</span><span class="n">share</span><span class="p">.</span><span class="n">pcNextOrPrivious</span><span class="p">(.</span><span class="n">next</span><span class="p">)</span>
+<span class="p">}</span>
+</pre></div>
+</div>
+</section>
+</section>
+<hr class="docutils" />
+<section id="usb">
+<h2>2.18.6 USB 在线状态<a class="headerlink" href="#usb" title="链接到此标题。"></a></h2>
+<p>PC 从机模式通过 USB 接入主机时，设备会在系统信息扩展区上报 USB 在线状态与 VID/PID。
+这些字段挂在设备模型 <code class="docutils literal notranslate"><span class="pre">JLModel_Device</span></code> 上，随设备信息一起刷新，可直接 KVO 监听：</p>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>属性</p></th>
+<th class="head"><p>类型</p></th>
+<th class="head"><p>说明</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">pcSlaveUSBOnline</span></code></p></td>
+<td><p>BOOL</p></td>
+<td><p>PC 从机模式的 USB 在线状态（V1.15.0 新增）</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">usbVid</span></code></p></td>
+<td><p>uint16_t</p></td>
+<td><p>USB VID，设备支持 PC 从机模式时由扩展区上报</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">usbPid</span></code></p></td>
+<td><p>uint16_t</p></td>
+<td><p>USB PID，设备支持 PC 从机模式时由扩展区上报</p></td>
+</tr>
+</tbody>
+</table>
+<div class="highlight-swift notranslate"><div class="highlight"><pre><span></span><span class="kd">let</span><span class="w"> </span><span class="nv">deviceModel</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="n">manager</span><span class="p">.</span><span class="n">outputDeviceModel</span><span class="p">()</span>
+<span class="k">if</span><span class="w"> </span><span class="n">deviceModel</span><span class="p">.</span><span class="n">pcSlaveUSBOnline</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="c1">// USB 已接入主机，可展示 PC 从机模式相关控制</span>
+<span class="p">}</span><span class="w"> </span><span class="k">else</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="c1">// 未接入 USB，隐藏或置灰相关入口</span>
+<span class="p">}</span>
+</pre></div>
+</div>
+<div class="highlight-objc notranslate"><div class="highlight"><pre><span></span><span class="c1">// 监听 USB 在线状态变化</span>
+<span class="p">[[</span><span class="n">manager</span><span class="w"> </span><span class="n">outputDeviceModel</span><span class="p">]</span><span class="w"> </span><span class="n">addObserver</span><span class="o">:</span><span class="nb">self</span>
+<span class="w">                              </span><span class="nl">forKeyPath</span><span class="p">:</span><span class="s">@&quot;pcSlaveUSBOnline&quot;</span>
+<span class="w">                                 </span><span class="nl">options</span><span class="p">:</span><span class="n">NSKeyValueObservingOptionNew</span>
+<span class="w">                                 </span><span class="nl">context</span><span class="p">:</span><span class="nb">nil</span><span class="p">];</span>
+</pre></div>
+</div>
+<blockquote>
+<div><p><strong>注意</strong>：<code class="docutils literal notranslate"><span class="pre">usbVid</span></code> / <code class="docutils literal notranslate"><span class="pre">usbPid</span></code> 只有在设备支持 PC 从机模式、且扩展区携带这两个字段时才有意义；
+为 0 时应视为「未上报」，不要用来判断设备能力。详见《<a class="reference internal" href="../../Other/faq.html"><span class="std std-doc">常见问题（FAQ）</span></a>》2.2。</p>
+</div></blockquote>
+</section>
+<hr class="docutils" />
+<section id="id16">
+<h2>2.18.7 注意事项<a class="headerlink" href="#id16" title="链接到此标题。"></a></h2>
+<ol class="arabic simple">
+<li><p><strong>RCSP 命令</strong>：使用 0x07/0x08/0x09 等命令进行获取/设置和推送</p></li>
+<li><p><strong>播放控制</strong>：支持播放/暂停状态控制</p></li>
+<li><p><strong>曲目切换</strong>：支持上一曲/下一曲操作</p></li>
+<li><p><strong>状态监听</strong>：通过 <code class="docutils literal notranslate"><span class="pre">JLSpdifPCProtocol</span></code> 协议监听状态变化</p></li>
+</ol>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="页脚">
+        <a href="cmd_device_spdif.html" class="btn btn-neutral float-left" title="2.17 SPDIF/PC 模式" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> 上一页</a>
+        <a href="cmd_device_record.html" class="btn btn-neutral float-right" title="2.19 设备录音传输" accesskey="n" rel="next">下一页 <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; 版权所有 2026, 珠海市杰理科技股份有限公司。
+      <span class="lastupdated">最后更新于 12月 28, 2026.
+      </span></p>
+  </div>
+
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

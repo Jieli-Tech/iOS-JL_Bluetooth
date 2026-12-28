@@ -1,0 +1,534 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="zh-CN" data-content_root="../../">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>2.2. 音量控制功能 &mdash; 杰理之家开发文档(iOS) 1.16.0 文档</title>
+      <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="../../_static/css/theme.css?v=9edc463e" />
+      <link rel="stylesheet" type="text/css" href="../../_static/graphviz.css?v=4ae1632d" />
+      <link rel="stylesheet" type="text/css" href="https://doc.zh-jieli.com/Apps/static/css/custom.css" />
+
+  
+      <script src="../../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../../_static/documentation_options.js?v=ba97674d"></script>
+      <script src="../../_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="../../_static/sphinx_highlight.js?v=6ffebe34"></script>
+      <script src="../../_static/translations.js?v=540d3cec"></script>
+      <script src="https://doc.zh-jieli.com/Apps/static/js/custom.js"></script>
+    <script src="../../_static/js/theme.js"></script>
+    <link rel="index" title="索引" href="../../genindex.html" />
+    <link rel="search" title="搜索" href="../../search.html" />
+    <link rel="next" title="2.3 设备音乐控制" href="cmd_device_media_controller.html" />
+    <link rel="prev" title="2.1. 设备信息与系统信息" href="cmd_system_device_info.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../../index.html">
+            
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../../search.html" method="get">
+    <input type="text" name="q" placeholder="搜索文档" aria-label="搜索文档" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="导航菜单">
+              <p class="caption" role="heading"><span class="caption-text">开发框架</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../Framework/framework.html">SDK架构</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">开发说明</span></p>
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="../import_desc.html">1. 接入流程</a></li>
+<li class="toctree-l1"><a class="reference internal" href="index.html">2.功能模块开发说明</a></li>
+<li class="toctree-l1"><a class="reference internal" href="cmd_system_device_info.html">2.1. 设备信息与系统信息</a></li>
+<li class="toctree-l1 current"><a class="current reference internal" href="#">2.2. 音量控制功能</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="#id2">2.2.1 概述</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#id3">2.2.2 核心功能</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#id4">2.2.3 技术栈</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#id5">2.2.4 实现步骤</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#id6">2.2.4.1 导入必要的框架</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#id7">2.2.4.2 定义音量控制属性</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#id8">2.2.4.3 设置系统音量监听</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#id9">2.2.4.4 处理音量变化事件</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#id10">2.2.4.5 刷新音量显示</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#id11">2.2.4.6 内存管理</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="#api">2.2.5 相关 API</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#id12">2.2.5.1 设置设备音量</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#id13">2.2.5.2 获取设备音量信息</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#id14">2.2.5.3 多通道音量（媒体音量 / 通话音量）</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="#id15">2.2.6 注意事项</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="cmd_device_media_controller.html">2.3 设备音乐控制</a></li>
+<li class="toctree-l1"><a class="reference internal" href="cmd_device_eq.html">2.4 均衡器调试功能</a></li>
+<li class="toctree-l1"><a class="reference internal" href="cmd_device_alarm.html">2.5 闹钟功能</a></li>
+<li class="toctree-l1"><a class="reference internal" href="cmd_device_linein.html">2.6 外接设备控制功能（LineIn）</a></li>
+<li class="toctree-l1"><a class="reference internal" href="cmd_device_fm.html">2.7 FM 控制功能</a></li>
+<li class="toctree-l1"><a class="reference internal" href="cmd_device_light.html">2.8 灯光控制功能</a></li>
+<li class="toctree-l1"><a class="reference internal" href="cmd_device_id3.html">2.9 ID3 信息控制功能</a></li>
+<li class="toctree-l1"><a class="reference internal" href="cmd_device_tws.html">2.10 TWS 耳机功能</a></li>
+<li class="toctree-l1"><a class="reference internal" href="cmd_device_soundcard.html">2.11 声卡功能配置</a></li>
+<li class="toctree-l1"><a class="reference internal" href="cmd_device_find.html">2.12 查找设备功能</a></li>
+<li class="toctree-l1"><a class="reference internal" href="cmd_device_custom.html">2.13 用户自定义命令功能</a></li>
+<li class="toctree-l1"><a class="reference internal" href="cmd_device_ota.html">2.14 OTA 升级功能</a></li>
+<li class="toctree-l1"><a class="reference internal" href="cmd_device_tips_voice.html">2.15 设备提示音替换</a></li>
+<li class="toctree-l1"><a class="reference internal" href="cmd_device_screen.html">2.16 彩屏充电仓功能</a></li>
+<li class="toctree-l1"><a class="reference internal" href="cmd_device_spdif.html">2.17 SPDIF/PC 模式</a></li>
+<li class="toctree-l1"><a class="reference internal" href="cmd_device_pc_server.html">2.18 PC 从机模式</a></li>
+<li class="toctree-l1"><a class="reference internal" href="cmd_device_record.html">2.19 设备录音传输</a></li>
+<li class="toctree-l1"><a class="reference internal" href="cmd_device_file_transport.html">2.20 普通文件传输</a></li>
+<li class="toctree-l1"><a class="reference internal" href="cmd_device_dial_transport.html">2.21  表盘文件（资源文件）传输</a></li>
+<li class="toctree-l1"><a class="reference internal" href="cmd_device_popup.html">2.22 弹窗逻辑接口使用</a></li>
+<li class="toctree-l1"><a class="reference internal" href="cmd_device_pid_vid.html">2.23 PID/VID 设备产品图与配置接口</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../browse_desc.html">3. 目录浏览</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../translation_desc.html">4. 翻译传输功能使用</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../auracast_desc.html">5. Auracast 设备广播与发射设置交互</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../gatt_over_edr_desc.html">6. GATT Over Edr 连接</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../JLStreamTransfer.html">7. 流媒体传输</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../av_control_desc.html">8. 音视频控制（拍照 / 录像 / 录音）</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">工程介绍</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../resource/index.html">1. SDK开发包介绍</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../resource/index.html#id1">2. 功能实现参考</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../resource/JLBmpConvertKit.html">3. 资源处理框架 (JLBmpConvertKit)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../resource/JLVideoTool.html">4. 图片处理与视频编码工具库 (JLVideoTool)</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">其他</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../Other/debug.html">测试调试</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../Other/faq.html">常见问题（FAQ）</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../Other/AccessorySetupKit.html">AccessorySetupKit 接入指南(<span class="xref std std-ref">🌟BETA🌟</span>)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../Other/version.html">发布记录</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../Other/openSourceCommunity.html">开源社区</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="移动版导航菜单" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../../index.html">杰理之家开发文档(iOS)</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="页面导航">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../../index.html" class="icon icon-home" aria-label="Home"></a></li>
+      <li class="breadcrumb-item active">2.2. 音量控制功能</li>
+      <li class="wy-breadcrumbs-aside">
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section class="tex2jax_ignore mathjax_ignore" id="id1">
+<h1>2.2. 音量控制功能<a class="headerlink" href="#id1" title="链接到此标题。"></a></h1>
+<section id="id2">
+<h2>2.2.1 概述<a class="headerlink" href="#id2" title="链接到此标题。"></a></h2>
+<p>SDK 提供了设备音量控制功能，支持两种模式：</p>
+<ol class="arabic simple">
+<li><p><strong>系统音量同步模式</strong> (<a class="reference internal" href="cmd_system_device_info.html#id8"><span class="std std-ref"><code class="docutils literal notranslate"><span class="pre">isSyncVoice</span> <span class="pre">=</span> <span class="pre">true</span></code></span></a>) - 设备音量与手机系统音量同步</p></li>
+<li><p><strong>独立音量模式</strong> (<a class="reference internal" href="cmd_system_device_info.html#id8"><span class="std std-ref"><code class="docutils literal notranslate"><span class="pre">isSyncVoice</span> <span class="pre">=</span> <span class="pre">false</span></code></span></a>) - 设备音量独立控制，通过蓝牙协议下发到设备</p></li>
+</ol>
+<blockquote>
+<div><p>注：<code class="docutils literal notranslate"><span class="pre">isSyncVoice</span></code> 属性从 <a class="reference internal" href="cmd_system_device_info.html#id8"><span class="std std-ref">设备信息 - isSyncVoice</span></a> 获取</p>
+</div></blockquote>
+</section>
+<section id="id3">
+<h2>2.2.2 核心功能<a class="headerlink" href="#id3" title="链接到此标题。"></a></h2>
+<ul class="simple">
+<li><p>读取并显示当前音量</p></li>
+<li><p>监听系统音量变化（侧键调节）</p></li>
+<li><p>通过 Slider 设置音量</p></li>
+<li><p>自动适配不同的音量控制模式</p></li>
+</ul>
+</section>
+<section id="id4">
+<h2>2.2.3 技术栈<a class="headerlink" href="#id4" title="链接到此标题。"></a></h2>
+<ul class="simple">
+<li><p><strong>AVFoundation</strong> - 获取和监听系统音量</p></li>
+<li><p><strong>MediaPlayer</strong> - 设置系统音量（MPVolumeView）</p></li>
+<li><p><strong>KVO</strong> - 监听音量变化</p></li>
+<li><p><strong>RxSwift</strong> - 响应式数据流</p></li>
+<li><p><strong>SnapKit</strong> - 自动布局</p></li>
+</ul>
+</section>
+<section id="id5">
+<h2>2.2.4 实现步骤<a class="headerlink" href="#id5" title="链接到此标题。"></a></h2>
+<section id="id6">
+<h3>2.2.4.1 导入必要的框架<a class="headerlink" href="#id6" title="链接到此标题。"></a></h3>
+<div class="highlight-swift notranslate"><div class="highlight"><pre><span></span><span class="kd">import</span><span class="w"> </span><span class="nc">UIKit</span>
+<span class="kd">import</span><span class="w"> </span><span class="nc">JL_BLEKit</span>
+<span class="kd">import</span><span class="w"> </span><span class="nc">AVFoundation</span>
+<span class="kd">import</span><span class="w"> </span><span class="nc">MediaPlayer</span>
+<span class="kd">import</span><span class="w"> </span><span class="nc">RxSwift</span>
+<span class="kd">import</span><span class="w"> </span><span class="nc">RxCocoa</span>
+<span class="kd">import</span><span class="w"> </span><span class="nc">SnapKit</span>
+</pre></div>
+</div>
+</section>
+<section id="id7">
+<h3>2.2.4.2 定义音量控制属性<a class="headerlink" href="#id7" title="链接到此标题。"></a></h3>
+<div class="highlight-swift notranslate"><div class="highlight"><pre><span></span><span class="kd">class</span><span class="w"> </span><span class="nc">VolumeSetViewController</span><span class="p">:</span><span class="w"> </span><span class="n">BaseViewController</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="c1">// KVO 观察者</span>
+<span class="w">    </span><span class="kd">private</span><span class="w"> </span><span class="kd">var</span><span class="w"> </span><span class="nv">volumeObserver</span><span class="p">:</span><span class="w"> </span><span class="n">NSKeyValueObservation</span><span class="p">?</span>
+<span class="w">    </span>
+<span class="w">    </span><span class="c1">// 设备音量相关属性</span>
+<span class="w">    </span><span class="kd">private</span><span class="w"> </span><span class="kd">var</span><span class="w"> </span><span class="nv">currentDeviceVolume</span><span class="p">:</span><span class="w"> </span><span class="nb">UInt8</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="mi">0</span>
+<span class="w">    </span><span class="kd">private</span><span class="w"> </span><span class="kd">var</span><span class="w"> </span><span class="nv">maxDeviceVolume</span><span class="p">:</span><span class="w"> </span><span class="nb">UInt8</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="mi">100</span>
+<span class="w">    </span><span class="kd">private</span><span class="w"> </span><span class="kd">var</span><span class="w"> </span><span class="nv">isSyncVoiceMode</span><span class="p">:</span><span class="w"> </span><span class="nb">Bool</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="kc">false</span>
+<span class="w">    </span>
+<span class="w">    </span><span class="c1">// UI 组件</span>
+<span class="w">    </span><span class="kd">private</span><span class="w"> </span><span class="kr">lazy</span><span class="w"> </span><span class="kd">var</span><span class="w"> </span><span class="nv">volumeSlider</span><span class="p">:</span><span class="w"> </span><span class="bp">UISlider</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="kd">let</span><span class="w"> </span><span class="nv">slider</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="bp">UISlider</span><span class="p">()</span>
+<span class="w">        </span><span class="n">slider</span><span class="p">.</span><span class="n">minimumValue</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="mi">0</span>
+<span class="w">        </span><span class="n">slider</span><span class="p">.</span><span class="n">maximumValue</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="mi">100</span>
+<span class="w">        </span><span class="n">slider</span><span class="p">.</span><span class="n">value</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="mi">50</span>
+<span class="w">        </span><span class="n">slider</span><span class="p">.</span><span class="n">tintColor</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="p">.</span><span class="n">systemBlue</span><span class="w">  </span><span class="c1">// 进度条颜色</span>
+<span class="w">        </span><span class="k">return</span><span class="w"> </span><span class="n">slider</span>
+<span class="w">    </span><span class="p">}()</span>
+<span class="w">    </span>
+<span class="w">    </span><span class="kd">private</span><span class="w"> </span><span class="kr">lazy</span><span class="w"> </span><span class="kd">var</span><span class="w"> </span><span class="nv">volumeLabel</span><span class="p">:</span><span class="w"> </span><span class="bp">UILabel</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="kd">let</span><span class="w"> </span><span class="nv">label</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="bp">UILabel</span><span class="p">()</span>
+<span class="w">        </span><span class="n">label</span><span class="p">.</span><span class="n">textAlignment</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="p">.</span><span class="n">center</span>
+<span class="w">        </span><span class="n">label</span><span class="p">.</span><span class="n">font</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="p">.</span><span class="n">systemFont</span><span class="p">(</span><span class="n">ofSize</span><span class="p">:</span><span class="w"> </span><span class="mi">16</span><span class="p">,</span><span class="w"> </span><span class="n">weight</span><span class="p">:</span><span class="w"> </span><span class="p">.</span><span class="n">medium</span><span class="p">)</span>
+<span class="w">        </span><span class="k">return</span><span class="w"> </span><span class="n">label</span>
+<span class="w">    </span><span class="p">}()</span>
+<span class="p">}</span>
+</pre></div>
+</div>
+</section>
+<section id="id8">
+<h3>2.2.4.3 设置系统音量监听<a class="headerlink" href="#id8" title="链接到此标题。"></a></h3>
+<p>用于监听用户通过侧键调节系统音量，仅在音量同步模式下启用。</p>
+<div class="highlight-swift notranslate"><div class="highlight"><pre><span></span><span class="kd">private</span><span class="w"> </span><span class="kd">func</span><span class="w"> </span><span class="nf">setupVolumeObserver</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="n">removeVolumeObserver</span><span class="p">()</span>
+<span class="w">    </span>
+<span class="w">    </span><span class="k">do</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="kd">let</span><span class="w"> </span><span class="nv">audioSession</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="bp">AVAudioSession</span><span class="p">.</span><span class="n">sharedInstance</span><span class="p">()</span>
+<span class="w">        </span><span class="k">try</span><span class="w"> </span><span class="n">audioSession</span><span class="p">.</span><span class="n">setActive</span><span class="p">(</span><span class="kc">true</span><span class="p">)</span>
+<span class="w">        </span>
+<span class="w">        </span><span class="n">volumeObserver</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="n">audioSession</span><span class="p">.</span><span class="n">observe</span><span class="p">(</span><span class="n">outputVolume</span><span class="p">,</span><span class="w"> </span><span class="n">options</span><span class="p">:</span><span class="w"> </span><span class="p">[.</span><span class="n">new</span><span class="p">])</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="p">[</span><span class="kr">weak</span><span class="w"> </span><span class="kc">self</span><span class="p">]</span><span class="w"> </span><span class="kc">_</span><span class="p">,</span><span class="w"> </span><span class="n">change</span><span class="w"> </span><span class="k">in</span>
+<span class="w">            </span><span class="k">guard</span><span class="w"> </span><span class="kd">let</span><span class="w"> </span><span class="nv">newValue</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="n">change</span><span class="p">.</span><span class="n">newValue</span><span class="w"> </span><span class="k">else</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">return</span><span class="w"> </span><span class="p">}</span>
+<span class="w">            </span><span class="kd">let</span><span class="w"> </span><span class="nv">volumePercent</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="nb">Int</span><span class="p">(</span><span class="n">newValue</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="mi">100</span><span class="p">)</span>
+<span class="w">            </span>
+<span class="w">            </span><span class="n">DispatchQueue</span><span class="p">.</span><span class="n">main</span><span class="p">.</span><span class="k">async</span><span class="w"> </span><span class="p">{</span>
+<span class="w">                </span><span class="k">if</span><span class="w"> </span><span class="kc">self</span><span class="p">?.</span><span class="n">isSyncVoiceMode</span><span class="w"> </span><span class="p">==</span><span class="w"> </span><span class="kc">true</span><span class="w"> </span><span class="p">{</span>
+<span class="w">                    </span><span class="kc">self</span><span class="p">?.</span><span class="n">volumeSlider</span><span class="p">.</span><span class="n">value</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="nb">Float</span><span class="p">(</span><span class="n">volumePercent</span><span class="p">)</span>
+<span class="w">                    </span><span class="kc">self</span><span class="p">?.</span><span class="n">updateVolumeUI</span><span class="p">(</span><span class="n">volumePercent</span><span class="p">)</span>
+<span class="w">                </span><span class="p">}</span>
+<span class="w">            </span><span class="p">}</span>
+<span class="w">        </span><span class="p">}</span>
+<span class="w">    </span><span class="p">}</span><span class="w"> </span><span class="k">catch</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="n">JLLogManager</span><span class="p">.</span><span class="n">logLevel</span><span class="p">(.</span><span class="n">ERROR</span><span class="p">,</span><span class="w"> </span><span class="n">content</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;[Volume] 设置音量监听失败&quot;</span><span class="p">)</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="p">}</span>
+
+<span class="kd">private</span><span class="w"> </span><span class="kd">func</span><span class="w"> </span><span class="nf">removeVolumeObserver</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="n">volumeObserver</span><span class="p">?.</span><span class="n">invalidate</span><span class="p">()</span>
+<span class="w">    </span><span class="n">volumeObserver</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="kc">nil</span>
+<span class="p">}</span>
+</pre></div>
+</div>
+</section>
+<section id="id9">
+<h3>2.2.4.4 处理音量变化事件<a class="headerlink" href="#id9" title="链接到此标题。"></a></h3>
+<p>当用户拖动 Slider 时调用，根据当前模式决定如何设置音量。</p>
+<div class="highlight-swift notranslate"><div class="highlight"><pre><span></span><span class="kr">@objc</span><span class="w"> </span><span class="kd">private</span><span class="w"> </span><span class="kd">func</span><span class="w"> </span><span class="nf">sliderValueChanged</span><span class="p">(</span><span class="kc">_</span><span class="w"> </span><span class="n">sender</span><span class="p">:</span><span class="w"> </span><span class="bp">UISlider</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="kd">let</span><span class="w"> </span><span class="nv">volume</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="nb">Int</span><span class="p">(</span><span class="n">sender</span><span class="p">.</span><span class="n">value</span><span class="p">)</span>
+<span class="w">    </span><span class="n">updateVolumeUI</span><span class="p">(</span><span class="n">volume</span><span class="p">)</span>
+<span class="w">    </span>
+<span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="n">isSyncVoiceMode</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="c1">// 音量同步模式：设置手机系统音量</span>
+<span class="w">        </span><span class="n">setPhoneSystemVolume</span><span class="p">(</span><span class="n">volume</span><span class="p">)</span>
+<span class="w">    </span><span class="p">}</span><span class="w"> </span><span class="k">else</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="c1">// 独立音量模式：按设备 maxVol 比例下发</span>
+<span class="w">        </span><span class="kd">let</span><span class="w"> </span><span class="nv">deviceVolume</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="nb">Int</span><span class="p">(</span><span class="n">volume</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="nb">Int</span><span class="p">(</span><span class="n">maxDeviceVolume</span><span class="p">)</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="mi">100</span><span class="p">)</span>
+<span class="w">        </span><span class="n">setDeviceVolume</span><span class="p">(</span><span class="nb">UInt8</span><span class="p">(</span><span class="n">deviceVolume</span><span class="p">))</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="p">}</span>
+
+<span class="kd">private</span><span class="w"> </span><span class="kd">func</span><span class="w"> </span><span class="nf">setPhoneSystemVolume</span><span class="p">(</span><span class="kc">_</span><span class="w"> </span><span class="n">volume</span><span class="p">:</span><span class="w"> </span><span class="nb">Int</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="kd">let</span><span class="w"> </span><span class="nv">volumeView</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="bp">MPVolumeView</span><span class="p">()</span>
+<span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="kd">let</span><span class="w"> </span><span class="nv">slider</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="n">volumeView</span><span class="p">.</span><span class="n">subviews</span><span class="p">.</span><span class="bp">first</span><span class="p">(</span><span class="k">where</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nv">$0</span><span class="w"> </span><span class="k">is</span><span class="w"> </span><span class="bp">UISlider</span><span class="w"> </span><span class="p">})</span><span class="w"> </span><span class="k">as</span><span class="p">?</span><span class="w"> </span><span class="bp">UISlider</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="n">DispatchQueue</span><span class="p">.</span><span class="n">main</span><span class="p">.</span><span class="n">asyncAfter</span><span class="p">(</span><span class="n">deadline</span><span class="p">:</span><span class="w"> </span><span class="p">.</span><span class="n">now</span><span class="p">()</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mf">0.1</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">            </span><span class="n">slider</span><span class="p">.</span><span class="n">value</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="nb">Float</span><span class="p">(</span><span class="n">volume</span><span class="p">)</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="mf">100.0</span>
+<span class="w">        </span><span class="p">}</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="p">}</span>
+
+<span class="kd">private</span><span class="w"> </span><span class="kd">func</span><span class="w"> </span><span class="nf">setDeviceVolume</span><span class="p">(</span><span class="kc">_</span><span class="w"> </span><span class="n">volume</span><span class="p">:</span><span class="w"> </span><span class="nb">UInt8</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="k">guard</span><span class="w"> </span><span class="kd">let</span><span class="w"> </span><span class="nv">manager</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="n">BleManager</span><span class="p">.</span><span class="n">shared</span><span class="p">.</span><span class="n">currentCmdMgr</span><span class="w"> </span><span class="k">else</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">return</span><span class="w"> </span><span class="p">}</span>
+<span class="w">    </span>
+<span class="w">    </span><span class="kd">let</span><span class="w"> </span><span class="nv">clampedVolume</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="bp">min</span><span class="p">(</span><span class="n">volume</span><span class="p">,</span><span class="w"> </span><span class="n">maxDeviceVolume</span><span class="p">)</span>
+<span class="w">    </span><span class="n">currentDeviceVolume</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="n">clampedVolume</span>
+<span class="w">    </span>
+<span class="w">    </span><span class="n">manager</span><span class="p">.</span><span class="n">mSystemVolume</span><span class="p">.</span><span class="n">cmdSetSystemVolume</span><span class="p">(</span><span class="n">clampedVolume</span><span class="p">)</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">status</span><span class="p">,</span><span class="w"> </span><span class="kc">_</span><span class="p">,</span><span class="w"> </span><span class="kc">_</span><span class="w"> </span><span class="k">in</span>
+<span class="w">        </span><span class="n">DispatchQueue</span><span class="p">.</span><span class="n">main</span><span class="p">.</span><span class="k">async</span><span class="w"> </span><span class="p">{</span>
+<span class="w">            </span><span class="k">if</span><span class="w"> </span><span class="n">status</span><span class="w"> </span><span class="p">==</span><span class="w"> </span><span class="p">.</span><span class="n">success</span><span class="w"> </span><span class="p">{</span>
+<span class="w">                </span><span class="c1">// 设置成功</span>
+<span class="w">            </span><span class="p">}</span><span class="w"> </span><span class="k">else</span><span class="w"> </span><span class="p">{</span>
+<span class="w">                </span><span class="c1">// 设置失败</span>
+<span class="w">            </span><span class="p">}</span>
+<span class="w">        </span><span class="p">}</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="p">}</span>
+</pre></div>
+</div>
+</section>
+<section id="id10">
+<h3>2.2.4.5 刷新音量显示<a class="headerlink" href="#id10" title="链接到此标题。"></a></h3>
+<p>在设备连接或模式切换时调用，初始化 Slider 显示。</p>
+<div class="highlight-swift notranslate"><div class="highlight"><pre><span></span><span class="kd">private</span><span class="w"> </span><span class="kd">func</span><span class="w"> </span><span class="nf">refreshVolumeDisplay</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="k">guard</span><span class="w"> </span><span class="kd">let</span><span class="w"> </span><span class="nv">manager</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="n">BleManager</span><span class="p">.</span><span class="n">shared</span><span class="p">.</span><span class="n">currentCmdMgr</span><span class="w"> </span><span class="k">else</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="c1">// 无设备连接时的默认显示</span>
+<span class="w">        </span><span class="n">volumeSlider</span><span class="p">.</span><span class="n">value</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="mi">50</span>
+<span class="w">        </span><span class="n">updateVolumeUI</span><span class="p">(</span><span class="mi">50</span><span class="p">)</span>
+<span class="w">        </span><span class="n">modeLabel</span><span class="p">.</span><span class="n">text</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="n">R</span><span class="p">.</span><span class="n">localStr</span><span class="p">.</span><span class="n">deviceNotConnected</span><span class="p">()</span>
+<span class="w">        </span><span class="n">removeVolumeObserver</span><span class="p">()</span>
+<span class="w">        </span><span class="k">return</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="w">    </span>
+<span class="w">    </span><span class="kd">let</span><span class="w"> </span><span class="nv">deviceModel</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="n">manager</span><span class="p">.</span><span class="n">outputDeviceModel</span><span class="p">()</span>
+<span class="w">    </span><span class="n">isSyncVoiceMode</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="n">deviceModel</span><span class="p">.</span><span class="n">isSyncVoice</span>
+<span class="w">    </span><span class="n">maxDeviceVolume</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="nb">UInt8</span><span class="p">(</span><span class="n">deviceModel</span><span class="p">.</span><span class="n">maxVol</span><span class="p">)</span>
+<span class="w">    </span><span class="n">currentDeviceVolume</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="nb">UInt8</span><span class="p">(</span><span class="n">deviceModel</span><span class="p">.</span><span class="n">currentVol</span><span class="p">)</span>
+<span class="w">    </span>
+<span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="n">isSyncVoiceMode</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="c1">// 音量同步模式</span>
+<span class="w">        </span><span class="kd">let</span><span class="w"> </span><span class="nv">systemVolume</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="n">getPhoneSystemVolume</span><span class="p">()</span>
+<span class="w">        </span><span class="n">volumeSlider</span><span class="p">.</span><span class="n">value</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="nb">Float</span><span class="p">(</span><span class="n">systemVolume</span><span class="p">)</span>
+<span class="w">        </span><span class="n">updateVolumeUI</span><span class="p">(</span><span class="n">systemVolume</span><span class="p">)</span>
+<span class="w">        </span><span class="n">modeLabel</span><span class="p">.</span><span class="n">text</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="n">R</span><span class="p">.</span><span class="n">localStr</span><span class="p">.</span><span class="n">volumeSyncMode</span><span class="p">()</span>
+<span class="w">        </span><span class="n">setupVolumeObserver</span><span class="p">()</span>
+<span class="w">    </span><span class="p">}</span><span class="w"> </span><span class="k">else</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="c1">// 独立音量模式</span>
+<span class="w">        </span><span class="kd">let</span><span class="w"> </span><span class="nv">displayVolume</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="nb">Int</span><span class="p">(</span><span class="n">currentDeviceVolume</span><span class="p">)</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="mi">100</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="bp">max</span><span class="p">(</span><span class="nb">Int</span><span class="p">(</span><span class="n">maxDeviceVolume</span><span class="p">),</span><span class="w"> </span><span class="mi">1</span><span class="p">)</span>
+<span class="w">        </span><span class="n">volumeSlider</span><span class="p">.</span><span class="n">value</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="nb">Float</span><span class="p">(</span><span class="n">displayVolume</span><span class="p">)</span>
+<span class="w">        </span><span class="n">updateVolumeUI</span><span class="p">(</span><span class="n">displayVolume</span><span class="p">)</span>
+<span class="w">        </span><span class="n">modeLabel</span><span class="p">.</span><span class="n">text</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="n">R</span><span class="p">.</span><span class="n">localStr</span><span class="p">.</span><span class="n">volumeIndependentMode</span><span class="p">()</span>
+<span class="w">        </span><span class="n">removeVolumeObserver</span><span class="p">()</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="p">}</span>
+
+<span class="kd">private</span><span class="w"> </span><span class="kd">func</span><span class="w"> </span><span class="nf">getPhoneSystemVolume</span><span class="p">()</span><span class="w"> </span><span class="p">-&gt;</span><span class="w"> </span><span class="nb">Int</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="k">do</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="kd">let</span><span class="w"> </span><span class="nv">audioSession</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="bp">AVAudioSession</span><span class="p">.</span><span class="n">sharedInstance</span><span class="p">()</span>
+<span class="w">        </span><span class="k">try</span><span class="w"> </span><span class="n">audioSession</span><span class="p">.</span><span class="n">setActive</span><span class="p">(</span><span class="kc">true</span><span class="p">)</span>
+<span class="w">        </span><span class="kd">let</span><span class="w"> </span><span class="nv">volume</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="n">audioSession</span><span class="p">.</span><span class="n">outputVolume</span>
+<span class="w">        </span><span class="k">return</span><span class="w"> </span><span class="nb">Int</span><span class="p">(</span><span class="n">volume</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="mi">100</span><span class="p">)</span>
+<span class="w">    </span><span class="p">}</span><span class="w"> </span><span class="k">catch</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="k">return</span><span class="w"> </span><span class="mi">50</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="p">}</span>
+
+<span class="kd">private</span><span class="w"> </span><span class="kd">func</span><span class="w"> </span><span class="nf">updateVolumeUI</span><span class="p">(</span><span class="kc">_</span><span class="w"> </span><span class="n">volume</span><span class="p">:</span><span class="w"> </span><span class="nb">Int</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="n">volumeLabel</span><span class="p">.</span><span class="n">text</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="s">&quot;</span><span class="si">\(</span><span class="n">volume</span><span class="si">)</span><span class="s">%&quot;</span>
+<span class="p">}</span>
+</pre></div>
+</div>
+</section>
+<section id="id11">
+<h3>2.2.4.6 内存管理<a class="headerlink" href="#id11" title="链接到此标题。"></a></h3>
+<p>在视图销毁时清理监听器。</p>
+<div class="highlight-swift notranslate"><div class="highlight"><pre><span></span><span class="kd">deinit</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="n">cleanup</span><span class="p">()</span>
+<span class="p">}</span>
+
+<span class="kd">private</span><span class="w"> </span><span class="kd">func</span><span class="w"> </span><span class="nf">cleanup</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="n">removeVolumeObserver</span><span class="p">()</span>
+<span class="p">}</span>
+</pre></div>
+</div>
+</section>
+</section>
+<section id="api">
+<h2>2.2.5 相关 API<a class="headerlink" href="#api" title="链接到此标题。"></a></h2>
+<section id="id12">
+<h3>2.2.5.1 设置设备音量<a class="headerlink" href="#id12" title="链接到此标题。"></a></h3>
+<div class="highlight-objc notranslate"><div class="highlight"><pre><span></span><span class="c1">// Objective-C</span>
+<span class="n">JL_EntityM</span><span class="w"> </span><span class="o">*</span><span class="n">entity</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">[[</span><span class="n">JL_RunSDK</span><span class="w"> </span><span class="n">sharedMe</span><span class="p">]</span><span class="w"> </span><span class="n">mBleEntityM</span><span class="p">];</span>
+<span class="p">[</span><span class="n">entity</span><span class="p">.</span><span class="n">mCmdManager</span><span class="p">.</span><span class="n">mSystemVolume</span><span class="w"> </span><span class="n">cmdSetSystemVolume</span><span class="o">:</span><span class="mi">10</span><span class="w"> </span><span class="n">Result</span><span class="o">:^</span><span class="p">(</span><span class="n">JL_CMDStatus</span><span class="w"> </span><span class="n">status</span><span class="p">,</span><span class="w"> </span><span class="kt">uint8_t</span><span class="w"> </span><span class="n">sn</span><span class="p">,</span><span class="w"> </span><span class="bp">NSData</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">_Nullable</span><span class="w"> </span><span class="n">data</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="k">if</span><span class="p">(</span><span class="n">status</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="n">JL_CMDStatusSuccess</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="c1">// 设置成功</span>
+<span class="w">    </span><span class="p">}</span><span class="w"> </span><span class="k">else</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="c1">// 设置失败</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="p">}];</span>
+</pre></div>
+</div>
+<div class="highlight-swift notranslate"><div class="highlight"><pre><span></span><span class="c1">// Swift</span>
+<span class="n">manager</span><span class="p">.</span><span class="n">mSystemVolume</span><span class="p">.</span><span class="n">cmdSetSystemVolume</span><span class="p">(</span><span class="n">volume</span><span class="p">)</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">status</span><span class="p">,</span><span class="w"> </span><span class="kc">_</span><span class="p">,</span><span class="w"> </span><span class="kc">_</span><span class="w"> </span><span class="k">in</span>
+<span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="n">status</span><span class="w"> </span><span class="p">==</span><span class="w"> </span><span class="p">.</span><span class="n">success</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="c1">// 设置成功</span>
+<span class="w">    </span><span class="p">}</span><span class="w"> </span><span class="k">else</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="c1">// 设置失败</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="p">}</span>
+</pre></div>
+</div>
+</section>
+<section id="id13">
+<h3>2.2.5.2 获取设备音量信息<a class="headerlink" href="#id13" title="链接到此标题。"></a></h3>
+<div class="highlight-swift notranslate"><div class="highlight"><pre><span></span><span class="kd">let</span><span class="w"> </span><span class="nv">deviceModel</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="n">manager</span><span class="p">.</span><span class="n">outputDeviceModel</span><span class="p">()</span>
+<span class="kd">let</span><span class="w"> </span><span class="nv">isSyncVoice</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="n">deviceModel</span><span class="p">.</span><span class="n">isSyncVoice</span><span class="w">  </span><span class="c1">// 是否音量同步</span>
+<span class="kd">let</span><span class="w"> </span><span class="nv">currentVol</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="n">deviceModel</span><span class="p">.</span><span class="n">currentVol</span><span class="w">    </span><span class="c1">// 当前音量</span>
+<span class="kd">let</span><span class="w"> </span><span class="nv">maxVol</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="n">deviceModel</span><span class="p">.</span><span class="n">maxVol</span><span class="w">            </span><span class="c1">// 最大音量</span>
+</pre></div>
+</div>
+</section>
+<section id="id14">
+<h3>2.2.5.3 多通道音量（媒体音量 / 通话音量）<a class="headerlink" href="#id14" title="链接到此标题。"></a></h3>
+<p>V1.15.0 起支持「媒体音量 + 通话音量」分通道设置。是否支持由设备配置信息（0xD9）中的
+<code class="docutils literal notranslate"><span class="pre">audioFunc.supportMultiSceneTuning</span></code> 决定，SDK 内部自动获取，业务侧通过只读属性判断：</p>
+<div class="highlight-objc notranslate"><div class="highlight"><pre><span></span><span class="c1">// JL_SystemVolume</span>
+<span class="c1">/// 是否支持多通道音量（媒体音量 + 通话音量）</span>
+<span class="k">@property</span><span class="w"> </span><span class="p">(</span><span class="k">readonly</span><span class="p">,</span><span class="w"> </span><span class="k">assign</span><span class="p">,</span><span class="w"> </span><span class="k">nonatomic</span><span class="p">)</span><span class="w"> </span><span class="kt">BOOL</span><span class="w"> </span><span class="n">supportMultiChannelVolume</span><span class="p">;</span>
+
+<span class="c1">// 设置媒体音量（设备不支持多通道音量时不执行）</span>
+<span class="p">-(</span><span class="kt">void</span><span class="p">)</span><span class="nf">cmdSetMediaVolume:</span><span class="p">(</span><span class="kt">UInt8</span><span class="p">)</span><span class="nv">volume</span><span class="p">;</span>
+<span class="p">-(</span><span class="kt">void</span><span class="p">)</span><span class="nf">cmdSetMediaVolume:</span><span class="p">(</span><span class="kt">UInt8</span><span class="p">)</span><span class="nv">volume</span><span class="w"> </span><span class="nf">Result:</span><span class="p">(</span><span class="n">JL_CMD_RESPOND</span><span class="w"> </span><span class="n">__nullable</span><span class="p">)</span><span class="nv">result</span><span class="p">;</span>
+
+<span class="c1">// 设置通话音量（设备不支持多通道音量时不执行）</span>
+<span class="p">-(</span><span class="kt">void</span><span class="p">)</span><span class="nf">cmdSetCallVolume:</span><span class="p">(</span><span class="kt">UInt8</span><span class="p">)</span><span class="nv">volume</span><span class="p">;</span>
+<span class="p">-(</span><span class="kt">void</span><span class="p">)</span><span class="nf">cmdSetCallVolume:</span><span class="p">(</span><span class="kt">UInt8</span><span class="p">)</span><span class="nv">volume</span><span class="w"> </span><span class="nf">Result:</span><span class="p">(</span><span class="n">JL_CMD_RESPOND</span><span class="w"> </span><span class="n">__nullable</span><span class="p">)</span><span class="nv">result</span><span class="p">;</span>
+</pre></div>
+</div>
+<div class="highlight-swift notranslate"><div class="highlight"><pre><span></span><span class="kd">let</span><span class="w"> </span><span class="nv">volume</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="n">manager</span><span class="p">.</span><span class="n">mSystemVolume</span><span class="w">   </span><span class="c1">// 非可空属性</span>
+<span class="k">if</span><span class="w"> </span><span class="n">volume</span><span class="p">.</span><span class="n">supportMultiChannelVolume</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="c1">// 通话中调通话音量，其余情况调媒体音量</span>
+<span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="n">isCalling</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="n">volume</span><span class="p">.</span><span class="n">cmdSetCallVolume</span><span class="p">(</span><span class="n">volumeValue</span><span class="p">)</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">status</span><span class="p">,</span><span class="w"> </span><span class="kc">_</span><span class="p">,</span><span class="w"> </span><span class="kc">_</span><span class="w"> </span><span class="k">in</span>
+<span class="w">            </span><span class="c1">// 处理结果</span>
+<span class="w">        </span><span class="p">}</span>
+<span class="w">    </span><span class="p">}</span><span class="w"> </span><span class="k">else</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="n">volume</span><span class="p">.</span><span class="n">cmdSetMediaVolume</span><span class="p">(</span><span class="n">volumeValue</span><span class="p">)</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">status</span><span class="p">,</span><span class="w"> </span><span class="kc">_</span><span class="p">,</span><span class="w"> </span><span class="kc">_</span><span class="w"> </span><span class="k">in</span>
+<span class="w">            </span><span class="c1">// 处理结果</span>
+<span class="w">        </span><span class="p">}</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="p">}</span><span class="w"> </span><span class="k">else</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="c1">// 单通道设备沿用系统音量</span>
+<span class="w">    </span><span class="n">volume</span><span class="p">.</span><span class="n">cmdSetSystemVolume</span><span class="p">(</span><span class="n">volumeValue</span><span class="p">)</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">status</span><span class="p">,</span><span class="w"> </span><span class="kc">_</span><span class="p">,</span><span class="w"> </span><span class="kc">_</span><span class="w"> </span><span class="k">in</span>
+<span class="w">        </span><span class="c1">// 处理结果</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="p">}</span>
+</pre></div>
+</div>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>接口</p></th>
+<th class="head"><p>说明</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">supportMultiChannelVolume</span></code></p></td>
+<td><p>只读；设备是否支持多通道音量，内部由设备配置信息自动刷新</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">cmdSetSystemVolume:Result:</span></code></p></td>
+<td><p>设置系统总音量（等价于媒体音量，兼容旧版本）</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">cmdSetMediaVolume:Result:</span></code></p></td>
+<td><p>设置媒体音量；<code class="docutils literal notranslate"><span class="pre">supportMultiChannelVolume</span> <span class="pre">==</span> <span class="pre">NO</span></code> 时不执行</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">cmdSetCallVolume:Result:</span></code></p></td>
+<td><p>设置通话音量；<code class="docutils literal notranslate"><span class="pre">supportMultiChannelVolume</span> <span class="pre">==</span> <span class="pre">NO</span></code> 时不执行</p></td>
+</tr>
+</tbody>
+</table>
+<blockquote>
+<div><p><strong>读取当前值</strong>：媒体/通话音量分别对应设备模型的 <code class="docutils literal notranslate"><span class="pre">mediaVol</span></code> 与 <code class="docutils literal notranslate"><span class="pre">callVol</span></code>，
+通过 <code class="docutils literal notranslate"><span class="pre">[[manager</span> <span class="pre">outputDeviceModel]</span> <span class="pre">mediaVol]</span></code> / <code class="docutils literal notranslate"><span class="pre">callVol</span></code> 获取，可用 KVO 监听变化。</p>
+</div></blockquote>
+</section>
+</section>
+<section id="id15">
+<h2>2.2.6 注意事项<a class="headerlink" href="#id15" title="链接到此标题。"></a></h2>
+<ol class="arabic simple">
+<li><p><strong>权限要求</strong></p>
+<ul class="simple">
+<li><p>无需特殊权限即可读取系统音量</p></li>
+<li><p>设置系统音量需要在主线程执行</p></li>
+</ul>
+</li>
+<li><p><strong>线程安全</strong></p>
+<ul class="simple">
+<li><p>UI 更新必须在主线程执行</p></li>
+<li><p>KVO 回调可能在后台线程，需要切换到主线程</p></li>
+</ul>
+</li>
+<li><p><strong>内存管理</strong></p>
+<ul class="simple">
+<li><p>及时移除 KVO 观察者，避免内存泄漏</p></li>
+<li><p>在视图销毁时调用 cleanup()</p></li>
+</ul>
+</li>
+<li><p><strong>设备兼容性</strong></p>
+<ul class="simple">
+<li><p>通过 <code class="docutils literal notranslate"><span class="pre">deviceModel.isSyncVoice</span></code> 判断设备是否支持音量同步</p></li>
+<li><p>独立音量模式下需要按设备最大音量比例计算实际下发值</p></li>
+</ul>
+</li>
+<li><p><strong>用户体验</strong></p>
+<ul class="simple">
+<li><p>Slider 拖动时实时更新 UI</p></li>
+<li><p>系统音量监听只在同步模式下启用，避免干扰</p></li>
+</ul>
+</li>
+</ol>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="页脚">
+        <a href="cmd_system_device_info.html" class="btn btn-neutral float-left" title="2.1. 设备信息与系统信息" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> 上一页</a>
+        <a href="cmd_device_media_controller.html" class="btn btn-neutral float-right" title="2.3 设备音乐控制" accesskey="n" rel="next">下一页 <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; 版权所有 2026, 珠海市杰理科技股份有限公司。
+      <span class="lastupdated">最后更新于 12月 28, 2026.
+      </span></p>
+  </div>
+
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

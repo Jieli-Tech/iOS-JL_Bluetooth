@@ -1,0 +1,828 @@
+# 2.14 OTA 升级功能
+
+## 2.14.1 功能描述
+
+对设备进行 OTA（Over-The-Air）固件升级。详细文档请参考：[杰理 OTA 升级(iOS)开发说明](https://doc.zh-jieli.com/Apps/iOS/ota/zh-cn/master/index.html)
+
+---
+
+## ⚠️ 重要提醒：OTA 升级前置条件
+
+### 必须执行 `cmdTargetFeature`
+
+**在任何情况下，开始 OTA 升级前必须先调用 `cmdTargetFeature` 查询设备信息，并等待回调完成！**
+
+```objectivec
+// ❌ 错误做法：直接开始升级
+[otaManager cmdOTAData:otaData Result:^(JL_OTAResult result, float progress) {
+    // 升级回调
+}];
+
+// ✅ 正确做法：先查询设备信息
+[otaManager cmdTargetFeature];
+
+// 等待 otaFeatureResult 代理回调或通知
+- (void)otaFeatureResult:(JL_OTAManager *)manager {
+    // 确认获取到设备信息后，再开始升级
+    NSLog(@"设备版本: %d, 备份类型: %d", manager.version, manager.otaPartition);
+    
+    // 现在可以安全地开始升级
+    [otaManager cmdOTAData:otaData Result:^(JL_OTAResult result, float progress) {
+        // 升级回调
+    }];
+}
+```
+
+### 为什么必须先执行 `cmdTargetFeature`？
+
+1. **获取设备备份类型**：单备份/双备份决定是否需要回连
+2. **获取设备版本**：检查是否需要强制升级
+3. **获取设备能力**：是否支持复用空间 OTA、资源升级等
+4. **初始化设备状态**：设备需要知道即将进行 OTA 升级
+
+---
+
+## 2.14.2 核心组件
+
+### 2.14.2.1 JL_OTAManager - OTA 升级管理器
+
+OTA 升级的核心管理类，负责处理升级流程、状态回调和设备通信。
+
+```objectivec
+#import <JL_OTALib/JL_OTAManager.h>
+```
+
+#### 主要属性
+
+| 属性 | 类型 | 说明 |
+|------|------|------|
+| `mBLE_UUID` | NSString* | 设备 UUID（需要开发者填入） |
+| `mBLE_NAME` | NSString* | 设备名称（需要开发者填入） |
+| `bleAddr` | NSString* | BLE 蓝牙地址 |
+| `version` | uint16_t | 设备版本号 |
+| `versionFirmware` | NSString* | 设备版本信息字符串 |
+| `otaStatus` | JL_OtaStatus | 设备 OTA 状态（正常/强制升级） |
+| `otaHeadset` | JL_OtaHeadset | 耳机单备份是否需要强制升级 |
+| `otaPartition` | JL_Partition | 单备份/双备份 |
+| `otaSourceMode` | JLOtaSourcesExtendMode | 资源升级模式 |
+| `otaReconnectType` | JL_OTAReconnectType | OTA升级回连方式（UUID/MAC地址） |
+| `bootloaderType` | JL_BootLoader | 是否需要下载BootLoader |
+| `isSupportReuseSpaceOTA` | BOOL | 是否支持复用空间进行 OTA |
+| `isSupportExpand` | BOOL | 是否支持 OTA 拓展功能 |
+| `otaLength` | int64_t | OTA升级内容大小（设备通知的，只读） |
+| `otaSent` | uint32_t | 已传输的数据大小（只读） |
+| `delegate` | id<JL_OTAManagerDelegate> | 回调代理 |
+
+---
+
+## 2.14.3 枚举类型
+
+### 2.14.3.1 OTA 升级状态 (JL_OtaStatus)
+
+```objectivec
+typedef NS_ENUM(UInt8, JL_OtaStatus) {
+    JL_OtaStatusNormal = 0,    // 正常升级
+    JL_OtaStatusForce = 1,     // 强制升级
+};
+```
+
+### 2.14.3.2 备份类型 (JL_Partition)
+
+```objectivec
+typedef NS_ENUM(UInt8, JL_Partition) {
+    JL_PartitionSingle = 0,    // 固件单备份
+    JL_PartitionDouble = 1,    // 固件双备份
+};
+```
+
+### 2.14.3.3 资源升级模式 (JLOtaSourcesExtendMode)
+
+```objectivec
+typedef NS_ENUM(UInt8, JLOtaSourcesExtendMode) {
+    JLSourcesExtendModeDisable = 0,        // 不启用
+    JLSourcesExtendModeNormal = 1,         // 启用普通资源升级模式
+    JLSourcesExtendModeSourceOnly = 2,     // 启用只升级资源的模式
+    JLSourcesExtendModeFirmwareOnly = 3,   // 启用只升级固件程序的模式
+};
+```
+
+### 2.14.3.4 回连方式 (JL_OTAReconnectType)
+
+```objectivec
+typedef NS_ENUM(UInt8, JL_OTAReconnectType) {
+    JL_OTAReconnectTypeUUID = 0x00,    // OTA升级回连使用uuid
+    JL_OTAReconnectTypeMACAddr = 0x01, // OTA升级回连使用mac地址
+};
+```
+
+### 2.14.3.5 传输通道类型 (JL_OTATransportType)
+
+AC693x特殊场景（0xE1返回 seek:0 len:0）下，0xE2命令携带的通道标识。
+
+```objectivec
+typedef NS_ENUM(UInt8, JL_OTATransportType) {
+    JL_OTATransportTypeBLE = 0x00, // BLE通道（默认）
+    JL_OTATransportTypeSPP = 0x01, // SPP通道
+    JL_OTATransportTypeHID = 0x02, // HID通道
+};
+```
+
+对应配置属性：
+
+```objectivec
+/// 是否仅仅支持 BLE（设备仅支持 BLE 通道时置 YES）
+@property (assign, nonatomic) BOOL bleOnly;
+
+/// OTA升级传输通道类型（默认 BLE）
+@property (assign, nonatomic) JL_OTATransportType otaTransportType;
+```
+
+| 属性 | 默认值 | 说明 |
+|------|--------|------|
+| `otaTransportType` | `JL_OTATransportTypeBLE` | 决定命令携带的通道标识；HID 方式升级时置为 `JL_OTATransportTypeHID` |
+| `bleOnly` | `NO` | 设备仅支持 BLE 通道时置 `YES`，SDK 不再尝试按其它通道回连 |
+
+---
+
+## 2.14.4 OTA 返回结果
+
+```objectivec
+/// OTA升级成功
+JL_OTAResultSuccess = 0x00,
+/// OTA升级失败
+JL_OTAResultFail = 0x01,
+/// OTA升级数据为空
+JL_OTAResultDataIsNull = 0x02,
+/// OTA指令失败
+JL_OTAResultCommandFail = 0x03,
+/// OTA标示偏移查找失败
+JL_OTAResultSeekFail = 0x04,
+/// OTA升级固件信息错误
+JL_OTAResultInfoFail = 0x05,
+/// OTA升级设备电压低
+JL_OTAResultLowPower = 0x06,
+/// 未能进入OTA升级模式
+JL_OTAResultEnterFail = 0x07,
+/// OTA升级中
+JL_OTAResultUpgrading = 0x08,
+/// OTA需重连设备(uuid方式)
+JL_OTAResultReconnect = 0x09,
+/// OTA需设备重启
+JL_OTAResultReboot = 0x0a,
+/// OTA准备中
+JL_OTAResultPreparing = 0x0b,
+/// OTA准备完成
+JL_OTAResultPrepared = 0x0f,
+/// 设备已在升级中
+JL_OTAResultStatusIsUpdating = 0x10,
+/// 当前固件多台设备连接，请手动断开另一个设备连接
+JL_OTAResultFailedConnectMore = 0x11,
+/// 升级数据校验失败，SN 多次重复
+JL_OTAResultFailSameSN = 0xe0,
+/// 升级取消
+JL_OTAResultCancel = 0xe1,
+/// 升级数据校验失败
+JL_OTAResultFailVerification = 0xf1,
+/// 升级失败
+JL_OTAResultFailCompletely = 0xf2,
+/// 升级数据校验失败，加密Key不对
+JL_OTAResultFailKey = 0xf3,
+/// 升级文件出错
+JL_OTAResultFailErrorFile = 0xf4,
+/// uboot不匹配
+JL_OTAResultFailUboot = 0xf5,
+/// 升级过程长度出错
+JL_OTAResultFailLenght = 0xf6,
+/// 升级过程flash读写失败
+JL_OTAResultFailFlash = 0xf7,
+/// 升级过程指令超时
+JL_OTAResultFailCmdTimeout = 0xf8,
+/// 相同版本
+JL_OTAResultFailSameVersion = 0xf9,
+/// TWS耳机未连接
+JL_OTAResultFailTWSDisconnect = 0xfa,
+/// 耳机未在充电仓
+JL_OTAResultFailNotInBin = 0xfb,
+/// OTA需重连设备(mac方式)
+JL_OTAResultReconnectWithMacAddr = 0xfc,
+/// OTA设备断开
+JL_OTAResultDisconnect = 0xfd,
+/// OTA需重连设备(更新资源)
+JL_OTAResultReconnectUpdateSource = 0xfe,
+/// OTA未知错误
+JL_OTAResultUnknown
+```
+
+### 2.14.4.1 结果码速查
+
+完整的「十进制 / 十六进制 / 枚举符号」对照表与分类速查，统一维护在
+《[常见问题（FAQ）](../../Other/faq.md)》的 5.3 节。
+
+> 日志里打印的是**十进制**（如 241），头文件里写的是**十六进制**（如 0xF1），
+> 两边对不上时直接查对照表。常用的几个：9 = 0x09 需 UUID 回连；
+> 252 = 0xFC 需 MAC 回连；254 = 0xFE 资源更新需回连；241 = 0xF1 数据校验失败；225 = 0xE1 用户取消。
+
+> **最容易踩的坑**：日志里出现 **9**、**252**、**254** 不是失败，
+> 而是设备在等你回连，处理方式见 2.14.8。
+
+---
+
+## 2.14.5 API 接口
+
+### 2.14.5.1 获取管理器实例
+
+```objectivec
+// 获取 OTA 升级对象（推荐）
++ (JL_OTAManager *)getOTAManager;
+
+// 打印OTA SDK版本
++ (NSString *)logSDKVersion;
+```
+
+### 2.14.5.2 设备连接状态通知
+
+```objectivec
+// 当BLE连接上时告知SDK
+- (void)noteEntityConnected;
+
+// 当BLE断开时告知SDK
+- (void)noteEntityDisconnected;
+```
+
+### 2.14.5.3 配置参数
+
+```objectivec
+// 打印OTA发送的数据内容
+- (void)logSendData:(BOOL)status;
+
+// 设置最大丢包次数，默认: 10
+- (void)maxLostCount:(int)count;
+
+// 设置超时时间，默认: 5秒
+- (void)cmdTimeOut:(int)timeOut;
+
+// ⚠️ 已废弃：仅供内部状态机使用，业务侧请勿调用
+- (void)setOTARelink:(BOOL)isReLink __attribute__((deprecated("Can't be used externally.")));
+
+// 属性：SN 值（命令序号，内部维护）
+@property(assign, nonatomic) uint8_t mCmdSN;
+
+// 属性：是否仅支持 BLE / OTA 传输通道类型（见 2.14.3.5）
+@property(assign, nonatomic) BOOL bleOnly;
+@property(assign, nonatomic) JL_OTATransportType otaTransportType;
+```
+
+> **HID 方式升级**：设备通过 HID 通道回连升级时，需要在发起升级前把 `otaTransportType`
+> 置为 `JL_OTATransportTypeHID`，SDK 会在命令中携带对应通道标识；其余流程与 BLE 方式一致。
+
+### 2.14.5.4 查询设备信息
+
+```objectivec
+// 查询设备OTA信息
+// 所有情况下都需要执行，而且是在连上后（认证完成）第一步执行
+- (void)cmdTargetFeature;
+
+// 查询设备系统状态
+// 当设备需要挂载外置flash才能正常升级时需要执行，其他情况则无需执行
+- (void)cmdSystemFunction;
+
+// OTA单备份，是否正在回连
+- (BOOL)cmdOtaIsRelinking;
+```
+
+### 2.14.5.5 OTA 升级方法
+
+```objectivec
+// 开始OTA升级（基础接口）
+- (void)cmdOTAData:(NSData *)data
+            Result:(JL_OTA_RT __nullable)result;
+
+// OTA升级II - 单备份升级特有
+// 此接口可用于 OTA 回连成功后，再次发起升级使用
+- (void)cmdOtaDataIIResult:(JL_OTA_RT __nullable)result;
+
+// OTA升级III - 单备份升级特有
+// 此接口免去了公版 OTA 的外边回连策略，内部实现回连
+// ⚠️使用此方法时不可使用 delegate 的回调信息，要使用 Result 的回调信息
+- (void)cmdUpgrade:(NSData *)data 
+            Option:(JLOtaReConnectOption *_Nullable)option 
+            Result:(JL_OTA_RT _Nonnull)result;
+
+// OTA升级取消
+- (void)cmdOTACancelResult:(JL_OTA_RESULT __nullable)result;
+
+// 重启设备
+- (void)cmdRebootDevice;
+
+// 强制重启设备
+- (void)cmdRebootForceDevice;
+
+// 重置OTA manager
+- (void)resetOTAManager;
+```
+
+### 2.14.5.6 数据接收
+
+```objectivec
+// Receive data from rcsp 设备端过来的数据
+- (void)cmdOtaDataReceive:(NSData *)data;
+```
+
+### 2.14.5.7 代理协议 (JL_OTAManagerDelegate)
+
+```objectivec
+@protocol JL_OTAManagerDelegate <NSObject>
+
+/// 即将被发送的数据
+/// @param data 数据内容
+- (void)otaDataSend:(NSData *_Nonnull)data;
+
+@optional
+/// 回调设备状态信息
+/// @param manager 对象状态
+- (void)otaFeatureResult:(JL_OTAManager *_Nonnull)manager;
+
+/// 回调升级状态以及进度等
+/// @param result 状态以及进度信息
+/// @param progress 进度信息
+- (void)otaUpgradeResult:(JL_OTAResult)result Progress:(float)progress;
+
+/// 取消OTA升级
+- (void)otaCancel;
+
+@end
+```
+
+---
+
+## 2.14.6 OTA 升级文件下载
+
+若使用杰理提供的服务器资源，则协商后可使用以下接口进行升级文件下载。
+
+### 2.14.6.1 下载结果枚举 (JL_OTAUrlResult)
+
+```objectivec
+typedef NS_ENUM(UInt8, JL_OTAUrlResult) {
+    JL_OTAUrlResultSuccess = 0x00,      // OTA文件获取成功
+    JL_OTAUrlResultFail = 0x01,         // OTA文件获取失败
+    JL_OTAUrlResultDownloadFail = 0x02, // OTA文件下载失败
+};
+```
+
+### 2.14.6.2 API 接口
+
+```objectivec
+/**
+ OTA升级文件下载
+ @param key 授权key
+ @param code 授权code
+ @param result 回复
+ */
++(void)cmdGetOtaFileKey:(NSString*)key
+                   Code:(NSString*)code
+                 Result:(JL_OTA_URL __nullable)result;
+
+/**
+ OTA升级文件下载【MD5】
+ @param key 授权key
+ @param code 授权code
+ @param hash  MD5值
+ @param result 回复
+ */
++(void)cmdGetOtaFileKey:(NSString*)key
+                   Code:(NSString*)code
+                   hash:(NSString*)hash
+                 Result:(JL_OTA_URL __nullable)result;
+```
+
+### 2.14.6.3 回调类型
+
+```objectivec
+typedef void(^JL_OTA_URL)(JL_OTAUrlResult result,
+                          NSString* __nullable version,
+                          NSString* __nullable url,
+                          NSString* __nullable explain);
+```
+
+---
+
+## 2.14.7 使用示例
+
+### 2.14.7.1 基本使用流程
+
+```objectivec
+// 获取 OTA 管理器
+JL_OTAManager *otaManager = [JL_OTAManager getOTAManager];
+otaManager.delegate = self;
+
+// 设置设备信息
+otaManager.mBLE_UUID = @"XXXXXXXX-XXXX-XXXX-XXXX-XXXXXXXXXXXX";
+otaManager.mBLE_NAME = @"JL_Device";
+
+// 查询设备 OTA 信息
+[otaManager cmdTargetFeature];
+
+// 开始 OTA 升级
+NSData *otaData = [NSData dataWithContentsOfFile:otaFilePath];
+[otaManager cmdOTAData:otaData Result:^(JL_OTAResult result, float progress) {
+    switch (result) {
+        case JL_OTAResultUpgrading:
+            NSLog(@"升级中，进度: %.2f%%", progress * 100);
+            break;
+        case JL_OTAResultSuccess:
+            NSLog(@"升级成功");
+            break;
+        case JL_OTAResultFail:
+            NSLog(@"升级失败");
+            break;
+        // ... 处理其他状态
+    }
+}];
+```
+
+### 2.14.7.2 版本校对并获取升级文件
+
+```objectivec
+-(void)checkVersion{
+
+#if (LT==0)
+       JLModel_Device *model = [self.otaEntity.mCmdManager outputDeviceModel];
+       if (model.md5Type == YES) {
+           /*---- OTA升级使用MD5校验 ----*/
+           [self.otaEntity.mCmdManager cmdGetMD5_Result:^(NSArray * _Nullable array) {
+               if (array.count >= 3) {
+                   NSData *data_md5 = array[2];
+                   NSString *str_md5 = [[NSString alloc] initWithData:data_md5 encoding:NSUTF8StringEncoding];
+                   NSLog(@"MD5 ----> %@",str_md5);
+                   [self.otaEntity.mCmdManager cmdGetOtaFileKey:model.authKey Code:model.proCode hash:str_md5
+                                         Result:^(JL_OTAUrlResult result,
+                                                  NSString * _Nullable version,
+                                                  NSString * _Nullable url,
+                                                  NSString * _Nullable explain) {
+                       [self updateWithOTAResult:result Version:version Url:url Explain:explain];
+                   }];
+               }
+           }];
+       }else{
+           /*--- 传统OTA升级 ---*/
+           NSString *authKey = @"";
+           NSString *proCode = @"";
+           if ([model.authKey isEqualToString:@""] || [model.proCode isEqualToString:@""] ) {
+
+               DeviceModel *m1 = [[SqliteManager sharedInstance] checkoutDeviceModelBy:self.otaEntity.mUUID];
+               authKey = m1.authKey;
+               proCode = m1.proCode;
+           }else{
+               authKey = model.authKey;
+               proCode = model.proCode;
+           }
+           [self.otaEntity.mCmdManager cmdGetOtaFileKey:authKey Code:proCode
+                                 Result:^(JL_OTAUrlResult result,
+                                          NSString * _Nullable version,
+                                          NSString * _Nullable url,
+                                          NSString * _Nullable explain) {
+               [self updateWithOTAResult:result Version:version Url:url Explain:explain];
+           }];
+       }
+#else
+       JLModel_Device *model = [self.otaEntity.mCmdManager outputDeviceModel];
+       NSString *authKey = @"";
+       NSString *proCode = @"";
+       if ([model.authKey isEqualToString:@""] || [model.proCode isEqualToString:@""] ) {
+
+           DeviceModel *m1 = [[SqliteManager sharedInstance] checkoutDeviceModelBy:self.otaEntity.mUUID];
+           authKey = m1.authKey;
+           proCode = m1.proCode;
+       }else{
+           authKey = model.authKey;
+           proCode = model.proCode;
+       }
+       //有新版本
+       shouldUp = YES;
+       NSString *path = [NSSearchPathForDirectoriesInDomains(NSDocumentDirectory, NSUserDomainMask, YES) firstObject];
+       path = [path stringByAppendingPathComponent:@"update.ufw"];
+       savePath = path;
+      
+       [upgradeView initWithNews:@"Max" tips:@"无限制升级"];
+       [self.view addSubview:upgradeView];
+       
+#endif
+       
+}
+```
+
+### 2.14.7.3 执行 OTA 升级
+
+```objectivec
+[self.otaEntity.mCmdManager cmdOTAData:data Result:^(JL_OTAResult result, float progress) {
+    if (result == JL_OTAResultSuccess) {
+        [self->transportView update:1.0 Text:nil];
+        self->transportView.alpha = 0.0;
+        
+        [[JLUI_Cache sharedInstance] setOtaUUID:nil];
+        
+        [weakSelf upgradeFinish];
+    }
+    if (result == JL_OTAResultFail) {
+        [weakSelf failedWithAction:kJL_TXT("OTA升级失败")];
+    }
+    if (result == JL_OTAResultDataIsNull) {
+        [weakSelf failedWithAction:kJL_TXT("OTA升级数据为空!")];
+    }
+    if (result == JL_OTAResultCommandFail) {
+        [weakSelf failedWithAction:kJL_TXT("OTA指令失败!")];
+    }
+    if (result == JL_OTAResultSeekFail) {
+        [weakSelf failedWithAction:kJL_TXT("OTA标示偏移查找失败!")];
+    }
+    if (result == JL_OTAResultInfoFail) {
+        [weakSelf failedWithAction:kJL_TXT("OTA升级固件信息错误!")];
+    }
+    if (result == JL_OTAResultLowPower) {
+        [weakSelf failedWithAction:kJL_TXT("OTA升级设备电压低!")];
+    }
+    if (result == JL_OTAResultEnterFail) {
+        [weakSelf failedWithAction:kJL_TXT("未能进入OTA升级模式!")];
+    }
+    if (result == JL_OTAResultUnknown) {
+        [weakSelf failedWithAction:kJL_TXT("OTA未知错误!")];
+    }
+    if (result == JL_OTAResultFailSameVersion) {
+        [weakSelf failedWithAction:kJL_TXT("相同版本！")];
+    }
+    if (result == JL_OTAResultFailTWSDisconnect) {
+        [weakSelf failedWithAction:kJL_TXT("TWS耳机未连接")];
+    }
+    if (result == JL_OTAResultFailNotInBin) {
+        [weakSelf failedWithAction:kJL_TXT("耳机未在充电仓")];
+    }
+    
+    if (result == JL_OTAResultPreparing ||
+        result == JL_OTAResultUpgrading)
+    {
+        if (result == JL_OTAResultUpgrading) [self->transportView update:progress Text:kJL_TXT("正在升级")];
+        if (result == JL_OTAResultPreparing) [self->transportView update:progress Text:@"检验文件"];
+        [self otaTimeCheck];//增加超时检测
+    }
+    
+    if (result == JL_OTAResultPrepared) {
+        [self otaTimeCheck];//增加超时检测
+    }
+    if (result == JL_OTAResultReconnect) {
+        [self otaTimeCheck];//增加超时检测
+        
+        NSLog(@"---> OTA正在回连设备... %@",self.otaEntity.mItem);
+        [self->bleSDK.mBleMultiple connectEntity:self.otaEntity Result:^(JL_EntityM_Status status) {
+            if (status != JL_EntityM_StatusPaired) {
+                [weakSelf failedWithAction:kJL_TXT("OTA升级超时")];
+            }
+        }];
+    }
+}];
+```
+
+---
+
+## 2.14.8 单备份回连详解
+
+### 2.14.8.1 单备份升级流程
+
+单备份升级的特点是：升级过程中设备会**主动断开蓝牙连接**，需要 App 重新连接后才能继续。
+这一步没有做，升级就会卡住不动（详见 2.14.8.4）。
+
+```
+[开始升级]
+    ↓
+[查询设备信息] ← cmdTargetFeature（必须在连接后第一步执行）
+    ↓
+[保存 UUID / MAC] ← 断开后就取不到了，务必提前存
+    ↓
+[发送升级请求] ← cmdOTAData / cmdUpgrade
+    ↓
+[设备断开连接] ← 单备份特性，预期行为，不是失败
+    ↓
+[回调 9 / 252 / 254] ← 设备在等 App 连回来
+    ↓
+[App 回连设备] ← 关键步骤（1～2 秒后发起）
+    ↓
+[重连成功 → cmdTargetFeature → 读 otaStatus]
+    ↓
+[otaStatus == Force → cmdOtaDataIIResult 续传]
+    ↓
+[继续升级/完成]
+```
+
+### 2.14.8.2 回连方式选择
+
+**方式一：UUID 回连（推荐）**
+```objectivec
+// 设备断开时会收到 JL_OTAResultReconnect 回调
+// 使用保存的 UUID 重新连接
+- (void)handleOtaResult:(JL_OTAResult)result progress:(float)progress {
+    if (result == JL_OTAResultReconnect) {
+        // 延迟2秒后使用 UUID 回连
+        dispatch_after(dispatch_time(DISPATCH_TIME_NOW, (int64_t)(2 * NSEC_PER_SEC)), 
+                       dispatch_get_global_queue(0, 0), ^{
+            [BleManager.shared connectByUUID:self.reconnectUUID];
+        });
+    }
+}
+```
+
+**方式二：MAC 地址回连**
+```objectivec
+// 需要在升级前设置 bleAddr
+otaManager.bleAddr = @"AA:BB:CC:DD:EE:FF";
+
+// 设备断开时会收到 JL_OTAResultReconnectWithMacAddr 回调
+- (void)handleOtaResult:(JL_OTAResult)result progress:(float)progress {
+    if (result == JL_OTAResultReconnectWithMacAddr) {
+        [BleManager.shared reConnectWithMac:otaManager.bleAddr];
+    }
+}
+```
+
+**方式三：内部自动回连（最简单）**
+```objectivec
+// 使用 cmdUpgrade:Option:Result: 接口
+// SDK 内部自动处理回连，无需外部干预
+JLOtaReConnectOption *option = [JLOtaReConnectOption defaultOption];
+[otaManager cmdUpgrade:otaData Option:option Result:^(JL_OTAResult result, float progress) {
+    // 处理结果，无需处理回连逻辑
+}];
+```
+
+### 2.14.8.3 回连后继续升级
+
+```objectivec
+// 在连接状态通知中检查是否需要继续升级
+- (void)connectStatusChange:(NSNotification *)notification {
+    if (BleManager.shared.currentEntity) {
+        self.otaManager = BleManager.shared.currentCmdMgr.mOTAManager;
+        
+        // 检查是否为强制升级状态（回连后）
+        if (self.otaManager.otaStatus == JL_OtaStatusForce && self.otaFilePath) {
+            NSData *data = [NSData dataWithContentsOfFile:self.otaFilePath];
+            
+            // 方式1: 使用 cmdOTAData 继续升级
+            [self.otaManager cmdOTAData:data Result:^(JL_OTAResult result, float progress) {
+                [self handleOtaResult:result progress:progress];
+            }];
+            
+            // 方式2: 使用 cmdOtaDataIIResult（如果之前用的是 cmdOTAData）
+            [self.otaManager cmdOtaDataIIResult:^(JL_OTAResult result, float progress) {
+                [self handleOtaResult:result progress:progress];
+            }];
+        }
+    }
+}
+```
+
+### 2.14.8.4 单备份为什么必须回连（很多人不知道）
+
+这是 OTA 接入里**最容易漏掉的一步**：单备份设备升级到一半会**主动断开蓝牙**，
+不是异常、不是失败，而是它在等 App 连回来继续。业务侧没有回连逻辑时，
+表现只是「进度卡住不动」，最后通常被当成超时。
+
+**关键结论（完整排查见 FAQ 5.4）**
+
+- 单备份没有 A/B 两份固件空间，升级中设备会重启蓝牙协议栈，链路必然断开；
+  双备份设备不涉及断开，所以**只有单备份需要回连**（判断依据：`otaPartition == JL_PartitionSingle`）。
+- 断开时会收到 `JL_OTAResultReconnect`（十进制 **9**）、`JL_OTAResultReconnectWithMacAddr`（**252**）
+  或 `JL_OTAResultReconnectUpdateSource`（**254**）。**这三个码不是错误**，弹「升级失败」是最常见误报。
+- 回连后固定按「`cmdTargetFeature` → 读 `otaStatus` → `== .force` 则 `cmdOtaDataIIResult:` 续传」执行。
+
+> 断开时序图、回连纪律与常见故障，见《[常见问题（FAQ）](../../Other/faq.md)》5.4、5.5；
+> 三种回连方式的代码示例见本章 2.14.8.2、2.14.8.3。
+
+### 2.14.8.5 回连常见问题
+
+回连失败、`otaStatus` 判断不符预期、续传从头开始等问题的详细排查，统一收录在
+《[常见问题（FAQ）](../../Other/faq.md)》第 5 章「OTA」，这里只留结论：
+
+| 问题 | 一句话结论 |
+|------|-----------|
+| MAC 回连失败 | 升级前必须设置 `bleAddr`（或 `setOtaReconnectBleAddr:`），并确认已集成 `JL_AdvParse.xcframework` |
+| 回连后 `otaStatus` 不是 Force | 回连后先 `cmdTargetFeature`，等回调完成再读状态，读早了是旧值 |
+| 回连后升级从头开始 | 必须用 `cmdOtaDataIIResult:` 续传，不要重新调 `cmdOTAData:` |
+
+---
+
+## 2.14.9 OTA 失败原因分析
+
+> 本节按**升级阶段**给出「错误码 → 可能原因 → 解决方案」。
+> 若手上只有日志里的**十进制数字**，先查 2.14.4.1 结果码速查；
+> 完整的排障流程（自查清单、日志样例、联系支持所需信息）见
+> 《[常见问题（FAQ）](../../Other/faq.md)》第 5 章「OTA」。
+
+### 2.14.9.1 升级前失败
+
+| 错误码 | 十进制 | 日志关键字 | 可能原因 | 解决方案 |
+|--------|-------:|-----------|----------|----------|
+| `JL_OTAResultDataIsNull` | 2 | data length 0 | OTA 数据为空 | 检查文件路径和数据读取 |
+| `JL_OTAResultCommandFail` | 3 | 0xE1 data error | 读取文件信息失败 | 检查 OTA 文件是否完整 |
+| `JL_OTAResultInfoFail` | 5 | isOk == 0x02 | 固件信息不匹配 | 检查 OTA 文件与设备是否对应 |
+| `JL_OTAResultLowPower` | 6 | isOk == 0x01 | 设备电量低 | 提示用户充电后再升级 |
+| `JL_OTAResultEnterFail` | 7 | enter fail | 未能进入升级模式 | 重新 `cmdTargetFeature` 后重发升级请求 |
+| `JL_OTAResultFailSameVersion` | 249 | isOk == 0x03 | 版本相同 | 提示用户已是最新版本 |
+| `JL_OTAResultFailTWSDisconnect` | 250 | isOk == 0x04 | TWS 耳机未全部连接 | 提示用户连接另一只耳机 |
+| `JL_OTAResultFailNotInBin` | 251 | isOk == 0x05 | 耳机未在充电仓 | 提示用户将耳机放入充电仓 |
+| `JL_OTAResultFailedConnectMore` | 17 | - | 多台设备连接 | 断开其他设备连接 |
+| `JL_OTAResultStatusIsUpdating` | 16 | - | 设备已在升级中 | 等待当前升级完成 |
+
+### 2.14.9.2 升级中失败
+
+| 错误码 | 十进制 | 日志关键字 | 可能原因 | 解决方案 |
+|--------|-------:|-----------|----------|----------|
+| `JL_OTAResultFailVerification` | 241 | verify fail | 数据校验失败 | 重新下载 OTA 文件 |
+| `JL_OTAResultFailKey` | 243 | key error | 加密密钥错误 | 检查 OTA 文件是否匹配 |
+| `JL_OTAResultFailErrorFile` | 244 | file error | 文件格式错误 | 检查 OTA 文件完整性 |
+| `JL_OTAResultFailUboot` | 245 | uboot mismatch | uboot 不匹配 | 使用正确的 uboot 版本 |
+| `JL_OTAResultFailLenght` | 246 | length error | 数据长度错误 | 检查 OTA 文件是否完整 |
+| `JL_OTAResultFailFlash` | 247 | flash error | Flash 读写失败 | 检查设备 Flash 状态 |
+| `JL_OTAResultFailCmdTimeout` | 248 | timeout | 指令超时 | 检查蓝牙连接稳定性 |
+| `JL_OTAResultFailSameSN` | 224 | SN duplicate | SN 重复 | 更换 OTA 文件重试 |
+
+### 2.14.9.3 升级后失败
+
+| 错误码 | 十进制 | 日志关键字 | 可能原因 | 解决方案 |
+|--------|-------:|-----------|----------|----------|
+| `JL_OTAResultFailCompletely` | 242 | fail completely | 升级完全失败 | 重新尝试升级 |
+| `JL_OTAResultDisconnect` | 253 | disconnect | 设备断开连接 | 检查回连逻辑 |
+| `JL_OTAResultReconnect` | 9 | reconnect | 需要 UUID 回连 | 实现 UUID 回连逻辑（见 2.14.8） |
+| `JL_OTAResultReconnectWithMacAddr` | 252 | reconnect mac | 需要 MAC 回连 | 实现 MAC 回连逻辑（见 2.14.8） |
+| `JL_OTAResultReconnectUpdateSource` | 254 | reconnect source | 资源更新需回连 | 同 UUID 回连处理（见 2.14.8） |
+
+### 2.14.9.4 日志分析示例
+
+**场景1：OTA 文件为空**
+```
+[JLOtaFlowProcessor] ---> OTA data length: 0
+[JLOtaFlowProcessor] ---> OTA data is null!
+```
+→ 检查文件读取逻辑
+
+**场景2：固件信息不匹配**
+```
+[JLOtaFlowProcessor] ---> OTA info check: isOk = 0x02
+[JLOtaFlowProcessor] ---> OTA info error!
+```
+→ 检查 OTA 文件是否与设备型号匹配
+
+**场景3：单备份升级需要回连**
+```
+[JLOtaFlowProcessor] ---> OTA partition: single
+[JLOtaFlowProcessor] ---> Device disconnected, waiting for reconnect...
+[JLOtaFlowProcessor] ---> Result: JL_OTAResultReconnect
+```
+→ 实现回连逻辑
+
+**场景4：升级成功**
+```
+[JLOtaFlowProcessor] ---> OTA progress: 100.00%
+[JLOtaFlowProcessor] ---> OTA success!
+[JLOtaFlowProcessor] ---> Result: JL_OTAResultSuccess
+```
+→ 升级完成，无需处理
+
+---
+
+## 2.14.10 调试技巧
+
+> 本节的「自查清单」只覆盖 OTA 流程本身；与连接、通道类型、回连相关的**跨模块问题**
+> 统一收录在《[常见问题（FAQ）](../../Other/faq.md)》第 1 章与第 5 章。
+
+### 2.14.10.1 开启详细日志
+
+```objectivec
+// 开启 OTA 数据发送日志
+[otaManager logSendData:YES];
+
+// 设置日志级别
+// JLLOG_INFO / JLLOG_WARN / JLLOG_ERROR / JLLOG_DEBUG
+kJLLog(JLLOG_DEBUG, @"OTA Debug Info");
+```
+
+### 2.14.10.2 常见问题与技术支持
+
+升级前的自查清单、升级卡住/失败的分场景排查、以及联系技术支持需要提供的材料，
+均已收录到《[常见问题（FAQ）](../../Other/faq.md)》：
+
+| 需要什么 | 去哪里看 |
+|----------|----------|
+| 日志里出现数字但不认识（十进制 ↔ 十六进制） | FAQ 5.3 结果码对照表 |
+| 升级前逐项自查（8 项） | FAQ 5.7 升级前自查清单 |
+| 进度卡住 / 一直不动 | FAQ 5.4 单备份为什么必须回连 |
+| 回连后没有继续升级 / 从头开始 | FAQ 5.5 回连后继续升级失败 |
+| MAC 方式回连不上 | FAQ 5.6 MAC 方式回连失败 |
+| HID 通道升级异常 / 能否外部调 `setOTARelink:` | FAQ 5.9、5.8 |
+| 提交问题要附什么材料 | FAQ 第 7 章 反馈问题需要提供什么 |
+
+> 以上条目统一在《[常见问题（FAQ）](../../Other/faq.md)》第 5 章「OTA」维护，
+> 遇到新问题请追加到该章末尾，本页不再重复展开。
+
+---
+
+## 2.14.11 相关链接
+
+- [杰理 OTA 升级(iOS)开发说明](https://doc.zh-jieli.com/Apps/iOS/ota/zh-cn/master/index.html)

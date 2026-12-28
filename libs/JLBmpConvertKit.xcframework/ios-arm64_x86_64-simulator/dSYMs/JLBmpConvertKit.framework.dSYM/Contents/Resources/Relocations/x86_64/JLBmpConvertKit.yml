@@ -1,0 +1,1095 @@
+---
+triple:          'x86_64-apple-darwin'
+binary-path:     '/Volumes/O/AGit/iOS/JL_PiHome/JL_BLEKit/TempBuild/JLBmpConvertKit/iphonesimulator/Build/Products/Release-iphonesimulator/JLBmpConvertKit.framework/JLBmpConvertKit'
+relocations:
+  - { offset: 0x9BF64, size: 0x8, addend: 0x0, symName: _JLBmpConvertKitVersionString, symObjAddr: 0x0, symBinAddr: 0x106B60, symSize: 0x0 }
+  - { offset: 0x9BF99, size: 0x8, addend: 0x0, symName: _JLBmpConvertKitVersionNumber, symObjAddr: 0x38, symBinAddr: 0x106B98, symSize: 0x0 }
+  - { offset: 0x9BFD5, size: 0x8, addend: 0x0, symName: _br28_bmp_to_res, symObjAddr: 0x0, symBinAddr: 0xDD0, symSize: 0x392 }
+  - { offset: 0x9C055, size: 0x8, addend: 0x0, symName: _br28_bmp_to_res, symObjAddr: 0x0, symBinAddr: 0xDD0, symSize: 0x392 }
+  - { offset: 0x9C4C1, size: 0x8, addend: 0x0, symName: _br28_png_to_res, symObjAddr: 0x392, symBinAddr: 0x1162, symSize: 0x3C8 }
+  - { offset: 0x9C8DC, size: 0x8, addend: 0x0, symName: _br28_jpeg_to_res, symObjAddr: 0x75A, symBinAddr: 0x152A, symSize: 0x167 }
+  - { offset: 0x9CAA2, size: 0x8, addend: 0x0, symName: _br28_bmp_to_res_path, symObjAddr: 0x8C1, symBinAddr: 0x1691, symSize: 0x124 }
+  - { offset: 0x9CE0A, size: 0x8, addend: 0x0, symName: _br28_bmp_to_res_path_nopack, symObjAddr: 0x9E5, symBinAddr: 0x17B5, symSize: 0x11F }
+  - { offset: 0x9D09D, size: 0x8, addend: 0x0, symName: _br28_png_to_res_path, symObjAddr: 0xB04, symBinAddr: 0x18D4, symSize: 0x124 }
+  - { offset: 0x9D330, size: 0x8, addend: 0x0, symName: _br28_png_to_res_path_nopack, symObjAddr: 0xC28, symBinAddr: 0x19F8, symSize: 0x11F }
+  - { offset: 0x9D5C3, size: 0x8, addend: 0x0, symName: _br28_jpeg_to_res_path, symObjAddr: 0xD47, symBinAddr: 0x1B17, symSize: 0x113 }
+  - { offset: 0x9DA19, size: 0x8, addend: 0x0, symName: _br23_bmp_to_res, symObjAddr: 0x0, symBinAddr: 0x1C2A, symSize: 0x3A6 }
+  - { offset: 0x9DA98, size: 0x8, addend: 0x0, symName: _br23_bmp_to_res, symObjAddr: 0x0, symBinAddr: 0x1C2A, symSize: 0x3A6 }
+  - { offset: 0x9DEE9, size: 0x8, addend: 0x0, symName: _br23_bmp_to_res_path, symObjAddr: 0x3A6, symBinAddr: 0x1FD0, symSize: 0x11A }
+  - { offset: 0x9E5E7, size: 0x8, addend: 0x0, symName: _GifMakeMapObject, symObjAddr: 0x1C, symBinAddr: 0x20EA, symSize: 0xA7 }
+  - { offset: 0x9E707, size: 0x8, addend: 0x0, symName: _GifFreeMapObject, symObjAddr: 0xC3, symBinAddr: 0x2191, symSize: 0x26 }
+  - { offset: 0x9E758, size: 0x8, addend: 0x0, symName: _GifFreeExtensions, symObjAddr: 0x3A2, symBinAddr: 0x21B7, symSize: 0x5F }
+  - { offset: 0x9E7BF, size: 0x8, addend: 0x0, symName: _GifFreeSavedImages, symObjAddr: 0x5C0, symBinAddr: 0x2216, symSize: 0x9F }
+  - { offset: 0x9E9E5, size: 0x8, addend: 0x0, symName: _hash_set, symObjAddr: 0x0, symBinAddr: 0x22B5, symSize: 0x42F }
+  - { offset: 0x9EA20, size: 0x8, addend: 0x0, symName: ___ac_prime_list, symObjAddr: 0x7E0, symBinAddr: 0x106BD0, symSize: 0x0 }
+  - { offset: 0x9EC45, size: 0x8, addend: 0x0, symName: _hash_set, symObjAddr: 0x0, symBinAddr: 0x22B5, symSize: 0x42F }
+  - { offset: 0x9EF85, size: 0x8, addend: 0x0, symName: _hash_get, symObjAddr: 0x42F, symBinAddr: 0x26E4, symSize: 0x12D }
+  - { offset: 0x9F06C, size: 0x8, addend: 0x0, symName: _hash_has, symObjAddr: 0x55C, symBinAddr: 0x2811, symSize: 0x12B }
+  - { offset: 0x9F16E, size: 0x8, addend: 0x0, symName: _hash_del, symObjAddr: 0x687, symBinAddr: 0x293C, symSize: 0x13E }
+  - { offset: 0x9F31A, size: 0x8, addend: 0x0, symName: _PrintGifError, symObjAddr: 0xE3, symBinAddr: 0x2A7A, symSize: 0x49 }
+  - { offset: 0x9F44B, size: 0x8, addend: 0x0, symName: _kh_clear_ptr, symObjAddr: 0x0, symBinAddr: 0x2AC3, symSize: 0x3D }
+  - { offset: 0x9F936, size: 0x8, addend: 0x0, symName: _kh_clear_ptr, symObjAddr: 0x0, symBinAddr: 0x2AC3, symSize: 0x3D }
+  - { offset: 0x9F95D, size: 0x8, addend: 0x0, symName: _jlgif_zalloc, symObjAddr: 0x3D, symBinAddr: 0x2B00, symSize: 0x2D }
+  - { offset: 0x9FA2B, size: 0x8, addend: 0x0, symName: _hash_add_color, symObjAddr: 0x6A, symBinAddr: 0x2B2D, symSize: 0xEF }
+  - { offset: 0x9FBCE, size: 0x8, addend: 0x0, symName: _color_expand, symObjAddr: 0x159, symBinAddr: 0x2C1C, symSize: 0x40 }
+  - { offset: 0x9FC36, size: 0x8, addend: 0x0, symName: _hash_clear_all_color, symObjAddr: 0x199, symBinAddr: 0x2C5C, symSize: 0x8D }
+  - { offset: 0x9FD4C, size: 0x8, addend: 0x0, symName: _GetKeyFrame, symObjAddr: 0x226, symBinAddr: 0x2CE9, symSize: 0x6BD }
+  - { offset: 0xA00B1, size: 0x8, addend: 0x0, symName: _GetColorIndex, symObjAddr: 0x8E3, symBinAddr: 0x33A6, symSize: 0x9E }
+  - { offset: 0xA020E, size: 0x8, addend: 0x0, symName: _hash_sort, symObjAddr: 0xA5C, symBinAddr: 0x3444, symSize: 0x1AC }
+  - { offset: 0xA0404, size: 0x8, addend: 0x0, symName: _find_nearest_color, symObjAddr: 0xC08, symBinAddr: 0x35F0, symSize: 0x13A }
+  - { offset: 0xA0561, size: 0x8, addend: 0x0, symName: _GetDiffFrame, symObjAddr: 0xD42, symBinAddr: 0x372A, symSize: 0x158A }
+  - { offset: 0xA1603, size: 0x8, addend: 0x0, symName: _kh_destroy_ptr, symObjAddr: 0x22CC, symBinAddr: 0x4CB4, symSize: 0x38 }
+  - { offset: 0xA1CF8, size: 0x8, addend: 0x0, symName: _GIF2BIN_by_buffer, symObjAddr: 0x2430, symBinAddr: 0x4CEC, symSize: 0x6D8 }
+  - { offset: 0xA248C, size: 0x8, addend: 0x0, symName: _jl701n_get_file_size_low, symObjAddr: 0x0, symBinAddr: 0x53C4, symSize: 0xC }
+  - { offset: 0xA24A6, size: 0x8, addend: 0x0, symName: _filel_size, symObjAddr: 0x21E0, symBinAddr: 0x11F3C0, symSize: 0x0 }
+  - { offset: 0xA24C3, size: 0x8, addend: 0x0, symName: _filem_size, symObjAddr: 0x21E4, symBinAddr: 0x11F3C4, symSize: 0x0 }
+  - { offset: 0xA24D9, size: 0x8, addend: 0x0, symName: _fileh_size, symObjAddr: 0x21E8, symBinAddr: 0x11F3C8, symSize: 0x0 }
+  - { offset: 0xA24EF, size: 0x8, addend: 0x0, symName: _filel_addr, symObjAddr: 0x21F0, symBinAddr: 0x11F3D0, symSize: 0x0 }
+  - { offset: 0xA2511, size: 0x8, addend: 0x0, symName: _filem_addr, symObjAddr: 0x21F8, symBinAddr: 0x11F3D8, symSize: 0x0 }
+  - { offset: 0xA2527, size: 0x8, addend: 0x0, symName: _fileh_addr, symObjAddr: 0x2200, symBinAddr: 0x11F3E0, symSize: 0x0 }
+  - { offset: 0xA253D, size: 0x8, addend: 0x0, symName: _root, symObjAddr: 0x2208, symBinAddr: 0x11F3E8, symSize: 0x0 }
+  - { offset: 0xA29BA, size: 0x8, addend: 0x0, symName: _jl701n_get_file_size_low, symObjAddr: 0x0, symBinAddr: 0x53C4, symSize: 0xC }
+  - { offset: 0xA29D4, size: 0x8, addend: 0x0, symName: _jl701n_get_file_size_middle, symObjAddr: 0xC, symBinAddr: 0x53D0, symSize: 0xC }
+  - { offset: 0xA29EE, size: 0x8, addend: 0x0, symName: _jl701n_get_file_size_high, symObjAddr: 0x18, symBinAddr: 0x53DC, symSize: 0xC }
+  - { offset: 0xA2A08, size: 0x8, addend: 0x0, symName: _jl701n_get_file_data_low, symObjAddr: 0x48, symBinAddr: 0x53E8, symSize: 0x17 }
+  - { offset: 0xA2A2D, size: 0x8, addend: 0x0, symName: _jl701n_get_file_data_middle, symObjAddr: 0x5F, symBinAddr: 0x53FF, symSize: 0x17 }
+  - { offset: 0xA2A52, size: 0x8, addend: 0x0, symName: _jl701n_get_file_data_high, symObjAddr: 0x76, symBinAddr: 0x5416, symSize: 0x17 }
+  - { offset: 0xA2A77, size: 0x8, addend: 0x0, symName: _jl701n_free_output_addr, symObjAddr: 0x8D, symBinAddr: 0x542D, symSize: 0x6E }
+  - { offset: 0xA2AC6, size: 0x8, addend: 0x0, symName: _jl701n_gif_to_bin, symObjAddr: 0xFB, symBinAddr: 0x549B, symSize: 0xED }
+  - { offset: 0xA2C53, size: 0x8, addend: 0x0, symName: _jl701n_gif_packet, symObjAddr: 0x0, symBinAddr: 0x5588, symSize: 0x191 }
+  - { offset: 0xA2C86, size: 0x8, addend: 0x0, symName: _jl701n_gif_packet, symObjAddr: 0x0, symBinAddr: 0x5588, symSize: 0x191 }
+  - { offset: 0xA2E01, size: 0x8, addend: 0x0, symName: _Crc16, symObjAddr: 0x191, symBinAddr: 0x5719, symSize: 0x5B }
+  - { offset: 0xA308E, size: 0x8, addend: 0x0, symName: _jl701n_gif_dump, symObjAddr: 0x0, symBinAddr: 0x5774, symSize: 0x7DC }
+  - { offset: 0xA34CB, size: 0x8, addend: 0x0, symName: _jl701n_gif_dump, symObjAddr: 0x0, symBinAddr: 0x5774, symSize: 0x7DC }
+  - { offset: 0xA3E4F, size: 0x8, addend: 0x0, symName: _gif_output, symObjAddr: 0x7F6, symBinAddr: 0x5F6A, symSize: 0x52C }
+  - { offset: 0xA4053, size: 0x8, addend: 0x0, symName: _jl701n_gif_dump.cold.1, symObjAddr: 0xD22, symBinAddr: 0xFC8E7, symSize: 0x23 }
+  - { offset: 0xA406B, size: 0x8, addend: 0x0, symName: _compare_color_sort, symObjAddr: 0x7DC, symBinAddr: 0x5F50, symSize: 0x1A }
+  - { offset: 0xA4359, size: 0x8, addend: 0x0, symName: _image_rle_encode, symObjAddr: 0x0, symBinAddr: 0x6496, symSize: 0x142 }
+  - { offset: 0xA43B8, size: 0x8, addend: 0x0, symName: _image_rle_encode, symObjAddr: 0x0, symBinAddr: 0x6496, symSize: 0x142 }
+  - { offset: 0xA45AB, size: 0x8, addend: 0x0, symName: _jl707n_get_file_size_low, symObjAddr: 0x0, symBinAddr: 0x65D8, symSize: 0xC }
+  - { offset: 0xA45C5, size: 0x8, addend: 0x0, symName: _filel_size, symObjAddr: 0x1E28, symBinAddr: 0x11F670, symSize: 0x0 }
+  - { offset: 0xA45E2, size: 0x8, addend: 0x0, symName: _filel_addr, symObjAddr: 0x1E30, symBinAddr: 0x11F678, symSize: 0x0 }
+  - { offset: 0xA4604, size: 0x8, addend: 0x0, symName: _filem_addr, symObjAddr: 0x1E38, symBinAddr: 0x11F680, symSize: 0x0 }
+  - { offset: 0xA461A, size: 0x8, addend: 0x0, symName: _fileh_addr, symObjAddr: 0x1E40, symBinAddr: 0x11F688, symSize: 0x0 }
+  - { offset: 0xA4630, size: 0x8, addend: 0x0, symName: _root, symObjAddr: 0x1E48, symBinAddr: 0x11F690, symSize: 0x0 }
+  - { offset: 0xA4AAD, size: 0x8, addend: 0x0, symName: _jl707n_get_file_size_low, symObjAddr: 0x0, symBinAddr: 0x65D8, symSize: 0xC }
+  - { offset: 0xA4AC7, size: 0x8, addend: 0x0, symName: _jl707n_get_file_data_low, symObjAddr: 0x18, symBinAddr: 0x65E4, symSize: 0x17 }
+  - { offset: 0xA4AEC, size: 0x8, addend: 0x0, symName: _jl707n_free_output_addr, symObjAddr: 0x2F, symBinAddr: 0x65FB, symSize: 0x64 }
+  - { offset: 0xA4B3B, size: 0x8, addend: 0x0, symName: _jl707n_gif_to_bin, symObjAddr: 0x93, symBinAddr: 0x665F, symSize: 0xCC }
+  - { offset: 0xA4CC2, size: 0x8, addend: 0x0, symName: _jl707n_gif_packet, symObjAddr: 0x0, symBinAddr: 0x672B, symSize: 0x191 }
+  - { offset: 0xA4CEE, size: 0x8, addend: 0x0, symName: _jl707n_gif_packet, symObjAddr: 0x0, symBinAddr: 0x672B, symSize: 0x191 }
+  - { offset: 0xA4E69, size: 0x8, addend: 0x0, symName: _Crc16, symObjAddr: 0x191, symBinAddr: 0x68BC, symSize: 0x5B }
+  - { offset: 0xA50F1, size: 0x8, addend: 0x0, symName: _jl707n_gif_dump, symObjAddr: 0x0, symBinAddr: 0x6917, symSize: 0x97A }
+  - { offset: 0xA5583, size: 0x8, addend: 0x0, symName: _jl707n_gif_dump, symObjAddr: 0x0, symBinAddr: 0x6917, symSize: 0x97A }
+  - { offset: 0xA60B0, size: 0x8, addend: 0x0, symName: _gif_output, symObjAddr: 0x994, symBinAddr: 0x72AB, symSize: 0x83D }
+  - { offset: 0xA64A8, size: 0x8, addend: 0x0, symName: _jl707n_gif_dump.cold.1, symObjAddr: 0x11D1, symBinAddr: 0xFC90A, symSize: 0x23 }
+  - { offset: 0xA64C0, size: 0x8, addend: 0x0, symName: _jl707n_gif_dump.cold.6, symObjAddr: 0x1280, symBinAddr: 0xFC9B9, symSize: 0x23 }
+  - { offset: 0xA64D8, size: 0x8, addend: 0x0, symName: _jl707n_gif_dump.cold.2, symObjAddr: 0x11F4, symBinAddr: 0xFC92D, symSize: 0x23 }
+  - { offset: 0xA64F0, size: 0x8, addend: 0x0, symName: _jl707n_gif_dump.cold.3, symObjAddr: 0x1217, symBinAddr: 0xFC950, symSize: 0x23 }
+  - { offset: 0xA6508, size: 0x8, addend: 0x0, symName: _jl707n_gif_dump.cold.4, symObjAddr: 0x123A, symBinAddr: 0xFC973, symSize: 0x23 }
+  - { offset: 0xA6520, size: 0x8, addend: 0x0, symName: _jl707n_gif_dump.cold.5, symObjAddr: 0x125D, symBinAddr: 0xFC996, symSize: 0x23 }
+  - { offset: 0xA6538, size: 0x8, addend: 0x0, symName: _compare_color_sort, symObjAddr: 0x97A, symBinAddr: 0x7291, symSize: 0x1A }
+  - { offset: 0xA681A, size: 0x8, addend: 0x0, symName: _image_process, symObjAddr: 0x0, symBinAddr: 0x7AE8, symSize: 0x244 }
+  - { offset: 0xA69AE, size: 0x8, addend: 0x0, symName: _image_process, symObjAddr: 0x0, symBinAddr: 0x7AE8, symSize: 0x244 }
+  - { offset: 0xA6B96, size: 0x8, addend: 0x0, symName: _image_rle_encode_block, symObjAddr: 0x244, symBinAddr: 0x7D2C, symSize: 0x614 }
+  - { offset: 0xA6F00, size: 0x8, addend: 0x0, symName: _image_block, symObjAddr: 0x858, symBinAddr: 0x8340, symSize: 0x545 }
+  - { offset: 0xA72B0, size: 0x8, addend: 0x0, symName: _image_rle_decode_block, symObjAddr: 0xD9D, symBinAddr: 0x8885, symSize: 0x3A7 }
+  - { offset: 0xA7573, size: 0x8, addend: 0x0, symName: _image_unblock, symObjAddr: 0x1144, symBinAddr: 0x8C2C, symSize: 0x39B }
+  - { offset: 0xA7928, size: 0x8, addend: 0x0, symName: _GifErrorString, symObjAddr: 0x0, symBinAddr: 0x8FC8, symSize: 0x140 }
+  - { offset: 0xA7944, size: 0x8, addend: 0x0, symName: _GifErrorString, symObjAddr: 0x0, symBinAddr: 0x8FC8, symSize: 0x140 }
+  - { offset: 0xA7A7A, size: 0x8, addend: 0x0, symName: _IsRepetitionStart, symObjAddr: 0x2F, symBinAddr: 0x9108, symSize: 0xD1 }
+  - { offset: 0xA7B8E, size: 0x8, addend: 0x0, symName: _GetRepetitionCount, symObjAddr: 0x100, symBinAddr: 0x91D9, symSize: 0x8B }
+  - { offset: 0xA7C08, size: 0x8, addend: 0x0, symName: _GetRepetitionCount, symObjAddr: 0x100, symBinAddr: 0x91D9, symSize: 0x8B }
+  - { offset: 0xA7C65, size: 0x8, addend: 0x0, symName: _GetNonRepetitionCount, symObjAddr: 0x18B, symBinAddr: 0x9264, symSize: 0x105 }
+  - { offset: 0xA7DC8, size: 0x8, addend: 0x0, symName: _Rle_Encode, symObjAddr: 0x290, symBinAddr: 0x9369, symSize: 0x22F }
+  - { offset: 0xA7F19, size: 0x8, addend: 0x0, symName: _Rle_Decode, symObjAddr: 0x4BF, symBinAddr: 0x9598, symSize: 0x15C }
+  - { offset: 0xA8011, size: 0x8, addend: 0x0, symName: '-[JLPngConvertResult bgraData]', symObjAddr: 0x0, symBinAddr: 0x96F4, symSize: 0xA }
+  - { offset: 0xA803E, size: 0x8, addend: 0x0, symName: _g_needFallbackToSystem, symObjAddr: 0x5C33, symBinAddr: 0x11F918, symSize: 0x0 }
+  - { offset: 0xA8168, size: 0x8, addend: 0x0, symName: '-[JLPngConvertResult bgraData]', symObjAddr: 0x0, symBinAddr: 0x96F4, symSize: 0xA }
+  - { offset: 0xA819D, size: 0x8, addend: 0x0, symName: '-[JLPngConvertResult setBgraData:]', symObjAddr: 0xA, symBinAddr: 0x96FE, symSize: 0x11 }
+  - { offset: 0xA81DE, size: 0x8, addend: 0x0, symName: '-[JLPngConvertResult width]', symObjAddr: 0x1B, symBinAddr: 0x970F, symSize: 0x9 }
+  - { offset: 0xA8213, size: 0x8, addend: 0x0, symName: '-[JLPngConvertResult setWidth:]', symObjAddr: 0x24, symBinAddr: 0x9718, symSize: 0x9 }
+  - { offset: 0xA8250, size: 0x8, addend: 0x0, symName: '-[JLPngConvertResult height]', symObjAddr: 0x2D, symBinAddr: 0x9721, symSize: 0x9 }
+  - { offset: 0xA8285, size: 0x8, addend: 0x0, symName: '-[JLPngConvertResult setHeight:]', symObjAddr: 0x36, symBinAddr: 0x972A, symSize: 0x9 }
+  - { offset: 0xA82C2, size: 0x8, addend: 0x0, symName: '-[JLPngConvertResult hasCgBI]', symObjAddr: 0x3F, symBinAddr: 0x9733, symSize: 0x9 }
+  - { offset: 0xA82F7, size: 0x8, addend: 0x0, symName: '-[JLPngConvertResult setHasCgBI:]', symObjAddr: 0x48, symBinAddr: 0x973C, symSize: 0x9 }
+  - { offset: 0xA8334, size: 0x8, addend: 0x0, symName: '-[JLPngConvertResult .cxx_destruct]', symObjAddr: 0x51, symBinAddr: 0x9745, symSize: 0x10 }
+  - { offset: 0xA8367, size: 0x8, addend: 0x0, symName: '+[JLPngConverter isPNGData:]', symObjAddr: 0x61, symBinAddr: 0x9755, symSize: 0x88 }
+  - { offset: 0xA83FB, size: 0x8, addend: 0x0, symName: '+[JLPngConverter getPNGDimensions:width:height:]', symObjAddr: 0xE9, symBinAddr: 0x97DD, symSize: 0x249 }
+  - { offset: 0xA8951, size: 0x8, addend: 0x0, symName: _pngErrorHandler, symObjAddr: 0x332, symBinAddr: 0x9A26, symSize: 0x60 }
+  - { offset: 0xA89C2, size: 0x8, addend: 0x0, symName: _pngWarningHandler, symObjAddr: 0x392, symBinAddr: 0x9A86, symSize: 0x44 }
+  - { offset: 0xA89E7, size: 0x8, addend: 0x0, symName: _pngWarningHandler, symObjAddr: 0x392, symBinAddr: 0x9A86, symSize: 0x44 }
+  - { offset: 0xA8A34, size: 0x8, addend: 0x0, symName: _pngUnknownChunkHandler, symObjAddr: 0x3D6, symBinAddr: 0x9ACA, symSize: 0x55 }
+  - { offset: 0xA8A85, size: 0x8, addend: 0x0, symName: _pngReadCallback, symObjAddr: 0x42B, symBinAddr: 0x9B1F, symSize: 0x48 }
+  - { offset: 0xA8B06, size: 0x8, addend: 0x0, symName: '+[JLPngConverter convertPNGDataToBGRA:]', symObjAddr: 0x473, symBinAddr: 0x9B67, symSize: 0x580 }
+  - { offset: 0xA9263, size: 0x8, addend: 0x0, symName: '-[JLJPEGConvertResult result]', symObjAddr: 0x0, symBinAddr: 0xA0E7, symSize: 0x9 }
+  - { offset: 0xA93C9, size: 0x8, addend: 0x0, symName: '-[JLJPEGConvertResult result]', symObjAddr: 0x0, symBinAddr: 0xA0E7, symSize: 0x9 }
+  - { offset: 0xA93FE, size: 0x8, addend: 0x0, symName: '-[JLJPEGConvertResult setResult:]', symObjAddr: 0x9, symBinAddr: 0xA0F0, symSize: 0x9 }
+  - { offset: 0xA943B, size: 0x8, addend: 0x0, symName: '-[JLJPEGConvertResult outData]', symObjAddr: 0x12, symBinAddr: 0xA0F9, symSize: 0xA }
+  - { offset: 0xA9470, size: 0x8, addend: 0x0, symName: '-[JLJPEGConvertResult setOutData:]', symObjAddr: 0x1C, symBinAddr: 0xA103, symSize: 0x11 }
+  - { offset: 0xA94B1, size: 0x8, addend: 0x0, symName: '-[JLJPEGConvertResult width]', symObjAddr: 0x2D, symBinAddr: 0xA114, symSize: 0xA }
+  - { offset: 0xA94E6, size: 0x8, addend: 0x0, symName: '-[JLJPEGConvertResult setWidth:]', symObjAddr: 0x37, symBinAddr: 0xA11E, symSize: 0xA }
+  - { offset: 0xA9523, size: 0x8, addend: 0x0, symName: '-[JLJPEGConvertResult height]', symObjAddr: 0x41, symBinAddr: 0xA128, symSize: 0xA }
+  - { offset: 0xA9558, size: 0x8, addend: 0x0, symName: '-[JLJPEGConvertResult setHeight:]', symObjAddr: 0x4B, symBinAddr: 0xA132, symSize: 0xA }
+  - { offset: 0xA9595, size: 0x8, addend: 0x0, symName: '-[JLJPEGConvertResult stride]', symObjAddr: 0x55, symBinAddr: 0xA13C, symSize: 0xA }
+  - { offset: 0xA95CA, size: 0x8, addend: 0x0, symName: '-[JLJPEGConvertResult setStride:]', symObjAddr: 0x5F, symBinAddr: 0xA146, symSize: 0xA }
+  - { offset: 0xA9607, size: 0x8, addend: 0x0, symName: '-[JLJPEGConvertResult pixelFormat]', symObjAddr: 0x69, symBinAddr: 0xA150, symSize: 0xA }
+  - { offset: 0xA963C, size: 0x8, addend: 0x0, symName: '-[JLJPEGConvertResult setPixelFormat:]', symObjAddr: 0x73, symBinAddr: 0xA15A, symSize: 0xA }
+  - { offset: 0xA9679, size: 0x8, addend: 0x0, symName: '-[JLJPEGConvertResult error]', symObjAddr: 0x7D, symBinAddr: 0xA164, symSize: 0xA }
+  - { offset: 0xA96AE, size: 0x8, addend: 0x0, symName: '-[JLJPEGConvertResult setError:]', symObjAddr: 0x87, symBinAddr: 0xA16E, symSize: 0x11 }
+  - { offset: 0xA96EF, size: 0x8, addend: 0x0, symName: '-[JLJPEGConvertResult outFilePath]', symObjAddr: 0x98, symBinAddr: 0xA17F, symSize: 0xA }
+  - { offset: 0xA9724, size: 0x8, addend: 0x0, symName: '-[JLJPEGConvertResult setOutFilePath:]', symObjAddr: 0xA2, symBinAddr: 0xA189, symSize: 0xF }
+  - { offset: 0xA9763, size: 0x8, addend: 0x0, symName: '-[JLJPEGConvertResult .cxx_destruct]', symObjAddr: 0xB1, symBinAddr: 0xA198, symSize: 0x33 }
+  - { offset: 0xA9800, size: 0x8, addend: 0x0, symName: '+[JLJPEGConvertOption defaultOption]', symObjAddr: 0x0, symBinAddr: 0xA1CB, symSize: 0x12 }
+  - { offset: 0xA981A, size: 0x8, addend: 0x0, symName: _JLJPEGConvertErrorDomain, symObjAddr: 0x2038, symBinAddr: 0x11A000, symSize: 0x0 }
+  - { offset: 0xA9C98, size: 0x8, addend: 0x0, symName: '+[JLJPEGConvertOption defaultOption]', symObjAddr: 0x0, symBinAddr: 0xA1CB, symSize: 0x12 }
+  - { offset: 0xA9CCF, size: 0x8, addend: 0x0, symName: '+[JLJPEGConvertOption optionWithResourceType:]', symObjAddr: 0x12, symBinAddr: 0xA1DD, symSize: 0x31 }
+  - { offset: 0xA9D3A, size: 0x8, addend: 0x0, symName: '-[JLJPEGConvertOption init]', symObjAddr: 0x43, symBinAddr: 0xA20E, symSize: 0xA3 }
+  - { offset: 0xA9D7D, size: 0x8, addend: 0x0, symName: '-[JLJPEGConvertOption validateWithError:]', symObjAddr: 0xE6, symBinAddr: 0xA2B1, symSize: 0x142 }
+  - { offset: 0xA9EEC, size: 0x8, addend: 0x0, symName: '-[JLJPEGConvertOption validationWarnings]', symObjAddr: 0x228, symBinAddr: 0xA3F3, symSize: 0x3A3 }
+  - { offset: 0xAA2CD, size: 0x8, addend: 0x0, symName: '-[JLJPEGConvertOption autoCorrectParameters]', symObjAddr: 0x5CB, symBinAddr: 0xA796, symSize: 0x24F }
+  - { offset: 0xAA5CA, size: 0x8, addend: 0x0, symName: '-[JLJPEGConvertOption effectiveConfigurationDescription]', symObjAddr: 0x81A, symBinAddr: 0xA9E5, symSize: 0x3BB }
+  - { offset: 0xAA9A3, size: 0x8, addend: 0x0, symName: '-[JLJPEGConvertOption generateJSONConfig]', symObjAddr: 0xBD5, symBinAddr: 0xADA0, symSize: 0x3DC }
+  - { offset: 0xAAD31, size: 0x8, addend: 0x0, symName: '-[JLJPEGConvertOption pixelFormatDescription]', symObjAddr: 0xFB1, symBinAddr: 0xB17C, symSize: 0x38 }
+  - { offset: 0xAAD7E, size: 0x8, addend: 0x0, symName: '-[JLJPEGConvertOption blockModeDescription]', symObjAddr: 0xFE9, symBinAddr: 0xB1B4, symSize: 0x28 }
+  - { offset: 0xAADCB, size: 0x8, addend: 0x0, symName: '-[JLJPEGConvertOption yuvSampleDescription]', symObjAddr: 0x1011, symBinAddr: 0xB1DC, symSize: 0x38 }
+  - { offset: 0xAAE18, size: 0x8, addend: 0x0, symName: '-[JLJPEGConvertOption btModeDescription]', symObjAddr: 0x1049, symBinAddr: 0xB214, symSize: 0x28 }
+  - { offset: 0xAAE65, size: 0x8, addend: 0x0, symName: '-[JLJPEGConvertOption imageFormatString]', symObjAddr: 0x1071, symBinAddr: 0xB23C, symSize: 0x32 }
+  - { offset: 0xAAEB2, size: 0x8, addend: 0x0, symName: '-[JLJPEGConvertOption imageFormatDescription]', symObjAddr: 0x10A3, symBinAddr: 0xB26E, symSize: 0x12 }
+  - { offset: 0xAAEFD, size: 0x8, addend: 0x0, symName: '-[JLJPEGConvertOption blockSizeString]', symObjAddr: 0x10B5, symBinAddr: 0xB280, symSize: 0x32 }
+  - { offset: 0xAAF4A, size: 0x8, addend: 0x0, symName: '-[JLJPEGConvertOption blockSizeDescription]', symObjAddr: 0x10E7, symBinAddr: 0xB2B2, symSize: 0x12 }
+  - { offset: 0xAAF95, size: 0x8, addend: 0x0, symName: '-[JLJPEGConvertOption waferTypeString]', symObjAddr: 0x10F9, symBinAddr: 0xB2C4, symSize: 0x38 }
+  - { offset: 0xAAFE2, size: 0x8, addend: 0x0, symName: '-[JLJPEGConvertOption waferTypeDescription]', symObjAddr: 0x1131, symBinAddr: 0xB2FC, symSize: 0x12 }
+  - { offset: 0xAB02D, size: 0x8, addend: 0x0, symName: '-[JLJPEGConvertOption clutFormatString]', symObjAddr: 0x1143, symBinAddr: 0xB30E, symSize: 0x32 }
+  - { offset: 0xAB07A, size: 0x8, addend: 0x0, symName: '-[JLJPEGConvertOption clutFormatDescription]', symObjAddr: 0x1175, symBinAddr: 0xB340, symSize: 0x12 }
+  - { offset: 0xAB0C5, size: 0x8, addend: 0x0, symName: '-[JLJPEGConvertOption yuvFormatString]', symObjAddr: 0x1187, symBinAddr: 0xB352, symSize: 0x28 }
+  - { offset: 0xAB112, size: 0x8, addend: 0x0, symName: '-[JLJPEGConvertOption yuvFormatDescription]', symObjAddr: 0x11AF, symBinAddr: 0xB37A, symSize: 0x12 }
+  - { offset: 0xAB15D, size: 0x8, addend: 0x0, symName: '-[JLJPEGConvertOption pixelFormat]', symObjAddr: 0x11C1, symBinAddr: 0xB38C, symSize: 0xA }
+  - { offset: 0xAB192, size: 0x8, addend: 0x0, symName: '-[JLJPEGConvertOption setPixelFormat:]', symObjAddr: 0x11CB, symBinAddr: 0xB396, symSize: 0xA }
+  - { offset: 0xAB1CF, size: 0x8, addend: 0x0, symName: '-[JLJPEGConvertOption width]', symObjAddr: 0x11D5, symBinAddr: 0xB3A0, symSize: 0xA }
+  - { offset: 0xAB204, size: 0x8, addend: 0x0, symName: '-[JLJPEGConvertOption setWidth:]', symObjAddr: 0x11DF, symBinAddr: 0xB3AA, symSize: 0xA }
+  - { offset: 0xAB241, size: 0x8, addend: 0x0, symName: '-[JLJPEGConvertOption height]', symObjAddr: 0x11E9, symBinAddr: 0xB3B4, symSize: 0xA }
+  - { offset: 0xAB276, size: 0x8, addend: 0x0, symName: '-[JLJPEGConvertOption setHeight:]', symObjAddr: 0x11F3, symBinAddr: 0xB3BE, symSize: 0xA }
+  - { offset: 0xAB2B3, size: 0x8, addend: 0x0, symName: '-[JLJPEGConvertOption blockMode]', symObjAddr: 0x11FD, symBinAddr: 0xB3C8, symSize: 0xA }
+  - { offset: 0xAB2E8, size: 0x8, addend: 0x0, symName: '-[JLJPEGConvertOption setBlockMode:]', symObjAddr: 0x1207, symBinAddr: 0xB3D2, symSize: 0xA }
+  - { offset: 0xAB325, size: 0x8, addend: 0x0, symName: '-[JLJPEGConvertOption yuvSample]', symObjAddr: 0x1211, symBinAddr: 0xB3DC, symSize: 0xA }
+  - { offset: 0xAB35A, size: 0x8, addend: 0x0, symName: '-[JLJPEGConvertOption setYuvSample:]', symObjAddr: 0x121B, symBinAddr: 0xB3E6, symSize: 0xA }
+  - { offset: 0xAB397, size: 0x8, addend: 0x0, symName: '-[JLJPEGConvertOption btMode]', symObjAddr: 0x1225, symBinAddr: 0xB3F0, symSize: 0xA }
+  - { offset: 0xAB3CC, size: 0x8, addend: 0x0, symName: '-[JLJPEGConvertOption setBtMode:]', symObjAddr: 0x122F, symBinAddr: 0xB3FA, symSize: 0xA }
+  - { offset: 0xAB409, size: 0x8, addend: 0x0, symName: '-[JLJPEGConvertOption rgbQuality]', symObjAddr: 0x1239, symBinAddr: 0xB404, symSize: 0xA }
+  - { offset: 0xAB43E, size: 0x8, addend: 0x0, symName: '-[JLJPEGConvertOption setRgbQuality:]', symObjAddr: 0x1243, symBinAddr: 0xB40E, symSize: 0x9 }
+  - { offset: 0xAB47B, size: 0x8, addend: 0x0, symName: '-[JLJPEGConvertOption alphaQuality]', symObjAddr: 0x124C, symBinAddr: 0xB417, symSize: 0xA }
+  - { offset: 0xAB4B0, size: 0x8, addend: 0x0, symName: '-[JLJPEGConvertOption setAlphaQuality:]', symObjAddr: 0x1256, symBinAddr: 0xB421, symSize: 0x9 }
+  - { offset: 0xAB4ED, size: 0x8, addend: 0x0, symName: '-[JLJPEGConvertOption useCustomQuantTable]', symObjAddr: 0x125F, symBinAddr: 0xB42A, symSize: 0x9 }
+  - { offset: 0xAB522, size: 0x8, addend: 0x0, symName: '-[JLJPEGConvertOption setUseCustomQuantTable:]', symObjAddr: 0x1268, symBinAddr: 0xB433, symSize: 0x9 }
+  - { offset: 0xAB55F, size: 0x8, addend: 0x0, symName: '-[JLJPEGConvertOption quantTable]', symObjAddr: 0x1271, symBinAddr: 0xB43C, symSize: 0xA }
+  - { offset: 0xAB594, size: 0x8, addend: 0x0, symName: '-[JLJPEGConvertOption setQuantTable:]', symObjAddr: 0x127B, symBinAddr: 0xB446, symSize: 0x11 }
+  - { offset: 0xAB5D5, size: 0x8, addend: 0x0, symName: '-[JLJPEGConvertOption resourceType]', symObjAddr: 0x128C, symBinAddr: 0xB457, symSize: 0xA }
+  - { offset: 0xAB60A, size: 0x8, addend: 0x0, symName: '-[JLJPEGConvertOption setResourceType:]', symObjAddr: 0x1296, symBinAddr: 0xB461, symSize: 0xA }
+  - { offset: 0xAB647, size: 0x8, addend: 0x0, symName: '-[JLJPEGConvertOption lvglVersion]', symObjAddr: 0x12A0, symBinAddr: 0xB46B, symSize: 0xA }
+  - { offset: 0xAB67C, size: 0x8, addend: 0x0, symName: '-[JLJPEGConvertOption setLvglVersion:]', symObjAddr: 0x12AA, symBinAddr: 0xB475, symSize: 0xA }
+  - { offset: 0xAB6B9, size: 0x8, addend: 0x0, symName: '-[JLJPEGConvertOption imageFormat]', symObjAddr: 0x12B4, symBinAddr: 0xB47F, symSize: 0xA }
+  - { offset: 0xAB6EE, size: 0x8, addend: 0x0, symName: '-[JLJPEGConvertOption setImageFormat:]', symObjAddr: 0x12BE, symBinAddr: 0xB489, symSize: 0xA }
+  - { offset: 0xAB72B, size: 0x8, addend: 0x0, symName: '-[JLJPEGConvertOption blockSize]', symObjAddr: 0x12C8, symBinAddr: 0xB493, symSize: 0xA }
+  - { offset: 0xAB760, size: 0x8, addend: 0x0, symName: '-[JLJPEGConvertOption setBlockSize:]', symObjAddr: 0x12D2, symBinAddr: 0xB49D, symSize: 0xA }
+  - { offset: 0xAB79D, size: 0x8, addend: 0x0, symName: '-[JLJPEGConvertOption swapRB]', symObjAddr: 0x12DC, symBinAddr: 0xB4A7, symSize: 0x9 }
+  - { offset: 0xAB7D2, size: 0x8, addend: 0x0, symName: '-[JLJPEGConvertOption setSwapRB:]', symObjAddr: 0x12E5, symBinAddr: 0xB4B0, symSize: 0x9 }
+  - { offset: 0xAB80F, size: 0x8, addend: 0x0, symName: '-[JLJPEGConvertOption waferType]', symObjAddr: 0x12EE, symBinAddr: 0xB4B9, symSize: 0xA }
+  - { offset: 0xAB844, size: 0x8, addend: 0x0, symName: '-[JLJPEGConvertOption setWaferType:]', symObjAddr: 0x12F8, symBinAddr: 0xB4C3, symSize: 0xA }
+  - { offset: 0xAB881, size: 0x8, addend: 0x0, symName: '-[JLJPEGConvertOption clutFormat]', symObjAddr: 0x1302, symBinAddr: 0xB4CD, symSize: 0xA }
+  - { offset: 0xAB8B6, size: 0x8, addend: 0x0, symName: '-[JLJPEGConvertOption setClutFormat:]', symObjAddr: 0x130C, symBinAddr: 0xB4D7, symSize: 0xA }
+  - { offset: 0xAB8F3, size: 0x8, addend: 0x0, symName: '-[JLJPEGConvertOption yuvFormat]', symObjAddr: 0x1316, symBinAddr: 0xB4E1, symSize: 0xA }
+  - { offset: 0xAB928, size: 0x8, addend: 0x0, symName: '-[JLJPEGConvertOption setYuvFormat:]', symObjAddr: 0x1320, symBinAddr: 0xB4EB, symSize: 0xA }
+  - { offset: 0xAB965, size: 0x8, addend: 0x0, symName: '-[JLJPEGConvertOption .cxx_destruct]', symObjAddr: 0x132A, symBinAddr: 0xB4F5, symSize: 0x10 }
+  - { offset: 0xABA54, size: 0x8, addend: 0x0, symName: '+[JLJPEGConvert encode:pixelData:]', symObjAddr: 0x0, symBinAddr: 0xB505, symSize: 0x6EB }
+  - { offset: 0xABD5E, size: 0x8, addend: 0x0, symName: '+[JLJPEGConvert encode:pixelData:]', symObjAddr: 0x0, symBinAddr: 0xB505, symSize: 0x6EB }
+  - { offset: 0xAC409, size: 0x8, addend: 0x0, symName: '+[JLJPEGConvert encode:image:]', symObjAddr: 0x6EB, symBinAddr: 0xBBF0, symSize: 0x29F }
+  - { offset: 0xAC60D, size: 0x8, addend: 0x0, symName: '+[JLJPEGConvert encodeImageData:imageData:]', symObjAddr: 0x98A, symBinAddr: 0xBE8F, symSize: 0x440 }
+  - { offset: 0xAC94E, size: 0x8, addend: 0x0, symName: '+[JLJPEGConvert encodeFile:filePath:]', symObjAddr: 0xDCA, symBinAddr: 0xC2CF, symSize: 0x42B }
+  - { offset: 0xACC64, size: 0x8, addend: 0x0, symName: '+[JLJPEGConvert decode:pixelFormat:]', symObjAddr: 0x11F5, symBinAddr: 0xC6FA, symSize: 0x632 }
+  - { offset: 0xAD1AB, size: 0x8, addend: 0x0, symName: __convertBGRA8888ToBGR888, symObjAddr: 0x1827, symBinAddr: 0xCD2C, symSize: 0xE1 }
+  - { offset: 0xAD2C5, size: 0x8, addend: 0x0, symName: __convertBGRA8888ToA8, symObjAddr: 0x1908, symBinAddr: 0xCE0D, symSize: 0xB1 }
+  - { offset: 0xAD398, size: 0x8, addend: 0x0, symName: __convertBGR888ToBGRA8888, symObjAddr: 0x19B9, symBinAddr: 0xCEBE, symSize: 0xDD }
+  - { offset: 0xAD4B2, size: 0x8, addend: 0x0, symName: __convertA8ToBGRA8888, symObjAddr: 0x1A96, symBinAddr: 0xCF9B, symSize: 0xC1 }
+  - { offset: 0xAD5D0, size: 0x8, addend: 0x0, symName: '+[JLJPEGConvert decodeToImage:]', symObjAddr: 0x1B57, symBinAddr: 0xD05C, symSize: 0x18B }
+  - { offset: 0xAD833, size: 0x8, addend: 0x0, symName: '+[JLJPEGConvert generateResourceConfig:]', symObjAddr: 0x1CE2, symBinAddr: 0xD1E7, symSize: 0x15 }
+  - { offset: 0xAD88D, size: 0x8, addend: 0x0, symName: '+[JLJPEGConvert validateForResourceConversion:error:]', symObjAddr: 0x1CF7, symBinAddr: 0xD1FC, symSize: 0x18 }
+  - { offset: 0xAD900, size: 0x8, addend: 0x0, symName: '+[JLJPEGConvert recognizeImageFormat:]', symObjAddr: 0x1D0F, symBinAddr: 0xD214, symSize: 0xFD }
+  - { offset: 0xAD9DC, size: 0x8, addend: 0x0, symName: '+[JLJPEGConvert isJPEGData:]', symObjAddr: 0x1E0C, symBinAddr: 0xD311, symSize: 0x1A }
+  - { offset: 0xADA42, size: 0x8, addend: 0x0, symName: '+[JLJPEGConvert isPNGData:]', symObjAddr: 0x1E26, symBinAddr: 0xD32B, symSize: 0x1A }
+  - { offset: 0xADAFF, size: 0x8, addend: 0x0, symName: '+[JLJPEGConvert convertImageToBGRA8888:]', symObjAddr: 0x1E40, symBinAddr: 0xD345, symSize: 0x184 }
+  - { offset: 0xAE021, size: 0x8, addend: 0x0, symName: _openbsd_reallocarray, symObjAddr: 0x0, symBinAddr: 0xD4C9, symSize: 0x53 }
+  - { offset: 0xAE037, size: 0x8, addend: 0x0, symName: _openbsd_reallocarray, symObjAddr: 0x0, symBinAddr: 0xD4C9, symSize: 0x53 }
+  - { offset: 0xAE10F, size: 0x8, addend: 0x0, symName: _InternalRead_by_buffer_reset, symObjAddr: 0x0, symBinAddr: 0xD51C, symSize: 0x10 }
+  - { offset: 0xAE143, size: 0x8, addend: 0x0, symName: _read_buf_index, symObjAddr: 0x890C, symBinAddr: 0x11F91C, symSize: 0x0 }
+  - { offset: 0xAE154, size: 0x8, addend: 0x0, symName: _DGifDecompressInput, symObjAddr: 0x12C0, symBinAddr: 0xE31B, symSize: 0x146 }
+  - { offset: 0xAE17C, size: 0x8, addend: 0x0, symName: _DGifDecompressInput.CodeMasks, symObjAddr: 0x16A0, symBinAddr: 0x106DC0, symSize: 0x0 }
+  - { offset: 0xAE6E0, size: 0x8, addend: 0x0, symName: _InternalRead_by_buffer_reset, symObjAddr: 0x0, symBinAddr: 0xD51C, symSize: 0x10 }
+  - { offset: 0xAE70D, size: 0x8, addend: 0x0, symName: _InternalRead, symObjAddr: 0x2A1, symBinAddr: 0xD649, symSize: 0x2F }
+  - { offset: 0xAE799, size: 0x8, addend: 0x0, symName: _DGifGetScreenDesc, symObjAddr: 0x2D0, symBinAddr: 0xD678, symSize: 0x18F }
+  - { offset: 0xAE940, size: 0x8, addend: 0x0, symName: _DGifOpenFileName_by_buffer, symObjAddr: 0x184, symBinAddr: 0xD52C, symSize: 0xA }
+  - { offset: 0xAE9A2, size: 0x8, addend: 0x0, symName: _DGifOpenFileHandle_by_buffer, symObjAddr: 0x18E, symBinAddr: 0xD536, symSize: 0x113 }
+  - { offset: 0xAEB5B, size: 0x8, addend: 0x0, symName: _InternalRead_by_buffer, symObjAddr: 0x45F, symBinAddr: 0xD807, symSize: 0x37 }
+  - { offset: 0xAEBA6, size: 0x8, addend: 0x0, symName: _DGifGetRecordType, symObjAddr: 0x5D8, symBinAddr: 0xD83E, symSize: 0x8D }
+  - { offset: 0xAEC8B, size: 0x8, addend: 0x0, symName: _DGifGetImageHeader, symObjAddr: 0x665, symBinAddr: 0xD8CB, symSize: 0x285 }
+  - { offset: 0xAEF5D, size: 0x8, addend: 0x0, symName: _DGifGetImageDesc, symObjAddr: 0x8EA, symBinAddr: 0xDB50, symSize: 0xDD }
+  - { offset: 0xAF04A, size: 0x8, addend: 0x0, symName: _DGifGetLine, symObjAddr: 0x9C7, symBinAddr: 0xDC2D, symSize: 0x8C }
+  - { offset: 0xAF0EE, size: 0x8, addend: 0x0, symName: _DGifDecompressLine, symObjAddr: 0xA53, symBinAddr: 0xDCB9, symSize: 0x414 }
+  - { offset: 0xAF312, size: 0x8, addend: 0x0, symName: _DGifGetCodeNext, symObjAddr: 0xE67, symBinAddr: 0xE0CD, symSize: 0x80 }
+  - { offset: 0xAF3EF, size: 0x8, addend: 0x0, symName: _DGifGetExtension, symObjAddr: 0xF75, symBinAddr: 0xE14D, symSize: 0x65 }
+  - { offset: 0xAF4A0, size: 0x8, addend: 0x0, symName: _DGifGetExtensionNext, symObjAddr: 0xFDA, symBinAddr: 0xE1B2, symSize: 0x79 }
+  - { offset: 0xAF53A, size: 0x8, addend: 0x0, symName: _DGifCloseFile, symObjAddr: 0x1102, symBinAddr: 0xE22B, symSize: 0xF0 }
+  - { offset: 0xAF759, size: 0x8, addend: 0x0, symName: _text_compress, symObjAddr: 0x0, symBinAddr: 0xE461, symSize: 0x8E }
+  - { offset: 0xAF767, size: 0x8, addend: 0x0, symName: _text_compress, symObjAddr: 0x0, symBinAddr: 0xE461, symSize: 0x8E }
+  - { offset: 0xAF78D, size: 0x8, addend: 0x0, symName: _text_compress.src_sum, symObjAddr: 0x11F0, symBinAddr: 0x11F920, symSize: 0x0 }
+  - { offset: 0xAF7A3, size: 0x8, addend: 0x0, symName: _text_compress.dst_sum, symObjAddr: 0x11F4, symBinAddr: 0x11F924, symSize: 0x0 }
+  - { offset: 0xAF863, size: 0x8, addend: 0x0, symName: _write_buff, symObjAddr: 0x8E, symBinAddr: 0xE4EF, symSize: 0x77 }
+  - { offset: 0xAF885, size: 0x8, addend: 0x0, symName: _write_buff.kernel, symObjAddr: 0x1A0, symBinAddr: 0x11E9A0, symSize: 0x0 }
+  - { offset: 0xAF985, size: 0x8, addend: 0x0, symName: _read_buff, symObjAddr: 0x105, symBinAddr: 0xE566, symSize: 0x20 }
+  - { offset: 0xAFA01, size: 0x8, addend: 0x0, symName: _LZ4_versionNumber, symObjAddr: 0x0, symBinAddr: 0xE586, symSize: 0xB }
+  - { offset: 0xAFAA8, size: 0x8, addend: 0x0, symName: _inc32table, symObjAddr: 0xD540, symBinAddr: 0x106DF0, symSize: 0x0 }
+  - { offset: 0xAFAD0, size: 0x8, addend: 0x0, symName: _dec64table, symObjAddr: 0xD560, symBinAddr: 0x106E10, symSize: 0x0 }
+  - { offset: 0xAFD72, size: 0x8, addend: 0x0, symName: _LZ4_versionNumber, symObjAddr: 0x0, symBinAddr: 0xE586, symSize: 0xB }
+  - { offset: 0xAFD8D, size: 0x8, addend: 0x0, symName: _LZ4_versionString, symObjAddr: 0xB, symBinAddr: 0xE591, symSize: 0xD }
+  - { offset: 0xAFDA8, size: 0x8, addend: 0x0, symName: _LZ4_compressBound, symObjAddr: 0x18, symBinAddr: 0xE59E, symSize: 0x25 }
+  - { offset: 0xAFDC5, size: 0x8, addend: 0x0, symName: _LZ4_sizeofState, symObjAddr: 0x3D, symBinAddr: 0xE5C3, symSize: 0xB }
+  - { offset: 0xB05B5, size: 0x8, addend: 0x0, symName: _LZ4_compress_fast_extState, symObjAddr: 0x48, symBinAddr: 0xFC9DC, symSize: 0x15C6 }
+  - { offset: 0xB28AD, size: 0x8, addend: 0x0, symName: _LZ4_initStream, symObjAddr: 0x160E, symBinAddr: 0xE5CE, symSize: 0x32 }
+  - { offset: 0xB2906, size: 0x8, addend: 0x0, symName: _LZ4_compress_fast, symObjAddr: 0x3864, symBinAddr: 0xFDFA2, symSize: 0x2E }
+  - { offset: 0xB2A2A, size: 0x8, addend: 0x0, symName: _LZ4_compress_default, symObjAddr: 0x3892, symBinAddr: 0xFDFD0, symSize: 0x2F }
+  - { offset: 0xB2BC8, size: 0x8, addend: 0x0, symName: _LZ4_compress_destSize, symObjAddr: 0x38C1, symBinAddr: 0xE600, symSize: 0xD6D }
+  - { offset: 0xB4090, size: 0x8, addend: 0x0, symName: _LZ4_createStream, symObjAddr: 0x462E, symBinAddr: 0xF36D, symSize: 0x2F }
+  - { offset: 0xB4101, size: 0x8, addend: 0x0, symName: _LZ4_resetStream, symObjAddr: 0x465D, symBinAddr: 0xF39C, symSize: 0x11 }
+  - { offset: 0xB411E, size: 0x8, addend: 0x0, symName: _LZ4_resetStream_fast, symObjAddr: 0x466E, symBinAddr: 0xF3AD, symSize: 0x73 }
+  - { offset: 0xB4174, size: 0x8, addend: 0x0, symName: _LZ4_freeStream, symObjAddr: 0x46E1, symBinAddr: 0xF420, symSize: 0x12 }
+  - { offset: 0xB41D5, size: 0x8, addend: 0x0, symName: _LZ4_loadDict, symObjAddr: 0x46F3, symBinAddr: 0xF432, symSize: 0xAE }
+  - { offset: 0xB4370, size: 0x8, addend: 0x0, symName: _LZ4_compress_fast_continue, symObjAddr: 0x47D7, symBinAddr: 0xFDFFF, symSize: 0x2E41 }
+  - { offset: 0xB864D, size: 0x8, addend: 0x0, symName: _LZ4_renormDictT, symObjAddr: 0x7618, symBinAddr: 0xF4E0, symSize: 0xA9 }
+  - { offset: 0xB86C7, size: 0x8, addend: 0x0, symName: _LZ4_saveDict, symObjAddr: 0x88AC, symBinAddr: 0xF589, symSize: 0x5D }
+  - { offset: 0xB8B14, size: 0x8, addend: 0x0, symName: _LZ4_decompress_safe, symObjAddr: 0x8909, symBinAddr: 0x100E40, symSize: 0x683 }
+  - { offset: 0xB9076, size: 0x8, addend: 0x0, symName: _LZ4_decompress_safe_partial, symObjAddr: 0x8F8C, symBinAddr: 0x1014C3, symSize: 0x6B0 }
+  - { offset: 0xB96FE, size: 0x8, addend: 0x0, symName: _LZ4_decompress_fast, symObjAddr: 0x963C, symBinAddr: 0xF5E6, symSize: 0x11B }
+  - { offset: 0xB9887, size: 0x8, addend: 0x0, symName: _LZ4_decompress_safe_withPrefix64k, symObjAddr: 0x9757, symBinAddr: 0x101B73, symSize: 0x6E3 }
+  - { offset: 0xB9DD9, size: 0x8, addend: 0x0, symName: _LZ4_decompress_fast_withPrefix64k, symObjAddr: 0x9E3A, symBinAddr: 0xF701, symSize: 0x123 }
+  - { offset: 0xB9F64, size: 0x8, addend: 0x0, symName: _LZ4_decompress_safe_forceExtDict, symObjAddr: 0x9F5D, symBinAddr: 0x102256, symSize: 0x7F8 }
+  - { offset: 0xBA542, size: 0x8, addend: 0x0, symName: _LZ4_decompress_safe_partial_forceExtDict, symObjAddr: 0xA755, symBinAddr: 0x102A4E, symSize: 0x8C2 }
+  - { offset: 0xBAB07, size: 0x8, addend: 0x0, symName: _LZ4_createStreamDecode, symObjAddr: 0xB017, symBinAddr: 0xF824, symSize: 0x14 }
+  - { offset: 0xBAB56, size: 0x8, addend: 0x0, symName: _LZ4_freeStreamDecode, symObjAddr: 0xB02B, symBinAddr: 0xF838, symSize: 0x12 }
+  - { offset: 0xBAB91, size: 0x8, addend: 0x0, symName: _LZ4_setStreamDecode, symObjAddr: 0xB03D, symBinAddr: 0xF84A, symSize: 0x22 }
+  - { offset: 0xBABEB, size: 0x8, addend: 0x0, symName: _LZ4_decoderRingBufferSize, symObjAddr: 0xB05F, symBinAddr: 0xF86C, symSize: 0x22 }
+  - { offset: 0xBAC80, size: 0x8, addend: 0x0, symName: _LZ4_decompress_safe_continue, symObjAddr: 0xB081, symBinAddr: 0x103310, symSize: 0x904 }
+  - { offset: 0xBB318, size: 0x8, addend: 0x0, symName: _LZ4_decompress_safe_withSmallPrefix, symObjAddr: 0xB985, symBinAddr: 0x103C14, symSize: 0x6A5 }
+  - { offset: 0xBB881, size: 0x8, addend: 0x0, symName: _LZ4_decompress_fast_continue, symObjAddr: 0xC02A, symBinAddr: 0xF88E, symSize: 0x222 }
+  - { offset: 0xBBA9F, size: 0x8, addend: 0x0, symName: _LZ4_decompress_fast_extDict, symObjAddr: 0xC24C, symBinAddr: 0xFAB0, symSize: 0x191 }
+  - { offset: 0xBBC79, size: 0x8, addend: 0x0, symName: _LZ4_decompress_safe_usingDict, symObjAddr: 0xC3DD, symBinAddr: 0xFC41, symSize: 0x3A }
+  - { offset: 0xBBDD8, size: 0x8, addend: 0x0, symName: _LZ4_decompress_safe_partial_usingDict, symObjAddr: 0xC417, symBinAddr: 0x1042B9, symSize: 0xE44 }
+  - { offset: 0xBC8C1, size: 0x8, addend: 0x0, symName: _LZ4_decompress_fast_usingDict, symObjAddr: 0xD25B, symBinAddr: 0xFC7B, symSize: 0x14C }
+  - { offset: 0xBCAC0, size: 0x8, addend: 0x0, symName: _LZ4_compress_limitedOutput, symObjAddr: 0xD3A7, symBinAddr: 0x1050FD, symSize: 0x2F }
+  - { offset: 0xBCBE4, size: 0x8, addend: 0x0, symName: _LZ4_compress, symObjAddr: 0xD3D6, symBinAddr: 0x10512C, symSize: 0x4D }
+  - { offset: 0xBCCF6, size: 0x8, addend: 0x0, symName: _LZ4_compress_limitedOutput_withState, symObjAddr: 0xD423, symBinAddr: 0x105179, symSize: 0x10 }
+  - { offset: 0xBCD9A, size: 0x8, addend: 0x0, symName: _LZ4_compress_withState, symObjAddr: 0xD433, symBinAddr: 0x105189, symSize: 0x36 }
+  - { offset: 0xBCE28, size: 0x8, addend: 0x0, symName: _LZ4_compress_limitedOutput_continue, symObjAddr: 0xD469, symBinAddr: 0x1051BF, symSize: 0x10 }
+  - { offset: 0xBCECC, size: 0x8, addend: 0x0, symName: _LZ4_compress_continue, symObjAddr: 0xD479, symBinAddr: 0x1051CF, symSize: 0x36 }
+  - { offset: 0xBCF5A, size: 0x8, addend: 0x0, symName: _LZ4_uncompress, symObjAddr: 0xD4AF, symBinAddr: 0xFDC7, symSize: 0xA }
+  - { offset: 0xBCFCA, size: 0x8, addend: 0x0, symName: _LZ4_uncompress_unknownOutputSize, symObjAddr: 0xD4B9, symBinAddr: 0x105205, symSize: 0xA }
+  - { offset: 0xBD051, size: 0x8, addend: 0x0, symName: _LZ4_sizeofStreamState, symObjAddr: 0xD4C3, symBinAddr: 0xFDD1, symSize: 0xB }
+  - { offset: 0xBD06C, size: 0x8, addend: 0x0, symName: _LZ4_resetStreamState, symObjAddr: 0xD4CE, symBinAddr: 0xFDDC, symSize: 0x14 }
+  - { offset: 0xBD0E5, size: 0x8, addend: 0x0, symName: _LZ4_create, symObjAddr: 0xD4E2, symBinAddr: 0xFDF0, symSize: 0x2F }
+  - { offset: 0xBD173, size: 0x8, addend: 0x0, symName: _LZ4_slideInputBuffer, symObjAddr: 0xD511, symBinAddr: 0xFE1F, symSize: 0xD }
+  - { offset: 0xBD21D, size: 0x8, addend: 0x0, symName: _lzw_compress, symObjAddr: 0x0, symBinAddr: 0xFE2C, symSize: 0x57A }
+  - { offset: 0xBD27E, size: 0x8, addend: 0x0, symName: _lzw_compress, symObjAddr: 0x0, symBinAddr: 0xFE2C, symSize: 0x57A }
+  - { offset: 0xBD66F, size: 0x8, addend: 0x0, symName: __Z20br35_setupAlphaTablev, symObjAddr: 0x0, symBinAddr: 0x103A6, symSize: 0xBB }
+  - { offset: 0xBD689, size: 0x8, addend: 0x0, symName: _br35_alphaTableInitialized, symObjAddr: 0x11E60, symBinAddr: 0x123DE0, symSize: 0x0 }
+  - { offset: 0xBD6A6, size: 0x8, addend: 0x0, symName: _br35_alphaTable, symObjAddr: 0x11E70, symBinAddr: 0x123DF0, symSize: 0x0 }
+  - { offset: 0xBD6D8, size: 0x8, addend: 0x0, symName: _br35_alphaBase, symObjAddr: 0x2A50, symBinAddr: 0x11E9B0, symSize: 0x0 }
+  - { offset: 0xBD702, size: 0x8, addend: 0x0, symName: _br35_formatSigned, symObjAddr: 0x13E70, symBinAddr: 0x125DF0, symSize: 0x0 }
+  - { offset: 0xBD71F, size: 0x8, addend: 0x0, symName: __ZL8table58H, symObjAddr: 0x2B70, symBinAddr: 0x106E30, symSize: 0x0 }
+  - { offset: 0xBD758, size: 0x8, addend: 0x0, symName: __ZL8table58H, symObjAddr: 0x2B70, symBinAddr: 0x106E30, symSize: 0x0 }
+  - { offset: 0xBD772, size: 0x8, addend: 0x0, symName: __ZL10unscramble, symObjAddr: 0x2B80, symBinAddr: 0x106E40, symSize: 0x0 }
+  - { offset: 0xBD799, size: 0x8, addend: 0x0, symName: __ZL14compressParams, symObjAddr: 0x2B90, symBinAddr: 0x106E50, symSize: 0x0 }
+  - { offset: 0xBD7B5, size: 0x8, addend: 0x0, symName: __Z20br35_setupAlphaTablev, symObjAddr: 0x0, symBinAddr: 0x103A6, symSize: 0xBB }
+  - { offset: 0xBD89B, size: 0x8, addend: 0x0, symName: __Z20br35_decompressColoriiiPA3_hS0_, symObjAddr: 0x260, symBinAddr: 0x10461, symSize: 0xC0 }
+  - { offset: 0xBD8E0, size: 0x8, addend: 0x0, symName: __Z28br35_calculatePaintColors59ThhPA3_hS0_, symObjAddr: 0x320, symBinAddr: 0x10521, symSize: 0xB1 }
+  - { offset: 0xBD920, size: 0x8, addend: 0x0, symName: __Z29br35_decompressBlockTHUMB59TcjjPhiiiii, symObjAddr: 0x3D1, symBinAddr: 0x105D2, symSize: 0x1E8 }
+  - { offset: 0xBD92B, size: 0x8, addend: 0x0, symName: __Z28br35_calculatePaintColors59ThhPA3_hS0_.cold.1, symObjAddr: 0x2A18, symBinAddr: 0x10520F, symSize: 0x1A }
+  - { offset: 0xBD9E8, size: 0x8, addend: 0x0, symName: __Z29br35_decompressBlockTHUMB59TcjjPhiiiii, symObjAddr: 0x3D1, symBinAddr: 0x105D2, symSize: 0x1E8 }
+  - { offset: 0xBDB55, size: 0x8, addend: 0x0, symName: __Z28br35_decompressBlockTHUMB59TjjPhiiii, symObjAddr: 0x5B9, symBinAddr: 0x107BA, symSize: 0x15 }
+  - { offset: 0xBDC1E, size: 0x8, addend: 0x0, symName: __Z28br35_calculatePaintColors58HhhPA3_hS0_, symObjAddr: 0x5CE, symBinAddr: 0x107CF, symSize: 0xFA }
+  - { offset: 0xBDC81, size: 0x8, addend: 0x0, symName: __Z29br35_decompressBlockTHUMB58HcjjPhiiiii, symObjAddr: 0x6C8, symBinAddr: 0x108C9, symSize: 0x190 }
+  - { offset: 0xBDC8C, size: 0x8, addend: 0x0, symName: __Z28br35_calculatePaintColors58HhhPA3_hS0_.cold.1, symObjAddr: 0x2A32, symBinAddr: 0x105229, symSize: 0x1A }
+  - { offset: 0xBDCA4, size: 0x8, addend: 0x0, symName: __Z29br35_decompressBlockTHUMB58HcjjPhiiiii, symObjAddr: 0x6C8, symBinAddr: 0x108C9, symSize: 0x190 }
+  - { offset: 0xBDE4D, size: 0x8, addend: 0x0, symName: __Z28br35_decompressBlockTHUMB58HjjPhiiii, symObjAddr: 0x858, symBinAddr: 0x10A59, symSize: 0x15 }
+  - { offset: 0xBDF16, size: 0x8, addend: 0x0, symName: __Z29br35_decompressBlockPlanar57cjjPhiiiii, symObjAddr: 0x86D, symBinAddr: 0x10A6E, symSize: 0x202 }
+  - { offset: 0xBE007, size: 0x8, addend: 0x0, symName: __Z28br35_decompressBlockPlanar57jjPhiiii, symObjAddr: 0xA6F, symBinAddr: 0x10C70, symSize: 0x15 }
+  - { offset: 0xBE0D0, size: 0x8, addend: 0x0, symName: __Z29br35_decompressBlockDiffFlipCjjPhiiiii, symObjAddr: 0xA84, symBinAddr: 0x10C85, symSize: 0xA3C }
+  - { offset: 0xBE47C, size: 0x8, addend: 0x0, symName: __Z28br35_decompressBlockDiffFlipjjPhiiii, symObjAddr: 0x14C0, symBinAddr: 0x116C1, symSize: 0x15 }
+  - { offset: 0xBE545, size: 0x8, addend: 0x0, symName: __Z42br35_decompressBlockDifferentialWithAlphaCjjPhS_iiiii, symObjAddr: 0x1615, symBinAddr: 0x116D6, symSize: 0x73A }
+  - { offset: 0xBE84A, size: 0x8, addend: 0x0, symName: __Z41br35_decompressBlockDifferentialWithAlphajjPhS_iiii, symObjAddr: 0x1D4F, symBinAddr: 0x11E10, symSize: 0x1F }
+  - { offset: 0xBE923, size: 0x8, addend: 0x0, symName: __Z34br35_decompressBlockTHUMB59TAlphaCjjPhS_iiiii, symObjAddr: 0x1D6E, symBinAddr: 0x11E2F, symSize: 0x253 }
+  - { offset: 0xBEAA5, size: 0x8, addend: 0x0, symName: __Z33br35_decompressBlockTHUMB59TAlphajjPhS_iiii, symObjAddr: 0x1FC1, symBinAddr: 0x12082, symSize: 0x1F }
+  - { offset: 0xBEB7E, size: 0x8, addend: 0x0, symName: __Z34br35_decompressBlockTHUMB58HAlphaCjjPhS_iiiii, symObjAddr: 0x1FE0, symBinAddr: 0x120A1, symSize: 0x1FE }
+  - { offset: 0xBED44, size: 0x8, addend: 0x0, symName: __Z33br35_decompressBlockTHUMB58HAlphajjPhS_iiii, symObjAddr: 0x21DE, symBinAddr: 0x1229F, symSize: 0x1F }
+  - { offset: 0xBEE1D, size: 0x8, addend: 0x0, symName: __Z11br35_getbithii, symObjAddr: 0x2567, symBinAddr: 0x122BE, symSize: 0x35 }
+  - { offset: 0xBEE53, size: 0x8, addend: 0x0, symName: __Z10br35_clampi, symObjAddr: 0x259C, symBinAddr: 0x122F3, symSize: 0x17 }
+  - { offset: 0xBEED9, size: 0x8, addend: 0x0, symName: __Z22br35_get16bits11signediiii, symObjAddr: 0x270D, symBinAddr: 0x1230A, symSize: 0x9E }
+  - { offset: 0xBEFB2, size: 0x8, addend: 0x0, symName: __Z20br35_get16bits11bitsiiii, symObjAddr: 0x27AB, symBinAddr: 0x123A8, symSize: 0x79 }
+  - { offset: 0xBF165, size: 0x8, addend: 0x0, symName: _crc_table, symObjAddr: 0x1220, symBinAddr: 0x125E00, symSize: 0x0 }
+  - { offset: 0xBF1C5, size: 0x8, addend: 0x0, symName: _init_crc_table, symObjAddr: 0x6E, symBinAddr: 0x12421, symSize: 0xC9 }
+  - { offset: 0xBF277, size: 0x8, addend: 0x0, symName: _crc16_x25_fast, symObjAddr: 0x137, symBinAddr: 0x124EA, symSize: 0x4E }
+  - { offset: 0xBF364, size: 0x8, addend: 0x0, symName: _br35_weight, symObjAddr: 0x3C1B0, symBinAddr: 0x11EAB0, symSize: 0x0 }
+  - { offset: 0xBF3B3, size: 0x8, addend: 0x0, symName: _br35_format, symObjAddr: 0x3C2A8, symBinAddr: 0x11EAC8, symSize: 0x0 }
+  - { offset: 0xBF3C9, size: 0x8, addend: 0x0, symName: _br35_first_time_message, symObjAddr: 0x3C2B0, symBinAddr: 0x11EAD0, symSize: 0x0 }
+  - { offset: 0xBF3E6, size: 0x8, addend: 0x0, symName: _br35_etc2_codec_mode, symObjAddr: 0xD72FC, symBinAddr: 0x126004, symSize: 0x0 }
+  - { offset: 0xBF3FD, size: 0x8, addend: 0x0, symName: _br35_valtab, symObjAddr: 0xD7300, symBinAddr: 0x126008, symSize: 0x0 }
+  - { offset: 0xBF419, size: 0x8, addend: 0x0, symName: __ZL14compressParams, symObjAddr: 0xD7310, symBinAddr: 0x11F930, symSize: 0x0 }
+  - { offset: 0xBF447, size: 0x8, addend: 0x0, symName: __ZL8scramble, symObjAddr: 0x3DC20, symBinAddr: 0x107320, symSize: 0x0 }
+  - { offset: 0xBF46F, size: 0x8, addend: 0x0, symName: __ZL12square_table, symObjAddr: 0x3DC30, symBinAddr: 0x107330, symSize: 0x0 }
+  - { offset: 0xBF4A4, size: 0x8, addend: 0x0, symName: __ZL11clamp_table, symObjAddr: 0x3E430, symBinAddr: 0x107B30, symSize: 0x0 }
+  - { offset: 0xBF4D2, size: 0x8, addend: 0x0, symName: __ZL23square_table_percep_red, symObjAddr: 0x3F030, symBinAddr: 0x108730, symSize: 0x0 }
+  - { offset: 0xBF4ED, size: 0x8, addend: 0x0, symName: __ZL25square_table_percep_green, symObjAddr: 0x3F830, symBinAddr: 0x108F30, symSize: 0x0 }
+  - { offset: 0xBF508, size: 0x8, addend: 0x0, symName: __ZL24square_table_percep_blue, symObjAddr: 0x40030, symBinAddr: 0x109730, symSize: 0x0 }
+  - { offset: 0xBF523, size: 0x8, addend: 0x0, symName: __ZL18compressParamsFast, symObjAddr: 0x40A00, symBinAddr: 0x10A100, symSize: 0x0 }
+  - { offset: 0xBF54B, size: 0x8, addend: 0x0, symName: __ZL20clamp_table_plus_255, symObjAddr: 0x40A80, symBinAddr: 0x10A180, symSize: 0x0 }
+  - { offset: 0xBF565, size: 0x8, addend: 0x0, symName: __ZL8table58H, symObjAddr: 0x409F8, symBinAddr: 0x10A0F8, symSize: 0x0 }
+  - { offset: 0xBF58C, size: 0x8, addend: 0x0, symName: __ZL8table58H, symObjAddr: 0x409F8, symBinAddr: 0x10A0F8, symSize: 0x0 }
+  - { offset: 0xBF621, size: 0x8, addend: 0x0, symName: __Z20br35_indexConversioni, symObjAddr: 0x16, symBinAddr: 0x1253A, symSize: 0x159 }
+  - { offset: 0xBF756, size: 0x8, addend: 0x0, symName: __Z23br35_readCompressParamsv, symObjAddr: 0x107D, symBinAddr: 0x12695, symSize: 0xB0 }
+  - { offset: 0xBF775, size: 0x8, addend: 0x0, symName: __Z39br35_computeAverageColor2x4noQuantFloatPhiiiiPf, symObjAddr: 0x112D, symBinAddr: 0x12745, symSize: 0xAE }
+  - { offset: 0xBF864, size: 0x8, addend: 0x0, symName: __Z39br35_computeAverageColor4x2noQuantFloatPhiiiiPf, symObjAddr: 0x11DB, symBinAddr: 0x127F3, symSize: 0xB0 }
+  - { offset: 0xBF953, size: 0x8, addend: 0x0, symName: __Z30br35_compressBlockWithTable2x4PhiiiiS_iPjS0_, symObjAddr: 0x128B, symBinAddr: 0x128A3, symSize: 0x1F2 }
+  - { offset: 0xBFB0B, size: 0x8, addend: 0x0, symName: __Z40br35_compressBlockWithTable2x4percep1000PhiiiiS_iPjS0_, symObjAddr: 0x147D, symBinAddr: 0x12A95, symSize: 0x20B }
+  - { offset: 0xBFCC3, size: 0x8, addend: 0x0, symName: __Z36br35_compressBlockWithTable2x4percepPhiiiiS_iPjS0_, symObjAddr: 0x1688, symBinAddr: 0x12CA0, symSize: 0x250 }
+  - { offset: 0xBFEBD, size: 0x8, addend: 0x0, symName: __Z30br35_compressBlockWithTable4x2PhiiiiS_iPjS0_, symObjAddr: 0x18D8, symBinAddr: 0x12EF0, symSize: 0x204 }
+  - { offset: 0xC0075, size: 0x8, addend: 0x0, symName: __Z40br35_compressBlockWithTable4x2percep1000PhiiiiS_iPjS0_, symObjAddr: 0x1ADC, symBinAddr: 0x130F4, symSize: 0x214 }
+  - { offset: 0xC022D, size: 0x8, addend: 0x0, symName: __Z36br35_compressBlockWithTable4x2percepPhiiiiS_iPjS0_, symObjAddr: 0x1CF0, symBinAddr: 0x13308, symSize: 0x20F }
+  - { offset: 0xC041B, size: 0x8, addend: 0x0, symName: __Z30br35_tryalltables_3bittable2x4PhiiiiS_RjS0_S0_, symObjAddr: 0x1EFF, symBinAddr: 0x13517, symSize: 0x97 }
+  - { offset: 0xC055A, size: 0x8, addend: 0x0, symName: __Z40br35_tryalltables_3bittable2x4percep1000PhiiiiS_RjS0_S0_, symObjAddr: 0x1F96, symBinAddr: 0x135AE, symSize: 0x97 }
+  - { offset: 0xC0699, size: 0x8, addend: 0x0, symName: __Z36br35_tryalltables_3bittable2x4percepPhiiiiS_RjS0_S0_, symObjAddr: 0x202D, symBinAddr: 0x13645, symSize: 0xA7 }
+  - { offset: 0xC07D6, size: 0x8, addend: 0x0, symName: __Z30br35_tryalltables_3bittable4x2PhiiiiS_RjS0_S0_, symObjAddr: 0x20D4, symBinAddr: 0x136EC, symSize: 0x97 }
+  - { offset: 0xC0915, size: 0x8, addend: 0x0, symName: __Z40br35_tryalltables_3bittable4x2percep1000PhiiiiS_RjS0_S0_, symObjAddr: 0x216B, symBinAddr: 0x13783, symSize: 0x97 }
+  - { offset: 0xC0A54, size: 0x8, addend: 0x0, symName: __Z36br35_tryalltables_3bittable4x2percepPhiiiiS_RjS0_S0_, symObjAddr: 0x2202, symBinAddr: 0x1381A, symSize: 0xA7 }
+  - { offset: 0xC0B91, size: 0x8, addend: 0x0, symName: __Z29br35_quantize444ColorCombinedPfPiPh, symObjAddr: 0x22A9, symBinAddr: 0x138C1, symSize: 0x34F }
+  - { offset: 0xC0E10, size: 0x8, addend: 0x0, symName: __Z29br35_quantize555ColorCombinedPfPiPh, symObjAddr: 0x25F8, symBinAddr: 0x13C10, symSize: 0x390 }
+  - { offset: 0xC1087, size: 0x8, addend: 0x0, symName: __Z39br35_quantize444ColorCombinedPerceptualPfPiPh, symObjAddr: 0x2988, symBinAddr: 0x13FA0, symSize: 0x364 }
+  - { offset: 0xC130E, size: 0x8, addend: 0x0, symName: __Z39br35_quantize555ColorCombinedPerceptualPfPiPh, symObjAddr: 0x2CEC, symBinAddr: 0x14304, symSize: 0x3A4 }
+  - { offset: 0xC1591, size: 0x8, addend: 0x0, symName: __Z53br35_compressBlockOnlyIndividualAveragePerceptual1000PhiiiiRjS0_PiS1_RiS0_S0_S0_S0_S1_S1_S1_S1_, symObjAddr: 0x3090, symBinAddr: 0x146A8, symSize: 0x760 }
+  - { offset: 0xC19AE, size: 0x8, addend: 0x0, symName: __Z39br35_compressBlockOnlyIndividualAveragePhiiiiRjS0_PiS1_RiS0_S0_S0_S0_S1_S1_S1_S1_, symObjAddr: 0x37F0, symBinAddr: 0x14E08, symSize: 0x760 }
+  - { offset: 0xC1DDC, size: 0x8, addend: 0x0, symName: __Z33br35_compressBlockDiffFlipAveragePhiiiiRjS0_, symObjAddr: 0x3F50, symBinAddr: 0x15568, symSize: 0xB00 }
+  - { offset: 0xC231F, size: 0x8, addend: 0x0, symName: __Z37br35_compressBlockOnlyDiffFlipAveragePhiiiiRjS0_PiS1_Ri, symObjAddr: 0x4A50, symBinAddr: 0x16068, symSize: 0x8D3 }
+  - { offset: 0xC26FB, size: 0x8, addend: 0x0, symName: __Z51br35_compressBlockOnlyDiffFlipAveragePerceptual1000PhiiiiRjS0_, symObjAddr: 0x5323, symBinAddr: 0x1693B, symSize: 0x76A }
+  - { offset: 0xC2AFE, size: 0x8, addend: 0x0, symName: __Z43br35_compressBlockDiffFlipAveragePerceptualPhiiiiRjS0_, symObjAddr: 0x5A8D, symBinAddr: 0x170A5, symSize: 0xB0F }
+  - { offset: 0xC3056, size: 0x8, addend: 0x0, symName: __Z21br35_multiplyMatricesP7dMatrixS0_, symObjAddr: 0x659C, symBinAddr: 0x17BB4, symSize: 0x109 }
+  - { offset: 0xC3102, size: 0x8, addend: 0x0, symName: __Z20br35_transposeMatrixP7dMatrix, symObjAddr: 0x66A5, symBinAddr: 0x17CBD, symSize: 0xB3 }
+  - { offset: 0xC310D, size: 0x8, addend: 0x0, symName: __Z21br35_multiplyMatricesP7dMatrixS0_.cold.1, symObjAddr: 0x3B1B3, symBinAddr: 0x105243, symSize: 0x18 }
+  - { offset: 0xC3125, size: 0x8, addend: 0x0, symName: __Z20br35_transposeMatrixP7dMatrix, symObjAddr: 0x66A5, symBinAddr: 0x17CBD, symSize: 0xB3 }
+  - { offset: 0xC31CC, size: 0x8, addend: 0x0, symName: __Z15br35_calcBBBredPhii, symObjAddr: 0x6758, symBinAddr: 0x17D70, symSize: 0xA4 }
+  - { offset: 0xC3230, size: 0x8, addend: 0x0, symName: __Z15br35_calcCCCredPhii, symObjAddr: 0x67FC, symBinAddr: 0x17E14, symSize: 0x9E }
+  - { offset: 0xC3294, size: 0x8, addend: 0x0, symName: __Z38br35_calcLowestPossibleRedOHperceptualPhiij, symObjAddr: 0x689A, symBinAddr: 0x17EB2, symSize: 0xB6 }
+  - { offset: 0xC3307, size: 0x8, addend: 0x0, symName: __Z28br35_calcLowestPossibleRedOHPhiij, symObjAddr: 0x6950, symBinAddr: 0x17F68, symSize: 0xB6 }
+  - { offset: 0xC337A, size: 0x8, addend: 0x0, symName: __Z37br35_calcErrorPlanarOnlyRedPerceptualPhiiijjjj, symObjAddr: 0x6A06, symBinAddr: 0x1801E, symSize: 0x155 }
+  - { offset: 0xC3440, size: 0x8, addend: 0x0, symName: __Z27br35_calcErrorPlanarOnlyRedPhiiijjjj, symObjAddr: 0x6B5B, symBinAddr: 0x18173, symSize: 0x155 }
+  - { offset: 0xC3506, size: 0x8, addend: 0x0, symName: __Z40br35_calcLowestPossibleGreenOHperceptualPhiij, symObjAddr: 0x6CB0, symBinAddr: 0x182C8, symSize: 0xAF }
+  - { offset: 0xC3579, size: 0x8, addend: 0x0, symName: __Z30br35_calcLowestPossibleGreenOHPhiij, symObjAddr: 0x6D5F, symBinAddr: 0x18377, symSize: 0xAF }
+  - { offset: 0xC35EC, size: 0x8, addend: 0x0, symName: __Z17br35_calcBBBgreenPhii, symObjAddr: 0x6E0E, symBinAddr: 0x18426, symSize: 0x9C }
+  - { offset: 0xC3650, size: 0x8, addend: 0x0, symName: __Z17br35_calcCCCgreenPhii, symObjAddr: 0x6EAA, symBinAddr: 0x184C2, symSize: 0x96 }
+  - { offset: 0xC36B4, size: 0x8, addend: 0x0, symName: __Z39br35_calcErrorPlanarOnlyGreenPerceptualPhiiijjjj, symObjAddr: 0x6F40, symBinAddr: 0x18558, symSize: 0x149 }
+  - { offset: 0xC377A, size: 0x8, addend: 0x0, symName: __Z29br35_calcErrorPlanarOnlyGreenPhiiijjjj, symObjAddr: 0x7089, symBinAddr: 0x186A1, symSize: 0x149 }
+  - { offset: 0xC3840, size: 0x8, addend: 0x0, symName: __Z26br35_calcBBBbluePerceptualPhii, symObjAddr: 0x71D2, symBinAddr: 0x187EA, symSize: 0xA4 }
+  - { offset: 0xC38A4, size: 0x8, addend: 0x0, symName: __Z16br35_calcBBBbluePhii, symObjAddr: 0x7276, symBinAddr: 0x1888E, symSize: 0xA4 }
+  - { offset: 0xC3908, size: 0x8, addend: 0x0, symName: __Z26br35_calcCCCbluePerceptualPhii, symObjAddr: 0x731A, symBinAddr: 0x18932, symSize: 0x9E }
+  - { offset: 0xC396C, size: 0x8, addend: 0x0, symName: __Z16br35_calcCCCbluePhii, symObjAddr: 0x73B8, symBinAddr: 0x189D0, symSize: 0x9E }
+  - { offset: 0xC39D0, size: 0x8, addend: 0x0, symName: __Z39br35_calcLowestPossibleBlueOHperceptualPhiij, symObjAddr: 0x7456, symBinAddr: 0x18A6E, symSize: 0xB7 }
+  - { offset: 0xC3A43, size: 0x8, addend: 0x0, symName: __Z29br35_calcLowestPossibleBlueOHPhiij, symObjAddr: 0x750D, symBinAddr: 0x18B25, symSize: 0xB7 }
+  - { offset: 0xC3AB6, size: 0x8, addend: 0x0, symName: __Z38br35_calcErrorPlanarOnlyBluePerceptualPhiiijjjj, symObjAddr: 0x75C4, symBinAddr: 0x18BDC, symSize: 0x155 }
+  - { offset: 0xC3B7C, size: 0x8, addend: 0x0, symName: __Z28br35_calcErrorPlanarOnlyBluePhiiijjjj, symObjAddr: 0x7719, symBinAddr: 0x18D31, symSize: 0x155 }
+  - { offset: 0xC3C42, size: 0x8, addend: 0x0, symName: __Z26br35_compressBlockPlanar57PhiiiiRjS0_, symObjAddr: 0x786E, symBinAddr: 0x18E86, symSize: 0x6EA }
+  - { offset: 0xC3FC6, size: 0x8, addend: 0x0, symName: __Z16br35_stuff57bitsjjRjS_, symObjAddr: 0x7F58, symBinAddr: 0x19570, symSize: 0xCB }
+  - { offset: 0xC415B, size: 0x8, addend: 0x0, symName: __Z16br35_stuff58bitsjjRjS_, symObjAddr: 0x8023, symBinAddr: 0x1963B, symSize: 0xBD }
+  - { offset: 0xC425B, size: 0x8, addend: 0x0, symName: __Z25br35_stuff58bitsDiffFalsejjRjS_, symObjAddr: 0x80E0, symBinAddr: 0x196F8, symSize: 0xBD }
+  - { offset: 0xC435B, size: 0x8, addend: 0x0, symName: __Z16br35_stuff59bitsjjRjS_, symObjAddr: 0x819D, symBinAddr: 0x197B5, symSize: 0x82 }
+  - { offset: 0xC4428, size: 0x8, addend: 0x0, symName: __Z45br35_decompressBlockPlanar57errorPerComponentjjPhiiiiS_RjS0_S0_, symObjAddr: 0x821F, symBinAddr: 0x19837, symSize: 0x3C4 }
+  - { offset: 0xC4549, size: 0x8, addend: 0x0, symName: __Z34br35_compressBlockDiffFlipCombinedPhiiiiRjS0_, symObjAddr: 0x85E3, symBinAddr: 0x19BFB, symSize: 0x7D1 }
+  - { offset: 0xC4BD3, size: 0x8, addend: 0x0, symName: __Z37br35_computeColorLBGHalfIntensityFastPhiiiPA3_h, symObjAddr: 0x8DB4, symBinAddr: 0x1A3CC, symSize: 0x6D2 }
+  - { offset: 0xC4F10, size: 0x8, addend: 0x0, symName: __Z36br35_computeColorLBGNotIntensityFastPhiiiPA3_h, symObjAddr: 0x9486, symBinAddr: 0x1AA9E, symSize: 0x6C6 }
+  - { offset: 0xC5233, size: 0x8, addend: 0x0, symName: __Z32br35_computeColorLBGNotIntensityPhiiiPA3_h, symObjAddr: 0x9B4C, symBinAddr: 0x1B164, symSize: 0x6E2 }
+  - { offset: 0xC5556, size: 0x8, addend: 0x0, symName: __Z20br35_computeColorLBGPhiiiPA3_h, symObjAddr: 0xA22E, symBinAddr: 0x1B846, symSize: 0x5FE }
+  - { offset: 0xC5875, size: 0x8, addend: 0x0, symName: __Z24br35_computeColorLBGfastPhiiiPA3_h, symObjAddr: 0xA82C, symBinAddr: 0x1BE44, symSize: 0x63B }
+  - { offset: 0xC5B69, size: 0x8, addend: 0x0, symName: __Z18br35_compressColoriiiPA3_hS0_, symObjAddr: 0xAE67, symBinAddr: 0x1C47F, symSize: 0x20C }
+  - { offset: 0xC5C06, size: 0x8, addend: 0x0, symName: __Z36br35_calculateError59Tperceptual1000PhiiiPA3_hRhRj, symObjAddr: 0xB093, symBinAddr: 0x1C68B, symSize: 0x27C }
+  - { offset: 0xC5F20, size: 0x8, addend: 0x0, symName: __Z22br35_calculateError59TPhiiiPA3_hRhRj, symObjAddr: 0xB30F, symBinAddr: 0x1C907, symSize: 0x2B2 }
+  - { offset: 0xC61F5, size: 0x8, addend: 0x0, symName: __Z42br35_calculateError59TnoSwapPerceptual1000PhiiiPA3_hRhRj, symObjAddr: 0xB5C1, symBinAddr: 0x1CBB9, symSize: 0x1D2 }
+  - { offset: 0xC6423, size: 0x8, addend: 0x0, symName: __Z28br35_calculateError59TnoSwapPhiiiPA3_hRhRj, symObjAddr: 0xB793, symBinAddr: 0x1CD8B, symSize: 0x209 }
+  - { offset: 0xC6653, size: 0x8, addend: 0x0, symName: __Z17br35_packBlock59TPA3_hhjRjS1_, symObjAddr: 0xB99C, symBinAddr: 0x1CF94, symSize: 0x7F }
+  - { offset: 0xC66DB, size: 0x8, addend: 0x0, symName: __Z56br35_compressBlockTHUMB59TFastestOnlyColorPerceptual1000PhiiiiPi, symObjAddr: 0xBA52, symBinAddr: 0x1D016, symSize: 0xB7 }
+  - { offset: 0xC6879, size: 0x8, addend: 0x0, symName: __Z42br35_compressBlockTHUMB59TFastestOnlyColorPhiiiiPi, symObjAddr: 0xBB09, symBinAddr: 0x1D0CD, symSize: 0xB7 }
+  - { offset: 0xC6A5A, size: 0x8, addend: 0x0, symName: __Z47br35_compressBlockTHUMB59TFastestPerceptual1000PhiiiiRjS0_, symObjAddr: 0xBBC0, symBinAddr: 0x1D184, symSize: 0xCA }
+  - { offset: 0xC6C78, size: 0x8, addend: 0x0, symName: __Z33br35_compressBlockTHUMB59TFastestPhiiiiRjS0_, symObjAddr: 0xBC8A, symBinAddr: 0x1D24E, symSize: 0xC6 }
+  - { offset: 0xC6E96, size: 0x8, addend: 0x0, symName: __Z30br35_compressBlockTHUMB59TFastPhiiiiRjS0_, symObjAddr: 0xBD50, symBinAddr: 0x1D314, symSize: 0x1E8 }
+  - { offset: 0xC72F1, size: 0x8, addend: 0x0, symName: __Z47br35_calculateErrorAndCompress58Hperceptual1000PhiiiPA3_hRhRj, symObjAddr: 0xBF38, symBinAddr: 0x1D4FC, symSize: 0x1AC }
+  - { offset: 0xC7500, size: 0x8, addend: 0x0, symName: __Z38br35_calculateErrorAndCompress58HAlphaPhS_iiiPA3_hRhRj, symObjAddr: 0xC0E4, symBinAddr: 0x1D6A8, symSize: 0x28F }
+  - { offset: 0xC773A, size: 0x8, addend: 0x0, symName: __Z33br35_calculateErrorAndCompress58HPhiiiPA3_hRhRj, symObjAddr: 0xC373, symBinAddr: 0x1D937, symSize: 0x1E6 }
+  - { offset: 0xC792A, size: 0x8, addend: 0x0, symName: __Z21br35_sortColorsRGB444PA3_h, symObjAddr: 0xC559, symBinAddr: 0x1DB1D, symSize: 0x81 }
+  - { offset: 0xC7984, size: 0x8, addend: 0x0, symName: __Z47br35_compressBlockTHUMB58HFastestPerceptual1000PhiiiiRjS0_, symObjAddr: 0xC5DA, symBinAddr: 0x1DB9E, symSize: 0x161 }
+  - { offset: 0xC7BA7, size: 0x8, addend: 0x0, symName: __Z33br35_compressBlockTHUMB58HFastestPhiiiiRjS0_, symObjAddr: 0xC73B, symBinAddr: 0x1DCFF, symSize: 0x165 }
+  - { offset: 0xC7DCA, size: 0x8, addend: 0x0, symName: __Z31br35_compressBlockTHUMB58HAlphaPhS_iiiiRjS0_, symObjAddr: 0xC8A0, symBinAddr: 0x1DE64, symSize: 0x169 }
+  - { offset: 0xC7FF8, size: 0x8, addend: 0x0, symName: __Z30br35_compressBlockTHUMB58HFastPhiiiiRjS0_, symObjAddr: 0xCA09, symBinAddr: 0x1DFCD, symSize: 0x295 }
+  - { offset: 0xC8444, size: 0x8, addend: 0x0, symName: __Z44br35_compressBlockDiffFlipCombinedPerceptualPhiiiiRjS0_, symObjAddr: 0xCC9E, symBinAddr: 0x1E262, symSize: 0x7D1 }
+  - { offset: 0xC8AAC, size: 0x8, addend: 0x0, symName: __Z22br35_calcBlockErrorRGBPhS_iiii, symObjAddr: 0xD46F, symBinAddr: 0x1EA33, symSize: 0xDB }
+  - { offset: 0xC8B61, size: 0x8, addend: 0x0, symName: __Z32br35_calcBlockPerceptualErrorRGBPhS_iiii, symObjAddr: 0xD54A, symBinAddr: 0x1EB0E, symSize: 0x101 }
+  - { offset: 0xC8C16, size: 0x8, addend: 0x0, symName: __Z30br35_compressBlockDiffFlipFastPhS_iiiiRjS0_, symObjAddr: 0xD64B, symBinAddr: 0x1EC0F, symSize: 0x11A }
+  - { offset: 0xC8E93, size: 0x8, addend: 0x0, symName: __Z40br35_compressBlockDiffFlipFastPerceptualPhS_iiiiRjS0_, symObjAddr: 0xD765, symBinAddr: 0x1ED29, symSize: 0x116 }
+  - { offset: 0xC90CB, size: 0x8, addend: 0x0, symName: __Z39br35_compressBlockDifferentialWithAlphabPhS_S_iiiiRjS0_, symObjAddr: 0xD87B, symBinAddr: 0x1EE3F, symSize: 0x6DD }
+  - { offset: 0xC9698, size: 0x8, addend: 0x0, symName: __Z23br35_calcBlockErrorRGBAPhS_S_iiii, symObjAddr: 0xDF58, symBinAddr: 0x1F51C, symSize: 0x108 }
+  - { offset: 0xC975D, size: 0x8, addend: 0x0, symName: __Z27br35_calculateError59TAlphaPhS_iiiPA3_hRhRj, symObjAddr: 0xE060, symBinAddr: 0x1F624, symSize: 0x2BC }
+  - { offset: 0xC9A42, size: 0x8, addend: 0x0, symName: __Z31br35_compressBlockTHUMB59TAlphaPhS_iiiiRjS0_, symObjAddr: 0xE31C, symBinAddr: 0x1F8E0, symSize: 0xCB }
+  - { offset: 0xC9C61, size: 0x8, addend: 0x0, symName: __Z25br35_stuff59bitsDiffFalsejjRjS_, symObjAddr: 0xE3E7, symBinAddr: 0x1F9AB, symSize: 0x82 }
+  - { offset: 0xC9DA5, size: 0x8, addend: 0x0, symName: __Z26br35_compressBlockETC2FastPhS_S_iiiiRjS0_, symObjAddr: 0xE4BD, symBinAddr: 0x1FA2D, symSize: 0x82A }
+  - { offset: 0xCA945, size: 0x8, addend: 0x0, symName: __Z36br35_compressBlockETC2FastPerceptualPhS_iiiiRjS0_, symObjAddr: 0xECE7, symBinAddr: 0x20257, symSize: 0x46E }
+  - { offset: 0xCAFB5, size: 0x8, addend: 0x0, symName: __Z29br35_setupAlphaTableAndValtabv, symObjAddr: 0xF155, symBinAddr: 0x206C5, symSize: 0xB8 }
+  - { offset: 0xCB15D, size: 0x8, addend: 0x0, symName: __Z27br35_compressBlockAlphaFastPhiiiiS_, symObjAddr: 0xF424, symBinAddr: 0x20780, symSize: 0x4FD }
+  - { offset: 0xCB608, size: 0x8, addend: 0x0, symName: __Z27br35_compressBlockAlphaSlowPhiiiiS_, symObjAddr: 0xFBFF, symBinAddr: 0x20C7F, symSize: 0x3A1 }
+  - { offset: 0xCB9E8, size: 0x8, addend: 0x0, symName: __Z48br35_compressBlockIndividualExhaustivePerceptualPhiiiiRjS0_j, symObjAddr: 0x1177C, symBinAddr: 0x21020, symSize: 0x939 }
+  - { offset: 0xCBFFD, size: 0x8, addend: 0x0, symName: __Z65br35_precompute_3bittable_all_subblocksR_with_test_perceptual1000PhS_PjS0_S0_S0_j, symObjAddr: 0x120B5, symBinAddr: 0x21959, symSize: 0x2DB }
+  - { offset: 0xCC162, size: 0x8, addend: 0x0, symName: __Z65br35_precompute_3bittable_all_subblocksRG_withtest_perceptual1000PhS_PjS0_S0_S0_S0_S0_S0_S0_j, symObjAddr: 0x12390, symBinAddr: 0x21C34, symSize: 0x35A }
+  - { offset: 0xCC311, size: 0x8, addend: 0x0, symName: __Z70br35_tryalltables_3bittable_all_subblocks_using_precalc_perceptual1000PhS_PjS0_S0_S0_RjS1_S1_S1_j, symObjAddr: 0x126EA, symBinAddr: 0x21F8E, symSize: 0x3909 }
+  - { offset: 0xCC452, size: 0x8, addend: 0x0, symName: __Z38br35_compressBlockIndividualExhaustivePhiiiiRjS0_j, symObjAddr: 0x15FF3, symBinAddr: 0x25897, symSize: 0x939 }
+  - { offset: 0xCCA62, size: 0x8, addend: 0x0, symName: __Z50br35_precompute_3bittable_all_subblocksR_with_testPhS_PjS0_S0_S0_j, symObjAddr: 0x1692C, symBinAddr: 0x261D0, symSize: 0x2AB }
+  - { offset: 0xCCBC7, size: 0x8, addend: 0x0, symName: __Z50br35_precompute_3bittable_all_subblocksRG_withtestPhS_PjS0_S0_S0_S0_S0_S0_S0_j, symObjAddr: 0x16BD7, symBinAddr: 0x2647B, symSize: 0x33E }
+  - { offset: 0xCCD76, size: 0x8, addend: 0x0, symName: __Z55br35_tryalltables_3bittable_all_subblocks_using_precalcPhS_PjS0_S0_S0_RjS1_S1_S1_j, symObjAddr: 0x16F15, symBinAddr: 0x267B9, symSize: 0x370B }
+  - { offset: 0xCCEB7, size: 0x8, addend: 0x0, symName: __Z50br35_compressBlockDifferentialExhaustivePerceptualPhiiiiRjS0_j, symObjAddr: 0x1A620, symBinAddr: 0x29EC4, symSize: 0x10D2 }
+  - { offset: 0xCD576, size: 0x8, addend: 0x0, symName: __Z50br35_compressBlockDifferentialExhaustivePerceptualPhiiiiRjS0_j.cold.4, symObjAddr: 0x3B2FE, symBinAddr: 0x1052A6, symSize: 0x18 }
+  - { offset: 0xCD58E, size: 0x8, addend: 0x0, symName: __Z50br35_compressBlockDifferentialExhaustivePerceptualPhiiiiRjS0_j.cold.3, symObjAddr: 0x3B2E6, symBinAddr: 0x10528E, symSize: 0x18 }
+  - { offset: 0xCD5A6, size: 0x8, addend: 0x0, symName: __Z50br35_compressBlockDifferentialExhaustivePerceptualPhiiiiRjS0_j.cold.2, symObjAddr: 0x3B2CE, symBinAddr: 0x105276, symSize: 0x18 }
+  - { offset: 0xCD5BE, size: 0x8, addend: 0x0, symName: __Z50br35_compressBlockDifferentialExhaustivePerceptualPhiiiiRjS0_j.cold.1, symObjAddr: 0x3B2B6, symBinAddr: 0x10525E, symSize: 0x18 }
+  - { offset: 0xCD5D6, size: 0x8, addend: 0x0, symName: __Z40br35_compressBlockDifferentialExhaustivePhiiiiRjS0_j, symObjAddr: 0x1B6F2, symBinAddr: 0x2AF96, symSize: 0x10CF }
+  - { offset: 0xCDCAC, size: 0x8, addend: 0x0, symName: __Z40br35_compressBlockDifferentialExhaustivePhiiiiRjS0_j.cold.4, symObjAddr: 0x3B35E, symBinAddr: 0x105306, symSize: 0x18 }
+  - { offset: 0xCDCC4, size: 0x8, addend: 0x0, symName: __Z40br35_compressBlockDifferentialExhaustivePhiiiiRjS0_j.cold.3, symObjAddr: 0x3B346, symBinAddr: 0x1052EE, symSize: 0x18 }
+  - { offset: 0xCDCDC, size: 0x8, addend: 0x0, symName: __Z40br35_compressBlockDifferentialExhaustivePhiiiiRjS0_j.cold.2, symObjAddr: 0x3B32E, symBinAddr: 0x1052D6, symSize: 0x18 }
+  - { offset: 0xCDCF4, size: 0x8, addend: 0x0, symName: __Z40br35_compressBlockDifferentialExhaustivePhiiiiRjS0_j.cold.1, symObjAddr: 0x3B316, symBinAddr: 0x1052BE, symSize: 0x18 }
+  - { offset: 0xCDD0C, size: 0x8, addend: 0x0, symName: __Z46br35_compressBlockPlanar57ExhaustivePerceptualPhiiiiRjS0_jjjj, symObjAddr: 0x1C7C1, symBinAddr: 0x2C065, symSize: 0x5E1 }
+  - { offset: 0xCE10D, size: 0x8, addend: 0x0, symName: __Z36br35_compressBlockPlanar57ExhaustivePhiiiiRjS0_jjjj, symObjAddr: 0x1CDA2, symBinAddr: 0x2C646, symSize: 0x579 }
+  - { offset: 0xCE50B, size: 0x8, addend: 0x0, symName: __Z37br35_precalcError59T_col0_Rpercep1000PhiPj, symObjAddr: 0x1D31B, symBinAddr: 0x2CBBF, symSize: 0xC8 }
+  - { offset: 0xCE626, size: 0x8, addend: 0x0, symName: __Z27br35_precalcError59T_col0_RPhiPj, symObjAddr: 0x1D3E3, symBinAddr: 0x2CC87, symSize: 0xC5 }
+  - { offset: 0xCE741, size: 0x8, addend: 0x0, symName: __Z38br35_precalcError59T_col0_RGpercep1000PhiPj, symObjAddr: 0x1D4A8, symBinAddr: 0x2CD4C, symSize: 0x136 }
+  - { offset: 0xCE860, size: 0x8, addend: 0x0, symName: __Z28br35_precalcError59T_col0_RGPhiPj, symObjAddr: 0x1D5DE, symBinAddr: 0x2CE82, symSize: 0x129 }
+  - { offset: 0xCE97F, size: 0x8, addend: 0x0, symName: __Z38br35_precalcError59T_col1_RGpercep1000PhiPj, symObjAddr: 0x1D77D, symBinAddr: 0x2CFAD, symSize: 0x70 }
+  - { offset: 0xCEA1F, size: 0x8, addend: 0x0, symName: __Z28br35_precalcError59T_col1_RGPhiPj, symObjAddr: 0x1D7ED, symBinAddr: 0x2D01D, symSize: 0x62 }
+  - { offset: 0xCEABF, size: 0x8, addend: 0x0, symName: __Z39br35_precalcError59T_col0_RGBpercep1000PhiPj, symObjAddr: 0x1D84F, symBinAddr: 0x2D07F, symSize: 0x6110 }
+  - { offset: 0xCEB7F, size: 0x8, addend: 0x0, symName: __Z29br35_precalcError59T_col0_RGBPhiPj, symObjAddr: 0x2395F, symBinAddr: 0x3318F, symSize: 0x4952 }
+  - { offset: 0xCEC3F, size: 0x8, addend: 0x0, symName: __Z39br35_precalcError59T_col1_RGBpercep1000PhiPj, symObjAddr: 0x282B1, symBinAddr: 0x37AE1, symSize: 0x96 }
+  - { offset: 0xCECDF, size: 0x8, addend: 0x0, symName: __Z29br35_precalcError59T_col1_RGBPhiPj, symObjAddr: 0x28347, symBinAddr: 0x37B77, symSize: 0x84 }
+  - { offset: 0xCED7F, size: 0x8, addend: 0x0, symName: __Z49br35_calculateError59TusingPrecalcRperceptual1000PhPiPjS1_j, symObjAddr: 0x283CB, symBinAddr: 0x37BFB, symSize: 0xC41 }
+  - { offset: 0xCEED9, size: 0x8, addend: 0x0, symName: __Z50br35_calculateError59TusingPrecalcRGperceptual1000PhPiPjS1_j, symObjAddr: 0x29C4D, symBinAddr: 0x3883D, symSize: 0xC47 }
+  - { offset: 0xCF033, size: 0x8, addend: 0x0, symName: __Z51br35_calculateError59TusingPrecalcRGBperceptual1000PhPiPjS1_j, symObjAddr: 0x2B4DB, symBinAddr: 0x39487, symSize: 0xC3E }
+  - { offset: 0xCF1FA, size: 0x8, addend: 0x0, symName: __Z46br35_compressBlockTHUMB59TExhaustivePerceptualPhiiiiRjS0_j, symObjAddr: 0x2CD57, symBinAddr: 0x3A0C7, symSize: 0x50D }
+  - { offset: 0xCF7B9, size: 0x8, addend: 0x0, symName: __Z46br35_compressBlockTHUMB59TExhaustivePerceptualPhiiiiRjS0_j.cold.6, symObjAddr: 0x3B3EE, symBinAddr: 0x105396, symSize: 0x18 }
+  - { offset: 0xCF7D1, size: 0x8, addend: 0x0, symName: __Z46br35_compressBlockTHUMB59TExhaustivePerceptualPhiiiiRjS0_j.cold.5, symObjAddr: 0x3B3D6, symBinAddr: 0x10537E, symSize: 0x18 }
+  - { offset: 0xCF7E9, size: 0x8, addend: 0x0, symName: __Z46br35_compressBlockTHUMB59TExhaustivePerceptualPhiiiiRjS0_j.cold.4, symObjAddr: 0x3B3BE, symBinAddr: 0x105366, symSize: 0x18 }
+  - { offset: 0xCF801, size: 0x8, addend: 0x0, symName: __Z46br35_compressBlockTHUMB59TExhaustivePerceptualPhiiiiRjS0_j.cold.3, symObjAddr: 0x3B3A6, symBinAddr: 0x10534E, symSize: 0x18 }
+  - { offset: 0xCF819, size: 0x8, addend: 0x0, symName: __Z46br35_compressBlockTHUMB59TExhaustivePerceptualPhiiiiRjS0_j.cold.2, symObjAddr: 0x3B38E, symBinAddr: 0x105336, symSize: 0x18 }
+  - { offset: 0xCF831, size: 0x8, addend: 0x0, symName: __Z46br35_compressBlockTHUMB59TExhaustivePerceptualPhiiiiRjS0_j.cold.1, symObjAddr: 0x3B376, symBinAddr: 0x10531E, symSize: 0x18 }
+  - { offset: 0xCF8B6, size: 0x8, addend: 0x0, symName: __Z36br35_compressBlockTHUMB59TExhaustivePhiiiiRjS0_j, symObjAddr: 0x2D264, symBinAddr: 0x3A5D4, symSize: 0x583 }
+  - { offset: 0xCFE67, size: 0x8, addend: 0x0, symName: __Z36br35_compressBlockTHUMB59TExhaustivePhiiiiRjS0_j.cold.6, symObjAddr: 0x3B47E, symBinAddr: 0x105426, symSize: 0x18 }
+  - { offset: 0xCFE7F, size: 0x8, addend: 0x0, symName: __Z36br35_compressBlockTHUMB59TExhaustivePhiiiiRjS0_j.cold.5, symObjAddr: 0x3B466, symBinAddr: 0x10540E, symSize: 0x18 }
+  - { offset: 0xCFE97, size: 0x8, addend: 0x0, symName: __Z36br35_compressBlockTHUMB59TExhaustivePhiiiiRjS0_j.cold.4, symObjAddr: 0x3B44E, symBinAddr: 0x1053F6, symSize: 0x18 }
+  - { offset: 0xCFEAF, size: 0x8, addend: 0x0, symName: __Z36br35_compressBlockTHUMB59TExhaustivePhiiiiRjS0_j.cold.3, symObjAddr: 0x3B436, symBinAddr: 0x1053DE, symSize: 0x18 }
+  - { offset: 0xCFEC7, size: 0x8, addend: 0x0, symName: __Z36br35_compressBlockTHUMB59TExhaustivePhiiiiRjS0_j.cold.2, symObjAddr: 0x3B41E, symBinAddr: 0x1053C6, symSize: 0x18 }
+  - { offset: 0xCFEDF, size: 0x8, addend: 0x0, symName: __Z36br35_compressBlockTHUMB59TExhaustivePhiiiiRjS0_j.cold.1, symObjAddr: 0x3B406, symBinAddr: 0x1053AE, symSize: 0x18 }
+  - { offset: 0xCFEF7, size: 0x8, addend: 0x0, symName: __Z36br35_precalcErrorR_58Hperceptual1000PhiiiPA3_hiPj, symObjAddr: 0x2D7E7, symBinAddr: 0x3AB57, symSize: 0x13F }
+  - { offset: 0xD00B8, size: 0x8, addend: 0x0, symName: __Z22br35_precalcErrorR_58HPhiiiPA3_hiPj, symObjAddr: 0x2D926, symBinAddr: 0x3AC96, symSize: 0x159 }
+  - { offset: 0xD027D, size: 0x8, addend: 0x0, symName: __Z37br35_precalcErrorRG_58Hperceptual1000PhiiiPA3_hiPj, symObjAddr: 0x2DA7F, symBinAddr: 0x3ADEF, symSize: 0x19F }
+  - { offset: 0xD043E, size: 0x8, addend: 0x0, symName: __Z23br35_precalcErrorRG_58HPhiiiPA3_hiPj, symObjAddr: 0x2DC1E, symBinAddr: 0x3AF8E, symSize: 0x1C4 }
+  - { offset: 0xD0603, size: 0x8, addend: 0x0, symName: __Z34br35_precalcError58Hperceptual1000PhPA3_hiPj, symObjAddr: 0x2DDE2, symBinAddr: 0x3B152, symSize: 0x421D }
+  - { offset: 0xD06E7, size: 0x8, addend: 0x0, symName: __Z20br35_precalcError58HPhPA3_hiPj, symObjAddr: 0x31FFF, symBinAddr: 0x3F36F, symSize: 0x3533 }
+  - { offset: 0xD07CB, size: 0x8, addend: 0x0, symName: __Z48br35_calculateErrorFromPrecalcR58Hperceptual1000PiPjj, symObjAddr: 0x35532, symBinAddr: 0x428A2, symSize: 0x1FA }
+  - { offset: 0xD0931, size: 0x8, addend: 0x0, symName: __Z49br35_calculateErrorFromPrecalcRG58Hperceptual1000PiPjj, symObjAddr: 0x35926, symBinAddr: 0x42A9E, symSize: 0x1FC }
+  - { offset: 0xD0A97, size: 0x8, addend: 0x0, symName: __Z47br35_calculateErrorFromPrecalc58Hperceptual1000PiPjj, symObjAddr: 0x35D1E, symBinAddr: 0x42C9A, symSize: 0xD4A }
+  - { offset: 0xD0BD7, size: 0x8, addend: 0x0, symName: __Z46br35_compressBlockTHUMB58HExhaustivePerceptualPhiiiiRjS0_j, symObjAddr: 0x377B2, symBinAddr: 0x439E6, symSize: 0x5EE }
+  - { offset: 0xD1033, size: 0x8, addend: 0x0, symName: __Z46br35_compressBlockTHUMB58HExhaustivePerceptualPhiiiiRjS0_j.cold.3, symObjAddr: 0x3B4C6, symBinAddr: 0x10546E, symSize: 0x18 }
+  - { offset: 0xD104B, size: 0x8, addend: 0x0, symName: __Z46br35_compressBlockTHUMB58HExhaustivePerceptualPhiiiiRjS0_j.cold.2, symObjAddr: 0x3B4AE, symBinAddr: 0x105456, symSize: 0x18 }
+  - { offset: 0xD1063, size: 0x8, addend: 0x0, symName: __Z46br35_compressBlockTHUMB58HExhaustivePerceptualPhiiiiRjS0_j.cold.1, symObjAddr: 0x3B496, symBinAddr: 0x10543E, symSize: 0x18 }
+  - { offset: 0xD107B, size: 0x8, addend: 0x0, symName: __Z36br35_compressBlockTHUMB58HExhaustivePhiiiiRjS0_j, symObjAddr: 0x37DA0, symBinAddr: 0x43FD4, symSize: 0x616 }
+  - { offset: 0xD14B5, size: 0x8, addend: 0x0, symName: __Z36br35_compressBlockTHUMB58HExhaustivePhiiiiRjS0_j.cold.3, symObjAddr: 0x3B50E, symBinAddr: 0x1054B6, symSize: 0x18 }
+  - { offset: 0xD14CD, size: 0x8, addend: 0x0, symName: __Z36br35_compressBlockTHUMB58HExhaustivePhiiiiRjS0_j.cold.2, symObjAddr: 0x3B4F6, symBinAddr: 0x10549E, symSize: 0x18 }
+  - { offset: 0xD14E5, size: 0x8, addend: 0x0, symName: __Z36br35_compressBlockTHUMB58HExhaustivePhiiiiRjS0_j.cold.1, symObjAddr: 0x3B4DE, symBinAddr: 0x105486, symSize: 0x18 }
+  - { offset: 0xD14FD, size: 0x8, addend: 0x0, symName: __Z32br35_compressBlockETC1ExhaustivePhS_iiiiRjS0_, symObjAddr: 0x383B6, symBinAddr: 0x445EA, symSize: 0xD9 }
+  - { offset: 0xD171B, size: 0x8, addend: 0x0, symName: __Z42br35_compressBlockETC1ExhaustivePerceptualPhS_iiiiRjS0_, symObjAddr: 0x3848F, symBinAddr: 0x446C3, symSize: 0x131 }
+  - { offset: 0xD1983, size: 0x8, addend: 0x0, symName: __Z42br35_compressBlockETC2ExhaustivePerceptualPhS_iiiiRjS0_, symObjAddr: 0x385C0, symBinAddr: 0x447F4, symSize: 0x4F9 }
+  - { offset: 0xD1F77, size: 0x8, addend: 0x0, symName: __Z32br35_compressBlockETC2ExhaustivePhS_iiiiRjS0_, symObjAddr: 0x38AB9, symBinAddr: 0x44CED, symSize: 0x480 }
+  - { offset: 0xD26D3, size: 0x8, addend: 0x0, symName: _BR35_ETC2CompressRawData, symObjAddr: 0x3A100, symBinAddr: 0x45170, symSize: 0x784 }
+  - { offset: 0xD2C6B, size: 0x8, addend: 0x0, symName: _BR35_ETC2CompressRawData.cold.1, symObjAddr: 0x3B5E2, symBinAddr: 0x1054CE, symSize: 0x23 }
+  - { offset: 0xD2C9A, size: 0x8, addend: 0x0, symName: _BR35_ETC2CompressRawData.cold.2, symObjAddr: 0x3B605, symBinAddr: 0x1054F1, symSize: 0x23 }
+  - { offset: 0xD317A, size: 0x8, addend: 0x0, symName: _br35_bmp_to_res, symObjAddr: 0x0, symBinAddr: 0x458F4, symSize: 0x60F }
+  - { offset: 0xD3188, size: 0x8, addend: 0x0, symName: _br35_bmp_to_res, symObjAddr: 0x0, symBinAddr: 0x458F4, symSize: 0x60F }
+  - { offset: 0xD31AF, size: 0x8, addend: 0x0, symName: _br35_bmp_to_res.compress_info_t, symObjAddr: 0x8AF0, symBinAddr: 0x11FA30, symSize: 0x0 }
+  - { offset: 0xD3796, size: 0x8, addend: 0x0, symName: _br35_png_to_res, symObjAddr: 0xE36, symBinAddr: 0x464B1, symSize: 0x642 }
+  - { offset: 0xD37BE, size: 0x8, addend: 0x0, symName: _br35_png_to_res.compress_info_t, symObjAddr: 0x8AFC, symBinAddr: 0x11FA3C, symSize: 0x0 }
+  - { offset: 0xD3EA7, size: 0x8, addend: 0x0, symName: _image_rle_encode, symObjAddr: 0x60F, symBinAddr: 0x45F03, symSize: 0x5AE }
+  - { offset: 0xD4850, size: 0x8, addend: 0x0, symName: '+[JLBmpBaseInfoManager version]', symObjAddr: 0x0, symBinAddr: 0x46AF3, symSize: 0xD }
+  - { offset: 0xD485E, size: 0x8, addend: 0x0, symName: '+[JLBmpBaseInfoManager version]', symObjAddr: 0x0, symBinAddr: 0x46AF3, symSize: 0xD }
+  - { offset: 0xD48EF, size: 0x8, addend: 0x0, symName: '+[JLGifBin sdkVersion]', symObjAddr: 0x0, symBinAddr: 0x46B00, symSize: 0x73 }
+  - { offset: 0xD4961, size: 0x8, addend: 0x0, symName: '+[JLGifBin sdkVersion]', symObjAddr: 0x0, symBinAddr: 0x46B00, symSize: 0x73 }
+  - { offset: 0xD49C8, size: 0x8, addend: 0x0, symName: '+[JLGifBin gifToBin:type:packageType:]', symObjAddr: 0x73, symBinAddr: 0x46B73, symSize: 0xC9 }
+  - { offset: 0xD4B0D, size: 0x8, addend: 0x0, symName: '+[JLGifBin getFileSizeLow:]', symObjAddr: 0x13C, symBinAddr: 0x46C3C, symSize: 0x26 }
+  - { offset: 0xD4B82, size: 0x8, addend: 0x0, symName: '+[JLGifBin getFileSizeMiddle:]', symObjAddr: 0x162, symBinAddr: 0x46C62, symSize: 0x4C }
+  - { offset: 0xD4BF9, size: 0x8, addend: 0x0, symName: '+[JLGifBin getFileSizeHigh:]', symObjAddr: 0x1AE, symBinAddr: 0x46CAE, symSize: 0x4C }
+  - { offset: 0xD4C70, size: 0x8, addend: 0x0, symName: '+[JLGifBin getFileDataLow:Data:]', symObjAddr: 0x1FA, symBinAddr: 0x46CFA, symSize: 0x23 }
+  - { offset: 0xD4CF3, size: 0x8, addend: 0x0, symName: '+[JLGifBin getFileDataMiddle:Data:]', symObjAddr: 0x21D, symBinAddr: 0x46D1D, symSize: 0x4E }
+  - { offset: 0xD4D78, size: 0x8, addend: 0x0, symName: '+[JLGifBin getFileDataHight:Data:]', symObjAddr: 0x26B, symBinAddr: 0x46D6B, symSize: 0x4E }
+  - { offset: 0xD4DFD, size: 0x8, addend: 0x0, symName: '+[JLGifBin freeFileData:]', symObjAddr: 0x2B9, symBinAddr: 0x46DB9, symSize: 0x21 }
+  - { offset: 0xD4E66, size: 0x8, addend: 0x0, symName: '+[JLGifBin gifMakeBinModdle:GifPath:type:]', symObjAddr: 0x2DA, symBinAddr: 0x46DDA, symSize: 0x5E9 }
+  - { offset: 0xD5481, size: 0x8, addend: 0x0, symName: '+[JLGifBin makeDataToBin:Level:Result:]', symObjAddr: 0x8C3, symBinAddr: 0x473C3, symSize: 0x18 }
+  - { offset: 0xD5511, size: 0x8, addend: 0x0, symName: '+[JLGifBin makeDataToBin:Level:ChipType:Result:]', symObjAddr: 0x8DB, symBinAddr: 0x473DB, symSize: 0x25 }
+  - { offset: 0xD55B7, size: 0x8, addend: 0x0, symName: '+[JLGifBin makeDataToBin:Level:ChipType:PackageType:Result:]', symObjAddr: 0x900, symBinAddr: 0x47400, symSize: 0x1A6 }
+  - { offset: 0xD57B5, size: 0x8, addend: 0x0, symName: '___60+[JLGifBin makeDataToBin:Level:ChipType:PackageType:Result:]_block_invoke', symObjAddr: 0xAA6, symBinAddr: 0x475A6, symSize: 0x3BB }
+  - { offset: 0xD5A7B, size: 0x8, addend: 0x0, symName: '___60+[JLGifBin makeDataToBin:Level:ChipType:PackageType:Result:]_block_invoke_2', symObjAddr: 0xE61, symBinAddr: 0x47961, symSize: 0x15 }
+  - { offset: 0xD5ADB, size: 0x8, addend: 0x0, symName: ___copy_helper_block_e8_32s40b, symObjAddr: 0xE76, symBinAddr: 0x47976, symSize: 0x30 }
+  - { offset: 0xD5B10, size: 0x8, addend: 0x0, symName: ___destroy_helper_block_e8_32s40s, symObjAddr: 0xEA6, symBinAddr: 0x479A6, symSize: 0x25 }
+  - { offset: 0xD5B47, size: 0x8, addend: 0x0, symName: '___60+[JLGifBin makeDataToBin:Level:ChipType:PackageType:Result:]_block_invoke.80', symObjAddr: 0xECB, symBinAddr: 0x479CB, symSize: 0x16 }
+  - { offset: 0xD5B9E, size: 0x8, addend: 0x0, symName: ___copy_helper_block_e8_32b, symObjAddr: 0xEE1, symBinAddr: 0x479E1, symSize: 0x17 }
+  - { offset: 0xD5BC7, size: 0x8, addend: 0x0, symName: ___destroy_helper_block_e8_32s, symObjAddr: 0xEF8, symBinAddr: 0x479F8, symSize: 0xF }
+  - { offset: 0xD5EB2, size: 0x8, addend: 0x0, symName: '-[JLBmpConvertOption init]', symObjAddr: 0x0, symBinAddr: 0x47A08, symSize: 0x58 }
+  - { offset: 0xD6100, size: 0x8, addend: 0x0, symName: '-[JLBmpConvertOption init]', symObjAddr: 0x0, symBinAddr: 0x47A08, symSize: 0x58 }
+  - { offset: 0xD6137, size: 0x8, addend: 0x0, symName: '-[JLBmpConvertOption validateParameters]', symObjAddr: 0x58, symBinAddr: 0x47A60, symSize: 0x110 }
+  - { offset: 0xD61D2, size: 0x8, addend: 0x0, symName: '-[JLBmpConvertOption validate695N:]', symObjAddr: 0x168, symBinAddr: 0x47B70, symSize: 0xD6 }
+  - { offset: 0xD62D6, size: 0x8, addend: 0x0, symName: '-[JLBmpConvertOption validate701N:]', symObjAddr: 0x23E, symBinAddr: 0x47C46, symSize: 0xD6 }
+  - { offset: 0xD63DA, size: 0x8, addend: 0x0, symName: '-[JLBmpConvertOption validate701NNoPack:]', symObjAddr: 0x314, symBinAddr: 0x47D1C, symSize: 0xD5 }
+  - { offset: 0xD64DE, size: 0x8, addend: 0x0, symName: '-[JLBmpConvertOption validate701NJPEG:]', symObjAddr: 0x3E9, symBinAddr: 0x47DF1, symSize: 0xD5 }
+  - { offset: 0xD65E2, size: 0x8, addend: 0x0, symName: '-[JLBmpConvertOption validate707N:]', symObjAddr: 0x4BE, symBinAddr: 0x47EC6, symSize: 0xD8 }
+  - { offset: 0xD66FB, size: 0x8, addend: 0x0, symName: '-[JLBmpConvertOption validate707NNoPack:]', symObjAddr: 0x596, symBinAddr: 0x47F9E, symSize: 0x104 }
+  - { offset: 0xD683C, size: 0x8, addend: 0x0, symName: '-[JLBmpConvertOption validate681N:]', symObjAddr: 0x69A, symBinAddr: 0x480A2, symSize: 0x66 }
+  - { offset: 0xD68DC, size: 0x8, addend: 0x0, symName: '-[JLBmpConvertOption autoCorrectParameters]', symObjAddr: 0x700, symBinAddr: 0x48108, symSize: 0x14C }
+  - { offset: 0xD6A06, size: 0x8, addend: 0x0, symName: '-[JLBmpConvertOption effectiveConfigurationDescription]', symObjAddr: 0x84C, symBinAddr: 0x48254, symSize: 0x1B4 }
+  - { offset: 0xD6BC2, size: 0x8, addend: 0x0, symName: '-[JLBmpConvertOption convertTypeDescription]', symObjAddr: 0xA00, symBinAddr: 0x48408, symSize: 0x2D }
+  - { offset: 0xD6C0F, size: 0x8, addend: 0x0, symName: '-[JLBmpConvertOption pixelformatDescription]', symObjAddr: 0xA2D, symBinAddr: 0x48435, symSize: 0x2D }
+  - { offset: 0xD6C5C, size: 0x8, addend: 0x0, symName: '-[JLBmpConvertOption packetFormatDescription]', symObjAddr: 0xA5A, symBinAddr: 0x48462, symSize: 0x2D }
+  - { offset: 0xD6CA9, size: 0x8, addend: 0x0, symName: '-[JLBmpConvertOption compressStrategyDescription]', symObjAddr: 0xA87, symBinAddr: 0x4848F, symSize: 0x2D }
+  - { offset: 0xD6CF6, size: 0x8, addend: 0x0, symName: '-[JLBmpConvertOption paletteFormatDescription]', symObjAddr: 0xAB4, symBinAddr: 0x484BC, symSize: 0x2D }
+  - { offset: 0xD6D43, size: 0x8, addend: 0x0, symName: '-[JLBmpConvertOption convertType]', symObjAddr: 0xAE1, symBinAddr: 0x484E9, symSize: 0xA }
+  - { offset: 0xD6D78, size: 0x8, addend: 0x0, symName: '-[JLBmpConvertOption setConvertType:]', symObjAddr: 0xAEB, symBinAddr: 0x484F3, symSize: 0xA }
+  - { offset: 0xD6DB5, size: 0x8, addend: 0x0, symName: '-[JLBmpConvertOption convertToBGRA]', symObjAddr: 0xAF5, symBinAddr: 0x484FD, symSize: 0x9 }
+  - { offset: 0xD6DEA, size: 0x8, addend: 0x0, symName: '-[JLBmpConvertOption setConvertToBGRA:]', symObjAddr: 0xAFE, symBinAddr: 0x48506, symSize: 0x9 }
+  - { offset: 0xD6E27, size: 0x8, addend: 0x0, symName: '-[JLBmpConvertOption pixelformat]', symObjAddr: 0xB07, symBinAddr: 0x4850F, symSize: 0xA }
+  - { offset: 0xD6E5C, size: 0x8, addend: 0x0, symName: '-[JLBmpConvertOption setPixelformat:]', symObjAddr: 0xB11, symBinAddr: 0x48519, symSize: 0xA }
+  - { offset: 0xD6E99, size: 0x8, addend: 0x0, symName: '-[JLBmpConvertOption packetFormat]', symObjAddr: 0xB1B, symBinAddr: 0x48523, symSize: 0xA }
+  - { offset: 0xD6ECE, size: 0x8, addend: 0x0, symName: '-[JLBmpConvertOption setPacketFormat:]', symObjAddr: 0xB25, symBinAddr: 0x4852D, symSize: 0xA }
+  - { offset: 0xD6F0B, size: 0x8, addend: 0x0, symName: '-[JLBmpConvertOption compressStrategy]', symObjAddr: 0xB2F, symBinAddr: 0x48537, symSize: 0xA }
+  - { offset: 0xD6F40, size: 0x8, addend: 0x0, symName: '-[JLBmpConvertOption setCompressStrategy:]', symObjAddr: 0xB39, symBinAddr: 0x48541, symSize: 0xA }
+  - { offset: 0xD6F7D, size: 0x8, addend: 0x0, symName: '-[JLBmpConvertOption paletteFormat]', symObjAddr: 0xB43, symBinAddr: 0x4854B, symSize: 0xA }
+  - { offset: 0xD6FB2, size: 0x8, addend: 0x0, symName: '-[JLBmpConvertOption setPaletteFormat:]', symObjAddr: 0xB4D, symBinAddr: 0x48555, symSize: 0xA }
+  - { offset: 0xD704D, size: 0x8, addend: 0x0, symName: _Rle_Encode_Compress, symObjAddr: 0x0, symBinAddr: 0x4855F, symSize: 0x400 }
+  - { offset: 0xD71E3, size: 0x8, addend: 0x0, symName: _Rle_Encode_Compress, symObjAddr: 0x0, symBinAddr: 0x4855F, symSize: 0x400 }
+  - { offset: 0xD755F, size: 0x8, addend: 0x0, symName: _Crc16, symObjAddr: 0x400, symBinAddr: 0x4895F, symSize: 0x5B }
+  - { offset: 0xD7612, size: 0x8, addend: 0x0, symName: '-[JLImageConvertResult result]', symObjAddr: 0x0, symBinAddr: 0x489BA, symSize: 0x9 }
+  - { offset: 0xD76FC, size: 0x8, addend: 0x0, symName: '-[JLImageConvertResult result]', symObjAddr: 0x0, symBinAddr: 0x489BA, symSize: 0x9 }
+  - { offset: 0xD7731, size: 0x8, addend: 0x0, symName: '-[JLImageConvertResult setResult:]', symObjAddr: 0x9, symBinAddr: 0x489C3, symSize: 0x9 }
+  - { offset: 0xD776E, size: 0x8, addend: 0x0, symName: '-[JLImageConvertResult buf_size]', symObjAddr: 0x12, symBinAddr: 0x489CC, symSize: 0x9 }
+  - { offset: 0xD77A3, size: 0x8, addend: 0x0, symName: '-[JLImageConvertResult setBuf_size:]', symObjAddr: 0x1B, symBinAddr: 0x489D5, symSize: 0x9 }
+  - { offset: 0xD77E0, size: 0x8, addend: 0x0, symName: '-[JLImageConvertResult pixel_format]', symObjAddr: 0x24, symBinAddr: 0x489DE, symSize: 0x9 }
+  - { offset: 0xD7815, size: 0x8, addend: 0x0, symName: '-[JLImageConvertResult setPixel_format:]', symObjAddr: 0x2D, symBinAddr: 0x489E7, symSize: 0x9 }
+  - { offset: 0xD7852, size: 0x8, addend: 0x0, symName: '-[JLImageConvertResult compress_mode]', symObjAddr: 0x36, symBinAddr: 0x489F0, symSize: 0x9 }
+  - { offset: 0xD7887, size: 0x8, addend: 0x0, symName: '-[JLImageConvertResult setCompress_mode:]', symObjAddr: 0x3F, symBinAddr: 0x489F9, symSize: 0x9 }
+  - { offset: 0xD78C4, size: 0x8, addend: 0x0, symName: '-[JLImageConvertResult outFilePath]', symObjAddr: 0x48, symBinAddr: 0x48A02, symSize: 0xA }
+  - { offset: 0xD78F9, size: 0x8, addend: 0x0, symName: '-[JLImageConvertResult setOutFilePath:]', symObjAddr: 0x52, symBinAddr: 0x48A0C, symSize: 0xF }
+  - { offset: 0xD7938, size: 0x8, addend: 0x0, symName: '-[JLImageConvertResult outFileData]', symObjAddr: 0x61, symBinAddr: 0x48A1B, symSize: 0xA }
+  - { offset: 0xD796D, size: 0x8, addend: 0x0, symName: '-[JLImageConvertResult setOutFileData:]', symObjAddr: 0x6B, symBinAddr: 0x48A25, symSize: 0xF }
+  - { offset: 0xD79AC, size: 0x8, addend: 0x0, symName: '-[JLImageConvertResult .cxx_destruct]', symObjAddr: 0x7A, symBinAddr: 0x48A34, symSize: 0x28 }
+  - { offset: 0xD7A2A, size: 0x8, addend: 0x0, symName: '+[JLBmpConvert share]', symObjAddr: 0x0, symBinAddr: 0x48A5C, symSize: 0x22 }
+  - { offset: 0xD7A38, size: 0x8, addend: 0x0, symName: '+[JLBmpConvert share]', symObjAddr: 0x0, symBinAddr: 0x48A5C, symSize: 0x22 }
+  - { offset: 0xD7A62, size: 0x8, addend: 0x0, symName: _share.instance, symObjAddr: 0xEEA8, symBinAddr: 0x11FA48, symSize: 0x0 }
+  - { offset: 0xD7A78, size: 0x8, addend: 0x0, symName: _share.onceToken, symObjAddr: 0xEEB0, symBinAddr: 0x11FA50, symSize: 0x0 }
+  - { offset: 0xD7B2C, size: 0x8, addend: 0x0, symName: _result, symObjAddr: 0xEEB8, symBinAddr: 0x126010, symSize: 0x0 }
+  - { offset: 0xD7E82, size: 0x8, addend: 0x0, symName: '+[JLBmpConvert share].cold.1', symObjAddr: 0x252D, symBinAddr: 0x105515, symSize: 0x18 }
+  - { offset: 0xD7EB0, size: 0x8, addend: 0x0, symName: '___21+[JLBmpConvert share]_block_invoke', symObjAddr: 0x22, symBinAddr: 0x48A7E, symSize: 0x25 }
+  - { offset: 0xD7EE3, size: 0x8, addend: 0x0, symName: '-[JLBmpConvert init]', symObjAddr: 0x47, symBinAddr: 0x48AA3, symSize: 0x148 }
+  - { offset: 0xD800E, size: 0x8, addend: 0x0, symName: '+[JLBmpConvert covert:inFilePath:outFilePath:completion:]', symObjAddr: 0x18F, symBinAddr: 0x48BEB, symSize: 0x2A3 }
+  - { offset: 0xD8266, size: 0x8, addend: 0x0, symName: '+[JLBmpConvert covert:Image:completion:]', symObjAddr: 0x432, symBinAddr: 0x48E8E, symSize: 0x264 }
+  - { offset: 0xD84DA, size: 0x8, addend: 0x0, symName: '+[JLBmpConvert convert:inFilePath:outFilePath:]', symObjAddr: 0x696, symBinAddr: 0x490F2, symSize: 0x224 }
+  - { offset: 0xD873B, size: 0x8, addend: 0x0, symName: '+[JLBmpConvert convert:ImageData:]', symObjAddr: 0x8BA, symBinAddr: 0x49316, symSize: 0x332 }
+  - { offset: 0xD8A94, size: 0x8, addend: 0x0, symName: '+[JLBmpConvert convertImageToRGBABytes:]', symObjAddr: 0xBEC, symBinAddr: 0x49648, symSize: 0x17E }
+  - { offset: 0xD8D53, size: 0x8, addend: 0x0, symName: '+[JLBmpConvert convertImageToBGRABytes:]', symObjAddr: 0xD6A, symBinAddr: 0x497C6, symSize: 0x154 }
+  - { offset: 0xD8FA4, size: 0x8, addend: 0x0, symName: '+[JLBmpConvert resizeImage:andResizeTo:]', symObjAddr: 0xEBE, symBinAddr: 0x4991A, symSize: 0xBB }
+  - { offset: 0xD9117, size: 0x8, addend: 0x0, symName: '+[JLBmpConvert newBitmapRGBA8ContextFromImage:]', symObjAddr: 0xF79, symBinAddr: 0x499D5, symSize: 0xC7 }
+  - { offset: 0xD92BF, size: 0x8, addend: 0x0, symName: '+[JLBmpConvert imageFileExtensionForData:]', symObjAddr: 0x1040, symBinAddr: 0x49A9C, symSize: 0x1D2 }
+  - { offset: 0xD9356, size: 0x8, addend: 0x0, symName: '+[JLBmpConvert convertWithOption:width:height:bmapPath:]', symObjAddr: 0x1212, symBinAddr: 0x49C6E, symSize: 0xC3 }
+  - { offset: 0xD9463, size: 0x8, addend: 0x0, symName: '+[JLBmpConvert convertWithOption:width:height:]', symObjAddr: 0x12D5, symBinAddr: 0x49D31, symSize: 0x45A }
+  - { offset: 0xD9926, size: 0x8, addend: 0x0, symName: '+[JLBmpConvert performConversionWithOption:path:output:width:height:outputInfo:]', symObjAddr: 0x172F, symBinAddr: 0x4A18B, symSize: 0x281 }
+  - { offset: 0xD9CC5, size: 0x8, addend: 0x0, symName: '+[JLBmpConvert convert707NConvertOption:width:height:imgData:]', symObjAddr: 0x19B0, symBinAddr: 0x4A40C, symSize: 0x36F }
+  - { offset: 0xDA17E, size: 0x8, addend: 0x0, symName: '+[JLBmpConvert convert681NWithOption:width:height:outputInfo:]', symObjAddr: 0x1D1F, symBinAddr: 0x4A77B, symSize: 0x382 }
+  - { offset: 0xDA707, size: 0x8, addend: 0x0, symName: '+[JLBmpConvert mapPixelformat:]', symObjAddr: 0x20A1, symBinAddr: 0x4AAFD, symSize: 0x1B }
+  - { offset: 0xDA74A, size: 0x8, addend: 0x0, symName: '+[JLBmpConvert mapPaletteFormat:]', symObjAddr: 0x20BC, symBinAddr: 0x4AB18, symSize: 0x13 }
+  - { offset: 0xDA78D, size: 0x8, addend: 0x0, symName: '+[JLBmpConvert mapPacketFormat:]', symObjAddr: 0x20CF, symBinAddr: 0x4AB2B, symSize: 0x1D }
+  - { offset: 0xDA7D0, size: 0x8, addend: 0x0, symName: '+[JLBmpConvert mapCompressStrategy:]', symObjAddr: 0x20EC, symBinAddr: 0x4AB48, symSize: 0x15 }
+  - { offset: 0xDA815, size: 0x8, addend: 0x0, symName: '+[JLBmpConvert isPNGData:]', symObjAddr: 0x2101, symBinAddr: 0x4AB5D, symSize: 0x19 }
+  - { offset: 0xDA86D, size: 0x8, addend: 0x0, symName: '+[JLBmpConvert getPNGDimensions:width:height:]', symObjAddr: 0x211A, symBinAddr: 0x4AB76, symSize: 0x19 }
+  - { offset: 0xDA8F3, size: 0x8, addend: 0x0, symName: '+[JLBmpConvert convertPNGDataToBGRABytes:]', symObjAddr: 0x2133, symBinAddr: 0x4AB8F, symSize: 0xA1 }
+  - { offset: 0xDA999, size: 0x8, addend: 0x0, symName: '+[JLBmpConvert convertUsingSystem:ImageData:]', symObjAddr: 0x21D4, symBinAddr: 0x4AC30, symSize: 0x2FB }
+  - { offset: 0xDACCC, size: 0x8, addend: 0x0, symName: '-[JLBmpConvert outputPath]', symObjAddr: 0x24CF, symBinAddr: 0x4AF2B, symSize: 0xA }
+  - { offset: 0xDAD01, size: 0x8, addend: 0x0, symName: '-[JLBmpConvert setOutputPath:]', symObjAddr: 0x24D9, symBinAddr: 0x4AF35, symSize: 0x11 }
+  - { offset: 0xDAD42, size: 0x8, addend: 0x0, symName: '-[JLBmpConvert tmpPath]', symObjAddr: 0x24EA, symBinAddr: 0x4AF46, symSize: 0xA }
+  - { offset: 0xDAD77, size: 0x8, addend: 0x0, symName: '-[JLBmpConvert setTmpPath:]', symObjAddr: 0x24F4, symBinAddr: 0x4AF50, symSize: 0x11 }
+  - { offset: 0xDADB8, size: 0x8, addend: 0x0, symName: '-[JLBmpConvert .cxx_destruct]', symObjAddr: 0x2505, symBinAddr: 0x4AF61, symSize: 0x28 }
+  - { offset: 0xDB1DD, size: 0x8, addend: 0x0, symName: _imgkit_pixfmt_string, symObjAddr: 0x15C0, symBinAddr: 0x11EAE0, symSize: 0x0 }
+  - { offset: 0xDB234, size: 0x8, addend: 0x0, symName: _imgkit_context_t, symObjAddr: 0x16E0, symBinAddr: 0x11EC00, symSize: 0x0 }
+  - { offset: 0xDB311, size: 0x8, addend: 0x0, symName: _format_manager_head, symBinAddr: 0x128040, symSize: 0x0 }
+  - { offset: 0xDB37B, size: 0x8, addend: 0x0, symName: _image_data_manager_head, symBinAddr: 0x128058, symSize: 0x0 }
+  - { offset: 0xDB4FC, size: 0x8, addend: 0x0, symName: _image_format_manager_head, symBinAddr: 0x128090, symSize: 0x0 }
+  - { offset: 0xDB85E, size: 0x8, addend: 0x0, symName: _image_data_manager_add, symObjAddr: 0xA0, symBinAddr: 0x4AF90, symSize: 0xF0 }
+  - { offset: 0xDB984, size: 0x8, addend: 0x0, symName: _image_format_manager_add, symObjAddr: 0x250, symBinAddr: 0x4B080, symSize: 0xB0 }
+  - { offset: 0xDBB50, size: 0x8, addend: 0x0, symName: _imgkit_format_adapt, symObjAddr: 0x480, symBinAddr: 0x4B130, symSize: 0x4D0 }
+  - { offset: 0xDC7F3, size: 0x8, addend: 0x0, symName: _add_path, symObjAddr: 0x9D0, symBinAddr: 0x4B600, symSize: 0x160 }
+  - { offset: 0xDC97E, size: 0x8, addend: 0x0, symName: _imgkit_set_quality, symObjAddr: 0xBC0, symBinAddr: 0x4B760, symSize: 0x30 }
+  - { offset: 0xDC986, size: 0x8, addend: 0x0, symName: _imgkit_pixfmt_compress, symObjAddr: 0xBF0, symBinAddr: 0x4B790, symSize: 0x6E0 }
+  - { offset: 0xDCB66, size: 0x8, addend: 0x0, symName: _imgkit_pixfmt_compress, symObjAddr: 0xBF0, symBinAddr: 0x4B790, symSize: 0x6E0 }
+  - { offset: 0xDD174, size: 0x8, addend: 0x0, symName: _imgkit_destroy, symObjAddr: 0x12D0, symBinAddr: 0x4BE70, symSize: 0xD }
+  - { offset: 0xDD2DF, size: 0x8, addend: 0x0, symName: _imgkit_heap_init, symObjAddr: 0x0, symBinAddr: 0x4BE80, symSize: 0x30 }
+  - { offset: 0xDD30B, size: 0x8, addend: 0x0, symName: _mm_head, symObjAddr: 0x2B70, symBinAddr: 0x11FA58, symSize: 0x0 }
+  - { offset: 0xDD3E8, size: 0x8, addend: 0x0, symName: _imgkit_heap_init, symObjAddr: 0x0, symBinAddr: 0x4BE80, symSize: 0x30 }
+  - { offset: 0xDD4BB, size: 0x8, addend: 0x0, symName: _imgkit_head_destroy, symObjAddr: 0x150, symBinAddr: 0x4BEB0, symSize: 0xB0 }
+  - { offset: 0xDD586, size: 0x8, addend: 0x0, symName: _imgkit_malloc, symObjAddr: 0x200, symBinAddr: 0x4BF60, symSize: 0x80 }
+  - { offset: 0xDD66E, size: 0x8, addend: 0x0, symName: _imgkit_zalloc, symObjAddr: 0x280, symBinAddr: 0x4BFE0, symSize: 0xA0 }
+  - { offset: 0xDD7A3, size: 0x8, addend: 0x0, symName: _imgkit_free, symObjAddr: 0x3C0, symBinAddr: 0x4C080, symSize: 0x90 }
+  - { offset: 0xDD89A, size: 0x8, addend: 0x0, symName: _imgkit_realloc, symObjAddr: 0x450, symBinAddr: 0x4C110, symSize: 0x160 }
+  - { offset: 0xDDA94, size: 0x8, addend: 0x0, symName: _zalloc, symObjAddr: 0x5B0, symBinAddr: 0x4C270, symSize: 0x30 }
+  - { offset: 0xDDAD6, size: 0x8, addend: 0x0, symName: _imgkit_realloc.cold.1, symObjAddr: 0x5E0, symBinAddr: 0x105530, symSize: 0x40 }
+  - { offset: 0xDDAF3, size: 0x8, addend: 0x0, symName: _imgkit_realloc.cold.2, symObjAddr: 0x620, symBinAddr: 0x105570, symSize: 0x39 }
+  - { offset: 0xDDB55, size: 0x8, addend: 0x0, symName: _imgkit_debug_on, symObjAddr: 0x998, symBinAddr: 0x11FA78, symSize: 0x0 }
+  - { offset: 0xDDB6C, size: 0x8, addend: 0x0, symName: _imgkit_printf, symObjAddr: 0x20, symBinAddr: 0x4C2A0, symSize: 0xF8 }
+  - { offset: 0xDDCB7, size: 0x8, addend: 0x0, symName: _stbi__g_failure_reason, symObjAddr: 0x1D378, symBinAddr: 0x11F2F8, symSize: 0x0 }
+  - { offset: 0xDDCD4, size: 0x8, addend: 0x0, symName: _stbi__vertically_flip_on_load_local, symObjAddr: 0x1D390, symBinAddr: 0x11F310, symSize: 0x0 }
+  - { offset: 0xDDCF3, size: 0x8, addend: 0x0, symName: _stbi__vertically_flip_on_load_set, symObjAddr: 0x1D3A8, symBinAddr: 0x11F328, symSize: 0x0 }
+  - { offset: 0xDDD0B, size: 0x8, addend: 0x0, symName: _stbi__unpremultiply_on_load_local, symObjAddr: 0x1D3C0, symBinAddr: 0x11F340, symSize: 0x0 }
+  - { offset: 0xDDD23, size: 0x8, addend: 0x0, symName: _stbi__unpremultiply_on_load_set, symObjAddr: 0x1D3D8, symBinAddr: 0x11F358, symSize: 0x0 }
+  - { offset: 0xDDD3B, size: 0x8, addend: 0x0, symName: _stbi__de_iphone_flag_local, symObjAddr: 0x1D3F0, symBinAddr: 0x11F370, symSize: 0x0 }
+  - { offset: 0xDDD53, size: 0x8, addend: 0x0, symName: _stbi__de_iphone_flag_set, symObjAddr: 0x1D408, symBinAddr: 0x11F388, symSize: 0x0 }
+  - { offset: 0xDDD6B, size: 0x8, addend: 0x0, symName: _stbi__vertically_flip_on_load_global, symObjAddr: 0x71DF8, symBinAddr: 0x11FA7C, symSize: 0x0 }
+  - { offset: 0xDDD82, size: 0x8, addend: 0x0, symName: _stbi__stdio_callbacks, symObjAddr: 0x1DAF0, symBinAddr: 0x11A298, symSize: 0x0 }
+  - { offset: 0xDDE2D, size: 0x8, addend: 0x0, symName: _stbi__parse_png_file, symObjAddr: 0xE320, symBinAddr: 0x57420, symSize: 0x1950 }
+  - { offset: 0xDDE5B, size: 0x8, addend: 0x0, symName: _stbi__parse_png_file.invalid_chunk, symObjAddr: 0x1DAD0, symBinAddr: 0x11EC20, symSize: 0x0 }
+  - { offset: 0xDE971, size: 0x8, addend: 0x0, symName: _stbi__depth_scale_table, symObjAddr: 0x1DB10, symBinAddr: 0x10B160, symSize: 0x0 }
+  - { offset: 0xDE994, size: 0x8, addend: 0x0, symName: _first_row_filter, symObjAddr: 0x1DB9C, symBinAddr: 0x10B1EC, symSize: 0x0 }
+  - { offset: 0xDE9B1, size: 0x8, addend: 0x0, symName: _stbi__process_marker, symObjAddr: 0x181A0, symBinAddr: 0x612A0, symSize: 0x10A0 }
+  - { offset: 0xDEF2A, size: 0x8, addend: 0x0, symName: _stbi__jpeg_dezigzag, symObjAddr: 0x1DC10, symBinAddr: 0x10B260, symSize: 0x0 }
+  - { offset: 0xDEF40, size: 0x8, addend: 0x0, symName: _stbi__process_frame_header, symObjAddr: 0x19240, symBinAddr: 0x62340, symSize: 0x840 }
+  - { offset: 0xDEF6E, size: 0x8, addend: 0x0, symName: _stbi__process_frame_header.rgb, symObjAddr: 0x1DC5F, symBinAddr: 0x10B2AF, symSize: 0x0 }
+  - { offset: 0xDF257, size: 0x8, addend: 0x0, symName: _stbi__bmask, symObjAddr: 0x1DC70, symBinAddr: 0x10B2C0, symSize: 0x0 }
+  - { offset: 0xDF296, size: 0x8, addend: 0x0, symName: _stbi__jbias, symObjAddr: 0x1DCC0, symBinAddr: 0x10B310, symSize: 0x0 }
+  - { offset: 0xDF2C5, size: 0x8, addend: 0x0, symName: _stbi__h2l_gamma_i, symObjAddr: 0x1DAC8, symBinAddr: 0x11EC18, symSize: 0x0 }
+  - { offset: 0xDF2DC, size: 0x8, addend: 0x0, symName: _stbi__h2l_scale_i, symObjAddr: 0x1DACC, symBinAddr: 0x11EC1C, symSize: 0x0 }
+  - { offset: 0xDF2F3, size: 0x8, addend: 0x0, symName: _stbi__zdefault_length, symObjAddr: 0x1DD00, symBinAddr: 0x10B350, symSize: 0x0 }
+  - { offset: 0xDF317, size: 0x8, addend: 0x0, symName: _stbi__zdefault_distance, symObjAddr: 0x1DE20, symBinAddr: 0x10B470, symSize: 0x0 }
+  - { offset: 0xDF33A, size: 0x8, addend: 0x0, symName: _stbi__zlength_base, symObjAddr: 0x1DE60, symBinAddr: 0x10B4B0, symSize: 0x0 }
+  - { offset: 0xDF35D, size: 0x8, addend: 0x0, symName: _stbi__zlength_extra, symObjAddr: 0x1DEE0, symBinAddr: 0x10B530, symSize: 0x0 }
+  - { offset: 0xDF374, size: 0x8, addend: 0x0, symName: _stbi__zdist_base, symObjAddr: 0x1DF60, symBinAddr: 0x10B5B0, symSize: 0x0 }
+  - { offset: 0xDF397, size: 0x8, addend: 0x0, symName: _stbi__zdist_extra, symObjAddr: 0x1DFE0, symBinAddr: 0x10B630, symSize: 0x0 }
+  - { offset: 0xDF3AE, size: 0x8, addend: 0x0, symName: _stbi__unpremultiply_on_load_global, symObjAddr: 0x71DFC, symBinAddr: 0x11FA80, symSize: 0x0 }
+  - { offset: 0xDF3C5, size: 0x8, addend: 0x0, symName: _stbi__de_iphone_flag_global, symObjAddr: 0x71E00, symBinAddr: 0x11FA84, symSize: 0x0 }
+  - { offset: 0xE034D, size: 0x8, addend: 0x0, symName: _stbi_load, symObjAddr: 0x70, symBinAddr: 0x4C3A0, symSize: 0x160 }
+  - { offset: 0xE0631, size: 0x8, addend: 0x0, symName: _stbi__load_and_postprocess_8bit, symObjAddr: 0x300, symBinAddr: 0x4C500, symSize: 0x380 }
+  - { offset: 0xE0985, size: 0x8, addend: 0x0, symName: _stbi__hdr_test, symObjAddr: 0x2360, symBinAddr: 0x4C880, symSize: 0x4B0 }
+  - { offset: 0xE0FAE, size: 0x8, addend: 0x0, symName: _stbi__do_zlib, symObjAddr: 0x2C50, symBinAddr: 0x4CD30, symSize: 0xE30 }
+  - { offset: 0xE1B2B, size: 0x8, addend: 0x0, symName: _image_color_statistics, symObjAddr: 0x4A30, symBinAddr: 0x4DB60, symSize: 0x5E0 }
+  - { offset: 0xE1DC5, size: 0x8, addend: 0x0, symName: _image_load, symObjAddr: 0x5040, symBinAddr: 0x4E140, symSize: 0x210 }
+  - { offset: 0xE1F0B, size: 0x8, addend: 0x0, symName: _image_unload, symObjAddr: 0x5250, symBinAddr: 0x4E350, symSize: 0x30 }
+  - { offset: 0xE1F3D, size: 0x8, addend: 0x0, symName: _stbi__stdio_read, symObjAddr: 0x5280, symBinAddr: 0x4E380, symSize: 0x20 }
+  - { offset: 0xE1F92, size: 0x8, addend: 0x0, symName: _stbi__stdio_skip, symObjAddr: 0x52A0, symBinAddr: 0x4E3A0, symSize: 0x40 }
+  - { offset: 0xE1FE3, size: 0x8, addend: 0x0, symName: _stbi__stdio_eof, symObjAddr: 0x52E0, symBinAddr: 0x4E3E0, symSize: 0x40 }
+  - { offset: 0xE27D3, size: 0x8, addend: 0x0, symName: _stbi__load_main, symObjAddr: 0x5320, symBinAddr: 0x4E420, symSize: 0x2BE0 }
+  - { offset: 0xE38F3, size: 0x8, addend: 0x0, symName: _stbi__gif_test, symObjAddr: 0x7F00, symBinAddr: 0x51000, symSize: 0x350 }
+  - { offset: 0xE3B18, size: 0x8, addend: 0x0, symName: _stbi__pic_test, symObjAddr: 0x8250, symBinAddr: 0x51350, symSize: 0xD0 }
+  - { offset: 0xE3E33, size: 0x8, addend: 0x0, symName: _stbi__pic_load, symObjAddr: 0x8320, symBinAddr: 0x51420, symSize: 0xCB0 }
+  - { offset: 0xE4634, size: 0x8, addend: 0x0, symName: _stbi__jpeg_test, symObjAddr: 0x8FD0, symBinAddr: 0x520D0, symSize: 0xE0 }
+  - { offset: 0xE5059, size: 0x8, addend: 0x0, symName: _stbi__jpeg_load, symObjAddr: 0x90B0, symBinAddr: 0x521B0, symSize: 0x2890 }
+  - { offset: 0xE611D, size: 0x8, addend: 0x0, symName: _stbi__pnm_test, symObjAddr: 0xB940, symBinAddr: 0x54A40, symSize: 0x150 }
+  - { offset: 0xE6272, size: 0x8, addend: 0x0, symName: _stbi__pnm_load, symObjAddr: 0xBA90, symBinAddr: 0x54B90, symSize: 0x2B0 }
+  - { offset: 0xE65F2, size: 0x8, addend: 0x0, symName: _stbi__hdr_load, symObjAddr: 0xBD40, symBinAddr: 0x54E40, symSize: 0xBC0 }
+  - { offset: 0xE6A3E, size: 0x8, addend: 0x0, symName: _stbi__hdr_to_ldr, symObjAddr: 0xC900, symBinAddr: 0x55A00, symSize: 0x470 }
+  - { offset: 0xE6C36, size: 0x8, addend: 0x0, symName: _stbi__tga_test, symObjAddr: 0xCD70, symBinAddr: 0x55E70, symSize: 0x430 }
+  - { offset: 0xE6FC5, size: 0x8, addend: 0x0, symName: _stbi__tga_load, symObjAddr: 0xD1A0, symBinAddr: 0x562A0, symSize: 0x10E0 }
+  - { offset: 0xE7853, size: 0x8, addend: 0x0, symName: _stbi__get8, symObjAddr: 0xE280, symBinAddr: 0x57380, symSize: 0xA0 }
+  - { offset: 0xE7B4D, size: 0x8, addend: 0x0, symName: _stbi__convert_format, symObjAddr: 0xFC70, symBinAddr: 0x58D70, symSize: 0x1600 }
+  - { offset: 0xE7DDF, size: 0x8, addend: 0x0, symName: _stbi__convert_format16, symObjAddr: 0x11270, symBinAddr: 0x5A370, symSize: 0xE80 }
+  - { offset: 0xE7FE7, size: 0x8, addend: 0x0, symName: _stbi__skip, symObjAddr: 0x120F0, symBinAddr: 0x5B1F0, symSize: 0x60 }
+  - { offset: 0xE8035, size: 0x8, addend: 0x0, symName: _stbi__get32be, symObjAddr: 0x12150, symBinAddr: 0x5B250, symSize: 0x30 }
+  - { offset: 0xE8062, size: 0x8, addend: 0x0, symName: _stbi__get16be, symObjAddr: 0x12180, symBinAddr: 0x5B280, symSize: 0x130 }
+  - { offset: 0xE8107, size: 0x8, addend: 0x0, symName: _stbi__getn, symObjAddr: 0x122B0, symBinAddr: 0x5B3B0, symSize: 0xB0 }
+  - { offset: 0xE818A, size: 0x8, addend: 0x0, symName: _stbi__compute_transparency16, symObjAddr: 0x12360, symBinAddr: 0x5B460, symSize: 0x1D0 }
+  - { offset: 0xE821A, size: 0x8, addend: 0x0, symName: _stbi__compute_transparency, symObjAddr: 0x12530, symBinAddr: 0x5B630, symSize: 0xF0 }
+  - { offset: 0xE82AA, size: 0x8, addend: 0x0, symName: _stbi__de_iphone, symObjAddr: 0x12620, symBinAddr: 0x5B720, symSize: 0x1F0 }
+  - { offset: 0xE8459, size: 0x8, addend: 0x0, symName: _stbi__create_png_image_raw, symObjAddr: 0x12810, symBinAddr: 0x5B910, symSize: 0x1F70 }
+  - { offset: 0xE8A32, size: 0x8, addend: 0x0, symName: _stbi__malloc_mad3, symObjAddr: 0x14780, symBinAddr: 0x5D880, symSize: 0x60 }
+  - { offset: 0xE8B54, size: 0x8, addend: 0x0, symName: _stbi__mad3sizes_valid, symObjAddr: 0x147E0, symBinAddr: 0x5D8E0, symSize: 0x70 }
+  - { offset: 0xE8C16, size: 0x8, addend: 0x0, symName: _stbi__malloc_mad2, symObjAddr: 0x14850, symBinAddr: 0x5D950, symSize: 0x40 }
+  - { offset: 0xE8CFD, size: 0x8, addend: 0x0, symName: _stbi__get32le, symObjAddr: 0x14890, symBinAddr: 0x5D990, symSize: 0x30 }
+  - { offset: 0xE8D2A, size: 0x8, addend: 0x0, symName: _stbi__get16le, symObjAddr: 0x148C0, symBinAddr: 0x5D9C0, symSize: 0x130 }
+  - { offset: 0xE8E17, size: 0x8, addend: 0x0, symName: _stbi__bmp_parse_header, symObjAddr: 0x149F0, symBinAddr: 0x5DAF0, symSize: 0x580 }
+  - { offset: 0xE90D8, size: 0x8, addend: 0x0, symName: _stbi__high_bit, symObjAddr: 0x14F70, symBinAddr: 0x5E070, symSize: 0x70 }
+  - { offset: 0xE911C, size: 0x8, addend: 0x0, symName: _stbi__bitcount, symObjAddr: 0x14FE0, symBinAddr: 0x5E0E0, symSize: 0x50 }
+  - { offset: 0xE914F, size: 0x8, addend: 0x0, symName: _stbi__bmp_set_mask_defaults, symObjAddr: 0x15030, symBinAddr: 0x5E130, symSize: 0x50 }
+  - { offset: 0xE9256, size: 0x8, addend: 0x0, symName: _stbi__gif_load_next, symObjAddr: 0x15080, symBinAddr: 0x5E180, symSize: 0xF00 }
+  - { offset: 0xE9962, size: 0x8, addend: 0x0, symName: _stbi__gif_header, symObjAddr: 0x15F80, symBinAddr: 0x5F080, symSize: 0x5E0 }
+  - { offset: 0xE9C15, size: 0x8, addend: 0x0, symName: _stbi__gif_parse_colortable, symObjAddr: 0x16560, symBinAddr: 0x5F660, symSize: 0x280 }
+  - { offset: 0xE9D3C, size: 0x8, addend: 0x0, symName: _stbi__out_gif_code, symObjAddr: 0x167E0, symBinAddr: 0x5F8E0, symSize: 0x120 }
+  - { offset: 0xE9DA7, size: 0x8, addend: 0x0, symName: _stbi__psd_decode_rle, symObjAddr: 0x16900, symBinAddr: 0x5FA00, symSize: 0x330 }
+  - { offset: 0xE9F07, size: 0x8, addend: 0x0, symName: _stbi__pic_is4, symObjAddr: 0x16C30, symBinAddr: 0x5FD30, symSize: 0x250 }
+  - { offset: 0xE9F98, size: 0x8, addend: 0x0, symName: _stbi__readval, symObjAddr: 0x16E80, symBinAddr: 0x5FF80, symSize: 0x360 }
+  - { offset: 0xEA089, size: 0x8, addend: 0x0, symName: _stbi__decode_jpeg_header, symObjAddr: 0x171E0, symBinAddr: 0x602E0, symSize: 0x130 }
+  - { offset: 0xEA137, size: 0x8, addend: 0x0, symName: _stbi__idct_simd, symObjAddr: 0x17310, symBinAddr: 0x60410, symSize: 0x750 }
+  - { offset: 0xEA13F, size: 0x8, addend: 0x0, symName: _stbi__YCbCr_to_RGB_simd, symObjAddr: 0x17A60, symBinAddr: 0x60B60, symSize: 0x250 }
+  - { offset: 0xEACA4, size: 0x8, addend: 0x0, symName: _stbi__YCbCr_to_RGB_simd, symObjAddr: 0x17A60, symBinAddr: 0x60B60, symSize: 0x250 }
+  - { offset: 0xEAFB7, size: 0x8, addend: 0x0, symName: _stbi__resample_row_hv_2_simd, symObjAddr: 0x17CB0, symBinAddr: 0x60DB0, symSize: 0x380 }
+  - { offset: 0xEB1DE, size: 0x8, addend: 0x0, symName: _stbi__get_marker, symObjAddr: 0x18030, symBinAddr: 0x61130, symSize: 0x170 }
+  - { offset: 0xEB32E, size: 0x8, addend: 0x0, symName: _stbi__build_huffman, symObjAddr: 0x19A80, symBinAddr: 0x62B80, symSize: 0x1D0 }
+  - { offset: 0xEB423, size: 0x8, addend: 0x0, symName: _stbi__free_jpeg_components, symObjAddr: 0x19C50, symBinAddr: 0x62D50, symSize: 0xA0 }
+  - { offset: 0xEB461, size: 0x8, addend: 0x0, symName: _resample_row_1, symObjAddr: 0x19CF0, symBinAddr: 0x62DF0, symSize: 0x10 }
+  - { offset: 0xEB4C8, size: 0x8, addend: 0x0, symName: _stbi__resample_row_v_2, symObjAddr: 0x19D00, symBinAddr: 0x62E00, symSize: 0x1D0 }
+  - { offset: 0xEB548, size: 0x8, addend: 0x0, symName: _stbi__resample_row_h_2, symObjAddr: 0x19ED0, symBinAddr: 0x62FD0, symSize: 0x1E0 }
+  - { offset: 0xEB5E9, size: 0x8, addend: 0x0, symName: _stbi__resample_row_generic, symObjAddr: 0x1A0B0, symBinAddr: 0x631B0, symSize: 0x3F0 }
+  - { offset: 0xEB6D2, size: 0x8, addend: 0x0, symName: _stbi__jpeg_decode_block, symObjAddr: 0x1A4A0, symBinAddr: 0x635A0, symSize: 0x4F0 }
+  - { offset: 0xEB9B7, size: 0x8, addend: 0x0, symName: _stbi__grow_buffer_unsafe, symObjAddr: 0x1A990, symBinAddr: 0x63A90, symSize: 0x210 }
+  - { offset: 0xEBAA9, size: 0x8, addend: 0x0, symName: _stbi__jpeg_decode_block_prog_dc, symObjAddr: 0x1ABA0, symBinAddr: 0x63CA0, symSize: 0x380 }
+  - { offset: 0xEBC8B, size: 0x8, addend: 0x0, symName: _stbi__pnm_info, symObjAddr: 0x1AF20, symBinAddr: 0x64020, symSize: 0x2F0 }
+  - { offset: 0xEBE77, size: 0x8, addend: 0x0, symName: _stbi__mad4sizes_valid, symObjAddr: 0x1B210, symBinAddr: 0x64310, symSize: 0x80 }
+  - { offset: 0xEBF3C, size: 0x8, addend: 0x0, symName: _stbi__malloc_mad4, symObjAddr: 0x1B290, symBinAddr: 0x64390, symSize: 0x70 }
+  - { offset: 0xEC08A, size: 0x8, addend: 0x0, symName: _stbi__pnm_skip_whitespace, symObjAddr: 0x1B300, symBinAddr: 0x64400, symSize: 0x210 }
+  - { offset: 0xEC1D7, size: 0x8, addend: 0x0, symName: _stbi__pnm_getinteger, symObjAddr: 0x1B510, symBinAddr: 0x64610, symSize: 0x160 }
+  - { offset: 0xEC2DD, size: 0x8, addend: 0x0, symName: _stbi__hdr_gettoken, symObjAddr: 0x1B670, symBinAddr: 0x64770, symSize: 0x2B0 }
+  - { offset: 0xEC43D, size: 0x8, addend: 0x0, symName: _stbi__hdr_convert, symObjAddr: 0x1B920, symBinAddr: 0x64A20, symSize: 0x120 }
+  - { offset: 0xEC4D2, size: 0x8, addend: 0x0, symName: _stbi__zbuild_huffman, symObjAddr: 0x1BA40, symBinAddr: 0x64B40, symSize: 0x350 }
+  - { offset: 0xEC6A0, size: 0x8, addend: 0x0, symName: _stbi__zhuffman_decode, symObjAddr: 0x1BD90, symBinAddr: 0x64E90, symSize: 0x180 }
+  - { offset: 0xEC806, size: 0x8, addend: 0x0, symName: _image_color_statistics.cold.1, symObjAddr: 0x1CD80, symBinAddr: 0x1055B0, symSize: 0x40 }
+  - { offset: 0xEC823, size: 0x8, addend: 0x0, symName: _image_color_statistics.cold.2, symObjAddr: 0x1CDC0, symBinAddr: 0x1055F0, symSize: 0x40 }
+  - { offset: 0xEC840, size: 0x8, addend: 0x0, symName: _image_color_statistics.cold.3, symObjAddr: 0x1CE00, symBinAddr: 0x105630, symSize: 0x40 }
+  - { offset: 0xEC85D, size: 0x8, addend: 0x0, symName: _image_load.cold.1, symObjAddr: 0x1CE40, symBinAddr: 0x105670, symSize: 0x4A }
+  - { offset: 0xEC948, size: 0x8, addend: 0x0, symName: _encode_type_string, symObjAddr: 0x1A80, symBinAddr: 0x11EC40, symSize: 0x0 }
+  - { offset: 0xEC991, size: 0x8, addend: 0x0, symName: _get_minimum_encode_type, symObjAddr: 0xC00, symBinAddr: 0x659E0, symSize: 0x340 }
+  - { offset: 0xEC9C0, size: 0x8, addend: 0x0, symName: _get_minimum_encode_type.encode, symObjAddr: 0x9310, symBinAddr: 0x11FA88, symSize: 0x0 }
+  - { offset: 0xECF26, size: 0x8, addend: 0x0, symName: _get_best_performance_encode_type, symObjAddr: 0xF40, symBinAddr: 0x65D20, symSize: 0x2C0 }
+  - { offset: 0xECF55, size: 0x8, addend: 0x0, symName: _get_best_performance_encode_type.encode, symObjAddr: 0x9318, symBinAddr: 0x11FA90, symSize: 0x0 }
+  - { offset: 0xED3D5, size: 0x8, addend: 0x0, symName: _get_best_quality_encode_type, symObjAddr: 0x1200, symBinAddr: 0x65FE0, symSize: 0x200 }
+  - { offset: 0xED404, size: 0x8, addend: 0x0, symName: _get_best_quality_encode_type.encode, symObjAddr: 0x9320, symBinAddr: 0x11FA98, symSize: 0x0 }
+  - { offset: 0xED777, size: 0x8, addend: 0x0, symName: _encode_manager_head, symBinAddr: 0x1280F0, symSize: 0x0 }
+  - { offset: 0xED7E3, size: 0x8, addend: 0x0, symName: _bpp_map, symObjAddr: 0x1B40, symBinAddr: 0x10B6B0, symSize: 0x0 }
+  - { offset: 0xEDB2B, size: 0x8, addend: 0x0, symName: _image_pixel_compress, symObjAddr: 0xE0, symBinAddr: 0x65010, symSize: 0x9D0 }
+  - { offset: 0xEE23C, size: 0x8, addend: 0x0, symName: _image_pixel_compress_destroy, symObjAddr: 0x1420, symBinAddr: 0x661E0, symSize: 0xB0 }
+  - { offset: 0xEE574, size: 0x8, addend: 0x0, symName: _compression_adaptive, symObjAddr: 0x14D0, symBinAddr: 0x66290, symSize: 0x2F0 }
+  - { offset: 0xEE667, size: 0x8, addend: 0x0, symName: _image_compress, symObjAddr: 0x17C0, symBinAddr: 0x66580, symSize: 0xB0 }
+  - { offset: 0xEE6F0, size: 0x8, addend: 0x0, symName: _image_compress_destroy, symObjAddr: 0x1870, symBinAddr: 0x66630, symSize: 0x2B }
+  - { offset: 0xEE792, size: 0x8, addend: 0x0, symName: __Z15setupAlphaTablev, symObjAddr: 0x0, symBinAddr: 0x66660, symSize: 0x280 }
+  - { offset: 0xEE7B5, size: 0x8, addend: 0x0, symName: _alphaTableInitialized, symObjAddr: 0x17220, symBinAddr: 0x126020, symSize: 0x0 }
+  - { offset: 0xEE7D7, size: 0x8, addend: 0x0, symName: _alphaTable, symObjAddr: 0x17230, symBinAddr: 0x126030, symSize: 0x0 }
+  - { offset: 0xEE81A, size: 0x8, addend: 0x0, symName: _alphaBase, symObjAddr: 0x6910, symBinAddr: 0x11ED00, symSize: 0x0 }
+  - { offset: 0xEE855, size: 0x8, addend: 0x0, symName: _formatSigned, symObjAddr: 0x19230, symBinAddr: 0x128030, symSize: 0x0 }
+  - { offset: 0xEE876, size: 0x8, addend: 0x0, symName: __ZL8table58H, symObjAddr: 0x6AE0, symBinAddr: 0x10B9A0, symSize: 0x0 }
+  - { offset: 0xEE8BF, size: 0x8, addend: 0x0, symName: __ZL8table58H, symObjAddr: 0x6AE0, symBinAddr: 0x10B9A0, symSize: 0x0 }
+  - { offset: 0xEE8DD, size: 0x8, addend: 0x0, symName: __ZL10unscramble, symObjAddr: 0x6AF0, symBinAddr: 0x10B9B0, symSize: 0x0 }
+  - { offset: 0xEE910, size: 0x8, addend: 0x0, symName: __ZL14compressParams, symObjAddr: 0x6B00, symBinAddr: 0x10B9C0, symSize: 0x0 }
+  - { offset: 0xEE92C, size: 0x8, addend: 0x0, symName: __Z15setupAlphaTablev, symObjAddr: 0x0, symBinAddr: 0x66660, symSize: 0x280 }
+  - { offset: 0xEEA0D, size: 0x8, addend: 0x0, symName: __Z23calculatePaintColors59ThhPA3_hS0_, symObjAddr: 0x500, symBinAddr: 0x668E0, symSize: 0xC0 }
+  - { offset: 0xEEA15, size: 0x8, addend: 0x0, symName: __Z24decompressBlockTHUMB59TcjjPhiiiii, symObjAddr: 0x5C0, symBinAddr: 0x669A0, symSize: 0x5E0 }
+  - { offset: 0xEEB3B, size: 0x8, addend: 0x0, symName: __Z24decompressBlockTHUMB59TcjjPhiiiii, symObjAddr: 0x5C0, symBinAddr: 0x669A0, symSize: 0x5E0 }
+  - { offset: 0xEED1C, size: 0x8, addend: 0x0, symName: __Z23decompressBlockTHUMB59TjjPhiiii, symObjAddr: 0xBA0, symBinAddr: 0x66F80, symSize: 0x20 }
+  - { offset: 0xEEDD0, size: 0x8, addend: 0x0, symName: __Z23calculatePaintColors58HhhPA3_hS0_, symObjAddr: 0xBC0, symBinAddr: 0x66FA0, symSize: 0x120 }
+  - { offset: 0xEEE7A, size: 0x8, addend: 0x0, symName: __Z24decompressBlockTHUMB58HcjjPhiiiii, symObjAddr: 0xCE0, symBinAddr: 0x670C0, symSize: 0x610 }
+  - { offset: 0xEF070, size: 0x8, addend: 0x0, symName: __Z23decompressBlockTHUMB58HjjPhiiii, symObjAddr: 0x12F0, symBinAddr: 0x676D0, symSize: 0x20 }
+  - { offset: 0xEF124, size: 0x8, addend: 0x0, symName: __Z24decompressBlockPlanar57cjjPhiiiii, symObjAddr: 0x1310, symBinAddr: 0x676F0, symSize: 0x450 }
+  - { offset: 0xEF24F, size: 0x8, addend: 0x0, symName: __Z23decompressBlockPlanar57jjPhiiii, symObjAddr: 0x1760, symBinAddr: 0x67B40, symSize: 0x20 }
+  - { offset: 0xEF303, size: 0x8, addend: 0x0, symName: __Z24decompressBlockDiffFlipCjjPhiiiii, symObjAddr: 0x1780, symBinAddr: 0x67B60, symSize: 0x2440 }
+  - { offset: 0xEF71D, size: 0x8, addend: 0x0, symName: __Z23decompressBlockDiffFlipjjPhiiii, symObjAddr: 0x3BC0, symBinAddr: 0x69FA0, symSize: 0x20 }
+  - { offset: 0xEF7D1, size: 0x8, addend: 0x0, symName: __Z37decompressBlockDifferentialWithAlphaCjjPhS_iiiii, symObjAddr: 0x3D30, symBinAddr: 0x69FC0, symSize: 0x1480 }
+  - { offset: 0xEFB50, size: 0x8, addend: 0x0, symName: __Z36decompressBlockDifferentialWithAlphajjPhS_iiii, symObjAddr: 0x51B0, symBinAddr: 0x6B440, symSize: 0x20 }
+  - { offset: 0xEFC18, size: 0x8, addend: 0x0, symName: __Z29decompressBlockTHUMB59TAlphaCjjPhS_iiiii, symObjAddr: 0x51D0, symBinAddr: 0x6B460, symSize: 0x3F0 }
+  - { offset: 0xEFDEB, size: 0x8, addend: 0x0, symName: __Z28decompressBlockTHUMB59TAlphajjPhS_iiii, symObjAddr: 0x55C0, symBinAddr: 0x6B850, symSize: 0x20 }
+  - { offset: 0xEFEB3, size: 0x8, addend: 0x0, symName: __Z29decompressBlockTHUMB58HAlphaCjjPhS_iiiii, symObjAddr: 0x55E0, symBinAddr: 0x6B870, symSize: 0x470 }
+  - { offset: 0xF00C6, size: 0x8, addend: 0x0, symName: __Z28decompressBlockTHUMB58HAlphajjPhS_iiii, symObjAddr: 0x5A50, symBinAddr: 0x6BCE0, symSize: 0x20 }
+  - { offset: 0xF018E, size: 0x8, addend: 0x0, symName: __Z6getbithii, symObjAddr: 0x5F70, symBinAddr: 0x6BD00, symSize: 0x40 }
+  - { offset: 0xF01DC, size: 0x8, addend: 0x0, symName: __Z5clampi, symObjAddr: 0x5FB0, symBinAddr: 0x6BD40, symSize: 0x20 }
+  - { offset: 0xF028E, size: 0x8, addend: 0x0, symName: __Z17get16bits11signediiii, symObjAddr: 0x6490, symBinAddr: 0x6BD60, symSize: 0xB0 }
+  - { offset: 0xF033F, size: 0x8, addend: 0x0, symName: __Z15get16bits11bitsiiii, symObjAddr: 0x6540, symBinAddr: 0x6BE10, symSize: 0x80 }
+  - { offset: 0xF05A1, size: 0x8, addend: 0x0, symName: __Z23calculatePaintColors59ThhPA3_hS0_.cold.1, symObjAddr: 0x6870, symBinAddr: 0x1056C0, symSize: 0x50 }
+  - { offset: 0xF05BE, size: 0x8, addend: 0x0, symName: __Z23calculatePaintColors58HhhPA3_hS0_.cold.1, symObjAddr: 0x68C0, symBinAddr: 0x105710, symSize: 0x47 }
+  - { offset: 0xF0ABD, size: 0x8, addend: 0x0, symName: _weight, symObjAddr: 0x618A0, symBinAddr: 0x11EE00, symSize: 0x0 }
+  - { offset: 0xF0B18, size: 0x8, addend: 0x0, symName: _format, symObjAddr: 0x61998, symBinAddr: 0x11EE18, symSize: 0x0 }
+  - { offset: 0xF0B33, size: 0x8, addend: 0x0, symName: _first_time_message, symObjAddr: 0x619A0, symBinAddr: 0x11EE20, symSize: 0x0 }
+  - { offset: 0xF0B55, size: 0x8, addend: 0x0, symName: _etc2_codec_mode, symObjAddr: 0x14015C, symBinAddr: 0x128034, symSize: 0x0 }
+  - { offset: 0xF0B71, size: 0x8, addend: 0x0, symName: _valtab, symObjAddr: 0x140160, symBinAddr: 0x128038, symSize: 0x0 }
+  - { offset: 0xF0B95, size: 0x8, addend: 0x0, symName: __ZL14compressParams, symObjAddr: 0x140170, symBinAddr: 0x11FAB0, symSize: 0x0 }
+  - { offset: 0xF0BD3, size: 0x8, addend: 0x0, symName: __ZL8scramble, symObjAddr: 0x63490, symBinAddr: 0x10BCC0, symSize: 0x0 }
+  - { offset: 0xF0C07, size: 0x8, addend: 0x0, symName: __ZL12square_table, symObjAddr: 0x634A0, symBinAddr: 0x10BCD0, symSize: 0x0 }
+  - { offset: 0xF0C4C, size: 0x8, addend: 0x0, symName: __ZL11clamp_table, symObjAddr: 0x63CA0, symBinAddr: 0x10C4D0, symSize: 0x0 }
+  - { offset: 0xF0C8A, size: 0x8, addend: 0x0, symName: __ZL23square_table_percep_red, symObjAddr: 0x648A0, symBinAddr: 0x10D0D0, symSize: 0x0 }
+  - { offset: 0xF0CA9, size: 0x8, addend: 0x0, symName: __ZL25square_table_percep_green, symObjAddr: 0x650A0, symBinAddr: 0x10D8D0, symSize: 0x0 }
+  - { offset: 0xF0CC8, size: 0x8, addend: 0x0, symName: __ZL24square_table_percep_blue, symObjAddr: 0x658A0, symBinAddr: 0x10E0D0, symSize: 0x0 }
+  - { offset: 0xF0CE7, size: 0x8, addend: 0x0, symName: __ZL18compressParamsFast, symObjAddr: 0x66270, symBinAddr: 0x10EAA0, symSize: 0x0 }
+  - { offset: 0xF0D1B, size: 0x8, addend: 0x0, symName: __ZL20clamp_table_plus_255, symObjAddr: 0x662F0, symBinAddr: 0x10EB20, symSize: 0x0 }
+  - { offset: 0xF0D39, size: 0x8, addend: 0x0, symName: __ZL8table58H, symObjAddr: 0x66268, symBinAddr: 0x10EA98, symSize: 0x0 }
+  - { offset: 0xF0D6C, size: 0x8, addend: 0x0, symName: __ZL8table58H, symObjAddr: 0x66268, symBinAddr: 0x10EA98, symSize: 0x0 }
+  - { offset: 0xF0E11, size: 0x8, addend: 0x0, symName: __Z15indexConversioni, symObjAddr: 0x40, symBinAddr: 0x6BE90, symSize: 0x1B0 }
+  - { offset: 0xF0F44, size: 0x8, addend: 0x0, symName: __Z25compressBlockWithTable2x4PhiiiiS_iPjS0_, symObjAddr: 0x1880, symBinAddr: 0x6C040, symSize: 0x4A0 }
+  - { offset: 0xF115A, size: 0x8, addend: 0x0, symName: __Z35compressBlockWithTable2x4percep1000PhiiiiS_iPjS0_, symObjAddr: 0x1D20, symBinAddr: 0x6C4E0, symSize: 0x520 }
+  - { offset: 0xF1370, size: 0x8, addend: 0x0, symName: __Z31compressBlockWithTable2x4percepPhiiiiS_iPjS0_, symObjAddr: 0x2240, symBinAddr: 0x6CA00, symSize: 0x680 }
+  - { offset: 0xF15D4, size: 0x8, addend: 0x0, symName: __Z25compressBlockWithTable4x2PhiiiiS_iPjS0_, symObjAddr: 0x28C0, symBinAddr: 0x6D080, symSize: 0x4A0 }
+  - { offset: 0xF17F6, size: 0x8, addend: 0x0, symName: __Z35compressBlockWithTable4x2percep1000PhiiiiS_iPjS0_, symObjAddr: 0x2D60, symBinAddr: 0x6D520, symSize: 0x540 }
+  - { offset: 0xF1A18, size: 0x8, addend: 0x0, symName: __Z31compressBlockWithTable4x2percepPhiiiiS_iPjS0_, symObjAddr: 0x32A0, symBinAddr: 0x6DA60, symSize: 0x5C0 }
+  - { offset: 0xF1A20, size: 0x8, addend: 0x0, symName: __Z25tryalltables_3bittable2x4PhiiiiS_RjS0_S0_, symObjAddr: 0x3860, symBinAddr: 0x6E020, symSize: 0x290 }
+  - { offset: 0xF1C7C, size: 0x8, addend: 0x0, symName: __Z25tryalltables_3bittable2x4PhiiiiS_RjS0_S0_, symObjAddr: 0x3860, symBinAddr: 0x6E020, symSize: 0x290 }
+  - { offset: 0xF1DC5, size: 0x8, addend: 0x0, symName: __Z35tryalltables_3bittable2x4percep1000PhiiiiS_RjS0_S0_, symObjAddr: 0x3AF0, symBinAddr: 0x6E2B0, symSize: 0x290 }
+  - { offset: 0xF1F0E, size: 0x8, addend: 0x0, symName: __Z31tryalltables_3bittable2x4percepPhiiiiS_RjS0_S0_, symObjAddr: 0x3D80, symBinAddr: 0x6E540, symSize: 0x2D0 }
+  - { offset: 0xF2057, size: 0x8, addend: 0x0, symName: __Z25tryalltables_3bittable4x2PhiiiiS_RjS0_S0_, symObjAddr: 0x4050, symBinAddr: 0x6E810, symSize: 0x290 }
+  - { offset: 0xF21A0, size: 0x8, addend: 0x0, symName: __Z35tryalltables_3bittable4x2percep1000PhiiiiS_RjS0_S0_, symObjAddr: 0x42E0, symBinAddr: 0x6EAA0, symSize: 0x290 }
+  - { offset: 0xF22E9, size: 0x8, addend: 0x0, symName: __Z31tryalltables_3bittable4x2percepPhiiiiS_RjS0_S0_, symObjAddr: 0x4570, symBinAddr: 0x6ED30, symSize: 0x2D0 }
+  - { offset: 0xF2432, size: 0x8, addend: 0x0, symName: __Z24quantize444ColorCombinedPfPiPh, symObjAddr: 0x4840, symBinAddr: 0x6F000, symSize: 0x360 }
+  - { offset: 0xF2744, size: 0x8, addend: 0x0, symName: __Z24quantize555ColorCombinedPfPiPh, symObjAddr: 0x4BA0, symBinAddr: 0x6F360, symSize: 0x330 }
+  - { offset: 0xF2A4A, size: 0x8, addend: 0x0, symName: __Z34quantize444ColorCombinedPerceptualPfPiPh, symObjAddr: 0x4ED0, symBinAddr: 0x6F690, symSize: 0x320 }
+  - { offset: 0xF2D50, size: 0x8, addend: 0x0, symName: __Z34quantize555ColorCombinedPerceptualPfPiPh, symObjAddr: 0x51F0, symBinAddr: 0x6F9B0, symSize: 0x350 }
+  - { offset: 0xF3213, size: 0x8, addend: 0x0, symName: __Z48compressBlockOnlyIndividualAveragePerceptual1000PhiiiiRjS0_PiS1_RiS0_S0_S0_S0_S1_S1_S1_S1_, symObjAddr: 0x5540, symBinAddr: 0x6FD00, symSize: 0xB20 }
+  - { offset: 0xF321B, size: 0x8, addend: 0x0, symName: __Z34compressBlockOnlyIndividualAveragePhiiiiRjS0_PiS1_RiS0_S0_S0_S0_S1_S1_S1_S1_, symObjAddr: 0x6060, symBinAddr: 0x70820, symSize: 0xB20 }
+  - { offset: 0xF36C8, size: 0x8, addend: 0x0, symName: __Z34compressBlockOnlyIndividualAveragePhiiiiRjS0_PiS1_RiS0_S0_S0_S0_S1_S1_S1_S1_, symObjAddr: 0x6060, symBinAddr: 0x70820, symSize: 0xB20 }
+  - { offset: 0xF36D0, size: 0x8, addend: 0x0, symName: __Z28compressBlockDiffFlipAveragePhiiiiRjS0_, symObjAddr: 0x6B80, symBinAddr: 0x71340, symSize: 0xE20 }
+  - { offset: 0xF3B92, size: 0x8, addend: 0x0, symName: __Z28compressBlockDiffFlipAveragePhiiiiRjS0_, symObjAddr: 0x6B80, symBinAddr: 0x71340, symSize: 0xE20 }
+  - { offset: 0xF41C6, size: 0x8, addend: 0x0, symName: __Z32compressBlockOnlyDiffFlipAveragePhiiiiRjS0_PiS1_Ri, symObjAddr: 0x79A0, symBinAddr: 0x72160, symSize: 0xD10 }
+  - { offset: 0xF4703, size: 0x8, addend: 0x0, symName: __Z46compressBlockOnlyDiffFlipAveragePerceptual1000PhiiiiRjS0_, symObjAddr: 0x86B0, symBinAddr: 0x72E70, symSize: 0xB60 }
+  - { offset: 0xF4BCA, size: 0x8, addend: 0x0, symName: __Z38compressBlockDiffFlipAveragePerceptualPhiiiiRjS0_, symObjAddr: 0x9210, symBinAddr: 0x739D0, symSize: 0xE30 }
+  - { offset: 0xF521B, size: 0x8, addend: 0x0, symName: __Z16multiplyMatricesP7dMatrixS0_, symObjAddr: 0xA040, symBinAddr: 0x74800, symSize: 0x1D0 }
+  - { offset: 0xF534B, size: 0x8, addend: 0x0, symName: __Z21compressBlockPlanar57PhiiiiRjS0_, symObjAddr: 0xB930, symBinAddr: 0x749D0, symSize: 0x1080 }
+  - { offset: 0xF55BD, size: 0x8, addend: 0x0, symName: __Z40decompressBlockPlanar57errorPerComponentjjPhiiiiS_RjS0_S0_, symObjAddr: 0xCC90, symBinAddr: 0x75A50, symSize: 0xA70 }
+  - { offset: 0xF5724, size: 0x8, addend: 0x0, symName: __Z29compressBlockDiffFlipCombinedPhiiiiRjS0_, symObjAddr: 0xD700, symBinAddr: 0x764C0, symSize: 0xC60 }
+  - { offset: 0xF5DC0, size: 0x8, addend: 0x0, symName: __Z32computeColorLBGHalfIntensityFastPhiiiPA3_h, symObjAddr: 0xE360, symBinAddr: 0x77120, symSize: 0x1460 }
+  - { offset: 0xF611C, size: 0x8, addend: 0x0, symName: __Z31computeColorLBGNotIntensityFastPhiiiPA3_h, symObjAddr: 0xF7C0, symBinAddr: 0x78580, symSize: 0x1450 }
+  - { offset: 0xF6478, size: 0x8, addend: 0x0, symName: __Z27computeColorLBGNotIntensityPhiiiPA3_h, symObjAddr: 0x10C10, symBinAddr: 0x799D0, symSize: 0x1460 }
+  - { offset: 0xF67C8, size: 0x8, addend: 0x0, symName: __Z15computeColorLBGPhiiiPA3_h, symObjAddr: 0x12070, symBinAddr: 0x7AE30, symSize: 0x1160 }
+  - { offset: 0xF6AD6, size: 0x8, addend: 0x0, symName: __Z19computeColorLBGfastPhiiiPA3_h, symObjAddr: 0x131D0, symBinAddr: 0x7BF90, symSize: 0x1240 }
+  - { offset: 0xF6E09, size: 0x8, addend: 0x0, symName: __Z31calculateError59Tperceptual1000PhiiiPA3_hRhRj, symObjAddr: 0x14630, symBinAddr: 0x7D1D0, symSize: 0x6E0 }
+  - { offset: 0xF707F, size: 0x8, addend: 0x0, symName: __Z17calculateError59TPhiiiPA3_hRhRj, symObjAddr: 0x14D10, symBinAddr: 0x7D8B0, symSize: 0x730 }
+  - { offset: 0xF7325, size: 0x8, addend: 0x0, symName: __Z37calculateError59TnoSwapPerceptual1000PhiiiPA3_hRhRj, symObjAddr: 0x15440, symBinAddr: 0x7DFE0, symSize: 0x630 }
+  - { offset: 0xF7509, size: 0x8, addend: 0x0, symName: __Z23calculateError59TnoSwapPhiiiPA3_hRhRj, symObjAddr: 0x15A70, symBinAddr: 0x7E610, symSize: 0x6E0 }
+  - { offset: 0xF77E7, size: 0x8, addend: 0x0, symName: __Z42compressBlockTHUMB59TFastestPerceptual1000PhiiiiRjS0_, symObjAddr: 0x16400, symBinAddr: 0x7ECF0, symSize: 0x140 }
+  - { offset: 0xF79ED, size: 0x8, addend: 0x0, symName: __Z28compressBlockTHUMB59TFastestPhiiiiRjS0_, symObjAddr: 0x16540, symBinAddr: 0x7EE30, symSize: 0x140 }
+  - { offset: 0xF7C48, size: 0x8, addend: 0x0, symName: __Z25compressBlockTHUMB59TFastPhiiiiRjS0_, symObjAddr: 0x16680, symBinAddr: 0x7EF70, symSize: 0x310 }
+  - { offset: 0xF801C, size: 0x8, addend: 0x0, symName: __Z42calculateErrorAndCompress58Hperceptual1000PhiiiPA3_hRhRj, symObjAddr: 0x16990, symBinAddr: 0x7F280, symSize: 0x600 }
+  - { offset: 0xF81EF, size: 0x8, addend: 0x0, symName: __Z33calculateErrorAndCompress58HAlphaPhS_iiiPA3_hRhRj, symObjAddr: 0x16F90, symBinAddr: 0x7F880, symSize: 0x3A0 }
+  - { offset: 0xF841A, size: 0x8, addend: 0x0, symName: __Z28calculateErrorAndCompress58HPhiiiPA3_hRhRj, symObjAddr: 0x17330, symBinAddr: 0x7FC20, symSize: 0x6C0 }
+  - { offset: 0xF8666, size: 0x8, addend: 0x0, symName: __Z42compressBlockTHUMB58HFastestPerceptual1000PhiiiiRjS0_, symObjAddr: 0x17A80, symBinAddr: 0x802E0, symSize: 0x220 }
+  - { offset: 0xF88C4, size: 0x8, addend: 0x0, symName: __Z28compressBlockTHUMB58HFastestPhiiiiRjS0_, symObjAddr: 0x17CA0, symBinAddr: 0x80500, symSize: 0x220 }
+  - { offset: 0xF8B22, size: 0x8, addend: 0x0, symName: __Z26compressBlockTHUMB58HAlphaPhS_iiiiRjS0_, symObjAddr: 0x17EC0, symBinAddr: 0x80720, symSize: 0x230 }
+  - { offset: 0xF8D94, size: 0x8, addend: 0x0, symName: __Z25compressBlockTHUMB58HFastPhiiiiRjS0_, symObjAddr: 0x180F0, symBinAddr: 0x80950, symSize: 0x510 }
+  - { offset: 0xF922F, size: 0x8, addend: 0x0, symName: __Z39compressBlockDiffFlipCombinedPerceptualPhiiiiRjS0_, symObjAddr: 0x18600, symBinAddr: 0x80E60, symSize: 0xC50 }
+  - { offset: 0xF9237, size: 0x8, addend: 0x0, symName: __Z17calcBlockErrorRGBPhS_iiii, symObjAddr: 0x19250, symBinAddr: 0x81AB0, symSize: 0x290 }
+  - { offset: 0xF98A1, size: 0x8, addend: 0x0, symName: __Z17calcBlockErrorRGBPhS_iiii, symObjAddr: 0x19250, symBinAddr: 0x81AB0, symSize: 0x290 }
+  - { offset: 0xF9934, size: 0x8, addend: 0x0, symName: __Z27calcBlockPerceptualErrorRGBPhS_iiii, symObjAddr: 0x194E0, symBinAddr: 0x81D40, symSize: 0x310 }
+  - { offset: 0xF99C7, size: 0x8, addend: 0x0, symName: __Z34compressBlockDifferentialWithAlphabPhS_S_iiiiRjS0_, symObjAddr: 0x19A10, symBinAddr: 0x82050, symSize: 0x1720 }
+  - { offset: 0xFA045, size: 0x8, addend: 0x0, symName: __Z18calcBlockErrorRGBAPhS_S_iiii, symObjAddr: 0x1B130, symBinAddr: 0x83770, symSize: 0x320 }
+  - { offset: 0xFA04D, size: 0x8, addend: 0x0, symName: __Z22calculateError59TAlphaPhS_iiiPA3_hRhRj, symObjAddr: 0x1B450, symBinAddr: 0x83A90, symSize: 0x6F0 }
+  - { offset: 0xFA138, size: 0x8, addend: 0x0, symName: __Z22calculateError59TAlphaPhS_iiiPA3_hRhRj, symObjAddr: 0x1B450, symBinAddr: 0x83A90, symSize: 0x6F0 }
+  - { offset: 0xFA3BE, size: 0x8, addend: 0x0, symName: __Z26compressBlockTHUMB59TAlphaPhS_iiiiRjS0_, symObjAddr: 0x1BB40, symBinAddr: 0x84180, symSize: 0x140 }
+  - { offset: 0xFACB9, size: 0x8, addend: 0x0, symName: __Z21compressBlockETC2FastPhS_S_iiiiRjS0_, symObjAddr: 0x1BD70, symBinAddr: 0x842C0, symSize: 0xC80 }
+  - { offset: 0xFB5B0, size: 0x8, addend: 0x0, symName: __Z31compressBlockETC2FastPerceptualPhS_iiiiRjS0_, symObjAddr: 0x1C9F0, symBinAddr: 0x84F40, symSize: 0x7A0 }
+  - { offset: 0xFBB2F, size: 0x8, addend: 0x0, symName: __Z24setupAlphaTableAndValtabv, symObjAddr: 0x1D190, symBinAddr: 0x856E0, symSize: 0x350 }
+  - { offset: 0xFBC09, size: 0x8, addend: 0x0, symName: __Z22compressBlockAlphaFastPhiiiiS_, symObjAddr: 0x1D750, symBinAddr: 0x85A30, symSize: 0xC10 }
+  - { offset: 0xFC0E3, size: 0x8, addend: 0x0, symName: __Z22compressBlockAlphaSlowPhiiiiS_, symObjAddr: 0x1F190, symBinAddr: 0x86640, symSize: 0xA10 }
+  - { offset: 0xFC539, size: 0x8, addend: 0x0, symName: __Z43compressBlockIndividualExhaustivePerceptualPhiiiiRjS0_j, symObjAddr: 0x21570, symBinAddr: 0x87050, symSize: 0xB50 }
+  - { offset: 0xFCA78, size: 0x8, addend: 0x0, symName: __Z60precompute_3bittable_all_subblocksR_with_test_perceptual1000PhS_PjS0_S0_S0_j, symObjAddr: 0x220C0, symBinAddr: 0x87BA0, symSize: 0x890 }
+  - { offset: 0xFCC3D, size: 0x8, addend: 0x0, symName: __Z60precompute_3bittable_all_subblocksRG_withtest_perceptual1000PhS_PjS0_S0_S0_S0_S0_S0_S0_j, symObjAddr: 0x22950, symBinAddr: 0x88430, symSize: 0x9F0 }
+  - { offset: 0xFCE52, size: 0x8, addend: 0x0, symName: __Z65tryalltables_3bittable_all_subblocks_using_precalc_perceptual1000PhS_PjS0_S0_S0_RjS1_S1_S1_j, symObjAddr: 0x23340, symBinAddr: 0x88E20, symSize: 0x3A60 }
+  - { offset: 0xFCFE1, size: 0x8, addend: 0x0, symName: __Z33compressBlockIndividualExhaustivePhiiiiRjS0_j, symObjAddr: 0x26DA0, symBinAddr: 0x8C880, symSize: 0xB50 }
+  - { offset: 0xFD51B, size: 0x8, addend: 0x0, symName: __Z45precompute_3bittable_all_subblocksR_with_testPhS_PjS0_S0_S0_j, symObjAddr: 0x278F0, symBinAddr: 0x8D3D0, symSize: 0x6C0 }
+  - { offset: 0xFD6E0, size: 0x8, addend: 0x0, symName: __Z45precompute_3bittable_all_subblocksRG_withtestPhS_PjS0_S0_S0_S0_S0_S0_S0_j, symObjAddr: 0x27FB0, symBinAddr: 0x8DA90, symSize: 0x830 }
+  - { offset: 0xFD8F5, size: 0x8, addend: 0x0, symName: __Z50tryalltables_3bittable_all_subblocks_using_precalcPhS_PjS0_S0_S0_RjS1_S1_S1_j, symObjAddr: 0x287E0, symBinAddr: 0x8E2C0, symSize: 0x3780 }
+  - { offset: 0xFDA84, size: 0x8, addend: 0x0, symName: __Z45compressBlockDifferentialExhaustivePerceptualPhiiiiRjS0_j, symObjAddr: 0x2BF60, symBinAddr: 0x91A40, symSize: 0x4150 }
+  - { offset: 0xFDF78, size: 0x8, addend: 0x0, symName: __Z35compressBlockDifferentialExhaustivePhiiiiRjS0_j, symObjAddr: 0x300B0, symBinAddr: 0x95B90, symSize: 0x4030 }
+  - { offset: 0xFEA3C, size: 0x8, addend: 0x0, symName: __Z41compressBlockPlanar57ExhaustivePerceptualPhiiiiRjS0_jjjj, symObjAddr: 0x340E0, symBinAddr: 0x99BC0, symSize: 0x1740 }
+  - { offset: 0xFEA44, size: 0x8, addend: 0x0, symName: __Z31compressBlockPlanar57ExhaustivePhiiiiRjS0_jjjj, symObjAddr: 0x35820, symBinAddr: 0x9B300, symSize: 0x16B0 }
+  - { offset: 0xFF462, size: 0x8, addend: 0x0, symName: __Z31compressBlockPlanar57ExhaustivePhiiiiRjS0_jjjj, symObjAddr: 0x35820, symBinAddr: 0x9B300, symSize: 0x16B0 }
+  - { offset: 0xFFA38, size: 0x8, addend: 0x0, symName: __Z33precalcError59T_col1_RGpercep1000PhiPj, symObjAddr: 0x381E0, symBinAddr: 0x9C9B0, symSize: 0x2D0 }
+  - { offset: 0xFFAFC, size: 0x8, addend: 0x0, symName: __Z23precalcError59T_col1_RGPhiPj, symObjAddr: 0x384B0, symBinAddr: 0x9CC80, symSize: 0x200 }
+  - { offset: 0xFFBC0, size: 0x8, addend: 0x0, symName: __Z34precalcError59T_col0_RGBpercep1000PhiPj, symObjAddr: 0x386B0, symBinAddr: 0x9CE80, symSize: 0x5F70 }
+  - { offset: 0xFFCAE, size: 0x8, addend: 0x0, symName: __Z24precalcError59T_col0_RGBPhiPj, symObjAddr: 0x3E620, symBinAddr: 0xA2DF0, symSize: 0x48B0 }
+  - { offset: 0xFFD9C, size: 0x8, addend: 0x0, symName: __Z24precalcError59T_col1_RGBPhiPj, symObjAddr: 0x432E0, symBinAddr: 0xA76A0, symSize: 0x300 }
+  - { offset: 0xFFE62, size: 0x8, addend: 0x0, symName: __Z44calculateError59TusingPrecalcRperceptual1000PhPiPjS1_j, symObjAddr: 0x435E0, symBinAddr: 0xA79A0, symSize: 0xC50 }
+  - { offset: 0xFFF5A, size: 0x8, addend: 0x0, symName: __Z45calculateError59TusingPrecalcRGperceptual1000PhPiPjS1_j, symObjAddr: 0x44E80, symBinAddr: 0xA85F0, symSize: 0xC50 }
+  - { offset: 0x100052, size: 0x8, addend: 0x0, symName: __Z46calculateError59TusingPrecalcRGBperceptual1000PhPiPjS1_j, symObjAddr: 0x46720, symBinAddr: 0xA9240, symSize: 0xC50 }
+  - { offset: 0x1005AA, size: 0x8, addend: 0x0, symName: __Z41compressBlockTHUMB59TExhaustivePerceptualPhiiiiRjS0_j, symObjAddr: 0x47FC0, symBinAddr: 0xA9E90, symSize: 0x3770 }
+  - { offset: 0x10101E, size: 0x8, addend: 0x0, symName: __Z31compressBlockTHUMB59TExhaustivePhiiiiRjS0_j, symObjAddr: 0x4B730, symBinAddr: 0xAD600, symSize: 0x1AA0 }
+  - { offset: 0x10167C, size: 0x8, addend: 0x0, symName: __Z31precalcErrorR_58Hperceptual1000PhiiiPA3_hiPj, symObjAddr: 0x4D1D0, symBinAddr: 0xAF0A0, symSize: 0x500 }
+  - { offset: 0x101851, size: 0x8, addend: 0x0, symName: __Z17precalcErrorR_58HPhiiiPA3_hiPj, symObjAddr: 0x4D6D0, symBinAddr: 0xAF5A0, symSize: 0x200 }
+  - { offset: 0x101A3E, size: 0x8, addend: 0x0, symName: __Z32precalcErrorRG_58Hperceptual1000PhiiiPA3_hiPj, symObjAddr: 0x4D8D0, symBinAddr: 0xAF7A0, symSize: 0x2C0 }
+  - { offset: 0x101C1B, size: 0x8, addend: 0x0, symName: __Z18precalcErrorRG_58HPhiiiPA3_hiPj, symObjAddr: 0x4DB90, symBinAddr: 0xAFA60, symSize: 0x2B0 }
+  - { offset: 0x101E08, size: 0x8, addend: 0x0, symName: __Z29precalcError58Hperceptual1000PhPA3_hiPj, symObjAddr: 0x4DE40, symBinAddr: 0xAFD10, symSize: 0x42E0 }
+  - { offset: 0x101F22, size: 0x8, addend: 0x0, symName: __Z15precalcError58HPhPA3_hiPj, symObjAddr: 0x52120, symBinAddr: 0xB3FF0, symSize: 0x3500 }
+  - { offset: 0x10203C, size: 0x8, addend: 0x0, symName: __Z42calculateErrorFromPrecalc58Hperceptual1000PiPjj, symObjAddr: 0x55EA0, symBinAddr: 0xB74F0, symSize: 0xD70 }
+  - { offset: 0x1022AF, size: 0x8, addend: 0x0, symName: __Z41compressBlockTHUMB58HExhaustivePerceptualPhiiiiRjS0_j, symObjAddr: 0x57980, symBinAddr: 0xB8260, symSize: 0x16A0 }
+  - { offset: 0x10280B, size: 0x8, addend: 0x0, symName: __Z31compressBlockTHUMB58HExhaustivePhiiiiRjS0_j, symObjAddr: 0x59020, symBinAddr: 0xB9900, symSize: 0x1700 }
+  - { offset: 0x102BDB, size: 0x8, addend: 0x0, symName: __Z27compressBlockETC1ExhaustivePhS_iiiiRjS0_, symObjAddr: 0x5A720, symBinAddr: 0xBB000, symSize: 0x1A0 }
+  - { offset: 0x102BE3, size: 0x8, addend: 0x0, symName: __Z37compressBlockETC1ExhaustivePerceptualPhS_iiiiRjS0_, symObjAddr: 0x5A8C0, symBinAddr: 0xBB1A0, symSize: 0x1E0 }
+  - { offset: 0x102E83, size: 0x8, addend: 0x0, symName: __Z37compressBlockETC1ExhaustivePerceptualPhS_iiiiRjS0_, symObjAddr: 0x5A8C0, symBinAddr: 0xBB1A0, symSize: 0x1E0 }
+  - { offset: 0x10311E, size: 0x8, addend: 0x0, symName: __Z37compressBlockETC2ExhaustivePerceptualPhS_iiiiRjS0_, symObjAddr: 0x5AAA0, symBinAddr: 0xBB380, symSize: 0x6F0 }
+  - { offset: 0x10364C, size: 0x8, addend: 0x0, symName: __Z27compressBlockETC2ExhaustivePhS_iiiiRjS0_, symObjAddr: 0x5B190, symBinAddr: 0xBBA70, symSize: 0x6D0 }
+  - { offset: 0x104161, size: 0x8, addend: 0x0, symName: _ETC2CompressRawData, symObjAddr: 0x5D5E0, symBinAddr: 0xBC140, symSize: 0x17B0 }
+  - { offset: 0x1049B5, size: 0x8, addend: 0x0, symName: __Z16multiplyMatricesP7dMatrixS0_.cold.1, symObjAddr: 0x5FC50, symBinAddr: 0x105760, symSize: 0x50 }
+  - { offset: 0x1049D2, size: 0x8, addend: 0x0, symName: __Z45compressBlockDifferentialExhaustivePerceptualPhiiiiRjS0_j.cold.1, symObjAddr: 0x5FF70, symBinAddr: 0x1057B0, symSize: 0x50 }
+  - { offset: 0x1049EF, size: 0x8, addend: 0x0, symName: __Z45compressBlockDifferentialExhaustivePerceptualPhiiiiRjS0_j.cold.2, symObjAddr: 0x5FFC0, symBinAddr: 0x105800, symSize: 0x50 }
+  - { offset: 0x104A0C, size: 0x8, addend: 0x0, symName: __Z45compressBlockDifferentialExhaustivePerceptualPhiiiiRjS0_j.cold.3, symObjAddr: 0x60010, symBinAddr: 0x105850, symSize: 0x50 }
+  - { offset: 0x104A29, size: 0x8, addend: 0x0, symName: __Z45compressBlockDifferentialExhaustivePerceptualPhiiiiRjS0_j.cold.4, symObjAddr: 0x60060, symBinAddr: 0x1058A0, symSize: 0x50 }
+  - { offset: 0x104A46, size: 0x8, addend: 0x0, symName: __Z35compressBlockDifferentialExhaustivePhiiiiRjS0_j.cold.1, symObjAddr: 0x600B0, symBinAddr: 0x1058F0, symSize: 0x50 }
+  - { offset: 0x104A63, size: 0x8, addend: 0x0, symName: __Z35compressBlockDifferentialExhaustivePhiiiiRjS0_j.cold.2, symObjAddr: 0x60100, symBinAddr: 0x105940, symSize: 0x50 }
+  - { offset: 0x104A80, size: 0x8, addend: 0x0, symName: __Z35compressBlockDifferentialExhaustivePhiiiiRjS0_j.cold.3, symObjAddr: 0x60150, symBinAddr: 0x105990, symSize: 0x50 }
+  - { offset: 0x104A9D, size: 0x8, addend: 0x0, symName: __Z35compressBlockDifferentialExhaustivePhiiiiRjS0_j.cold.4, symObjAddr: 0x601A0, symBinAddr: 0x1059E0, symSize: 0x50 }
+  - { offset: 0x104ABA, size: 0x8, addend: 0x0, symName: __Z41compressBlockTHUMB59TExhaustivePerceptualPhiiiiRjS0_j.cold.1, symObjAddr: 0x601F0, symBinAddr: 0x105A30, symSize: 0x50 }
+  - { offset: 0x104AD7, size: 0x8, addend: 0x0, symName: __Z41compressBlockTHUMB59TExhaustivePerceptualPhiiiiRjS0_j.cold.2, symObjAddr: 0x60240, symBinAddr: 0x105A80, symSize: 0x50 }
+  - { offset: 0x104AF4, size: 0x8, addend: 0x0, symName: __Z41compressBlockTHUMB59TExhaustivePerceptualPhiiiiRjS0_j.cold.3, symObjAddr: 0x60290, symBinAddr: 0x105AD0, symSize: 0x50 }
+  - { offset: 0x104B11, size: 0x8, addend: 0x0, symName: __Z41compressBlockTHUMB59TExhaustivePerceptualPhiiiiRjS0_j.cold.4, symObjAddr: 0x602E0, symBinAddr: 0x105B20, symSize: 0x50 }
+  - { offset: 0x104B2E, size: 0x8, addend: 0x0, symName: __Z41compressBlockTHUMB59TExhaustivePerceptualPhiiiiRjS0_j.cold.5, symObjAddr: 0x60330, symBinAddr: 0x105B70, symSize: 0x50 }
+  - { offset: 0x104B4B, size: 0x8, addend: 0x0, symName: __Z41compressBlockTHUMB59TExhaustivePerceptualPhiiiiRjS0_j.cold.6, symObjAddr: 0x60380, symBinAddr: 0x105BC0, symSize: 0x50 }
+  - { offset: 0x104B68, size: 0x8, addend: 0x0, symName: __Z31compressBlockTHUMB59TExhaustivePhiiiiRjS0_j.cold.1, symObjAddr: 0x603D0, symBinAddr: 0x105C10, symSize: 0x50 }
+  - { offset: 0x104B85, size: 0x8, addend: 0x0, symName: __Z31compressBlockTHUMB59TExhaustivePhiiiiRjS0_j.cold.2, symObjAddr: 0x60420, symBinAddr: 0x105C60, symSize: 0x50 }
+  - { offset: 0x104BA2, size: 0x8, addend: 0x0, symName: __Z31compressBlockTHUMB59TExhaustivePhiiiiRjS0_j.cold.3, symObjAddr: 0x60470, symBinAddr: 0x105CB0, symSize: 0x50 }
+  - { offset: 0x104BBF, size: 0x8, addend: 0x0, symName: __Z31compressBlockTHUMB59TExhaustivePhiiiiRjS0_j.cold.4, symObjAddr: 0x604C0, symBinAddr: 0x105D00, symSize: 0x50 }
+  - { offset: 0x104BDC, size: 0x8, addend: 0x0, symName: __Z31compressBlockTHUMB59TExhaustivePhiiiiRjS0_j.cold.5, symObjAddr: 0x60510, symBinAddr: 0x105D50, symSize: 0x50 }
+  - { offset: 0x104BF9, size: 0x8, addend: 0x0, symName: __Z31compressBlockTHUMB59TExhaustivePhiiiiRjS0_j.cold.6, symObjAddr: 0x60560, symBinAddr: 0x105DA0, symSize: 0x50 }
+  - { offset: 0x104C16, size: 0x8, addend: 0x0, symName: __Z41compressBlockTHUMB58HExhaustivePerceptualPhiiiiRjS0_j.cold.1, symObjAddr: 0x605B0, symBinAddr: 0x105DF0, symSize: 0x50 }
+  - { offset: 0x104C33, size: 0x8, addend: 0x0, symName: __Z41compressBlockTHUMB58HExhaustivePerceptualPhiiiiRjS0_j.cold.2, symObjAddr: 0x60600, symBinAddr: 0x105E40, symSize: 0x50 }
+  - { offset: 0x104C50, size: 0x8, addend: 0x0, symName: __Z41compressBlockTHUMB58HExhaustivePerceptualPhiiiiRjS0_j.cold.3, symObjAddr: 0x60650, symBinAddr: 0x105E90, symSize: 0x50 }
+  - { offset: 0x104C6D, size: 0x8, addend: 0x0, symName: __Z31compressBlockTHUMB58HExhaustivePhiiiiRjS0_j.cold.1, symObjAddr: 0x606A0, symBinAddr: 0x105EE0, symSize: 0x50 }
+  - { offset: 0x104C8A, size: 0x8, addend: 0x0, symName: __Z31compressBlockTHUMB58HExhaustivePhiiiiRjS0_j.cold.2, symObjAddr: 0x606F0, symBinAddr: 0x105F30, symSize: 0x50 }
+  - { offset: 0x104CA7, size: 0x8, addend: 0x0, symName: __Z31compressBlockTHUMB58HExhaustivePhiiiiRjS0_j.cold.3, symObjAddr: 0x60740, symBinAddr: 0x105F80, symSize: 0x50 }
+  - { offset: 0x1051A3, size: 0x8, addend: 0x0, symName: _image_format, symObjAddr: 0x0, symBinAddr: 0xBD8F0, symSize: 0x1D0 }
+  - { offset: 0x1053AA, size: 0x8, addend: 0x0, symName: _image_format, symObjAddr: 0x0, symBinAddr: 0xBD8F0, symSize: 0x1D0 }
+  - { offset: 0x10542C, size: 0x8, addend: 0x0, symName: _image_format_destroy, symObjAddr: 0x1D0, symBinAddr: 0xBDAC0, symSize: 0x36 }
+  - { offset: 0x1055EB, size: 0x8, addend: 0x0, symName: _image_clut_format_convert, symObjAddr: 0x0, symBinAddr: 0xBDB00, symSize: 0x234 }
+  - { offset: 0x1056C9, size: 0x8, addend: 0x0, symName: _image_clut_format_convert, symObjAddr: 0x0, symBinAddr: 0xBDB00, symSize: 0x234 }
+  - { offset: 0x105A39, size: 0x8, addend: 0x0, symName: _image_format_argb8888, symObjAddr: 0x0, symBinAddr: 0xBDD40, symSize: 0x4F }
+  - { offset: 0x105B32, size: 0x8, addend: 0x0, symName: _image_format_argb8888, symObjAddr: 0x0, symBinAddr: 0xBDD40, symSize: 0x4F }
+  - { offset: 0x105D63, size: 0x8, addend: 0x0, symName: _image_format_argb8565, symObjAddr: 0x0, symBinAddr: 0xBDD90, symSize: 0x10B }
+  - { offset: 0x105E6E, size: 0x8, addend: 0x0, symName: _image_format_argb8565, symObjAddr: 0x0, symBinAddr: 0xBDD90, symSize: 0x10B }
+  - { offset: 0x10611E, size: 0x8, addend: 0x0, symName: _image_format_argb1555, symObjAddr: 0x0, symBinAddr: 0xBDEA0, symSize: 0xFF }
+  - { offset: 0x106229, size: 0x8, addend: 0x0, symName: _image_format_argb1555, symObjAddr: 0x0, symBinAddr: 0xBDEA0, symSize: 0xFF }
+  - { offset: 0x1064D5, size: 0x8, addend: 0x0, symName: _image_format_argb4444, symObjAddr: 0x0, symBinAddr: 0xBDFA0, symSize: 0xF1 }
+  - { offset: 0x1065E0, size: 0x8, addend: 0x0, symName: _image_format_argb4444, symObjAddr: 0x0, symBinAddr: 0xBDFA0, symSize: 0xF1 }
+  - { offset: 0x106890, size: 0x8, addend: 0x0, symName: _image_format_rgb888, symObjAddr: 0x0, symBinAddr: 0xBE0A0, symSize: 0x121 }
+  - { offset: 0x106989, size: 0x8, addend: 0x0, symName: _image_format_rgb888, symObjAddr: 0x0, symBinAddr: 0xBE0A0, symSize: 0x121 }
+  - { offset: 0x106C97, size: 0x8, addend: 0x0, symName: _image_format_rgb565, symObjAddr: 0x0, symBinAddr: 0xBE1D0, symSize: 0x118 }
+  - { offset: 0x106DA2, size: 0x8, addend: 0x0, symName: _image_format_rgb565, symObjAddr: 0x0, symBinAddr: 0xBE1D0, symSize: 0x118 }
+  - { offset: 0x10709E, size: 0x8, addend: 0x0, symName: _image_format_al88, symObjAddr: 0x0, symBinAddr: 0xBE2F0, symSize: 0x184 }
+  - { offset: 0x107197, size: 0x8, addend: 0x0, symName: _image_format_al88, symObjAddr: 0x0, symBinAddr: 0xBE2F0, symSize: 0x184 }
+  - { offset: 0x1074DC, size: 0x8, addend: 0x0, symName: _image_format_al44, symObjAddr: 0x0, symBinAddr: 0xBE480, symSize: 0x184 }
+  - { offset: 0x1075D5, size: 0x8, addend: 0x0, symName: _image_format_al44, symObjAddr: 0x0, symBinAddr: 0xBE480, symSize: 0x184 }
+  - { offset: 0x10791A, size: 0x8, addend: 0x0, symName: _image_format_al22, symObjAddr: 0x0, symBinAddr: 0xBE610, symSize: 0x184 }
+  - { offset: 0x107A13, size: 0x8, addend: 0x0, symName: _image_format_al22, symObjAddr: 0x0, symBinAddr: 0xBE610, symSize: 0x184 }
+  - { offset: 0x107D58, size: 0x8, addend: 0x0, symName: _image_format_l8, symObjAddr: 0x0, symBinAddr: 0xBE7A0, symSize: 0x187 }
+  - { offset: 0x107E51, size: 0x8, addend: 0x0, symName: _image_format_l8, symObjAddr: 0x0, symBinAddr: 0xBE7A0, symSize: 0x187 }
+  - { offset: 0x108196, size: 0x8, addend: 0x0, symName: _image_format_l4, symObjAddr: 0x0, symBinAddr: 0xBE930, symSize: 0x194 }
+  - { offset: 0x10828F, size: 0x8, addend: 0x0, symName: _image_format_l4, symObjAddr: 0x0, symBinAddr: 0xBE930, symSize: 0x194 }
+  - { offset: 0x1085D4, size: 0x8, addend: 0x0, symName: _image_format_l2, symObjAddr: 0x0, symBinAddr: 0xBEAD0, symSize: 0x184 }
+  - { offset: 0x1086CD, size: 0x8, addend: 0x0, symName: _image_format_l2, symObjAddr: 0x0, symBinAddr: 0xBEAD0, symSize: 0x184 }
+  - { offset: 0x108A12, size: 0x8, addend: 0x0, symName: _image_format_l1, symObjAddr: 0x0, symBinAddr: 0xBEC60, symSize: 0x184 }
+  - { offset: 0x108B0B, size: 0x8, addend: 0x0, symName: _image_format_l1, symObjAddr: 0x0, symBinAddr: 0xBEC60, symSize: 0x184 }
+  - { offset: 0x108E50, size: 0x8, addend: 0x0, symName: _image_format_a8, symObjAddr: 0x0, symBinAddr: 0xBEDF0, symSize: 0x120 }
+  - { offset: 0x108F81, size: 0x8, addend: 0x0, symName: _image_format_a8, symObjAddr: 0x0, symBinAddr: 0xBEDF0, symSize: 0x120 }
+  - { offset: 0x10933D, size: 0x8, addend: 0x0, symName: _image_format_a4, symObjAddr: 0x0, symBinAddr: 0xBEF10, symSize: 0x140 }
+  - { offset: 0x10946E, size: 0x8, addend: 0x0, symName: _image_format_a4, symObjAddr: 0x0, symBinAddr: 0xBEF10, symSize: 0x140 }
+  - { offset: 0x10981E, size: 0x8, addend: 0x0, symName: _image_format_a2, symObjAddr: 0x0, symBinAddr: 0xBF050, symSize: 0x1D8 }
+  - { offset: 0x10994F, size: 0x8, addend: 0x0, symName: _image_format_a2, symObjAddr: 0x0, symBinAddr: 0xBF050, symSize: 0x1D8 }
+  - { offset: 0x109CFF, size: 0x8, addend: 0x0, symName: _image_format_a1, symObjAddr: 0x0, symBinAddr: 0xBF230, symSize: 0x218 }
+  - { offset: 0x109E30, size: 0x8, addend: 0x0, symName: _image_format_a1, symObjAddr: 0x0, symBinAddr: 0xBF230, symSize: 0x218 }
+  - { offset: 0x10A1E0, size: 0x8, addend: 0x0, symName: _convert_truecolor_to_indexcolor, symObjAddr: 0x0, symBinAddr: 0xBF450, symSize: 0x1300 }
+  - { offset: 0x10AC31, size: 0x8, addend: 0x0, symName: _convert_truecolor_to_indexcolor, symObjAddr: 0x0, symBinAddr: 0xBF450, symSize: 0x1300 }
+  - { offset: 0x10B281, size: 0x8, addend: 0x0, symName: _log_callback, symObjAddr: 0x1300, symBinAddr: 0xC0750, symSize: 0x6 }
+  - { offset: 0x10B301, size: 0x8, addend: 0x0, symName: _image_get_num, symObjAddr: 0x0, symBinAddr: 0xC0760, symSize: 0x20 }
+  - { offset: 0x10B59E, size: 0x8, addend: 0x0, symName: _image_get_num, symObjAddr: 0x0, symBinAddr: 0xC0760, symSize: 0x20 }
+  - { offset: 0x10B5CF, size: 0x8, addend: 0x0, symName: _image_get_size, symObjAddr: 0x20, symBinAddr: 0xC0780, symSize: 0x20 }
+  - { offset: 0x10B5D7, size: 0x8, addend: 0x0, symName: _image_packet, symObjAddr: 0x40, symBinAddr: 0xC07A0, symSize: 0x120 }
+  - { offset: 0x10B654, size: 0x8, addend: 0x0, symName: _image_packet, symObjAddr: 0x40, symBinAddr: 0xC07A0, symSize: 0x120 }
+  - { offset: 0x10B715, size: 0x8, addend: 0x0, symName: _image_packet_destroy, symObjAddr: 0x160, symBinAddr: 0xC08C0, symSize: 0x74 }
+  - { offset: 0x10B7AC, size: 0x8, addend: 0x0, symName: _image_jlui_packet, symObjAddr: 0x0, symBinAddr: 0xC0940, symSize: 0x2DD }
+  - { offset: 0x10BADE, size: 0x8, addend: 0x0, symName: _image_jlui_packet, symObjAddr: 0x0, symBinAddr: 0xC0940, symSize: 0x2DD }
+  - { offset: 0x10BDF6, size: 0x8, addend: 0x0, symName: _image_lvgl_packet, symObjAddr: 0x0, symBinAddr: 0xC0C20, symSize: 0x1DA }
+  - { offset: 0x10C1FB, size: 0x8, addend: 0x0, symName: _image_lvgl_packet, symObjAddr: 0x0, symBinAddr: 0xC0C20, symSize: 0x1DA }
+  - { offset: 0x10C4DB, size: 0x8, addend: 0x0, symName: _liq_max3, symObjAddr: 0x0, symBinAddr: 0xC0E00, symSize: 0x430 }
+  - { offset: 0x10C4ED, size: 0x8, addend: 0x0, symName: _liq_max3, symObjAddr: 0x0, symBinAddr: 0xC0E00, symSize: 0x430 }
+  - { offset: 0x10C633, size: 0x8, addend: 0x0, symName: _liq_min3, symObjAddr: 0x430, symBinAddr: 0xC1230, symSize: 0x430 }
+  - { offset: 0x10C83F, size: 0x8, addend: 0x0, symName: _liq_blur, symObjAddr: 0x860, symBinAddr: 0xC1660, symSize: 0xE0C }
+  - { offset: 0x10CAE3, size: 0x8, addend: 0x0, symName: _kmeans_init, symObjAddr: 0x0, symBinAddr: 0xC2470, symSize: 0x30 }
+  - { offset: 0x10CAF5, size: 0x8, addend: 0x0, symName: _kmeans_init, symObjAddr: 0x0, symBinAddr: 0xC2470, symSize: 0x30 }
+  - { offset: 0x10CB2C, size: 0x8, addend: 0x0, symName: _kmeans_update_color, symObjAddr: 0x30, symBinAddr: 0xC24A0, symSize: 0x60 }
+  - { offset: 0x10CB75, size: 0x8, addend: 0x0, symName: _kmeans_finalize, symObjAddr: 0x90, symBinAddr: 0xC2500, symSize: 0x230 }
+  - { offset: 0x10CEAD, size: 0x8, addend: 0x0, symName: _kmeans_do_iteration, symObjAddr: 0x2C0, symBinAddr: 0xC2730, symSize: 0x1F1 }
+  - { offset: 0x10D207, size: 0x8, addend: 0x0, symName: _liq_remap_progress, symObjAddr: 0x0, symBinAddr: 0xC2930, symSize: 0x20 }
+  - { offset: 0x10D233, size: 0x8, addend: 0x0, symName: _liq_freed_magic, symObjAddr: 0x8B20, symBinAddr: 0x10F9C0, symSize: 0x0 }
+  - { offset: 0x10D25A, size: 0x8, addend: 0x0, symName: _liq_attr_magic, symObjAddr: 0x8B25, symBinAddr: 0x10F9C5, symSize: 0x0 }
+  - { offset: 0x10D27C, size: 0x8, addend: 0x0, symName: _liq_result_magic, symObjAddr: 0x8B2E, symBinAddr: 0x10F9CE, symSize: 0x0 }
+  - { offset: 0x10D29E, size: 0x8, addend: 0x0, symName: _liq_image_magic, symObjAddr: 0x8B39, symBinAddr: 0x10F9D9, symSize: 0x0 }
+  - { offset: 0x10D2C0, size: 0x8, addend: 0x0, symName: _liq_histogram_magic, symObjAddr: 0x8B43, symBinAddr: 0x10F9E3, symSize: 0x0 }
+  - { offset: 0x10D2E2, size: 0x8, addend: 0x0, symName: _liq_remapping_result_magic, symObjAddr: 0x8B60, symBinAddr: 0x10FA00, symSize: 0x0 }
+  - { offset: 0x10D6BF, size: 0x8, addend: 0x0, symName: _liq_remap_progress, symObjAddr: 0x0, symBinAddr: 0xC2930, symSize: 0x20 }
+  - { offset: 0x10D6EC, size: 0x8, addend: 0x0, symName: _liq_crash_if_invalid_handle_pointer_given, symObjAddr: 0x20, symBinAddr: 0xC2950, symSize: 0x50 }
+  - { offset: 0x10D72E, size: 0x8, addend: 0x0, symName: _liq_crash_if_invalid_pointer_given, symObjAddr: 0x70, symBinAddr: 0xC29A0, symSize: 0x20 }
+  - { offset: 0x10D7C9, size: 0x8, addend: 0x0, symName: _liq_set_max_colors, symObjAddr: 0x13B0, symBinAddr: 0xC29C0, symSize: 0x50 }
+  - { offset: 0x10D9B2, size: 0x8, addend: 0x0, symName: _liq_set_output_gamma, symObjAddr: 0x15D0, symBinAddr: 0xC2A10, symSize: 0xB0 }
+  - { offset: 0x10DA37, size: 0x8, addend: 0x0, symName: _liq_set_log_callback, symObjAddr: 0x1750, symBinAddr: 0xC2AC0, symSize: 0x50 }
+  - { offset: 0x10DB61, size: 0x8, addend: 0x0, symName: _liq_attr_create, symObjAddr: 0x17E0, symBinAddr: 0xC2B10, symSize: 0x100 }
+  - { offset: 0x10DC14, size: 0x8, addend: 0x0, symName: _liq_attr_destroy, symObjAddr: 0x19E0, symBinAddr: 0xC2C10, symSize: 0x50 }
+  - { offset: 0x10DC67, size: 0x8, addend: 0x0, symName: _liq_aligned_malloc, symObjAddr: 0x1AB0, symBinAddr: 0xC2C60, symSize: 0x40 }
+  - { offset: 0x10DC9E, size: 0x8, addend: 0x0, symName: _liq_aligned_free, symObjAddr: 0x1AF0, symBinAddr: 0xC2CA0, symSize: 0x20 }
+  - { offset: 0x10DF91, size: 0x8, addend: 0x0, symName: _liq_image_set_memory_ownership, symObjAddr: 0x1D60, symBinAddr: 0xC2CC0, symSize: 0x150 }
+  - { offset: 0x10E246, size: 0x8, addend: 0x0, symName: _liq_image_destroy, symObjAddr: 0x2010, symBinAddr: 0xC2E10, symSize: 0x140 }
+  - { offset: 0x10E412, size: 0x8, addend: 0x0, symName: _liq_image_create_internal, symObjAddr: 0x2240, symBinAddr: 0xC2F50, symSize: 0x200 }
+  - { offset: 0x10E56F, size: 0x8, addend: 0x0, symName: _liq_image_create_rgba_rows, symObjAddr: 0x2440, symBinAddr: 0xC3150, symSize: 0x160 }
+  - { offset: 0x10E6AF, size: 0x8, addend: 0x0, symName: _liq_executing_user_callback, symObjAddr: 0x2790, symBinAddr: 0xC32B0, symSize: 0x20 }
+  - { offset: 0x10E804, size: 0x8, addend: 0x0, symName: _liq_image_get_row_f_init, symObjAddr: 0x27B0, symBinAddr: 0xC32D0, symSize: 0x240 }
+  - { offset: 0x10E99A, size: 0x8, addend: 0x0, symName: _liq_image_get_row_f, symObjAddr: 0x29F0, symBinAddr: 0xC3510, symSize: 0x170 }
+  - { offset: 0x10EADA, size: 0x8, addend: 0x0, symName: _liq_image_get_width, symObjAddr: 0x2B60, symBinAddr: 0xC3680, symSize: 0x30 }
+  - { offset: 0x10EB0E, size: 0x8, addend: 0x0, symName: _liq_image_get_height, symObjAddr: 0x2B90, symBinAddr: 0xC36B0, symSize: 0x30 }
+  - { offset: 0x10EB42, size: 0x8, addend: 0x0, symName: _liq_image_free_rgba_source, symObjAddr: 0x2BC0, symBinAddr: 0xC36E0, symSize: 0x90 }
+  - { offset: 0x10EBE9, size: 0x8, addend: 0x0, symName: _liq_image_quantize, symObjAddr: 0x2D50, symBinAddr: 0xC3770, symSize: 0x180 }
+  - { offset: 0x10ED2D, size: 0x8, addend: 0x0, symName: _liq_histogram_add_image, symObjAddr: 0x2ED0, symBinAddr: 0xC38F0, symSize: 0x380 }
+  - { offset: 0x10F4C9, size: 0x8, addend: 0x0, symName: _liq_histogram_quantize_internal, symObjAddr: 0x3250, symBinAddr: 0xC3C70, symSize: 0x1F40 }
+  - { offset: 0x10FB3E, size: 0x8, addend: 0x0, symName: _liq_set_dithering_level, symObjAddr: 0x51B0, symBinAddr: 0xC5BB0, symSize: 0xB0 }
+  - { offset: 0x10FBA6, size: 0x8, addend: 0x0, symName: _liq_get_output_gamma, symObjAddr: 0x5260, symBinAddr: 0xC5C60, symSize: 0x40 }
+  - { offset: 0x10FBDA, size: 0x8, addend: 0x0, symName: _liq_result_destroy, symObjAddr: 0x52A0, symBinAddr: 0xC5CA0, symSize: 0xC0 }
+  - { offset: 0x10FC2D, size: 0x8, addend: 0x0, symName: _liq_get_quantization_error, symObjAddr: 0x5360, symBinAddr: 0xC5D60, symSize: 0x60 }
+  - { offset: 0x10FC86, size: 0x8, addend: 0x0, symName: _liq_get_quantization_quality, symObjAddr: 0x5420, symBinAddr: 0xC5DC0, symSize: 0x8C0 }
+  - { offset: 0x10FCFF, size: 0x8, addend: 0x0, symName: _liq_get_remapping_quality, symObjAddr: 0x5CE0, symBinAddr: 0xC6680, symSize: 0x8D0 }
+  - { offset: 0x10FD78, size: 0x8, addend: 0x0, symName: _liq_get_palette, symObjAddr: 0x65B0, symBinAddr: 0xC6F50, symSize: 0x70 }
+  - { offset: 0x10FE2F, size: 0x8, addend: 0x0, symName: _set_rounded_palette, symObjAddr: 0x6620, symBinAddr: 0xC6FC0, symSize: 0x330 }
+  - { offset: 0x10FFC6, size: 0x8, addend: 0x0, symName: _contrast_maps, symObjAddr: 0x6B20, symBinAddr: 0xC72F0, symSize: 0x590 }
+  - { offset: 0x110206, size: 0x8, addend: 0x0, symName: _liq_verbose_printf, symObjAddr: 0x70B0, symBinAddr: 0xC7880, symSize: 0x130 }
+  - { offset: 0x1102F0, size: 0x8, addend: 0x0, symName: _liq_write_remapped_image_rows, symObjAddr: 0x7330, symBinAddr: 0xC79B0, symSize: 0x3D0 }
+  - { offset: 0x1102F8, size: 0x8, addend: 0x0, symName: _update_dither_map, symObjAddr: 0x7700, symBinAddr: 0xC7D80, symSize: 0x910 }
+  - { offset: 0x11044E, size: 0x8, addend: 0x0, symName: _update_dither_map, symObjAddr: 0x7700, symBinAddr: 0xC7D80, symSize: 0x910 }
+  - { offset: 0x1105BC, size: 0x8, addend: 0x0, symName: _add_fixed_colors_to_palette, symObjAddr: 0x8020, symBinAddr: 0xC8690, symSize: 0x270 }
+  - { offset: 0x1106A2, size: 0x8, addend: 0x0, symName: _adjust_histogram_callback, symObjAddr: 0x8290, symBinAddr: 0xC8900, symSize: 0x30 }
+  - { offset: 0x1106E0, size: 0x8, addend: 0x0, symName: _compare_popularity, symObjAddr: 0x82C0, symBinAddr: 0xC8930, symSize: 0x1B }
+  - { offset: 0x110851, size: 0x8, addend: 0x0, symName: _mediancut, symObjAddr: 0x0, symBinAddr: 0xC8950, symSize: 0x11C0 }
+  - { offset: 0x1111F1, size: 0x8, addend: 0x0, symName: _mediancut, symObjAddr: 0x0, symBinAddr: 0xC8950, symSize: 0x11C0 }
+  - { offset: 0x111C67, size: 0x8, addend: 0x0, symName: _box_init, symObjAddr: 0x11C0, symBinAddr: 0xC9B10, symSize: 0x1D0 }
+  - { offset: 0x111EA0, size: 0x8, addend: 0x0, symName: _comparevariance, symObjAddr: 0x1390, symBinAddr: 0xC9CE0, symSize: 0x23 }
+  - { offset: 0x111F24, size: 0x8, addend: 0x0, symName: _mempool_create, symObjAddr: 0x0, symBinAddr: 0xC9D10, symSize: 0x140 }
+  - { offset: 0x112034, size: 0x8, addend: 0x0, symName: _mempool_create, symObjAddr: 0x0, symBinAddr: 0xC9D10, symSize: 0x140 }
+  - { offset: 0x1120EE, size: 0x8, addend: 0x0, symName: _mempool_alloc, symObjAddr: 0x140, symBinAddr: 0xC9E50, symSize: 0x30 }
+  - { offset: 0x1120F6, size: 0x8, addend: 0x0, symName: _mempool_destroy, symObjAddr: 0x170, symBinAddr: 0xC9E80, symSize: 0x26 }
+  - { offset: 0x11213E, size: 0x8, addend: 0x0, symName: _mempool_destroy, symObjAddr: 0x170, symBinAddr: 0xC9E80, symSize: 0x26 }
+  - { offset: 0x1121B6, size: 0x8, addend: 0x0, symName: _nearest_init, symObjAddr: 0x0, symBinAddr: 0xC9EB0, symSize: 0x1D0 }
+  - { offset: 0x112232, size: 0x8, addend: 0x0, symName: _nearest_init, symObjAddr: 0x0, symBinAddr: 0xC9EB0, symSize: 0x1D0 }
+  - { offset: 0x112514, size: 0x8, addend: 0x0, symName: _vp_create_node, symObjAddr: 0x1D0, symBinAddr: 0xCA080, symSize: 0x340 }
+  - { offset: 0x1126DF, size: 0x8, addend: 0x0, symName: _vp_search_node, symObjAddr: 0x510, symBinAddr: 0xCA3C0, symSize: 0x1E0 }
+  - { offset: 0x112845, size: 0x8, addend: 0x0, symName: _nearest_search, symObjAddr: 0x6F0, symBinAddr: 0xCA5A0, symSize: 0xC0 }
+  - { offset: 0x11291C, size: 0x8, addend: 0x0, symName: _nearest_free, symObjAddr: 0x7B0, symBinAddr: 0xCA660, symSize: 0x20 }
+  - { offset: 0x11294A, size: 0x8, addend: 0x0, symName: _vp_compare_distance, symObjAddr: 0x7D0, symBinAddr: 0xCA680, symSize: 0x19 }
+  - { offset: 0x112C40, size: 0x8, addend: 0x0, symName: _pam_computeacolorhash, symObjAddr: 0x0, symBinAddr: 0xCA6A0, symSize: 0x180 }
+  - { offset: 0x112CA0, size: 0x8, addend: 0x0, symName: _pam_computeacolorhash, symObjAddr: 0x0, symBinAddr: 0xCA6A0, symSize: 0x180 }
+  - { offset: 0x112DFB, size: 0x8, addend: 0x0, symName: _pam_add_to_hash, symObjAddr: 0x180, symBinAddr: 0xCA820, symSize: 0x200 }
+  - { offset: 0x112F2C, size: 0x8, addend: 0x0, symName: _pam_allocacolorhash, symObjAddr: 0x380, symBinAddr: 0xCAA20, symSize: 0xE0 }
+  - { offset: 0x113391, size: 0x8, addend: 0x0, symName: _pam_acolorhashtoacolorhist, symObjAddr: 0x460, symBinAddr: 0xCAB00, symSize: 0x750 }
+  - { offset: 0x1136D8, size: 0x8, addend: 0x0, symName: _pam_freeacolorhist, symObjAddr: 0xBB0, symBinAddr: 0xCB250, symSize: 0x20 }
+  - { offset: 0x1136FB, size: 0x8, addend: 0x0, symName: _to_f_set_gamma, symObjAddr: 0xBD0, symBinAddr: 0xCB270, symSize: 0x100 }
+  - { offset: 0x113746, size: 0x8, addend: 0x0, symName: _pam_freeacolorhash, symObjAddr: 0xCD0, symBinAddr: 0xCB370, symSize: 0x20 }
+  - { offset: 0x113776, size: 0x8, addend: 0x0, symName: _pam_colormap, symObjAddr: 0xCF0, symBinAddr: 0xCB390, symSize: 0x60 }
+  - { offset: 0x1138F8, size: 0x8, addend: 0x0, symName: _pam_duplicate_colormap, symObjAddr: 0xD50, symBinAddr: 0xCB3F0, symSize: 0xA0 }
+  - { offset: 0x11399A, size: 0x8, addend: 0x0, symName: _pam_freecolormap, symObjAddr: 0xDF0, symBinAddr: 0xCB490, symSize: 0x10 }
+  - { offset: 0x113A68, size: 0x8, addend: 0x0, symName: _remove_fixed_colors_from_histogram, symObjAddr: 0xE00, symBinAddr: 0xCB4A0, symSize: 0x100 }
+  - { offset: 0x113B67, size: 0x8, addend: 0x0, symName: _histogram_to_palette, symObjAddr: 0xF00, symBinAddr: 0xCB5A0, symSize: 0xC0 }
+  - { offset: 0x113C3D, size: 0x8, addend: 0x0, symName: _hist_reset_colors, symObjAddr: 0xFC0, symBinAddr: 0xCB660, symSize: 0x48 }
+  - { offset: 0x113E72, size: 0x8, addend: 0x0, symName: _remap_to_palette, symObjAddr: 0x0, symBinAddr: 0xCB6B0, symSize: 0x460 }
+  - { offset: 0x113FA2, size: 0x8, addend: 0x0, symName: _remap_to_palette, symObjAddr: 0x0, symBinAddr: 0xCB6B0, symSize: 0x460 }
+  - { offset: 0x114231, size: 0x8, addend: 0x0, symName: _remap_to_palette_floyd, symObjAddr: 0x460, symBinAddr: 0xCBB10, symSize: 0x88D }
+...

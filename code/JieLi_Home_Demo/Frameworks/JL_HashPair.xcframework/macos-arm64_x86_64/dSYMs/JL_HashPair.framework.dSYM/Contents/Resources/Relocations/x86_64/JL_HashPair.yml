@@ -1,0 +1,59 @@
+---
+triple:          'x86_64-apple-darwin'
+binary-path:     '/Volumes/O/AGit/iOS/JL_PiHome/JL_BLEKit/TempBuild/JL_HashPair/macosx/Build/Products/Release/JL_HashPair.framework/Versions/A/JL_HashPair'
+relocations:
+  - { offset: 0xC8C0E, size: 0x8, addend: 0x0, symName: _JL_HashPairVersionString, symObjAddr: 0x0, symBinAddr: 0x2CE0, symSize: 0x0 }
+  - { offset: 0xC8C43, size: 0x8, addend: 0x0, symName: _JL_HashPairVersionNumber, symObjAddr: 0x30, symBinAddr: 0x2D10, symSize: 0x0 }
+  - { offset: 0xC8C80, size: 0x8, addend: 0x0, symName: '-[JLHashHandler init]', symObjAddr: 0x0, symBinAddr: 0xBD8, symSize: 0x2F }
+  - { offset: 0xC8CA8, size: 0x8, addend: 0x0, symName: _addr, symObjAddr: 0x1B80, symBinAddr: 0x74E0, symSize: 0x0 }
+  - { offset: 0xC8CD1, size: 0x8, addend: 0x0, symName: _link_key, symObjAddr: 0x1B90, symBinAddr: 0x74F0, symSize: 0x0 }
+  - { offset: 0xC8E63, size: 0x8, addend: 0x0, symName: '-[JLHashHandler init]', symObjAddr: 0x0, symBinAddr: 0xBD8, symSize: 0x2F }
+  - { offset: 0xC8E9A, size: 0x8, addend: 0x0, symName: '+[JLHashHandler sdkVersion]', symObjAddr: 0x2F, symBinAddr: 0xC07, symSize: 0x48 }
+  - { offset: 0xC8EE3, size: 0x8, addend: 0x0, symName: '-[JLHashHandler hashResetPair]', symObjAddr: 0x77, symBinAddr: 0xC4F, symSize: 0x129 }
+  - { offset: 0xC8FF1, size: 0x8, addend: 0x0, symName: '-[JLHashHandler rcspMakePkg:needRes:Opcode:playload:]', symObjAddr: 0x1A0, symBinAddr: 0xD78, symSize: 0x1C8 }
+  - { offset: 0xC92F4, size: 0x8, addend: 0x0, symName: '-[JLHashHandler bluetoothPairingKey:Result:]', symObjAddr: 0x368, symBinAddr: 0xF40, symSize: 0x1C6 }
+  - { offset: 0xC950B, size: 0x8, addend: 0x0, symName: '-[JLHashHandler inputPairData:]', symObjAddr: 0x52E, symBinAddr: 0x1106, symSize: 0x426 }
+  - { offset: 0xC9864, size: 0x8, addend: 0x0, symName: '-[JLHashHandler stopAuthPair]', symObjAddr: 0x954, symBinAddr: 0x152C, symSize: 0x6B }
+  - { offset: 0xC98E8, size: 0x8, addend: 0x0, symName: '-[JLHashHandler sendCheckData:withCode:]', symObjAddr: 0x9BF, symBinAddr: 0x1597, symSize: 0x156 }
+  - { offset: 0xC9A51, size: 0x8, addend: 0x0, symName: '-[JLHashHandler startTimeout]', symObjAddr: 0xB15, symBinAddr: 0x16ED, symSize: 0xAC }
+  - { offset: 0xC9AC8, size: 0x8, addend: 0x0, symName: '-[JLHashHandler stopTimeout]', symObjAddr: 0xBC1, symBinAddr: 0x1799, symSize: 0x39 }
+  - { offset: 0xC9B13, size: 0x8, addend: 0x0, symName: '-[JLHashHandler timeoutAction]', symObjAddr: 0xBFA, symBinAddr: 0x17D2, symSize: 0x7D }
+  - { offset: 0xC9B8D, size: 0x8, addend: 0x0, symName: '-[JLHashHandler data:R:L:]', symObjAddr: 0xC77, symBinAddr: 0x184F, symSize: 0xB4 }
+  - { offset: 0xC9C8B, size: 0x8, addend: 0x0, symName: '-[JLHashHandler dataToInt:]', symObjAddr: 0xD2B, symBinAddr: 0x1903, symSize: 0x116 }
+  - { offset: 0xC9DDB, size: 0x8, addend: 0x0, symName: '-[JLHashHandler dataChangeToString:]', symObjAddr: 0xE41, symBinAddr: 0x1A19, symSize: 0x15B }
+  - { offset: 0xC9F36, size: 0x8, addend: 0x0, symName: '-[JLHashHandler StringToInt:]', symObjAddr: 0xF9C, symBinAddr: 0x1B74, symSize: 0x19C }
+  - { offset: 0xCA105, size: 0x8, addend: 0x0, symName: '-[JLHashHandler delegate]', symObjAddr: 0x1138, symBinAddr: 0x1D10, symSize: 0x16 }
+  - { offset: 0xCA13C, size: 0x8, addend: 0x0, symName: '-[JLHashHandler setDelegate:]', symObjAddr: 0x114E, symBinAddr: 0x1D26, symSize: 0x11 }
+  - { offset: 0xCA17D, size: 0x8, addend: 0x0, symName: '-[JLHashHandler .cxx_destruct]', symObjAddr: 0x115F, symBinAddr: 0x1D37, symSize: 0x5D }
+  - { offset: 0xCA299, size: 0x8, addend: 0x0, symName: '+[BtHash share]', symObjAddr: 0x0, symBinAddr: 0x1D94, symSize: 0x22 }
+  - { offset: 0xCA2A7, size: 0x8, addend: 0x0, symName: '+[BtHash share]', symObjAddr: 0x0, symBinAddr: 0x1D94, symSize: 0x22 }
+  - { offset: 0xCA2D1, size: 0x8, addend: 0x0, symName: _share.bt, symObjAddr: 0x1D90, symBinAddr: 0x7500, symSize: 0x0 }
+  - { offset: 0xCA2E7, size: 0x8, addend: 0x0, symName: _share.onceToken, symObjAddr: 0x1D98, symBinAddr: 0x7508, symSize: 0x0 }
+  - { offset: 0xCA37B, size: 0x8, addend: 0x0, symName: '+[BtHash share].cold.1', symObjAddr: 0xDE, symBinAddr: 0x2B1F, symSize: 0x18 }
+  - { offset: 0xCA3A9, size: 0x8, addend: 0x0, symName: '___15+[BtHash share]_block_invoke', symObjAddr: 0x22, symBinAddr: 0x1DB6, symSize: 0x25 }
+  - { offset: 0xCA3DC, size: 0x8, addend: 0x0, symName: '-[BtHash btCon:andPlaintextLen:andKey:andKeyLen:andMac:]', symObjAddr: 0x47, symBinAddr: 0x1DDB, symSize: 0x1C }
+  - { offset: 0xCA4B7, size: 0x8, addend: 0x0, symName: '+[BtHash decryptWithPlaintext:andPlaintextLen:andKey:andKeyLen:andMac:]', symObjAddr: 0x63, symBinAddr: 0x1DF7, symSize: 0x7B }
+  - { offset: 0xCA67A, size: 0x8, addend: 0x0, symName: _TE0, symObjAddr: 0x0, symBinAddr: 0x2D30, symSize: 0x0 }
+  - { offset: 0xCA6B0, size: 0x8, addend: 0x0, symName: _TE1, symObjAddr: 0x400, symBinAddr: 0x3130, symSize: 0x0 }
+  - { offset: 0xCA6C6, size: 0x8, addend: 0x0, symName: _TE2, symObjAddr: 0x800, symBinAddr: 0x3530, symSize: 0x0 }
+  - { offset: 0xCA6DC, size: 0x8, addend: 0x0, symName: _TE3, symObjAddr: 0xC00, symBinAddr: 0x3930, symSize: 0x0 }
+  - { offset: 0xCA6F3, size: 0x8, addend: 0x0, symName: _Te4_0, symObjAddr: 0x1000, symBinAddr: 0x3D30, symSize: 0x0 }
+  - { offset: 0xCA70A, size: 0x8, addend: 0x0, symName: _Te4_1, symObjAddr: 0x1400, symBinAddr: 0x4130, symSize: 0x0 }
+  - { offset: 0xCA721, size: 0x8, addend: 0x0, symName: _Te4_2, symObjAddr: 0x1800, symBinAddr: 0x4530, symSize: 0x0 }
+  - { offset: 0xCA738, size: 0x8, addend: 0x0, symName: _Te4_3, symObjAddr: 0x1C00, symBinAddr: 0x4930, symSize: 0x0 }
+  - { offset: 0xCA74F, size: 0x8, addend: 0x0, symName: _rcon, symObjAddr: 0x2000, symBinAddr: 0x4D30, symSize: 0x0 }
+  - { offset: 0xCA799, size: 0x8, addend: 0x0, symName: _btcon_hash, symObjAddr: 0x0, symBinAddr: 0x1E72, symSize: 0x539 }
+  - { offset: 0xCA7B4, size: 0x8, addend: 0x0, symName: _key_mask, symObjAddr: 0x560, symBinAddr: 0x4D80, symSize: 0x0 }
+  - { offset: 0xCA7EA, size: 0x8, addend: 0x0, symName: _oidx, symObjAddr: 0x580, symBinAddr: 0x4DA0, symSize: 0x0 }
+  - { offset: 0xCA80C, size: 0x8, addend: 0x0, symName: _rijndael_eK, symObjAddr: 0x18D0, symBinAddr: 0x7510, symSize: 0x0 }
+  - { offset: 0xCA965, size: 0x8, addend: 0x0, symName: _btcon_hash, symObjAddr: 0x0, symBinAddr: 0x1E72, symSize: 0x539 }
+  - { offset: 0xCAB75, size: 0x8, addend: 0x0, symName: _function_jieli, symObjAddr: 0x0, symBinAddr: 0x23AB, symSize: 0x118 }
+  - { offset: 0xCAB8F, size: 0x8, addend: 0x0, symName: _B, symObjAddr: 0x7D0, symBinAddr: 0x4E00, symSize: 0x0 }
+  - { offset: 0xCABCA, size: 0x8, addend: 0x0, symName: _etable, symObjAddr: 0x8E0, symBinAddr: 0x4F10, symSize: 0x0 }
+  - { offset: 0xCABED, size: 0x8, addend: 0x0, symName: _ltable, symObjAddr: 0x9E0, symBinAddr: 0x5010, symSize: 0x0 }
+  - { offset: 0xCACA7, size: 0x8, addend: 0x0, symName: _function_jieli, symObjAddr: 0x0, symBinAddr: 0x23AB, symSize: 0x118 }
+  - { offset: 0xCAE12, size: 0x8, addend: 0x0, symName: _roundkeygenerate, symObjAddr: 0x16D, symBinAddr: 0x2518, symSize: 0xF4 }
+  - { offset: 0xCAED4, size: 0x8, addend: 0x0, symName: _function_Ar01, symObjAddr: 0x261, symBinAddr: 0x260C, symSize: 0x491 }
+  - { offset: 0xCB0B0, size: 0x8, addend: 0x0, symName: _JL_CRC16, symObjAddr: 0x118, symBinAddr: 0x24C3, symSize: 0x55 }
+  - { offset: 0xCB1F9, size: 0x8, addend: 0x0, symName: _premute, symObjAddr: 0x6F2, symBinAddr: 0x2A9D, symSize: 0x82 }
+...

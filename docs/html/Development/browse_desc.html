@@ -6,7 +6,7 @@
   <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>3 目录浏览 &mdash; 杰理之家开发文档(IOS) 1.14.0 文档</title>
+  <title>3. 目录浏览 &mdash; 杰理之家开发文档(iOS) 1.16.0 文档</title>
       <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=b86133f3" />
       <link rel="stylesheet" type="text/css" href="../_static/css/theme.css?v=9edc463e" />
       <link rel="stylesheet" type="text/css" href="../_static/graphviz.css?v=4ae1632d" />
@@ -15,16 +15,374 @@
   
       <script src="../_static/jquery.js?v=5d32c60e"></script>
       <script src="../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
-      <script src="../_static/documentation_options.js?v=5f634838"></script>
+      <script src="../_static/documentation_options.js?v=ba97674d"></script>
       <script src="../_static/doctools.js?v=fd6eb6e6"></script>
       <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
       <script src="../_static/translations.js?v=540d3cec"></script>
+      <script type="module">import mermaid from "https://cdn.jsdelivr.net/npm/mermaid@11.12.1/dist/mermaid.esm.min.mjs";
+
+
+
+
+
+const initStyles = () => {
+    const defaultStyle = document.createElement('style');
+    defaultStyle.textContent = "pre.mermaid {\n    /* Same as .mermaid-container > pre */\n    display: block;\n    width: 100%;\n}\n\npre.mermaid > svg {\n    /* Same as .mermaid-container > pre > svg */\n    height: 500px;\n    width: 100%;\n    max-width: 100% !important;\n}";
+    document.head.appendChild(defaultStyle);
+
+    const fullscreenStyle = document.createElement('style');
+    fullscreenStyle.textContent = ".mermaid-container {\n    position: relative;\n    display: flex;\n    flex-direction: row;\n    width: 100%;\n}\n\n.mermaid-container > pre {\n    display: block;\n    width: 100%;\n}\n\n.mermaid-container > pre > svg {\n    height: 500px;\n    width: 100%;\n    max-width: 100% !important;\n}\n\n.mermaid-fullscreen-btn {\n    position: absolute;\n    width: 28px;\n    height: 28px;\n    background: rgba(255, 255, 255, 0.95);\n    border: 1px solid rgba(0, 0, 0, 0.3);\n    border-radius: 4px;\n    cursor: pointer;\n    display: flex;\n    align-items: center;\n    justify-content: center;\n    transition: all 0.2s;\n    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.2);\n    font-size: 14px;\n    line-height: 1;\n    padding: 0;\n    color: #333;\n}\n\n.mermaid-fullscreen-btn:hover {\n    opacity: 100% !important;\n    background: rgba(255, 255, 255, 1);\n    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.3);\n    transform: scale(1.1);\n}\n\n.mermaid-fullscreen-btn.dark-theme {\n    background: rgba(50, 50, 50, 0.95);\n    border: 1px solid rgba(255, 255, 255, 0.3);\n    color: #e0e0e0;\n}\n\n.mermaid-fullscreen-btn.dark-theme:hover {\n    background: rgba(60, 60, 60, 1);\n    box-shadow: 0 3px 10px rgba(255, 255, 255, 0.2);\n}\n\n.mermaid-fullscreen-modal {\n    display: none;\n    position: fixed !important;\n    top: 0 !important;\n    left: 0 !important;\n    width: 95vw;\n    height: 100vh;\n    background: rgba(255, 255, 255, 0.98);\n    z-index: 9999;\n    padding: 20px;\n    overflow: auto;\n}\n\n.mermaid-fullscreen-modal.dark-theme {\n    background: rgba(0, 0, 0, 0.98);\n}\n\n.mermaid-fullscreen-modal.active {\n    display: flex;\n    align-items: center;\n    justify-content: center;\n}\n\n.mermaid-container-fullscreen {\n    position: relative;\n    width: 95vw;\n    height: 90vh;\n    max-width: 95vw;\n    max-height: 90vh;\n    background: white;\n    border-radius: 8px;\n    padding: 20px;\n    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.3);\n    overflow: auto;\n    display: flex;\n    align-items: center;\n    justify-content: center;\n}\n\n.mermaid-container-fullscreen.dark-theme {\n    background: #1a1a1a;\n    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.8);\n}\n\n.mermaid-container-fullscreen pre.mermaid {\n    width: 100%;\n    height: 100%;\n    display: flex;\n    align-items: center;\n    justify-content: center;\n}\n\n.mermaid-container-fullscreen .mermaid svg {\n    height: 100% !important;\n    width: 100% !important;\n    cursor: grab;\n}\n\n.mermaid-fullscreen-close {\n    position: fixed !important;\n    top: 20px !important;\n    right: 20px !important;\n    width: 40px;\n    height: 40px;\n    background: rgba(255, 255, 255, 0.95);\n    border: 1px solid rgba(0, 0, 0, 0.2);\n    border-radius: 50%;\n    cursor: pointer;\n    z-index: 10000;\n    display: flex;\n    align-items: center;\n    justify-content: center;\n    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);\n    transition: all 0.2s;\n    font-size: 24px;\n    line-height: 1;\n    color: #333;\n}\n\n.mermaid-fullscreen-close:hover {\n    background: white;\n    box-shadow: 0 6px 16px rgba(0, 0, 0, 0.4);\n    transform: scale(1.1);\n}\n\n.mermaid-fullscreen-close.dark-theme {\n    background: rgba(50, 50, 50, 0.95);\n    border: 1px solid rgba(255, 255, 255, 0.2);\n    color: #e0e0e0;\n}\n\n.mermaid-fullscreen-close.dark-theme:hover {\n    background: rgba(60, 60, 60, 1);\n    box-shadow: 0 6px 16px rgba(255, 255, 255, 0.2);\n}\n\n.mermaid-fullscreen-modal .mermaid-fullscreen-btn {\n    display: none !important;\n}";
+    document.head.appendChild(fullscreenStyle);
+}
+
+// Detect if page has dark background
+const isDarkTheme = () => {
+    // We use a set of heuristics:
+    // 1. Check for common dark mode classes or attributes
+    // 2. Check computed background color brightness
+    if (document.documentElement.classList.contains('dark') ||
+        document.documentElement.getAttribute('data-theme') === 'dark' ||
+        document.body.classList.contains('dark') ||
+        document.body.getAttribute('data-theme') === 'dark') {
+        // console.log("Dark theme detected via class/attribute");
+        return true;
+    }
+    if (document.documentElement.classList.contains('light') ||
+        document.documentElement.getAttribute('data-theme') === 'light' ||
+        document.body.classList.contains('light') ||
+        document.body.getAttribute('data-theme') === 'light') {
+        // console.log("Light theme detected via class/attribute");
+        return false;
+    }
+    if (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) {
+        // console.log("Dark theme detected via prefers-color-scheme");
+        return true;
+    }
+    const bgColor = window.getComputedStyle(document.body).backgroundColor;
+    const match = bgColor.match(/rgb\((\d+),\s*(\d+),\s*(\d+)/);
+    if (match) {
+        const r = parseInt(match[1]);
+        const g = parseInt(match[2]);
+        const b = parseInt(match[3]);
+        const brightness = (r * 299 + g * 587 + b * 114) / 1000;
+        // console.log("Background color brightness:", brightness);
+        return brightness < 128;
+    }
+    // console.log("No dark or light theme detected, defaulting to light theme");
+    return false;
+};
+
+let darkTheme = isDarkTheme();
+let modal = null;
+let modalContent = null;
+let previousScrollOffset = [window.scrollX, window.scrollY];
+let _lazyObserver = null;
+let _renderQueue = Promise.resolve();
+let closeModal = () => {};
+
+document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && modal?.classList.contains('active')) {
+        closeModal();
+    }
+});
+
+// Apply d3 zoom to each SVG. Idempotent: an SVG already wrapped is skipped,
+// so this is safe to call both for the initial batch and for diagrams that
+// render lazily once they become visible.
+const addZoomToSvgs = (svgs) => {
+    svgs.each(function() {
+        if (this.getAttribute('data-zoom-applied') === 'true') return;
+        var svg = d3.select(this);
+        svg.html("<g class='wrapper'>" + svg.html() + "</g>");
+        var inner = svg.select("g");
+        var zoom = d3.zoom().on("zoom", function(event) {
+            inner.attr("transform", event.transform);
+        });
+        svg.call(zoom);
+        this.setAttribute('data-zoom-applied', 'true');
+    });
+};
+
+const runMermaid = async (rerun) => {
+    console.log("Running mermaid diagrams, rerun =", rerun);
+    // clear all existing mermaid charts
+    let all_mermaids = document.querySelectorAll(".mermaid");
+
+    if (rerun) {
+        // Disconnect any previous lazy rendering observer
+        if (_lazyObserver) {
+            _lazyObserver.disconnect();
+            _lazyObserver = null;
+        }
+
+        all_mermaids.forEach((el) => {
+            el.removeAttribute('data-mermaid-deferred');
+            el.removeAttribute('data-mermaid-render-failed');
+            if(!el.hasAttribute("data-original-code")) {
+                // store original code
+                // console.log(`Storing original code for first run: `, el.innerHTML);
+                el.setAttribute('data-original-code', el.innerHTML);
+            }
+            if(el.getAttribute("data-processed") === "true") {
+                // remove and restore original
+                el.removeAttribute("data-processed");
+                // console.log(`Restoring original code for re-run: `, el.getAttribute('data-original-code'));
+                el.innerHTML = el.getAttribute('data-original-code');
+            } else {
+                // store original code
+                // console.log(`Storing original code for re-run: `, el.innerHTML);
+                el.setAttribute('data-original-code', el.innerHTML);
+            }
+        });
+
+        // Separate visible and hidden elements. Mermaid's layout engine measures
+        // text dimensions via the DOM, which fails for elements hidden by a parent
+        // (e.g., Reveal.js non-active slides, sphinx-design unopened tabs),
+        // producing broken SVGs. Render visible elements now, defer hidden ones.
+        const visible = [];
+        const hidden = [];
+        all_mermaids.forEach((el) => {
+            // offsetParent is null for display:none ancestors.
+            // getClientRects().length > 0 catches position:fixed elements
+            // (which also have null offsetParent but are still visible).
+            if (el.offsetParent !== null || el.getClientRects().length > 0) {
+                visible.push(el);
+            } else {
+                hidden.push(el);
+                el.setAttribute('data-mermaid-deferred', 'true');
+            }
+        });
+
+        if (visible.length > 0) {
+            try {
+                await mermaid.run({ nodes: visible });
+            } catch (e) {
+                console.error("Mermaid rendering failed:", e);
+            }
+        }
+
+        // Lazily render hidden elements when they become visible.
+        // Uses a promise chain (_renderQueue) to serialize rendering,
+        // since IntersectionObserver may report multiple entries at once
+        // and mermaid.run() is not safe to call concurrently.
+        if (hidden.length > 0) {
+            if (typeof IntersectionObserver === 'undefined') {
+                console.warn("IntersectionObserver not available; hidden mermaid diagrams will not render.");
+            } else {
+                _renderQueue = Promise.resolve();
+                _lazyObserver = new IntersectionObserver((entries) => {
+                    for (const entry of entries) {
+                        if (entry.isIntersecting && entry.target.getAttribute("data-processed") !== "true") {
+                            _lazyObserver.unobserve(entry.target);
+                            const el = entry.target;
+                            _renderQueue = _renderQueue.then(async () => {
+                                try {
+                                    await mermaid.run({ nodes: [el] });
+                                    el.removeAttribute('data-mermaid-deferred');
+                                    // Apply zoom to the now-rendered diagram, matching
+                                    // the decoration visible diagrams receive.
+                                    if (false) {
+                                        addZoomToSvgs(d3.selectAll("").select(function() {
+                                            return this.querySelector("svg");
+                                        }));
+                                    }
+                                } catch (e) {
+                                    console.error("Mermaid deferred rendering failed:", e);
+                                    el.removeAttribute('data-mermaid-deferred');
+                                    el.setAttribute('data-mermaid-render-failed', 'true');
+                                }
+                            });
+                        }
+                    }
+                });
+                hidden.forEach((el) => _lazyObserver.observe(el));
+            }
+        }
+    }
+
+    all_mermaids = document.querySelectorAll(".mermaid");
+    // Exclude deferred (hidden) and render-failed elements from completion checks
+    const mermaids_active = document.querySelectorAll(".mermaid:not([data-mermaid-deferred]):not([data-mermaid-render-failed])");
+    const mermaids_processed = document.querySelectorAll(".mermaid:not([data-mermaid-deferred]):not([data-mermaid-render-failed])[data-processed='true']");
+
+    if (false) {
+        const mermaids_to_add_zoom = 0 === -1 ? mermaids_active.length : 0;
+        if(mermaids_to_add_zoom > 0) {
+            var svgs = d3.selectAll("").select(function() {
+                return this.querySelector("svg");
+            });
+            // Wait until every active (visible) diagram has rendered. Deferred
+            // diagrams are excluded, so a fixed d3_node_count that counts a
+            // hidden diagram no longer loops forever waiting for its SVG.
+            if(mermaids_active.length !== mermaids_processed.length) {
+                setTimeout(() => runMermaid(false), 200);
+                return;
+            }
+            addZoomToSvgs(svgs);
+        }
+    } else if(mermaids_active.length !== mermaids_processed.length) {
+        // Wait for mermaid to process all diagrams
+        setTimeout(() => runMermaid(false), 200);
+        return;
+    }
+
+    // Stop here if not adding fullscreen capability
+    if (!true) return;
+
+    if (modal !== null ) {
+        // Destroy existing modal
+        modal.remove();
+        modal = null;
+        modalContent = null;
+    }
+
+    modal = document.createElement('div');
+    modal.className = 'mermaid-fullscreen-modal' + (darkTheme ? ' dark-theme' : '');
+    modal.setAttribute('role', 'dialog');
+    modal.setAttribute('aria-modal', 'true');
+    modal.setAttribute('aria-label', 'Fullscreen diagram viewer');
+    modal.innerHTML = `
+        <button class="mermaid-fullscreen-close${darkTheme ? ' dark-theme' : ''}" aria-label="Close fullscreen">✕</button>
+        <div class="mermaid-container-fullscreen${darkTheme ? ' dark-theme' : ''}"></div>
+    `;
+    document.body.appendChild(modal);
+
+    modalContent = modal.querySelector('.mermaid-container-fullscreen');
+    const closeBtn = modal.querySelector('.mermaid-fullscreen-close');
+
+    closeModal = () => {
+        modal.classList.remove('active');
+        modalContent.innerHTML = '';
+        document.body.style.overflow = ''
+        window.scrollTo({left: previousScrollOffset[0], top: previousScrollOffset[1], behavior: 'instant'});
+    };
+
+    closeBtn.addEventListener('click', closeModal);
+    modal.addEventListener('click', (e) => {
+        if (e.target === modal) closeModal();
+    });
+    document.querySelectorAll('.mermaid').forEach((mermaidDiv) => {
+        if (mermaidDiv.parentNode.classList.contains('mermaid-container') ||
+            mermaidDiv.closest('.mermaid-fullscreen-modal')) {
+            // Already processed, adjust button class if needed
+            const existingBtn = mermaidDiv.parentNode.querySelector('.mermaid-fullscreen-btn');
+            if (existingBtn) {
+                existingBtn.className = 'mermaid-fullscreen-btn' + (darkTheme ? ' dark-theme' : '');
+            }
+            return;
+        }
+
+        const container = document.createElement('div');
+        container.className = 'mermaid-container';
+        mermaidDiv.parentNode.insertBefore(container, mermaidDiv);
+        container.appendChild(mermaidDiv);
+
+        const fullscreenBtn = document.createElement('button');
+        fullscreenBtn.className = 'mermaid-fullscreen-btn' + (darkTheme ? ' dark-theme' : '');
+        fullscreenBtn.setAttribute('aria-label', 'View diagram in fullscreen');
+        fullscreenBtn.textContent = "\u26f6";
+        fullscreenBtn.style.opacity = "50%";
+
+        // Calculate dynamic position based on diagram's margin and padding
+        const diagramStyle = window.getComputedStyle(mermaidDiv);
+        const marginTop = parseFloat(diagramStyle.marginTop) || 0;
+        const marginRight = parseFloat(diagramStyle.marginRight) || 0;
+        const paddingTop = parseFloat(diagramStyle.paddingTop) || 0;
+        const paddingRight = parseFloat(diagramStyle.paddingRight) || 0;
+        fullscreenBtn.style.top = `${marginTop + paddingTop + 4}px`;
+        fullscreenBtn.style.right = `${marginRight + paddingRight + 4}px`;
+
+        fullscreenBtn.addEventListener('click', () => {
+            previousScrollOffset = [window.scrollX, window.scrollY];
+            const clone = mermaidDiv.cloneNode(true);
+            modalContent.innerHTML = '';
+            modalContent.appendChild(clone);
+
+            const svg = clone.querySelector('svg');
+            if (svg) {
+                svg.removeAttribute('width');
+                svg.removeAttribute('height');
+                svg.style.width = '100%';
+                svg.style.height = 'auto';
+                svg.style.maxWidth = '100%';
+                svg.style.display = 'block';
+
+                if (false) {
+                    setTimeout(() => {
+                        const g = svg.querySelector('g');
+                        if (g) {
+                            var svgD3 = d3.select(svg);
+                            svgD3.html("<g class='wrapper'>" + svgD3.html() + "</g>");
+                            var inner = svgD3.select("g");
+                            var zoom = d3.zoom().on("zoom", function(event) {
+                                inner.attr("transform", event.transform);
+                            });
+                            svgD3.call(zoom);
+                        }
+                    }, 100);
+                }
+            }
+
+            modal.classList.add('active');
+            document.body.style.overflow = 'hidden';
+        });
+        container.appendChild(fullscreenBtn);
+    });
+};
+
+
+
+const load = async () => {
+    initStyles();
+
+
+    await runMermaid(true);
+
+    const reRunIfThemeChanges = async () => {
+        const newDarkTheme = isDarkTheme();
+        if (newDarkTheme !== darkTheme) {
+            darkTheme = newDarkTheme;
+            console.log("Theme change detected, re-running mermaid with", darkTheme ? "dark" : "default", "theme");
+            await mermaid.initialize(
+                {...{"startOnLoad": false},
+                ...{ darkMode: darkTheme, theme: darkTheme ? "dark" : "default" },
+                }
+            );
+            await runMermaid(true);
+        }
+    };
+
+    // Update theme classes when theme changes
+    const themeObserver = new MutationObserver(reRunIfThemeChanges);
+    themeObserver.observe(document.documentElement, {
+        attributes: true,
+        attributeFilter: ['class', 'style', 'data-theme']
+    });
+    themeObserver.observe(document.body, {
+        attributes: true,
+        attributeFilter: ['class', 'style', 'data-theme']
+    });
+};
+
+
+
+
+
+console.log("Initializing mermaid with", darkTheme ? "dark" : "default", "theme");
+mermaid.initialize(
+    {...{"startOnLoad": false},
+    ...{ darkMode: darkTheme, theme: darkTheme ? "dark" : "default" },
+    }
+);
+
+window.addEventListener("load", load);
+window.runMermaid = runMermaid;</script>
       <script src="https://doc.zh-jieli.com/Apps/static/js/custom.js"></script>
     <script src="../_static/js/theme.js"></script>
     <link rel="index" title="索引" href="../genindex.html" />
     <link rel="search" title="搜索" href="../search.html" />
     <link rel="next" title="4. 翻译传输功能使用" href="translation_desc.html" />
-    <link rel="prev" title="2.功能模块说明" href="function.html" /> 
+    <link rel="prev" title="2.23 PID/VID 设备产品图与配置接口" href="function/cmd_device_pid_vid.html" /> 
 </head>
 
 <body class="wy-body-for-nav"> 
@@ -52,34 +410,91 @@
 </ul>
 <p class="caption" role="heading"><span class="caption-text">开发说明</span></p>
 <ul class="current">
-<li class="toctree-l1"><a class="reference internal" href="import_desc.html">1.接入流程</a></li>
-<li class="toctree-l1"><a class="reference internal" href="function.html">2.功能模块说明</a></li>
-<li class="toctree-l1 current"><a class="current reference internal" href="#">3 目录浏览</a><ul>
-<li class="toctree-l2"><a class="reference internal" href="#id2">3.1 功能描述</a></li>
-<li class="toctree-l2"><a class="reference internal" href="#id3">3.2 示例代码</a><ul>
-<li class="toctree-l3"><a class="reference internal" href="#id4">3.2.1 相关接口</a></li>
+<li class="toctree-l1"><a class="reference internal" href="import_desc.html">1. 接入流程</a></li>
+<li class="toctree-l1"><a class="reference internal" href="function/index.html">2.功能模块开发说明</a></li>
+<li class="toctree-l1"><a class="reference internal" href="function/cmd_system_device_info.html">2.1. 设备信息与系统信息</a></li>
+<li class="toctree-l1"><a class="reference internal" href="function/cmd_device_volume.html">2.2. 音量控制功能</a></li>
+<li class="toctree-l1"><a class="reference internal" href="function/cmd_device_media_controller.html">2.3 设备音乐控制</a></li>
+<li class="toctree-l1"><a class="reference internal" href="function/cmd_device_eq.html">2.4 均衡器调试功能</a></li>
+<li class="toctree-l1"><a class="reference internal" href="function/cmd_device_alarm.html">2.5 闹钟功能</a></li>
+<li class="toctree-l1"><a class="reference internal" href="function/cmd_device_linein.html">2.6 外接设备控制功能（LineIn）</a></li>
+<li class="toctree-l1"><a class="reference internal" href="function/cmd_device_fm.html">2.7 FM 控制功能</a></li>
+<li class="toctree-l1"><a class="reference internal" href="function/cmd_device_light.html">2.8 灯光控制功能</a></li>
+<li class="toctree-l1"><a class="reference internal" href="function/cmd_device_id3.html">2.9 ID3 信息控制功能</a></li>
+<li class="toctree-l1"><a class="reference internal" href="function/cmd_device_tws.html">2.10 TWS 耳机功能</a></li>
+<li class="toctree-l1"><a class="reference internal" href="function/cmd_device_soundcard.html">2.11 声卡功能配置</a></li>
+<li class="toctree-l1"><a class="reference internal" href="function/cmd_device_find.html">2.12 查找设备功能</a></li>
+<li class="toctree-l1"><a class="reference internal" href="function/cmd_device_custom.html">2.13 用户自定义命令功能</a></li>
+<li class="toctree-l1"><a class="reference internal" href="function/cmd_device_ota.html">2.14 OTA 升级功能</a></li>
+<li class="toctree-l1"><a class="reference internal" href="function/cmd_device_tips_voice.html">2.15 设备提示音替换</a></li>
+<li class="toctree-l1"><a class="reference internal" href="function/cmd_device_screen.html">2.16 彩屏充电仓功能</a></li>
+<li class="toctree-l1"><a class="reference internal" href="function/cmd_device_spdif.html">2.17 SPDIF/PC 模式</a></li>
+<li class="toctree-l1"><a class="reference internal" href="function/cmd_device_pc_server.html">2.18 PC 从机模式</a></li>
+<li class="toctree-l1"><a class="reference internal" href="function/cmd_device_record.html">2.19 设备录音传输</a></li>
+<li class="toctree-l1"><a class="reference internal" href="function/cmd_device_file_transport.html">2.20 普通文件传输</a></li>
+<li class="toctree-l1"><a class="reference internal" href="function/cmd_device_dial_transport.html">2.21  表盘文件（资源文件）传输</a></li>
+<li class="toctree-l1"><a class="reference internal" href="function/cmd_device_popup.html">2.22 弹窗逻辑接口使用</a></li>
+<li class="toctree-l1"><a class="reference internal" href="function/cmd_device_pid_vid.html">2.23 PID/VID 设备产品图与配置接口</a></li>
+<li class="toctree-l1 current"><a class="current reference internal" href="#">3. 目录浏览</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="#id2">3.1 功能描述</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#id3">3.1.1 涉及的核心类</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#jl-filemanager">3.1.2 核心类 <code class="docutils literal notranslate"><span class="pre">JL_FileManager</span></code> 说明</a></li>
 </ul>
 </li>
-<li class="toctree-l2"><a class="reference internal" href="#id5">3.3 流程说明</a><ul>
-<li class="toctree-l3"><a class="reference internal" href="#id6">3.3.1 初始化</a></li>
-<li class="toctree-l3"><a class="reference internal" href="#id7">3.3.2 接口声明</a></li>
-<li class="toctree-l3"><a class="reference internal" href="#id8">3.3.3 接口实现</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#id4">3.2 数据模型与枚举</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#jlmodel-file">3.2.1 <code class="docutils literal notranslate"><span class="pre">JLModel_File</span></code> 数据模型</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#jl-browsetype">3.2.2 枚举：<code class="docutils literal notranslate"><span class="pre">JL_BrowseType</span></code>（文件类型）</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#jl-cardtype">3.2.3 枚举：<code class="docutils literal notranslate"><span class="pre">JL_CardType</span></code>（存储卡类型）</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#jl-browsereason">3.2.4 枚举：<code class="docutils literal notranslate"><span class="pre">JL_BrowseReason</span></code>（目录浏览回调原因）</a></li>
 </ul>
 </li>
+<li class="toctree-l2"><a class="reference internal" href="#id5">3.3 功能流程</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#refresh">3.3.1 增量刷新与目录缓存（Refresh）</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#id6">3.3.2 录音文件同步推荐流程</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="#objective-c">3.4 示例代码（Objective-C，完整封装示例）</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#id7">3.4.1 示例代码（监听回调）</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#id8">3.4.2 相关接口</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#id9">3.4.3 流程说明（初始化）</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#id10">3.4.4 接口声明</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#id11">3.4.5 接口实现</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="#swift">3.5 示例代码（Swift）</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#id12">3.5.1 初始化与获取文件管理器</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#id13">3.5.2 获取存储卡信息并选择存储设备</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#id14">3.5.3 构造根目录模型并发起浏览</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#id15">3.5.4 监听目录数据回调</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#id16">3.5.5 分页加载更多</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#id17">3.5.6 进入子目录 / 点播文件</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#id18">3.5.7 返回上一级（面包屑导航）</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#id19">3.5.8 删除文件</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#id20">3.5.9 读取外置卡的文件内容（下载）</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="#id21">3.6 相关接口速查</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#id22">3.7 注意事项</a></li>
 </ul>
 </li>
 <li class="toctree-l1"><a class="reference internal" href="translation_desc.html">4. 翻译传输功能使用</a></li>
 <li class="toctree-l1"><a class="reference internal" href="auracast_desc.html">5. Auracast 设备广播与发射设置交互</a></li>
 <li class="toctree-l1"><a class="reference internal" href="gatt_over_edr_desc.html">6. GATT Over Edr 连接</a></li>
+<li class="toctree-l1"><a class="reference internal" href="JLStreamTransfer.html">7. 流媒体传输</a></li>
+<li class="toctree-l1"><a class="reference internal" href="av_control_desc.html">8. 音视频控制（拍照 / 录像 / 录音）</a></li>
 </ul>
 <p class="caption" role="heading"><span class="caption-text">工程介绍</span></p>
 <ul>
 <li class="toctree-l1"><a class="reference internal" href="../resource/index.html">1. SDK开发包介绍</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../resource/index.html#id1">2. 功能实现参考</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../resource/JLBmpConvertKit.html">3. 资源处理框架 (JLBmpConvertKit)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../resource/JLVideoTool.html">4. 图片处理与视频编码工具库 (JLVideoTool)</a></li>
 </ul>
 <p class="caption" role="heading"><span class="caption-text">其他</span></p>
 <ul>
 <li class="toctree-l1"><a class="reference internal" href="../Other/debug.html">测试调试</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Other/faq.html">常见问题（FAQ）</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Other/AccessorySetupKit.html">AccessorySetupKit 接入指南(<span class="xref std std-ref">🌟BETA🌟</span>)</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../Other/version.html">发布记录</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../Other/openSourceCommunity.html">开源社区</a></li>
 </ul>
@@ -90,7 +505,7 @@
 
     <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="移动版导航菜单" >
           <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
-          <a href="../index.html">杰理之家开发文档(IOS)</a>
+          <a href="../index.html">杰理之家开发文档(iOS)</a>
       </nav>
 
       <div class="wy-nav-content">
@@ -98,7 +513,7 @@
           <div role="navigation" aria-label="页面导航">
   <ul class="wy-breadcrumbs">
       <li><a href="../index.html" class="icon icon-home" aria-label="Home"></a></li>
-      <li class="breadcrumb-item active">3 目录浏览</li>
+      <li class="breadcrumb-item active">3. 目录浏览</li>
       <li class="wy-breadcrumbs-aside">
       </li>
   </ul>
@@ -107,17 +522,335 @@
           <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
            <div itemprop="articleBody">
              
-  <section id="id1">
-<h1>3 目录浏览<a class="headerlink" href="#id1" title="链接到此标题。"></a></h1>
+  <section class="tex2jax_ignore mathjax_ignore" id="id1">
+<h1>3. 目录浏览<a class="headerlink" href="#id1" title="链接到此标题。"></a></h1>
 <section id="id2">
 <h2>3.1 功能描述<a class="headerlink" href="#id2" title="链接到此标题。"></a></h2>
+<p>对设备端的 SD 卡或者 U 盘（以及 Flash 等外置存储设备）进行目录浏览。通过该功能可以：</p>
+<ul class="simple">
+<li><p>读取并展示设备存储上的<strong>文件夹</strong>与<strong>文件</strong></p></li>
+<li><p>向下<strong>进入子目录</strong>、向上<strong>返回父目录</strong></p></li>
+<li><p>在同一个目录中<strong>分页加载更多</strong>数据</p></li>
+<li><p><strong>点播</strong>目录中的音乐等媒体文件（播放成功回调）</p></li>
+<li><p>配合 <code class="docutils literal notranslate"><span class="pre">JL_FileManager</span></code> 的其他接口完成<strong>文件删除、内容读取、上传</strong>等扩展操作</p></li>
+</ul>
 <blockquote>
-<div><p>对设备端的SD卡或者U盘，进行浏览</p>
+<div><p><strong>注意：</strong> 目录浏览是普通文件传输的一部分。如需了解完整的文件传输功能（包括文件上传、下载、删除等），请参考 <a class="reference internal" href="function/cmd_device_file_transport.html"><span class="std std-doc">普通文件传输</span></a>。</p>
+</div></blockquote>
+<section id="id3">
+<h3>3.1.1 涉及的核心类<a class="headerlink" href="#id3" title="链接到此标题。"></a></h3>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>类名</p></th>
+<th class="head"><p>作用</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">JL_FileManager</span></code></p></td>
+<td><p>文件浏览与下载、上传、删除等操作的<strong>管理类</strong></p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">JLModel_File</span></code></p></td>
+<td><p>单个文件 / 文件夹的<strong>数据模型</strong></p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">JLModel_Device</span></code> / <code class="docutils literal notranslate"><span class="pre">JLModelCardInfo</span></code></p></td>
+<td><p>提供设备支持的存储卡信息及各存储卡文件<strong>句柄</strong></p></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="jl-filemanager">
+<h3>3.1.2 核心类 <code class="docutils literal notranslate"><span class="pre">JL_FileManager</span></code> 说明<a class="headerlink" href="#jl-filemanager" title="链接到此标题。"></a></h3>
+<p><code class="docutils literal notranslate"><span class="pre">JL_FileManager</span></code> 继承自 <code class="docutils literal notranslate"><span class="pre">JL_FunctionBaseManager</span></code>，可通过设备命令管理器 <code class="docutils literal notranslate"><span class="pre">mCmdManager</span></code> 获取：</p>
+<div class="highlight-objc notranslate"><div class="highlight"><pre><span></span><span class="n">JL_ManagerM</span><span class="w"> </span><span class="o">*</span><span class="n">manager</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">[</span><span class="n">JL_RunSDK</span><span class="w"> </span><span class="n">sharedMe</span><span class="p">].</span><span class="n">mBleEntityM</span><span class="p">.</span><span class="n">mCmdManager</span><span class="p">;</span>
+<span class="n">JL_FileManager</span><span class="w"> </span><span class="o">*</span><span class="n">fileManager</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">manager</span><span class="p">.</span><span class="n">mFileManager</span><span class="p">;</span>
+</pre></div>
+</div>
+<p><strong>常用属性：</strong></p>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>属性</p></th>
+<th class="head"><p>说明</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">maxTimeout</span></code></p></td>
+<td><p>命令超时时间</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">isOtherEncode</span></code></p></td>
+<td><p>大文件名是否使用其他编码（默认 <code class="docutils literal notranslate"><span class="pre">NO</span></code>）</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">encodeType</span></code></p></td>
+<td><p>大文件名使用的编码（默认 <code class="docutils literal notranslate"><span class="pre">NSUTF16LittleEndianStringEncoding</span></code>）</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+</section>
+<hr class="docutils" />
+<section id="id4">
+<h2>3.2 数据模型与枚举<a class="headerlink" href="#id4" title="链接到此标题。"></a></h2>
+<section id="jlmodel-file">
+<h3>3.2.1 <code class="docutils literal notranslate"><span class="pre">JLModel_File</span></code> 数据模型<a class="headerlink" href="#jlmodel-file" title="链接到此标题。"></a></h3>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>属性</p></th>
+<th class="head"><p>类型</p></th>
+<th class="head"><p>说明</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">fileType</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">JL_BrowseType</span></code></p></td>
+<td><p>文件类型：文件夹 / 文件</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">cardType</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">JL_CardType</span></code></p></td>
+<td><p>所在存储卡类型</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">fileClus</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">uint32_t</span></code></p></td>
+<td><p>文件簇号</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">fileIndex</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">uint16_t</span></code></p></td>
+<td><p>文件索引</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">fileHandle</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">NSString</span></code></p></td>
+<td><p>文件承载的存储卡句柄（十六进制字符串）</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">fileName</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">NSString</span></code></p></td>
+<td><p>文件 / 文件夹名称</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">folderName</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">NSString</span></code></p></td>
+<td><p>文件夹名称</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">pathData</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">NSData?</span></code></p></td>
+<td><p>路径数据（用于层级判断）</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="jl-browsetype">
+<h3>3.2.2 枚举：<code class="docutils literal notranslate"><span class="pre">JL_BrowseType</span></code>（文件类型）<a class="headerlink" href="#jl-browsetype" title="链接到此标题。"></a></h3>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>枚举值</p></th>
+<th class="head"><p>值</p></th>
+<th class="head"><p>说明</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">JL_BrowseTypeFolder</span></code></p></td>
+<td><p>0</p></td>
+<td><p>文件夹</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">JL_BrowseTypeFile</span></code></p></td>
+<td><p>1</p></td>
+<td><p>文件</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="jl-cardtype">
+<h3>3.2.3 枚举：<code class="docutils literal notranslate"><span class="pre">JL_CardType</span></code>（存储卡类型）<a class="headerlink" href="#jl-cardtype" title="链接到此标题。"></a></h3>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>枚举值</p></th>
+<th class="head"><p>值</p></th>
+<th class="head"><p>说明</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">JL_CardTypeUSB</span></code></p></td>
+<td><p>0</p></td>
+<td><p>USB</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">JL_CardTypeSD_0</span></code></p></td>
+<td><p>1</p></td>
+<td><p>SD 卡槽 0</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">JL_CardTypeSD_1</span></code></p></td>
+<td><p>2</p></td>
+<td><p>SD 卡槽 1</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">JL_CardTypeFLASH</span></code></p></td>
+<td><p>3</p></td>
+<td><p>Flash</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">JL_CardTypeLineIn</span></code></p></td>
+<td><p>4</p></td>
+<td><p>LineIn</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">JL_CardTypeFLASH2</span></code></p></td>
+<td><p>5</p></td>
+<td><p>Flash 2</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">JL_CardTypeFLASH3</span></code></p></td>
+<td><p>6</p></td>
+<td><p>Flash 3</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">JL_CardTypeReservedArea</span></code></p></td>
+<td><p>7</p></td>
+<td><p>保留区域</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="jl-browsereason">
+<h3>3.2.4 枚举：<code class="docutils literal notranslate"><span class="pre">JL_BrowseReason</span></code>（目录浏览回调原因）<a class="headerlink" href="#jl-browsereason" title="链接到此标题。"></a></h3>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>枚举值</p></th>
+<th class="head"><p>值</p></th>
+<th class="head"><p>说明</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">JL_BrowseReasonCommandEnd</span></code></p></td>
+<td><p>0</p></td>
+<td><p>读取完当前命令请求的文件（一次 <code class="docutils literal notranslate"><span class="pre">cmdBrowseModel</span></code> 请求的数据返回完毕）</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">JL_BrowseReasonFolderEnd</span></code></p></td>
+<td><p>1</p></td>
+<td><p>读取完当前目录的所有文件</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">JL_BrowseReasonPlaySuccess</span></code></p></td>
+<td><p>2</p></td>
+<td><p>点播成功</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">JL_BrowseReasonBusy</span></code></p></td>
+<td><p>3</p></td>
+<td><p>设备繁忙</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">JL_BrowseReasonDataFail</span></code></p></td>
+<td><p>4</p></td>
+<td><p>目录数据发送失败</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">JL_BrowseReasonReading</span></code></p></td>
+<td><p>0x0f</p></td>
+<td><p>正在读取中（会分批携带数据）</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">JL_BrowseReasonUnknown</span></code></p></td>
+<td><p>0x10</p></td>
+<td><p>未知原因</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+</section>
+<hr class="docutils" />
+<section id="id5">
+<h2>3.3 功能流程<a class="headerlink" href="#id5" title="链接到此标题。"></a></h2>
+<p>目录浏览的整体流程如下：</p>
+<ol class="arabic simple">
+<li><p><strong>获取存储卡信息</strong>：通过系统信息命令获取设备支持的存储卡（<code class="docutils literal notranslate"><span class="pre">cardInfo.cardArray</span></code>），确保目标卡已在线。</p></li>
+<li><p><strong>设置当前存储设备</strong>：使用 <code class="docutils literal notranslate"><span class="pre">setCurrentFileHandleType:</span></code> 指定要浏览的存储卡。</p></li>
+<li><p><strong>构造根目录模型</strong>：创建 <code class="docutils literal notranslate"><span class="pre">JLModel_File</span></code> 作为根目录（<code class="docutils literal notranslate"><span class="pre">cardType</span></code>、<code class="docutils literal notranslate"><span class="pre">fileHandle</span></code> 对应目标卡）。</p></li>
+<li><p><strong>发起浏览</strong>：调用 <code class="docutils literal notranslate"><span class="pre">cmdBrowseModel:Number:Result:</span></code> 发起目录读取请求。</p></li>
+<li><p><strong>监听目录数据</strong>：通过 <code class="docutils literal notranslate"><span class="pre">cmdBrowseMonitorResult:</span></code> 接收分级回调：</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">.reading</span></code>：分批收到数据（需累计 / 刷新列表）</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">.commandEnd</span></code>：一次请求的数据读取完毕（如有剩余可再次请求继续分页）</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">.folderEnd</span></code>：整个目录读取完毕</p></li>
+</ul>
+</li>
+<li><p><strong>进入 / 返回目录</strong>：点击文件夹继续 <code class="docutils literal notranslate"><span class="pre">cmdBrowseModel</span></code>；点击层级标题返回父级。</p></li>
+<li><p><strong>点播文件</strong>：对 <code class="docutils literal notranslate"><span class="pre">fileType</span> <span class="pre">==</span> <span class="pre">.file</span></code> 的模型再次发起浏览即触发点播，成功后回调 <code class="docutils literal notranslate"><span class="pre">.playSuccess</span></code>。</p></li>
+</ol>
+<section id="refresh">
+<h3>3.3.1 增量刷新与目录缓存（Refresh）<a class="headerlink" href="#refresh" title="链接到此标题。"></a></h3>
+<p>普通浏览按设备返回顺序读取目录；<code class="docutils literal notranslate"><span class="pre">Refresh:YES</span></code> 会保留已缓存的目录内容，只向设备请求缓存之后的新增条目，适合录音文件、下载记录等需要频繁检查新增文件的场景。</p>
+<div class="highlight-objc notranslate"><div class="highlight"><pre><span></span><span class="c1">// 普通浏览：首次读取或需要完整目录时使用</span>
+<span class="p">[</span><span class="n">fileManager</span><span class="w"> </span><span class="n">cmdBrowseModel</span><span class="o">:</span><span class="n">folder</span><span class="w"> </span><span class="n">Number</span><span class="o">:</span><span class="mi">20</span><span class="w"> </span><span class="n">Result</span><span class="o">:^</span><span class="p">(</span><span class="n">JL_CMDStatus</span><span class="w"> </span><span class="n">status</span><span class="p">,</span><span class="w"> </span><span class="kt">uint8_t</span><span class="w"> </span><span class="n">sn</span><span class="p">,</span><span class="w"> </span><span class="bp">NSData</span><span class="w"> </span><span class="o">*</span><span class="n">data</span><span class="p">)</span><span class="w"> </span><span class="p">{}];</span>
+
+<span class="c1">// 增量刷新：保留缓存内容，仅请求新增条目</span>
+<span class="p">[</span><span class="n">fileManager</span><span class="w"> </span><span class="n">cmdBrowseModel</span><span class="o">:</span><span class="n">folder</span><span class="w"> </span><span class="n">Number</span><span class="o">:</span><span class="mi">20</span><span class="w"> </span><span class="n">Refresh</span><span class="o">:</span><span class="nb">YES</span><span class="w"> </span><span class="n">Result</span><span class="o">:^</span><span class="p">(</span><span class="n">JL_CMDStatus</span><span class="w"> </span><span class="n">status</span><span class="p">,</span><span class="w"> </span><span class="kt">uint8_t</span><span class="w"> </span><span class="n">sn</span><span class="p">,</span><span class="w"> </span><span class="bp">NSData</span><span class="w"> </span><span class="o">*</span><span class="n">data</span><span class="p">)</span><span class="w"> </span><span class="p">{}];</span>
+
+<span class="c1">// 清除指定目录缓存：目录结构变化或需要全量重读时使用</span>
+<span class="p">[</span><span class="n">fileManager</span><span class="w"> </span><span class="n">cmdCleanCacheWithModel</span><span class="o">:</span><span class="n">folder</span><span class="p">];</span>
+</pre></div>
+</div>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>场景</p></th>
+<th class="head"><p>回调结果</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>设备无新增</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">.folderEnd</span></code>，<code class="docutils literal notranslate"><span class="pre">array</span></code> 为缓存内容</p></td>
+</tr>
+<tr class="row-odd"><td><p>设备有新增</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">.reading</span></code> 追加新条目，随后 <code class="docutils literal notranslate"><span class="pre">.folderEnd</span></code> 返回完整数组</p></td>
+</tr>
+<tr class="row-even"><td><p>首次浏览 / 无缓存</p></td>
+<td><p>与普通浏览一致，从第一条开始读取</p></td>
+</tr>
+<tr class="row-odd"><td><p>需要全量重读</p></td>
+<td><p>先 <code class="docutils literal notranslate"><span class="pre">cmdCleanCacheWithModel:</span></code> 清理目标目录缓存，再发起浏览</p></td>
+</tr>
+</tbody>
+</table>
+<pre  class="mermaid">
+        flowchart TD
+    A[发起 cmdBrowseModel Refresh:YES] --&gt; B{该目录已有缓存?}
+    B -- 否 --&gt; C[从第一条向设备请求]
+    B -- 是 --&gt; D[返回缓存内容 + 从缓存数量+1 请求]
+    C --&gt; E{设备还有数据?}
+    D --&gt; E
+    E -- 有 --&gt; F[追加条目并回调 Reading]
+    F --&gt; E
+    E -- 无 --&gt; G[回调 FolderEnd]
+    </pre><p><strong>缓存策略：</strong></p>
+<ul class="simple">
+<li><p>增量刷新只在缓存后追加，不主动感知设备端删除</p></li>
+<li><p>设备格式化、目录重建后，调用 <code class="docutils literal notranslate"><span class="pre">cmdCleanCacheWithModel:</span></code> 清理目标目录缓存再重新浏览</p></li>
+<li><p>缓存按「存储卡 + 目录」隔离，清理一个目录不影响其他目录</p></li>
+<li><p>根目录缓存建议仅用于首次定位目标目录；拿到目标目录的 <code class="docutils literal notranslate"><span class="pre">fileClus</span></code> / <code class="docutils literal notranslate"><span class="pre">fileHandle</span></code> 后可缓存目录模型，后续直接刷新目标目录，避免每次从根目录逐层遍历</p></li>
+</ul>
+<blockquote>
+<div><p><strong>常见问题</strong>：增量刷新后仍能看到设备端已删除的文件，属于设计行为（只追加、不感知删除），
+处理方式见《<a class="reference internal" href="../Other/faq.html"><span class="std std-doc">常见问题（FAQ）</span></a>》4.1。</p>
 </div></blockquote>
 </section>
-<section id="id3">
-<h2>3.2 示例代码<a class="headerlink" href="#id3" title="链接到此标题。"></a></h2>
-<div class="highlight-objective-c notranslate"><div class="highlight"><pre><span></span><span class="p">[[[</span><span class="n">JL_RunSDK</span><span class="w"> </span><span class="n">sharedMe</span><span class="p">]</span><span class="w"> </span><span class="n">mBleEntityM</span><span class="p">].</span><span class="n">mCmdManager</span><span class="w"> </span><span class="n">cmdBrowseMonitorResult</span><span class="o">:^</span><span class="p">(</span><span class="bp">NSArray</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">_Nullable</span><span class="w"> </span><span class="n">array</span><span class="p">,</span><span class="w"> </span><span class="n">JL_BrowseReason</span><span class="w"> </span><span class="n">reason</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<section id="id6">
+<h3>3.3.2 录音文件同步推荐流程<a class="headerlink" href="#id6" title="链接到此标题。"></a></h3>
+<p>录音文件同步只需要获取新增文件时，推荐缓存录音目录簇号，后续直接增量刷新录音目录：</p>
+<pre  class="mermaid">
+        flowchart TD
+    A[开始同步] --&gt; B{已缓存录音目录簇号?}
+    B -- 是 --&gt; C[直接浏览录音目录 Refresh:YES]
+    B -- 否 --&gt; D[浏览根目录定位录音目录]
+    D --&gt; E[记录录音目录簇号]
+    C --&gt; F{目录浏览成功?}
+    F -- 否 --&gt; G[清录音目录与根目录缓存]
+    G --&gt; D
+    F -- 是 --&gt; H[得到最新录音文件列表]
+    E --&gt; H
+    H --&gt; I[与本地记录按簇号比对]
+    I --&gt; J[只下载缺失文件]
+    </pre><p><strong>要点：</strong></p>
+<ol class="arabic simple">
+<li><p>首次同步从根目录逐层定位录音目录，记录录音目录模型的 <code class="docutils literal notranslate"><span class="pre">fileClus</span></code> / <code class="docutils literal notranslate"><span class="pre">fileHandle</span></code></p></li>
+<li><p>后续启动直接用缓存的目录模型发起 <code class="docutils literal notranslate"><span class="pre">Refresh:YES</span></code>，只请求新增录音文件</p></li>
+<li><p>浏览失败时清理录音目录与根目录缓存，回到根目录重新定位</p></li>
+<li><p>下载前按 <code class="docutils literal notranslate"><span class="pre">fileClus</span></code> 与本地已下载记录比对，只下载缺失文件，避免重复传输</p></li>
+</ol>
+</section>
+</section>
+<hr class="docutils" />
+<section id="objective-c">
+<h2>3.4 示例代码（Objective-C，完整封装示例）<a class="headerlink" href="#objective-c" title="链接到此标题。"></a></h2>
+<blockquote>
+<div><p>以下为杰理官方推荐的文件浏览封装（<code class="docutils literal notranslate"><span class="pre">DMusicHandler</span></code>），完整覆盖了目录缓存、层级导航、分页、点播等能力。使用 iOS 的原生语言 Objective-C 实现，可直接作为业务参考模板。</p>
+</div></blockquote>
+<section id="id7">
+<h3>3.4.1 示例代码（监听回调）<a class="headerlink" href="#id7" title="链接到此标题。"></a></h3>
+<div class="highlight-objc notranslate"><div class="highlight"><pre><span></span><span class="p">[[[</span><span class="n">JL_RunSDK</span><span class="w"> </span><span class="n">sharedMe</span><span class="p">]</span><span class="w"> </span><span class="n">mBleEntityM</span><span class="p">].</span><span class="n">mCmdManager</span><span class="w"> </span><span class="n">cmdBrowseMonitorResult</span><span class="o">:^</span><span class="p">(</span><span class="bp">NSArray</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">_Nullable</span><span class="w"> </span><span class="n">array</span><span class="p">,</span><span class="w"> </span><span class="n">JL_BrowseReason</span><span class="w"> </span><span class="n">reason</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
 <span class="k">switch</span><span class="w"> </span><span class="p">(</span><span class="n">reason</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
 <span class="w">    </span><span class="k">case</span><span class="w"> </span><span class="no">JL_BrowseReasonReading</span><span class="p">:{</span>
 <span class="w">        </span><span class="p">[</span><span class="n">wself</span><span class="w"> </span><span class="n">updateData</span><span class="o">:</span><span class="n">array</span><span class="p">];</span>
@@ -166,9 +899,10 @@
 <span class="p">}];</span>
 </pre></div>
 </div>
-<section id="id4">
-<h3>3.2.1 相关接口<a class="headerlink" href="#id4" title="链接到此标题。"></a></h3>
-<div class="highlight-objectivec notranslate"><div class="highlight"><pre><span></span><span class="k">typedef</span><span class="w"> </span><span class="n">NS_ENUM</span><span class="p">(</span><span class="kt">UInt8</span><span class="p">,</span><span class="w"> </span><span class="n">JL_FileOperationEnvironmentType</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+</section>
+<section id="id8">
+<h3>3.4.2 相关接口<a class="headerlink" href="#id8" title="链接到此标题。"></a></h3>
+<div class="highlight-objc notranslate"><div class="highlight"><pre><span></span><span class="k">typedef</span><span class="w"> </span><span class="n">NS_ENUM</span><span class="p">(</span><span class="kt">UInt8</span><span class="p">,</span><span class="w"> </span><span class="n">JL_FileOperationEnvironmentType</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
 <span class="w">    </span><span class="n">JL_FileOperationEnvironmentTypeBigFileTransmission</span><span class="w">      </span><span class="o">=</span><span class="w"> </span><span class="mh">0x00</span><span class="p">,</span><span class="w"> </span><span class="c1">//大文件传输</span>
 <span class="w">    </span><span class="n">JL_FileOperationEnvironmentTypeDeleteFile</span><span class="w">               </span><span class="o">=</span><span class="w"> </span><span class="mh">0x01</span><span class="p">,</span><span class="w"> </span><span class="c1">//删除文件</span>
 <span class="w">    </span><span class="n">JL_FileOperationEnvironmentTypeFormatting</span><span class="w">               </span><span class="o">=</span><span class="w"> </span><span class="mh">0x02</span><span class="p">,</span><span class="w"> </span><span class="c1">//格式化</span>
@@ -249,6 +983,17 @@
 <span class="w">               </span><span class="nl">Number</span><span class="p">:(</span><span class="kt">uint8_t</span><span class="p">)</span><span class="nv">number</span>
 <span class="w">               </span><span class="nl">Result</span><span class="p">:(</span><span class="n">JL_CMD_RESPOND</span><span class="w"> </span><span class="n">__nullable</span><span class="p">)</span><span class="nv">result</span><span class="p">;</span>
 
+<span class="cp">#pragma mark ---&gt; 浏览目录（支持增量刷新）</span>
+<span class="cm">/**</span>
+<span class="cm"> @param model 文件Model</span>
+<span class="cm"> @param number 读取的数量</span>
+<span class="cm"> @param refresh YES 时保留已缓存目录内容，仅向设备请求新增条目；NO 时按普通浏览处理</span>
+<span class="cm"> */</span>
+<span class="p">-(</span><span class="kt">void</span><span class="p">)</span><span class="nf">cmdBrowseModel:</span><span class="p">(</span><span class="n">JLModel_File</span><span class="o">*</span><span class="p">)</span><span class="nv">model</span>
+<span class="w">               </span><span class="nl">Number</span><span class="p">:(</span><span class="kt">uint8_t</span><span class="p">)</span><span class="nv">number</span>
+<span class="w">              </span><span class="nl">Refresh</span><span class="p">:(</span><span class="kt">BOOL</span><span class="p">)</span><span class="nv">refresh</span>
+<span class="w">               </span><span class="nl">Result</span><span class="p">:(</span><span class="n">JL_CMD_RESPOND</span><span class="w"> </span><span class="n">__nullable</span><span class="p">)</span><span class="nv">result</span><span class="p">;</span>
+
 <span class="cp">#pragma mark ---&gt; 删除文件(必须异步执行)</span>
 <span class="cm">/**</span>
 <span class="cm"> @param array 文件Model数组</span>
@@ -273,6 +1018,12 @@
 <span class="cm"> @param type 卡的类型</span>
 <span class="cm"> */</span>
 <span class="p">-(</span><span class="kt">void</span><span class="p">)</span><span class="nf">cmdCleanCacheType:</span><span class="p">(</span><span class="n">JL_CardType</span><span class="p">)</span><span class="nv">type</span><span class="p">;</span>
+
+<span class="cp">#pragma mark ---&gt; 清除指定目录缓存</span>
+<span class="cm">/**</span>
+<span class="cm"> @param model 目录模型（与浏览时使用的 fileHandle / fileClus / pathData 保持一致）</span>
+<span class="cm"> */</span>
+<span class="p">-(</span><span class="kt">void</span><span class="p">)</span><span class="nf">cmdCleanCacheWithModel:</span><span class="p">(</span><span class="n">JLModel_File</span><span class="w"> </span><span class="o">*</span><span class="p">)</span><span class="nv">model</span><span class="p">;</span>
 
 <span class="cp">#pragma mark ---&gt;【文件传输 固件--&gt;APP】</span>
 <span class="cp">#pragma mark 1.监听文件数据</span>
@@ -332,12 +1083,9 @@
 </pre></div>
 </div>
 </section>
-</section>
-<section id="id5">
-<h2>3.3 流程说明<a class="headerlink" href="#id5" title="链接到此标题。"></a></h2>
-<section id="id6">
-<h3>3.3.1 初始化<a class="headerlink" href="#id6" title="链接到此标题。"></a></h3>
-<div class="highlight-objective-c notranslate"><div class="highlight"><pre><span></span><span class="k">@interface</span> <span class="nc">DMusicHandler</span><span class="p">(){</span>
+<section id="id9">
+<h3>3.4.3 流程说明（初始化）<a class="headerlink" href="#id9" title="链接到此标题。"></a></h3>
+<div class="highlight-objc notranslate"><div class="highlight"><pre><span></span><span class="k">@interface</span> <span class="nc">DMusicHandler</span><span class="p">(){</span>
 <span class="w">    </span><span class="cm">/**</span>
 <span class="cm">    层级结构</span>
 <span class="cm">        {</span>
@@ -411,7 +1159,7 @@
 <span class="w">        </span><span class="k">switch</span><span class="w"> </span><span class="p">(</span><span class="n">reason</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
 <span class="w">            </span><span class="k">case</span><span class="w"> </span><span class="no">JL_BrowseReasonReading</span><span class="p">:{</span>
 <span class="w">                </span><span class="p">[</span><span class="n">wself</span><span class="w"> </span><span class="n">updateData</span><span class="o">:</span><span class="n">array</span><span class="p">];</span>
-
+<span class="w">            </span>
 <span class="w">                </span><span class="n">NSLogEx</span><span class="p">(</span><span class="s">@&quot;正在读取:%lu&quot;</span><span class="p">,(</span><span class="kt">unsigned</span><span class="w"> </span><span class="kt">long</span><span class="p">)</span><span class="n">array</span><span class="p">.</span><span class="n">count</span><span class="p">);</span>
 <span class="w">            </span><span class="p">}</span><span class="k">break</span><span class="p">;</span>
 <span class="w">            </span><span class="k">case</span><span class="w"> </span><span class="no">JL_BrowseReasonCommandEnd</span><span class="p">:{</span>
@@ -472,10 +1220,10 @@
 <span class="p">}</span>
 
 <span class="p">-(</span><span class="kt">void</span><span class="p">)</span><span class="nf">noteCardArray:</span><span class="p">(</span><span class="bp">NSNotification</span><span class="w"> </span><span class="o">*</span><span class="p">)</span><span class="nv">note</span><span class="p">{</span>
-
+<span class="w">    </span>
 <span class="w">    </span><span class="kt">BOOL</span><span class="w"> </span><span class="n">isOk</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">[</span><span class="n">JL_RunSDK</span><span class="w"> </span><span class="n">isCurrentDeviceCmd</span><span class="o">:</span><span class="n">note</span><span class="p">];</span>
 <span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">isOk</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="nb">NO</span><span class="p">)</span><span class="k">return</span><span class="p">;</span>
-
+<span class="w">    </span>
 <span class="w">    </span><span class="bp">NSDictionary</span><span class="w"> </span><span class="o">*</span><span class="n">tmpDict</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">[</span><span class="n">note</span><span class="w"> </span><span class="n">object</span><span class="p">];</span>
 <span class="w">    </span><span class="bp">NSString</span><span class="w"> </span><span class="o">*</span><span class="n">uuid</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">tmpDict</span><span class="p">[</span><span class="n">kJL_MANAGER_KEY_UUID</span><span class="p">];</span>
 <span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="o">!</span><span class="p">[</span><span class="n">uuid</span><span class="w"> </span><span class="n">isEqualToString</span><span class="o">:</span><span class="p">[[</span><span class="n">JL_RunSDK</span><span class="w"> </span><span class="n">sharedMe</span><span class="p">]</span><span class="w"> </span><span class="n">mBleUUID</span><span class="p">]])</span><span class="w"> </span><span class="p">{</span>
@@ -498,7 +1246,7 @@
 <span class="p">-(</span><span class="kt">void</span><span class="p">)</span><span class="nf">noteCurrentClus:</span><span class="p">(</span><span class="bp">NSNotification</span><span class="w"> </span><span class="o">*</span><span class="p">)</span><span class="nv">note</span><span class="p">{</span>
 <span class="w">    </span><span class="kt">BOOL</span><span class="w"> </span><span class="n">isOk</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">[</span><span class="n">JL_RunSDK</span><span class="w"> </span><span class="n">isCurrentDeviceCmd</span><span class="o">:</span><span class="n">note</span><span class="p">];</span>
 <span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">isOk</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="nb">NO</span><span class="p">)</span><span class="k">return</span><span class="p">;</span>
-
+<span class="w">    </span>
 <span class="w">    </span><span class="n">dispatch_async</span><span class="p">(</span><span class="n">dispatch_get_main_queue</span><span class="p">(),</span><span class="w"> </span><span class="o">^</span><span class="p">{</span>
 <span class="w">        </span><span class="p">[</span><span class="nb">self</span><span class="w"> </span><span class="n">updatePlay</span><span class="p">];</span>
 <span class="w">    </span><span class="p">});</span>
@@ -506,9 +1254,9 @@
 </pre></div>
 </div>
 </section>
-<section id="id7">
-<h3>3.3.2 接口声明<a class="headerlink" href="#id7" title="链接到此标题。"></a></h3>
-<div class="highlight-objective-c notranslate"><div class="highlight"><pre><span></span><span class="k">typedef</span><span class="w"> </span><span class="k">enum</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">NSUInteger</span><span class="w"> </span><span class="p">{</span>
+<section id="id10">
+<h3>3.4.4 接口声明<a class="headerlink" href="#id10" title="链接到此标题。"></a></h3>
+<div class="highlight-objc notranslate"><div class="highlight"><pre><span></span><span class="k">typedef</span><span class="w"> </span><span class="k">enum</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">NSUInteger</span><span class="w"> </span><span class="p">{</span>
 <span class="w">    </span><span class="n">DM_ERROR_Max_Fold</span><span class="p">,</span>
 <span class="w">    </span><span class="n">DM_ERROR_Unknown</span>
 <span class="p">}</span><span class="w"> </span><span class="n">DM_ERROR</span><span class="p">;</span>
@@ -548,9 +1296,9 @@
 </pre></div>
 </div>
 </section>
-<section id="id8">
-<h3>3.3.3 接口实现<a class="headerlink" href="#id8" title="链接到此标题。"></a></h3>
-<div class="highlight-objective-c notranslate"><div class="highlight"><pre><span></span><span class="cp">#pragma mark </span><span class="c1">///请求数据</span>
+<section id="id11">
+<h3>3.4.5 接口实现<a class="headerlink" href="#id11" title="链接到此标题。"></a></h3>
+<div class="highlight-objc notranslate"><div class="highlight"><pre><span></span><span class="cp">#pragma mark </span><span class="c1">///请求数据</span>
 
 <span class="p">-(</span><span class="kt">void</span><span class="p">)</span><span class="nf">loadModeData:</span><span class="p">(</span><span class="n">JL_CardType</span><span class="p">)</span><span class="nv">type</span><span class="p">{</span>
 <span class="w">    </span><span class="n">nowType</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">type</span><span class="p">;</span>
@@ -646,7 +1394,7 @@
 <span class="p">-(</span><span class="kt">void</span><span class="p">)</span><span class="nf">requestModelBy:</span><span class="p">(</span><span class="n">NSInteger</span><span class="p">)</span><span class="nv">num</span><span class="p">{</span>
 <span class="w">    </span><span class="n">JLModel_File</span><span class="w"> </span><span class="o">*</span><span class="n">fm</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">[</span><span class="nb">self</span><span class="w"> </span><span class="n">lastPathRequest</span><span class="p">];</span>
 <span class="w">    </span><span class="p">[</span><span class="nb">self</span><span class="w"> </span><span class="n">requestWith</span><span class="o">:</span><span class="n">fm</span><span class="w"> </span><span class="n">Number</span><span class="o">:</span><span class="n">num</span><span class="p">];</span>
-<span class="p">}</span>
+<span class="p">}</span><span class="w">    </span>
 <span class="c1">/// 点击对应的Title时更新目录</span>
 <span class="c1">/// @param model fileModel</span>
 <span class="p">-(</span><span class="kt">void</span><span class="p">)</span><span class="nf">tabArraySelect:</span><span class="p">(</span><span class="n">JLModel_File</span><span class="w"> </span><span class="o">*</span><span class="p">)</span><span class="nv">model</span><span class="p">{</span>
@@ -695,11 +1443,296 @@
 <span class="p">}</span>
 </pre></div>
 </div>
-<div class="admonition note">
-<p class="admonition-title">备注</p>
-<p>使用时注意添加对应的协议 <cite>DMHandlerDelegate</cite></p>
+<blockquote>
+<div><p><strong>注意：</strong> 使用时注意添加对应的协议 <code class="docutils literal notranslate"><span class="pre">DMHandlerDelegate</span></code>。</p>
+</div></blockquote>
+</section>
+</section>
+<hr class="docutils" />
+<section id="swift">
+<h2>3.5 示例代码（Swift）<a class="headerlink" href="#swift" title="链接到此标题。"></a></h2>
+<blockquote>
+<div><p>以下示例假定已在项目中接入 <code class="docutils literal notranslate"><span class="pre">JL_BLEKit</span></code>，并通过 <code class="docutils literal notranslate"><span class="pre">BleManager</span></code> 持有了当前已连接设备的命令管理器（<code class="docutils literal notranslate"><span class="pre">currentCmdMgr</span></code>）。与 3.4 节的 OC 封装实现的是<strong>同一套</strong>目录浏览逻辑，供 Swift 工程参考。</p>
+</div></blockquote>
+<section id="id12">
+<h3>3.5.1 初始化与获取文件管理器<a class="headerlink" href="#id12" title="链接到此标题。"></a></h3>
+<div class="highlight-swift notranslate"><div class="highlight"><pre><span></span><span class="kd">import</span><span class="w"> </span><span class="nc">JLLogHelper</span>
+
+<span class="c1">// 获取文件管理器</span>
+<span class="kd">let</span><span class="w"> </span><span class="nv">cmdMgr</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="n">BleManager</span><span class="p">.</span><span class="n">shared</span><span class="p">.</span><span class="n">currentCmdMgr</span>
+<span class="k">guard</span><span class="w"> </span><span class="kd">let</span><span class="w"> </span><span class="nv">fileManager</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="n">cmdMgr</span><span class="p">?.</span><span class="n">mFileManager</span><span class="w"> </span><span class="k">else</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">return</span><span class="w"> </span><span class="p">}</span>
+</pre></div>
 </div>
 </section>
+<section id="id13">
+<h3>3.5.2 获取存储卡信息并选择存储设备<a class="headerlink" href="#id13" title="链接到此标题。"></a></h3>
+<p>先查询设备系统信息，读取设备支持的存储卡类型，再通过 <code class="docutils literal notranslate"><span class="pre">setCurrentFileHandleType</span></code> 指定当前要浏览的存储卡：</p>
+<div class="highlight-swift notranslate"><div class="highlight"><pre><span></span><span class="n">cmdMgr</span><span class="p">?.</span><span class="n">cmdGetSystemInfo</span><span class="p">(.</span><span class="n">COMMON</span><span class="p">)</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="p">[</span><span class="kr">weak</span><span class="w"> </span><span class="kc">self</span><span class="p">]</span><span class="w"> </span><span class="n">status</span><span class="p">,</span><span class="w"> </span><span class="kc">_</span><span class="p">,</span><span class="w"> </span><span class="kc">_</span><span class="w"> </span><span class="k">in</span>
+<span class="w">    </span><span class="k">guard</span><span class="w"> </span><span class="n">status</span><span class="w"> </span><span class="p">==</span><span class="w"> </span><span class="p">.</span><span class="n">success</span><span class="p">,</span>
+<span class="w">          </span><span class="kd">let</span><span class="w"> </span><span class="nv">device</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="n">cmdMgr</span><span class="p">?.</span><span class="n">getDeviceModel</span><span class="p">()</span><span class="w"> </span><span class="k">else</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">return</span><span class="w"> </span><span class="p">}</span>
+<span class="w">    </span><span class="kd">let</span><span class="w"> </span><span class="nv">cards</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="n">device</span><span class="p">.</span><span class="n">cardInfo</span><span class="p">.</span><span class="n">cardArray</span><span class="w">          </span><span class="c1">// 设备支持/在线的存储卡数组</span>
+<span class="w">    </span><span class="n">JLLogManager</span><span class="p">.</span><span class="n">logLevel</span><span class="p">(.</span><span class="n">DEBUG</span><span class="p">,</span><span class="w"> </span><span class="n">content</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;支持存储卡：</span><span class="si">\(</span><span class="n">cards</span><span class="si">)</span><span class="s">&quot;</span><span class="p">)</span>
+
+<span class="w">    </span><span class="c1">// 根据用户选择或业务逻辑指定当前存储设备（示例：SD_0）</span>
+<span class="w">    </span><span class="n">fileManager</span><span class="p">.</span><span class="n">setCurrentFileHandleType</span><span class="p">(.</span><span class="n">SD_0</span><span class="p">)</span>
+<span class="w">    </span><span class="kc">self</span><span class="p">?.</span><span class="n">loadRootDirectory</span><span class="p">()</span>
+<span class="p">}</span>
+</pre></div>
+</div>
+</section>
+<section id="id14">
+<h3>3.5.3 构造根目录模型并发起浏览<a class="headerlink" href="#id14" title="链接到此标题。"></a></h3>
+<div class="highlight-swift notranslate"><div class="highlight"><pre><span></span><span class="kd">private</span><span class="w"> </span><span class="kd">func</span><span class="w"> </span><span class="nf">loadRootDirectory</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="k">guard</span><span class="w"> </span><span class="kd">let</span><span class="w"> </span><span class="nv">fileManager</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="n">BleManager</span><span class="p">.</span><span class="n">shared</span><span class="p">.</span><span class="n">currentCmdMgr</span><span class="p">?.</span><span class="n">mFileManager</span><span class="w"> </span><span class="k">else</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">return</span><span class="w"> </span><span class="p">}</span>
+
+<span class="w">    </span><span class="kd">let</span><span class="w"> </span><span class="nv">root</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="n">JLModel_File</span><span class="p">()</span>
+<span class="w">    </span><span class="n">root</span><span class="p">.</span><span class="n">fileName</span><span class="w">   </span><span class="p">=</span><span class="w"> </span><span class="s">&quot;Root&quot;</span><span class="w">                              </span><span class="c1">// 根目录名称</span>
+<span class="w">    </span><span class="n">root</span><span class="p">.</span><span class="n">fileType</span><span class="w">   </span><span class="p">=</span><span class="w"> </span><span class="p">.</span><span class="n">folder</span><span class="w">                             </span><span class="c1">// 文件夹</span>
+<span class="w">    </span><span class="n">root</span><span class="p">.</span><span class="n">fileClus</span><span class="w">   </span><span class="p">=</span><span class="w"> </span><span class="mi">0</span><span class="w">                                   </span><span class="c1">// 根目录簇号为 0</span>
+<span class="w">    </span><span class="c1">// 当前选中的存储卡类型与句柄</span>
+<span class="w">    </span><span class="n">root</span><span class="p">.</span><span class="n">cardType</span><span class="w">   </span><span class="p">=</span><span class="w"> </span><span class="n">fileManager</span><span class="p">.</span><span class="n">getCurrentFileHandleType</span><span class="p">().</span><span class="n">beCardType</span><span class="p">()</span>
+<span class="w">    </span><span class="n">root</span><span class="p">.</span><span class="n">fileHandle</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="n">fileManager</span><span class="p">.</span><span class="n">currentDeviceHandleData</span><span class="p">().</span><span class="n">eHex</span>
+
+<span class="w">    </span><span class="c1">// 场景 A：首次读取 / 需要完整目录</span>
+<span class="w">    </span><span class="c1">// 清理目标目录缓存，确保读到最新完整数据</span>
+<span class="w">    </span><span class="n">fileManager</span><span class="p">.</span><span class="n">cmdCleanCacheWithModel</span><span class="p">(</span><span class="n">root</span><span class="p">)</span>
+
+<span class="w">    </span><span class="c1">// 发起浏览：单次建议读取 &lt; 20 条</span>
+<span class="w">    </span><span class="n">fileManager</span><span class="p">.</span><span class="n">cmdBrowseModel</span><span class="p">(</span><span class="n">root</span><span class="p">,</span><span class="w"> </span><span class="n">number</span><span class="p">:</span><span class="w"> </span><span class="mi">10</span><span class="p">)</span>
+
+<span class="w">    </span><span class="c1">// 场景 B：增量刷新（已有目录缓存，只取新增）</span>
+<span class="w">    </span><span class="c1">// fileManager.cmdBrowseModel(root, number: 10, refresh: true, result: nil)</span>
+<span class="p">}</span>
+</pre></div>
+</div>
+<blockquote>
+<div><p><strong>建议</strong>：首次进入或目录结构变化时，先调用 <code class="docutils literal notranslate"><span class="pre">cmdCleanCacheWithModel:</span></code> 清除目标目录缓存再全量浏览；需要频繁检查新增文件时使用 <code class="docutils literal notranslate"><span class="pre">refresh:</span> <span class="pre">true</span></code> 增量刷新，避免每次从根目录逐层遍历。</p>
+<p>增量刷新只追加、不感知设备端删除；设备格式化或目录重建后必须清理目标目录缓存。</p>
+</div></blockquote>
+</section>
+<section id="id15">
+<h3>3.5.4 监听目录数据回调<a class="headerlink" href="#id15" title="链接到此标题。"></a></h3>
+<p>监听回调会多次触发，需要根据 <code class="docutils literal notranslate"><span class="pre">JL_BrowseReason</span></code> 区分不同阶段：</p>
+<div class="highlight-swift notranslate"><div class="highlight"><pre><span></span><span class="kr">override</span><span class="w"> </span><span class="kd">func</span><span class="w"> </span><span class="nf">initData</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="kc">super</span><span class="p">.</span><span class="n">initData</span><span class="p">()</span>
+
+<span class="w">    </span><span class="n">BleManager</span><span class="p">.</span><span class="n">shared</span><span class="p">.</span><span class="n">currentCmdMgr</span><span class="p">?.</span><span class="n">mFileManager</span><span class="p">.</span><span class="n">cmdBrowseMonitorResult</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="p">[</span><span class="kr">weak</span><span class="w"> </span><span class="kc">self</span><span class="p">]</span><span class="w"> </span><span class="n">items</span><span class="p">,</span><span class="w"> </span><span class="n">reason</span><span class="w"> </span><span class="k">in</span>
+<span class="w">        </span><span class="k">guard</span><span class="w"> </span><span class="kd">let</span><span class="w"> </span><span class="nv">self</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="kc">self</span><span class="w"> </span><span class="k">else</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">return</span><span class="w"> </span><span class="p">}</span>
+<span class="w">        </span><span class="k">switch</span><span class="w"> </span><span class="n">reason</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="k">case</span><span class="w"> </span><span class="p">.</span><span class="n">reading</span><span class="p">:</span>
+<span class="w">            </span><span class="c1">// 正在读取：分批收到数据，直接刷新列表</span>
+<span class="w">            </span><span class="k">if</span><span class="w"> </span><span class="kd">let</span><span class="w"> </span><span class="nv">arr</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="n">items</span><span class="w"> </span><span class="k">as</span><span class="p">?</span><span class="w"> </span><span class="p">[</span><span class="n">JLModel_File</span><span class="p">]</span><span class="w"> </span><span class="p">{</span>
+<span class="w">                </span><span class="n">DispatchQueue</span><span class="p">.</span><span class="n">main</span><span class="p">.</span><span class="k">async</span><span class="w"> </span><span class="p">{</span>
+<span class="w">                    </span><span class="kc">self</span><span class="p">.</span><span class="n">subItemsArray</span><span class="p">.</span><span class="n">accept</span><span class="p">(</span><span class="n">arr</span><span class="p">)</span>
+<span class="w">                </span><span class="p">}</span>
+<span class="w">            </span><span class="p">}</span>
+<span class="w">        </span><span class="k">case</span><span class="w"> </span><span class="p">.</span><span class="n">commandEnd</span><span class="p">:</span>
+<span class="w">            </span><span class="c1">// 一次请求的数据读取完毕（如果有剩余可继续分页）</span>
+<span class="w">            </span><span class="k">break</span>
+<span class="w">        </span><span class="k">case</span><span class="w"> </span><span class="p">.</span><span class="n">folderEnd</span><span class="p">:</span>
+<span class="w">            </span><span class="c1">// 整个目录读取完毕</span>
+<span class="w">            </span><span class="kc">self</span><span class="p">.</span><span class="n">subItemsTable</span><span class="p">.</span><span class="n">mj_footer</span><span class="p">?.</span><span class="n">endRefreshing</span><span class="p">()</span>
+<span class="w">        </span><span class="k">case</span><span class="w"> </span><span class="p">.</span><span class="n">playSuccess</span><span class="p">:</span>
+<span class="w">            </span><span class="c1">// 点播成功</span>
+<span class="w">            </span><span class="n">JLLogManager</span><span class="p">.</span><span class="n">logLevel</span><span class="p">(.</span><span class="n">DEBUG</span><span class="p">,</span><span class="w"> </span><span class="n">content</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;play files&quot;</span><span class="p">)</span>
+<span class="w">        </span><span class="k">case</span><span class="w"> </span><span class="p">.</span><span class="n">busy</span><span class="p">:</span>
+<span class="w">            </span><span class="c1">// 设备繁忙，可稍后重试</span>
+<span class="w">            </span><span class="n">JLLogManager</span><span class="p">.</span><span class="n">logLevel</span><span class="p">(.</span><span class="n">DEBUG</span><span class="p">,</span><span class="w"> </span><span class="n">content</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;设备繁忙&quot;</span><span class="p">)</span>
+<span class="w">        </span><span class="k">case</span><span class="w"> </span><span class="p">.</span><span class="n">dataFail</span><span class="p">:</span>
+<span class="w">            </span><span class="c1">// 目录数据发送失败</span>
+<span class="w">            </span><span class="n">JLLogManager</span><span class="p">.</span><span class="n">logLevel</span><span class="p">(.</span><span class="n">DEBUG</span><span class="p">,</span><span class="w"> </span><span class="n">content</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;Data reading failed&quot;</span><span class="p">)</span>
+<span class="w">        </span><span class="k">case</span><span class="w"> </span><span class="p">.</span><span class="n">unknown</span><span class="p">:</span>
+<span class="w">            </span><span class="k">break</span>
+<span class="w">        </span><span class="p">@</span><span class="n">unknown</span><span class="w"> </span><span class="k">default</span><span class="p">:</span>
+<span class="w">            </span><span class="k">break</span>
+<span class="w">        </span><span class="p">}</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="p">}</span>
+</pre></div>
+</div>
+</section>
+<section id="id16">
+<h3>3.5.5 分页加载更多<a class="headerlink" href="#id16" title="链接到此标题。"></a></h3>
+<p>当上拉加载更多时，针对<strong>当前目录</strong>再次发起 <code class="docutils literal notranslate"><span class="pre">cmdBrowseModel</span></code>，SDK 会接着返回后续数据：</p>
+<div class="highlight-swift notranslate"><div class="highlight"><pre><span></span><span class="kr">@objc</span><span class="w"> </span><span class="kd">func</span><span class="w"> </span><span class="nf">loadMoreData</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="k">guard</span><span class="w"> </span><span class="kd">let</span><span class="w"> </span><span class="nv">nowModel</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="n">nowModel</span><span class="w"> </span><span class="k">else</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">return</span><span class="w"> </span><span class="p">}</span>
+<span class="w">    </span><span class="n">BleManager</span><span class="p">.</span><span class="n">shared</span><span class="p">.</span><span class="n">currentCmdMgr</span><span class="p">?.</span><span class="n">mFileManager</span>
+<span class="w">        </span><span class="p">.</span><span class="n">cmdBrowseModel</span><span class="p">(</span><span class="n">nowModel</span><span class="p">,</span><span class="w"> </span><span class="n">number</span><span class="p">:</span><span class="w"> </span><span class="mi">10</span><span class="p">)</span>
+<span class="p">}</span>
+</pre></div>
+</div>
+</section>
+<section id="id17">
+<h3>3.5.6 进入子目录 / 点播文件<a class="headerlink" href="#id17" title="链接到此标题。"></a></h3>
+<p>点击列表项时区分文件夹与文件：</p>
+<div class="highlight-swift notranslate"><div class="highlight"><pre><span></span><span class="n">subItemsTable</span><span class="p">.</span><span class="n">rx</span><span class="p">.</span><span class="n">modelSelected</span><span class="p">(</span><span class="n">JLModel_File</span><span class="p">.</span><span class="kc">self</span><span class="p">).</span><span class="n">subscribe</span><span class="p">(</span><span class="n">onNext</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="p">[</span><span class="kr">weak</span><span class="w"> </span><span class="kc">self</span><span class="p">]</span><span class="w"> </span><span class="n">model</span><span class="w"> </span><span class="k">in</span>
+<span class="w">    </span><span class="k">guard</span><span class="w"> </span><span class="kd">let</span><span class="w"> </span><span class="nv">self</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="kc">self</span><span class="w"> </span><span class="k">else</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">return</span><span class="w"> </span><span class="p">}</span>
+<span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="n">model</span><span class="p">.</span><span class="n">fileType</span><span class="w"> </span><span class="p">==</span><span class="w"> </span><span class="p">.</span><span class="n">folder</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="c1">// 文件夹：作为当前目录并请求其内容</span>
+<span class="w">        </span><span class="kc">self</span><span class="p">.</span><span class="n">nowModel</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="n">model</span>
+<span class="w">        </span><span class="n">BleManager</span><span class="p">.</span><span class="n">shared</span><span class="p">.</span><span class="n">currentCmdMgr</span><span class="p">?.</span><span class="n">mFileManager</span><span class="p">.</span><span class="n">cmdBrowseModel</span><span class="p">(</span><span class="n">model</span><span class="p">,</span><span class="w"> </span><span class="n">number</span><span class="p">:</span><span class="w"> </span><span class="mi">10</span><span class="p">)</span>
+<span class="w">    </span><span class="p">}</span><span class="w"> </span><span class="k">else</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="c1">// 文件：通常为媒体文件，发起点播</span>
+<span class="w">        </span><span class="n">BleManager</span><span class="p">.</span><span class="n">shared</span><span class="p">.</span><span class="n">currentCmdMgr</span><span class="p">?.</span><span class="n">mFileManager</span><span class="p">.</span><span class="n">cmdBrowseModel</span><span class="p">(</span><span class="n">model</span><span class="p">,</span><span class="w"> </span><span class="n">number</span><span class="p">:</span><span class="w"> </span><span class="mi">1</span><span class="p">)</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="p">}).</span><span class="n">disposed</span><span class="p">(</span><span class="n">by</span><span class="p">:</span><span class="w"> </span><span class="n">disposeBag</span><span class="p">)</span>
+</pre></div>
+</div>
+</section>
+<section id="id18">
+<h3>3.5.7 返回上一级（面包屑导航）<a class="headerlink" href="#id18" title="链接到此标题。"></a></h3>
+<p>维护一个目录层级栈（如 <code class="docutils literal notranslate"><span class="pre">[JLModel_File]</span></code>），点击上层标题时截断到对应位置并重新请求：</p>
+<div class="highlight-swift notranslate"><div class="highlight"><pre><span></span><span class="n">titleColoct</span><span class="p">.</span><span class="n">rx</span><span class="p">.</span><span class="n">modelSelected</span><span class="p">(</span><span class="n">JLModel_File</span><span class="p">.</span><span class="kc">self</span><span class="p">).</span><span class="n">subscribe</span><span class="p">(</span><span class="n">onNext</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="p">[</span><span class="kr">weak</span><span class="w"> </span><span class="kc">self</span><span class="p">]</span><span class="w"> </span><span class="n">model</span><span class="w"> </span><span class="k">in</span>
+<span class="w">    </span><span class="k">guard</span><span class="w"> </span><span class="kd">let</span><span class="w"> </span><span class="nv">self</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="kc">self</span><span class="w"> </span><span class="k">else</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">return</span><span class="w"> </span><span class="p">}</span>
+<span class="w">    </span><span class="kd">var</span><span class="w"> </span><span class="nv">newArr</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="n">JLModel_File</span><span class="p">]</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="p">[]</span>
+<span class="w">    </span><span class="k">for</span><span class="w"> </span><span class="n">item</span><span class="w"> </span><span class="k">in</span><span class="w"> </span><span class="kc">self</span><span class="p">.</span><span class="n">titleItemsArray</span><span class="p">.</span><span class="n">value</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="n">newArr</span><span class="p">.</span><span class="n">append</span><span class="p">(</span><span class="n">item</span><span class="p">)</span>
+<span class="w">        </span><span class="k">if</span><span class="w"> </span><span class="n">item</span><span class="p">.</span><span class="n">fileClus</span><span class="w"> </span><span class="p">==</span><span class="w"> </span><span class="n">model</span><span class="p">.</span><span class="n">fileClus</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">break</span><span class="w"> </span><span class="p">}</span><span class="w">   </span><span class="c1">// 截断到点击的层级</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="w">    </span><span class="kc">self</span><span class="p">.</span><span class="n">titleItemsArray</span><span class="p">.</span><span class="n">accept</span><span class="p">(</span><span class="n">newArr</span><span class="p">)</span>
+<span class="w">    </span><span class="kc">self</span><span class="p">.</span><span class="n">nowModel</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="n">model</span>
+<span class="w">    </span><span class="n">BleManager</span><span class="p">.</span><span class="n">shared</span><span class="p">.</span><span class="n">currentCmdMgr</span><span class="p">?.</span><span class="n">mFileManager</span><span class="p">.</span><span class="n">cmdBrowseModel</span><span class="p">(</span><span class="n">model</span><span class="p">,</span><span class="w"> </span><span class="n">number</span><span class="p">:</span><span class="w"> </span><span class="mi">10</span><span class="p">)</span>
+<span class="p">}).</span><span class="n">disposed</span><span class="p">(</span><span class="n">by</span><span class="p">:</span><span class="w"> </span><span class="n">disposeBag</span><span class="p">)</span>
+</pre></div>
+</div>
+</section>
+<section id="id19">
+<h3>3.5.8 删除文件<a class="headerlink" href="#id19" title="链接到此标题。"></a></h3>
+<p>删除文件需要<strong>异步执行</strong>，可以单个删除或批量删除：</p>
+<div class="highlight-swift notranslate"><div class="highlight"><pre><span></span><span class="c1">// 批量删除</span>
+<span class="kd">let</span><span class="w"> </span><span class="nv">result</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="n">fileManager</span><span class="p">.</span><span class="n">cmdDeleteFileModels</span><span class="p">([</span><span class="n">modelA</span><span class="p">,</span><span class="w"> </span><span class="n">modelB</span><span class="p">])</span>
+<span class="k">if</span><span class="w"> </span><span class="o">!</span><span class="n">result</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="n">JLLogManager</span><span class="p">.</span><span class="n">logLevel</span><span class="p">(.</span><span class="n">DEBUG</span><span class="p">,</span><span class="w"> </span><span class="n">content</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;删除命令未成功发送&quot;</span><span class="p">)</span>
+<span class="p">}</span>
+
+<span class="c1">// 或单个删除，并指定是否为最后一个文件</span>
+<span class="n">fileManager</span><span class="p">.</span><span class="n">cmdDeleteFile</span><span class="p">(</span><span class="n">model</span><span class="p">,</span>
+<span class="w">                          </span><span class="n">isLast</span><span class="p">:</span><span class="w"> </span><span class="p">.</span><span class="n">isNotLast</span><span class="p">)</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">status</span><span class="p">,</span><span class="w"> </span><span class="kc">_</span><span class="p">,</span><span class="w"> </span><span class="kc">_</span><span class="w"> </span><span class="k">in</span>
+<span class="w">    </span><span class="n">JLLogManager</span><span class="p">.</span><span class="n">logLevel</span><span class="p">(.</span><span class="n">DEBUG</span><span class="p">,</span><span class="w"> </span><span class="n">content</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;删除回调：</span><span class="si">\(</span><span class="n">status</span><span class="si">)</span><span class="s">&quot;</span><span class="p">)</span>
+<span class="p">}</span>
+</pre></div>
+</div>
+</section>
+<section id="id20">
+<h3>3.5.9 读取外置卡的文件内容（下载）<a class="headerlink" href="#id20" title="链接到此标题。"></a></h3>
+<p>浏览到具体文件后，可以按文件名或按簇号读取其内容并保存到本地：</p>
+<div class="highlight-swift notranslate"><div class="highlight"><pre><span></span><span class="kd">private</span><span class="w"> </span><span class="kd">var</span><span class="w"> </span><span class="nv">readSavePath</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="s">&quot;&quot;</span>
+
+<span class="n">fileManager</span><span class="p">.</span><span class="n">cmdFileReadContent</span><span class="p">(</span><span class="n">withName</span><span class="p">:</span><span class="w"> </span><span class="n">model</span><span class="p">.</span><span class="n">fileName</span><span class="p">,</span><span class="w"> </span><span class="n">result</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">st</span><span class="p">,</span><span class="w"> </span><span class="kc">_</span><span class="p">,</span><span class="w"> </span><span class="n">data</span><span class="p">,</span><span class="w"> </span><span class="n">progress</span><span class="w"> </span><span class="k">in</span>
+<span class="w">    </span><span class="kc">self</span><span class="p">.</span><span class="n">handleDownloadProgress</span><span class="p">(</span><span class="n">st</span><span class="p">,</span><span class="w"> </span><span class="n">data</span><span class="p">,</span><span class="w"> </span><span class="n">progress</span><span class="p">,</span><span class="w"> </span><span class="n">model</span><span class="p">)</span>
+<span class="p">})</span>
+<span class="c1">// 或者使用簇号方式：</span>
+<span class="c1">// fileManager.cmdFileReadContent(withFileClus: model.fileClus, result: { st, _, data, progress in ... })</span>
+
+<span class="c1">// 取消读取</span>
+<span class="c1">// fileManager.cmdFileReadContentCancel()</span>
+</pre></div>
+</div>
+<p>进度与数据落盘处理：</p>
+<div class="highlight-swift notranslate"><div class="highlight"><pre><span></span><span class="kd">private</span><span class="w"> </span><span class="kd">func</span><span class="w"> </span><span class="nf">handleDownloadProgress</span><span class="p">(</span><span class="kc">_</span><span class="w"> </span><span class="n">result</span><span class="p">:</span><span class="w"> </span><span class="n">JL_FileContentResult</span><span class="p">,</span>
+<span class="w">                                    </span><span class="kc">_</span><span class="w"> </span><span class="n">data</span><span class="p">:</span><span class="w"> </span><span class="n">Data</span><span class="p">?,</span>
+<span class="w">                                    </span><span class="kc">_</span><span class="w"> </span><span class="n">progress</span><span class="p">:</span><span class="w"> </span><span class="nb">Float</span><span class="p">,</span>
+<span class="w">                                    </span><span class="kc">_</span><span class="w"> </span><span class="n">model</span><span class="p">:</span><span class="w"> </span><span class="n">JLModel_File</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="k">switch</span><span class="w"> </span><span class="n">result</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="k">case</span><span class="w"> </span><span class="p">.</span><span class="n">start</span><span class="p">:</span>
+<span class="w">        </span><span class="c1">// 开始传输：创建本地目标文件</span>
+<span class="w">        </span><span class="n">readSavePath</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="n">_R</span><span class="p">.</span><span class="n">path</span><span class="p">.</span><span class="n">transportFilePath</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="s">&quot;/&quot;</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">model</span><span class="p">.</span><span class="n">fileName</span>
+<span class="w">        </span><span class="k">try</span><span class="p">?</span><span class="w"> </span><span class="n">FileManager</span><span class="p">.</span><span class="k">default</span><span class="p">.</span><span class="n">removeItem</span><span class="p">(</span><span class="n">atPath</span><span class="p">:</span><span class="w"> </span><span class="n">readSavePath</span><span class="p">)</span>
+<span class="w">        </span><span class="n">FileManager</span><span class="p">.</span><span class="k">default</span><span class="p">.</span><span class="n">createFile</span><span class="p">(</span><span class="n">atPath</span><span class="p">:</span><span class="w"> </span><span class="n">readSavePath</span><span class="p">,</span><span class="w"> </span><span class="n">contents</span><span class="p">:</span><span class="w"> </span><span class="n">data</span><span class="p">)</span>
+<span class="w">        </span><span class="n">isTransporting</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="kc">true</span>
+<span class="w">    </span><span class="k">case</span><span class="w"> </span><span class="p">.</span><span class="n">reading</span><span class="p">:</span>
+<span class="w">        </span><span class="c1">// 正在读取：追加数据并更新进度</span>
+<span class="w">        </span><span class="n">JL_Tools</span><span class="p">.</span><span class="n">write</span><span class="p">(</span><span class="n">data</span><span class="w"> </span><span class="p">??</span><span class="w"> </span><span class="n">Data</span><span class="p">(),</span><span class="w"> </span><span class="n">endFile</span><span class="p">:</span><span class="w"> </span><span class="n">readSavePath</span><span class="p">)</span>
+<span class="w">        </span><span class="n">progressView</span><span class="p">.</span><span class="n">progress</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="n">progress</span>
+<span class="w">    </span><span class="k">case</span><span class="w"> </span><span class="p">.</span><span class="n">end</span><span class="p">:</span>
+<span class="w">        </span><span class="c1">// 读取结束</span>
+<span class="w">        </span><span class="n">isTransporting</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="kc">false</span>
+<span class="w">    </span><span class="k">default</span><span class="p">:</span><span class="w"> </span><span class="c1">// cancel / fail / null / dataError / crcFail 等异常情况</span>
+<span class="w">        </span><span class="n">isTransporting</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="kc">false</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="p">}</span>
+</pre></div>
+</div>
+</section>
+</section>
+<hr class="docutils" />
+<section id="id21">
+<h2>3.6 相关接口速查<a class="headerlink" href="#id21" title="链接到此标题。"></a></h2>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>接口</p></th>
+<th class="head"><p>说明</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">cmdBrowseModel:Number:Result:</span></code></p></td>
+<td><p>发起目录浏览 / 点播（<code class="docutils literal notranslate"><span class="pre">number</span></code> 单次建议 <code class="docutils literal notranslate"><span class="pre">&lt;</span> <span class="pre">20</span></code>）</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">cmdBrowseModel:Number:Refresh:Result:</span></code></p></td>
+<td><p>增量刷新目录：<code class="docutils literal notranslate"><span class="pre">Refresh:YES</span></code> 保留缓存，只请求新增条目</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">cmdBrowseMonitorResult:</span></code></p></td>
+<td><p>监听目录数据回调（<code class="docutils literal notranslate"><span class="pre">array</span></code> + <code class="docutils literal notranslate"><span class="pre">JL_BrowseReason</span></code>）</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">cmdCleanCacheType:</span></code></p></td>
+<td><p>指定卡类型，清除该卡的音乐目录缓存</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">cmdCleanCacheWithModel:</span></code></p></td>
+<td><p>清除指定目录缓存（按 <code class="docutils literal notranslate"><span class="pre">fileHandle</span></code> / <code class="docutils literal notranslate"><span class="pre">fileClus</span></code> / <code class="docutils literal notranslate"><span class="pre">pathData</span></code> 定位）</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">setCurrentFileHandleType:</span></code> / <code class="docutils literal notranslate"><span class="pre">getCurrentFileHandleType</span></code></p></td>
+<td><p>设置 / 获取当前操作的存储设备句柄</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">currentDeviceHandleData</span></code></p></td>
+<td><p>获取当前存储设备的句柄数据</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">cmdSetDeviceStorage:Result:</span></code></p></td>
+<td><p>设置当前使用的外置存储设备</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">cmdDeleteFile:IsLast:Result:</span></code></p></td>
+<td><p>删除单个文件（异步）</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">cmdDeleteFileModels:</span></code></p></td>
+<td><p>批量删除文件（异步）</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">cmdFileDeleteWithName:Result:</span></code></p></td>
+<td><p>按文件名删除（设备需支持唯一文件名）</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">cmdFileReadContentWithName:Result:</span></code></p></td>
+<td><p>按文件名读取外置卡文件内容（固件→APP）</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">cmdFileReadContentWithFileClus:Result:</span></code></p></td>
+<td><p>按簇号读取外置卡文件内容（固件→APP）</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">cmdFileReadContentCancel</span></code></p></td>
+<td><p>取消读取外置卡文件内容</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">cmdDeviceFormat:Result:</span></code></p></td>
+<td><p>格式化存储设备</p></td>
+</tr>
+</tbody>
+</table>
+<blockquote>
+<div><p>文件的<strong>上传</strong>（APP→固件）建议使用 <code class="docutils literal notranslate"><span class="pre">cmdBigFileData:WithFileName:Result:</span></code>（大文件传输）；上传前先调用 <code class="docutils literal notranslate"><span class="pre">cmdPreEnvironment:Result:</span></code> 通知固件进行环境准备。完整说明见 <a class="reference internal" href="function/cmd_device_file_transport.html"><span class="std std-doc">普通文件传输</span></a>。</p>
+</div></blockquote>
+</section>
+<hr class="docutils" />
+<section id="id22">
+<h2>3.7 注意事项<a class="headerlink" href="#id22" title="链接到此标题。"></a></h2>
+<ol class="arabic simple">
+<li><p><strong>单次读取数量</strong>：<code class="docutils literal notranslate"><span class="pre">cmdBrowseModel</span></code> 的 <code class="docutils literal notranslate"><span class="pre">number</span></code> 单次建议 <code class="docutils literal notranslate"><span class="pre">&lt;</span> <span class="pre">20</span></code> 条。数据量较大时可配合分页多次请求。</p></li>
+<li><p><strong>回调是分级的</strong>：一次请求数据可能通过多次 <code class="docutils literal notranslate"><span class="pre">.reading</span></code> 分批返回，收到 <code class="docutils literal notranslate"><span class="pre">.commandEnd</span></code> 才代表本次请求完成；收到 <code class="docutils literal notranslate"><span class="pre">.folderEnd</span></code> 才代表整个目录读取完毕。</p></li>
+<li><p><strong>点播</strong>：对 <code class="docutils literal notranslate"><span class="pre">fileType</span> <span class="pre">==</span> <span class="pre">.file</span></code> 的模型再次发起浏览（<code class="docutils literal notranslate"><span class="pre">number:1</span></code>）即可触发设备点播，成功回调 <code class="docutils literal notranslate"><span class="pre">.playSuccess</span></code>。点播期间建议暂停其他目录操作。</p></li>
+<li><p><strong>缓存清理</strong>：首次进入目录或目录结构变化时，使用 <code class="docutils literal notranslate"><span class="pre">cmdCleanCacheWithModel:</span></code> 清除目标目录缓存后全量浏览；需要频繁检查新增文件时使用 <code class="docutils literal notranslate"><span class="pre">Refresh:YES</span></code> 增量刷新。增量刷新不处理设备端删除，设备格式化/目录重建后必须清缓存重读。</p></li>
+<li><p><strong>设备繁忙</strong>：收到 <code class="docutils literal notranslate"><span class="pre">.busy</span></code> 时应避免继续并发发送浏览命令，可稍后重试。</p></li>
+<li><p><strong>句柄与存储设备</strong>：浏览前需确认对应存储卡已在线，并使用该卡正确的文件句柄。可通过设备系统信息中的 <code class="docutils literal notranslate"><span class="pre">cardInfo</span></code> 筛选在线卡。</p></li>
+<li><p><strong>编码设置</strong>：若文件中存在中文等长文件名，且设备要求其他编码时，需设置 <code class="docutils literal notranslate"><span class="pre">isOtherEncode</span> <span class="pre">=</span> <span class="pre">YES</span></code> 及对应的 <code class="docutils literal notranslate"><span class="pre">encodeType</span></code>。</p></li>
+<li><p><strong>删除 / 传输</strong>：删除文件必须异步执行；涉及大文件上传、格式化等操作前，建议先调用 <code class="docutils literal notranslate"><span class="pre">cmdPreEnvironment:</span></code> 做准备。</p></li>
+</ol>
+<blockquote>
+<div><p>增量刷新看不到设备端删除等问题的排查，见
+《<a class="reference internal" href="../Other/faq.html"><span class="std std-doc">常见问题（FAQ）</span></a>》第 4 章「文件与目录浏览」。</p>
+</div></blockquote>
 </section>
 </section>
 
@@ -707,15 +1740,15 @@
            </div>
           </div>
           <footer><div class="rst-footer-buttons" role="navigation" aria-label="页脚">
-        <a href="function.html" class="btn btn-neutral float-left" title="2.功能模块说明" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> 上一页</a>
+        <a href="function/cmd_device_pid_vid.html" class="btn btn-neutral float-left" title="2.23 PID/VID 设备产品图与配置接口" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> 上一页</a>
         <a href="translation_desc.html" class="btn btn-neutral float-right" title="4. 翻译传输功能使用" accesskey="n" rel="next">下一页 <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
     </div>
 
   <hr/>
 
   <div role="contentinfo">
-    <p>&#169; 版权所有 2024, 珠海市杰理科技股份有限公司。
-      <span class="lastupdated">最后更新于 1月 27, 2026.
+    <p>&#169; 版权所有 2026, 珠海市杰理科技股份有限公司。
+      <span class="lastupdated">最后更新于 12月 28, 2026.
       </span></p>
   </div>
 

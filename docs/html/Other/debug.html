@@ -6,7 +6,7 @@
   <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>测试调试 &mdash; 杰理之家开发文档(IOS) 1.14.0 文档</title>
+  <title>测试调试 &mdash; 杰理之家开发文档(iOS) 1.16.0 文档</title>
       <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=b86133f3" />
       <link rel="stylesheet" type="text/css" href="../_static/css/theme.css?v=9edc463e" />
       <link rel="stylesheet" type="text/css" href="../_static/graphviz.css?v=4ae1632d" />
@@ -15,7 +15,7 @@
   
       <script src="../_static/jquery.js?v=5d32c60e"></script>
       <script src="../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
-      <script src="../_static/documentation_options.js?v=5f634838"></script>
+      <script src="../_static/documentation_options.js?v=ba97674d"></script>
       <script src="../_static/doctools.js?v=fd6eb6e6"></script>
       <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
       <script src="../_static/translations.js?v=540d3cec"></script>
@@ -23,8 +23,8 @@
     <script src="../_static/js/theme.js"></script>
     <link rel="index" title="索引" href="../genindex.html" />
     <link rel="search" title="搜索" href="../search.html" />
-    <link rel="next" title="发布记录" href="version.html" />
-    <link rel="prev" title="1. SDK开发包介绍" href="../resource/index.html" /> 
+    <link rel="next" title="常见问题（FAQ）" href="faq.html" />
+    <link rel="prev" title="4. 图片处理与视频编码工具库 (JLVideoTool)" href="../resource/JLVideoTool.html" /> 
 </head>
 
 <body class="wy-body-for-nav"> 
@@ -52,26 +52,55 @@
 </ul>
 <p class="caption" role="heading"><span class="caption-text">开发说明</span></p>
 <ul>
-<li class="toctree-l1"><a class="reference internal" href="../Development/import_desc.html">1.接入流程</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../Development/function.html">2.功能模块说明</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../Development/browse_desc.html">3 目录浏览</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Development/import_desc.html">1. 接入流程</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Development/function/index.html">2.功能模块开发说明</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Development/function/cmd_system_device_info.html">2.1. 设备信息与系统信息</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Development/function/cmd_device_volume.html">2.2. 音量控制功能</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Development/function/cmd_device_media_controller.html">2.3 设备音乐控制</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Development/function/cmd_device_eq.html">2.4 均衡器调试功能</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Development/function/cmd_device_alarm.html">2.5 闹钟功能</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Development/function/cmd_device_linein.html">2.6 外接设备控制功能（LineIn）</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Development/function/cmd_device_fm.html">2.7 FM 控制功能</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Development/function/cmd_device_light.html">2.8 灯光控制功能</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Development/function/cmd_device_id3.html">2.9 ID3 信息控制功能</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Development/function/cmd_device_tws.html">2.10 TWS 耳机功能</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Development/function/cmd_device_soundcard.html">2.11 声卡功能配置</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Development/function/cmd_device_find.html">2.12 查找设备功能</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Development/function/cmd_device_custom.html">2.13 用户自定义命令功能</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Development/function/cmd_device_ota.html">2.14 OTA 升级功能</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Development/function/cmd_device_tips_voice.html">2.15 设备提示音替换</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Development/function/cmd_device_screen.html">2.16 彩屏充电仓功能</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Development/function/cmd_device_spdif.html">2.17 SPDIF/PC 模式</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Development/function/cmd_device_pc_server.html">2.18 PC 从机模式</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Development/function/cmd_device_record.html">2.19 设备录音传输</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Development/function/cmd_device_file_transport.html">2.20 普通文件传输</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Development/function/cmd_device_dial_transport.html">2.21  表盘文件（资源文件）传输</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Development/function/cmd_device_popup.html">2.22 弹窗逻辑接口使用</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Development/function/cmd_device_pid_vid.html">2.23 PID/VID 设备产品图与配置接口</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Development/browse_desc.html">3. 目录浏览</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../Development/translation_desc.html">4. 翻译传输功能使用</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../Development/auracast_desc.html">5. Auracast 设备广播与发射设置交互</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../Development/gatt_over_edr_desc.html">6. GATT Over Edr 连接</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Development/JLStreamTransfer.html">7. 流媒体传输</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Development/av_control_desc.html">8. 音视频控制（拍照 / 录像 / 录音）</a></li>
 </ul>
 <p class="caption" role="heading"><span class="caption-text">工程介绍</span></p>
 <ul>
 <li class="toctree-l1"><a class="reference internal" href="../resource/index.html">1. SDK开发包介绍</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../resource/index.html#id1">2. 功能实现参考</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../resource/JLBmpConvertKit.html">3. 资源处理框架 (JLBmpConvertKit)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../resource/JLVideoTool.html">4. 图片处理与视频编码工具库 (JLVideoTool)</a></li>
 </ul>
 <p class="caption" role="heading"><span class="caption-text">其他</span></p>
 <ul class="current">
 <li class="toctree-l1 current"><a class="current reference internal" href="#">测试调试</a><ul>
 <li class="toctree-l2"><a class="reference internal" href="#id2">1. 打印文件输出</a></li>
 <li class="toctree-l2"><a class="reference internal" href="#id3">2. 打印文件</a></li>
-<li class="toctree-l2"><a class="reference internal" href="#id4">3. 异常处理步骤</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#id4">4. 异常处理步骤</a></li>
 </ul>
 </li>
+<li class="toctree-l1"><a class="reference internal" href="faq.html">常见问题（FAQ）</a></li>
+<li class="toctree-l1"><a class="reference internal" href="AccessorySetupKit.html">AccessorySetupKit 接入指南(<span class="xref std std-ref">🌟BETA🌟</span>)</a></li>
 <li class="toctree-l1"><a class="reference internal" href="version.html">发布记录</a></li>
 <li class="toctree-l1"><a class="reference internal" href="openSourceCommunity.html">开源社区</a></li>
 </ul>
@@ -82,7 +111,7 @@
 
     <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="移动版导航菜单" >
           <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
-          <a href="../index.html">杰理之家开发文档(IOS)</a>
+          <a href="../index.html">杰理之家开发文档(iOS)</a>
       </nav>
 
       <div class="wy-nav-content">
@@ -103,31 +132,81 @@
 <h1>测试调试<a class="headerlink" href="#id1" title="链接到此标题。"></a></h1>
 <section id="id2">
 <h2>1. 打印文件输出<a class="headerlink" href="#id2" title="链接到此标题。"></a></h2>
-<div class="highlight-objective-c notranslate"><div class="highlight"><pre><span></span><span class="c1">//开启log需要在AppDegate.h中执行以下代码：</span>
+<div class="highlight-objective-c notranslate"><div class="highlight"><pre><span></span><span class="c1">// JL_PiHome AppDelegate.m 当前配置（SceneDelegate 启动路径同样需要初始化日志）：</span>
 <span class="cm">/*--- 记录NSLOG ---*/</span>
 <span class="p">[</span><span class="n">JLLogManager</span><span class="w"> </span><span class="n">setLog</span><span class="o">:</span><span class="nb">true</span><span class="w"> </span><span class="n">IsMore</span><span class="o">:</span><span class="nb">false</span><span class="w"> </span><span class="n">Level</span><span class="o">:</span><span class="n">JLLOG_DEBUG</span><span class="p">];</span>
-<span class="p">[</span><span class="n">JLLogManager</span><span class="w"> </span><span class="n">clearLog</span><span class="p">];</span><span class="c1">//执行这个会清理上一次的日志，如果想一直保留，此方法可注释</span>
+<span class="p">[</span><span class="n">JLLogManager</span><span class="w"> </span><span class="n">clearLog</span><span class="p">];</span><span class="c1">//执行这个会清理当前日志文件内容，如果想一直保留，此方法可注释</span>
 <span class="p">[</span><span class="n">JLLogManager</span><span class="w"> </span><span class="n">logWithTimestamp</span><span class="o">:</span><span class="nb">true</span><span class="p">];</span>
 <span class="p">[</span><span class="n">JLLogManager</span><span class="w"> </span><span class="n">saveLogAsFile</span><span class="o">:</span><span class="nb">true</span><span class="p">];</span>
-<span class="p">[</span><span class="n">JLLogManager</span><span class="w"> </span><span class="n">openLogTextFile</span><span class="p">];</span><span class="c1">//此方法会将所有的日志都保存起来，不建议使用</span>
+<span class="p">[</span><span class="n">JLLogManager</span><span class="w"> </span><span class="n">setEnvironmentLogEnabled</span><span class="o">:</span><span class="nb">false</span><span class="p">];</span><span class="c1">//PiHome 当前关闭运行环境信息打印</span>
+<span class="p">[</span><span class="n">JLLogManager</span><span class="w"> </span><span class="n">setMaxLogFileSize</span><span class="o">:</span><span class="mi">30</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="mi">1024</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="mi">1024</span><span class="p">];</span><span class="c1">//单个日志文件上限 30MB，超出自动切分</span>
+<span class="c1">//日志文件保留份数默认 20，取值范围 1 ~ 20</span>
+<span class="p">[</span><span class="n">JLLogManager</span><span class="w"> </span><span class="n">setMaxLogFileCount</span><span class="o">:</span><span class="mi">20</span><span class="p">];</span>
+<span class="c1">//[JLLogManager openLogTextFile];//将所有 stdout/stderr 重定向到当前日志文件，不建议生产使用</span>
 </pre></div>
+</div>
+<div class="admonition note">
+<p class="admonition-title">备注</p>
+<p>启用日志后，首次输出日志时 SDK 会自动在日志开头打印一次
+运行环境信息，包含 App 名称、Bundle ID、版本号与 Build、系统版本、机型标识、
+CPU 架构与核数、内存总量/可用量、首选语言、是否模拟器等。
+PiHome 当前通过 <code class="docutils literal notranslate"><span class="pre">setEnvironmentLogEnabled:false</span></code> 关闭该输出；如需开启或手动打印：</p>
+<div class="highlight-objective-c notranslate"><div class="highlight"><pre><span></span><span class="c1">//手动打印一次运行环境信息</span>
+<span class="p">[</span><span class="n">JLLogManager</span><span class="w"> </span><span class="n">logEnvironment</span><span class="p">];</span>
+<span class="c1">//仅获取文本内容，不上报不打印（可用于工单附件）</span>
+<span class="bp">NSString</span><span class="w"> </span><span class="o">*</span><span class="n">env</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">[</span><span class="n">JLLogManager</span><span class="w"> </span><span class="n">environmentDescription</span><span class="p">];</span>
+<span class="c1">//合规要求不希望在日志中出现设备信息时关闭（默认开启）</span>
+<span class="p">[</span><span class="n">JLLogManager</span><span class="w"> </span><span class="n">setEnvironmentLogEnabled</span><span class="o">:</span><span class="nb">false</span><span class="p">];</span>
+</pre></div>
+</div>
+</div>
+<div class="admonition note">
+<p class="admonition-title">备注</p>
+<p>运行环境信息只写入本地日志文件，SDK 不做任何网络传输，不含设备唯一标识、账号、位置、存储容量。
+若接入方自行上传日志或提交工单，请在 App Store Connect 隐私标签中如实申报
+<code class="docutils literal notranslate"><span class="pre">Diagnostics</span> <span class="pre">&gt;</span> <span class="pre">Other</span> <span class="pre">Diagnostic</span> <span class="pre">Data</span></code>。</p>
 </div>
 </section>
 <section id="id3">
 <h2>2. 打印文件<a class="headerlink" href="#id3" title="链接到此标题。"></a></h2>
 <p>1. 打印文件格式
-| 格式： JL_LOG.txt</p>
-<p>debug版本默认开启打印, 开发者在发布时注意关闭打印，或者主动清理日志</p>
+| 格式： JL_LOG-yyyy-MM-dd-HH-mm-ss-SSS.txt</p>
 <ol class="arabic simple" start="2">
+<li><p>日志文件轮转</p></li>
+</ol>
+<p>每次 App 启动都会生成一个新的日志文件，文件存放在沙盒 Documents/JLLog 子目录下（目录不存在会自动创建）。
+单个日志文件大小默认不限制，单次启动只写一个文件；可通过 <code class="docutils literal notranslate"><span class="pre">setMaxLogFileSize:</span></code> 按需开启单文件大小上限，
+超过上限后自动切分到新的时间戳文件，<code class="docutils literal notranslate"><span class="pre">currentLogFilePath</span></code> 随之切换到最新文件；
+文件数量超过上限（默认 20，可通过 <code class="docutils literal notranslate"><span class="pre">setMaxLogFileCount:</span></code> 配置为 1 ~ 20）时，
+自动删除时间最旧的文件（最新顶替最旧）。</p>
+<div class="highlight-objective-c notranslate"><div class="highlight"><pre><span></span><span class="c1">//当前本次启动正在写入的日志文件路径（首次调用时创建）</span>
+<span class="bp">NSString</span><span class="w"> </span><span class="o">*</span><span class="n">currentPath</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">[</span><span class="n">JLLogManager</span><span class="w"> </span><span class="n">currentLogFilePath</span><span class="p">];</span>
+<span class="c1">//全部已保存的日志文件路径，按时间倒序（最新在前）</span>
+<span class="bp">NSArray</span><span class="o">&lt;</span><span class="bp">NSString</span><span class="w"> </span><span class="o">*&gt;</span><span class="w"> </span><span class="o">*</span><span class="n">paths</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">[</span><span class="n">JLLogManager</span><span class="w"> </span><span class="n">logFilePaths</span><span class="p">];</span>
+<span class="c1">//删除指定日志文件（删除当前文件后，下次写日志自动重建）</span>
+<span class="p">[</span><span class="n">JLLogManager</span><span class="w"> </span><span class="n">removeLogFileAtPath</span><span class="o">:</span><span class="n">paths</span><span class="p">.</span><span class="n">firstObject</span><span class="p">];</span>
+<span class="c1">//删除全部日志文件（含当前文件，之后写日志会自动重建）</span>
+<span class="p">[</span><span class="n">JLLogManager</span><span class="w"> </span><span class="n">clearAllLogFiles</span><span class="p">];</span>
+</pre></div>
+</div>
+<div class="admonition note">
+<p class="admonition-title">备注</p>
+<p><code class="docutils literal notranslate"><span class="pre">redirectLogPath:</span></code> 指定固定文件路径，不做时间戳命名、数量轮转与单文件大小切分；
+<code class="docutils literal notranslate"><span class="pre">redirectLogDirectory:</span></code> 指定目录，目录内仍按时间戳命名并参与数量轮转；开启 <code class="docutils literal notranslate"><span class="pre">setMaxLogFileSize:</span></code> 后同样参与单文件大小切分。
+两者互斥，后调用者生效。</p>
+</div>
+<p>debug 版本默认开启打印，开发者在发布时注意关闭打印，或者主动清理日志。
+JL_PiHome 发布包当前统一开启 DEBUG 级别日志并限制单文件 30MB，具体见 <code class="docutils literal notranslate"><span class="pre">AppDelegate.m</span></code>。</p>
+<ol class="arabic simple" start="3">
 <li><p>文件存储路径</p></li>
 </ol>
-<p>存储在APP的沙盒根目录下。</p>
+<p>存储在 APP 的沙盒 Documents/JLLog 子目录下。旧版本留在 Documents 根目录的日志会自动迁移到该子目录。</p>
 </section>
 <section id="id4">
-<h2>3. 异常处理步骤<a class="headerlink" href="#id4" title="链接到此标题。"></a></h2>
+<h2>4. 异常处理步骤<a class="headerlink" href="#id4" title="链接到此标题。"></a></h2>
 <ol class="arabic simple">
 <li><p><strong>简单描述问题现象 (必要)</strong></p></li>
-<li><p><strong>提供最接近时间戳的log文件 (必要)</strong></p></li>
+<li><p><strong>提供最接近时间戳的 log 文件 (必要)</strong></p></li>
 <li><p>提供现象的截图或者视频</p></li>
 </ol>
 </section>
@@ -137,15 +216,15 @@
            </div>
           </div>
           <footer><div class="rst-footer-buttons" role="navigation" aria-label="页脚">
-        <a href="../resource/index.html" class="btn btn-neutral float-left" title="1. SDK开发包介绍" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> 上一页</a>
-        <a href="version.html" class="btn btn-neutral float-right" title="发布记录" accesskey="n" rel="next">下一页 <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+        <a href="../resource/JLVideoTool.html" class="btn btn-neutral float-left" title="4. 图片处理与视频编码工具库 (JLVideoTool)" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> 上一页</a>
+        <a href="faq.html" class="btn btn-neutral float-right" title="常见问题（FAQ）" accesskey="n" rel="next">下一页 <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
     </div>
 
   <hr/>
 
   <div role="contentinfo">
-    <p>&#169; 版权所有 2024, 珠海市杰理科技股份有限公司。
-      <span class="lastupdated">最后更新于 1月 27, 2026.
+    <p>&#169; 版权所有 2026, 珠海市杰理科技股份有限公司。
+      <span class="lastupdated">最后更新于 12月 28, 2026.
       </span></p>
   </div>
 

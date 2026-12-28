@@ -1,0 +1,1992 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="zh-CN" data-content_root="../../">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>2.22 弹窗逻辑接口使用 &mdash; 杰理之家开发文档(iOS) 1.16.0 文档</title>
+      <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="../../_static/css/theme.css?v=9edc463e" />
+      <link rel="stylesheet" type="text/css" href="../../_static/graphviz.css?v=4ae1632d" />
+      <link rel="stylesheet" type="text/css" href="https://doc.zh-jieli.com/Apps/static/css/custom.css" />
+
+  
+      <script src="../../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../../_static/documentation_options.js?v=ba97674d"></script>
+      <script src="../../_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="../../_static/sphinx_highlight.js?v=6ffebe34"></script>
+      <script src="../../_static/translations.js?v=540d3cec"></script>
+      <script src="https://doc.zh-jieli.com/Apps/static/js/custom.js"></script>
+    <script src="../../_static/js/theme.js"></script>
+    <link rel="index" title="索引" href="../../genindex.html" />
+    <link rel="search" title="搜索" href="../../search.html" />
+    <link rel="next" title="2.23 PID/VID 设备产品图与配置接口" href="cmd_device_pid_vid.html" />
+    <link rel="prev" title="2.21 表盘文件（资源文件）传输" href="cmd_device_dial_transport.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../../index.html">
+            
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../../search.html" method="get">
+    <input type="text" name="q" placeholder="搜索文档" aria-label="搜索文档" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="导航菜单">
+              <p class="caption" role="heading"><span class="caption-text">开发框架</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../Framework/framework.html">SDK架构</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">开发说明</span></p>
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="../import_desc.html">1. 接入流程</a></li>
+<li class="toctree-l1"><a class="reference internal" href="index.html">2.功能模块开发说明</a></li>
+<li class="toctree-l1"><a class="reference internal" href="cmd_system_device_info.html">2.1. 设备信息与系统信息</a></li>
+<li class="toctree-l1"><a class="reference internal" href="cmd_device_volume.html">2.2. 音量控制功能</a></li>
+<li class="toctree-l1"><a class="reference internal" href="cmd_device_media_controller.html">2.3 设备音乐控制</a></li>
+<li class="toctree-l1"><a class="reference internal" href="cmd_device_eq.html">2.4 均衡器调试功能</a></li>
+<li class="toctree-l1"><a class="reference internal" href="cmd_device_alarm.html">2.5 闹钟功能</a></li>
+<li class="toctree-l1"><a class="reference internal" href="cmd_device_linein.html">2.6 外接设备控制功能（LineIn）</a></li>
+<li class="toctree-l1"><a class="reference internal" href="cmd_device_fm.html">2.7 FM 控制功能</a></li>
+<li class="toctree-l1"><a class="reference internal" href="cmd_device_light.html">2.8 灯光控制功能</a></li>
+<li class="toctree-l1"><a class="reference internal" href="cmd_device_id3.html">2.9 ID3 信息控制功能</a></li>
+<li class="toctree-l1"><a class="reference internal" href="cmd_device_tws.html">2.10 TWS 耳机功能</a></li>
+<li class="toctree-l1"><a class="reference internal" href="cmd_device_soundcard.html">2.11 声卡功能配置</a></li>
+<li class="toctree-l1"><a class="reference internal" href="cmd_device_find.html">2.12 查找设备功能</a></li>
+<li class="toctree-l1"><a class="reference internal" href="cmd_device_custom.html">2.13 用户自定义命令功能</a></li>
+<li class="toctree-l1"><a class="reference internal" href="cmd_device_ota.html">2.14 OTA 升级功能</a></li>
+<li class="toctree-l1"><a class="reference internal" href="cmd_device_tips_voice.html">2.15 设备提示音替换</a></li>
+<li class="toctree-l1"><a class="reference internal" href="cmd_device_screen.html">2.16 彩屏充电仓功能</a></li>
+<li class="toctree-l1"><a class="reference internal" href="cmd_device_spdif.html">2.17 SPDIF/PC 模式</a></li>
+<li class="toctree-l1"><a class="reference internal" href="cmd_device_pc_server.html">2.18 PC 从机模式</a></li>
+<li class="toctree-l1"><a class="reference internal" href="cmd_device_record.html">2.19 设备录音传输</a></li>
+<li class="toctree-l1"><a class="reference internal" href="cmd_device_file_transport.html">2.20 普通文件传输</a></li>
+<li class="toctree-l1"><a class="reference internal" href="cmd_device_dial_transport.html">2.21  表盘文件（资源文件）传输</a></li>
+<li class="toctree-l1 current"><a class="current reference internal" href="#">2.22 弹窗逻辑接口使用</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="#id2">2.22.1 接口概述</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#jl-entitym">2.22.1.1 JL_EntityM — 弹窗数据载体</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#mscene">mScene 字段语义（弹窗逻辑核心）</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="#jladvparse">2.22.1.2 JLAdvParse — 广播包解析接口</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#id3">2.22.1.3 设备广播解析模型</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#id4">模型继承关系</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#id5">各模型关键属性（与弹窗逻辑相关的字段）</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="#jl-blemultiple">2.22.1.4 JL_BLEMultiple — 扫描与连接管理</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#jl-twsmanager">2.22.1.5 JL_TwsManager — 耳机广播数据</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#id6">2.22.1.6 库通知列表</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="#id7">2.22.2 接口使用指南</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#id8">2.22.2.1 弹窗数据链路</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#id9">2.22.2.2 mScene 场景值与弹窗行为对照</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#id10">2.22.2.3 扫描与发现流程</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#id11">2.22.2.4 连接流程</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#id12">2.22.2.5 电量实时刷新流程</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="#id13">2.22.3 示例代码</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#id14">2.22.3.1 示例一：解析广播包并驱动弹窗展示</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#id15">2.22.3.2 示例二：弹窗按钮触发连接并处理结果</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#id16">2.22.3.3 示例三：连接成功后订阅耳机广播刷新电量</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#ota">2.22.3.4 示例四：OTA 场景的广播地址解析</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="#id17">2.22.4 注意事项</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#id18">2.22.4.1 调用限制条件</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#id19">2.22.4.2 错误处理方式</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#id20">2.22.4.3 性能优化建议</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#id21">2.22.4.4 兼容性说明</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="#jl-advparse">2.22.5 设备广播包解析详解（JL_AdvParse）</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#id22">2.22.5.1 广播包总体结构</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#jldevicesadv">2.22.5.2 通用头字段解析（JLDevicesAdv 基类）</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#tws-jltwsadv">2.22.5.3 TWS 耳机广播包（JLTwsAdv）</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#v0-v5-offset-7">V0 ~ V5 数据段（Offset 7 起）</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#v6-offset-7">V6 数据段（Offset 7 起）</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#v2">解析示例（V2 广播包）</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="#jlchargingboxadv">2.22.5.4 充电仓广播包（JLChargingBoxAdv）</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#v1">解析示例（V1 广播包）</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="#jlearphoneadv">2.22.5.5 普通耳机广播包（JLEarphoneAdv）</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#v3">解析示例（V3 广播包）</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="#ai-jlsoundboxadv-jlsoundcardadv">2.22.5.6 AI 音箱 / 声卡广播包（JLSoundBoxAdv / JLSoundCardAdv）</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#jlwatchadv">2.22.5.7 手表广播包（JLWatchAdv）</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#id23">解析示例（V2 广播包）</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="#ota-jlotaadv">2.22.5.8 OTA 回连广播包（JLOtaAdv）</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#v1-ota">解析示例（V1 OTA 回连包）</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="#id24">2.22.5.9 传统设备广播包</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#id25">解析示例</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="#id26">2.22.5.10 解析方式对比与综合使用示例</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="cmd_device_pid_vid.html">2.23 PID/VID 设备产品图与配置接口</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../browse_desc.html">3. 目录浏览</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../translation_desc.html">4. 翻译传输功能使用</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../auracast_desc.html">5. Auracast 设备广播与发射设置交互</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../gatt_over_edr_desc.html">6. GATT Over Edr 连接</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../JLStreamTransfer.html">7. 流媒体传输</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../av_control_desc.html">8. 音视频控制（拍照 / 录像 / 录音）</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">工程介绍</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../resource/index.html">1. SDK开发包介绍</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../resource/index.html#id1">2. 功能实现参考</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../resource/JLBmpConvertKit.html">3. 资源处理框架 (JLBmpConvertKit)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../resource/JLVideoTool.html">4. 图片处理与视频编码工具库 (JLVideoTool)</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">其他</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../Other/debug.html">测试调试</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../Other/faq.html">常见问题（FAQ）</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../Other/AccessorySetupKit.html">AccessorySetupKit 接入指南(<span class="xref std std-ref">🌟BETA🌟</span>)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../Other/version.html">发布记录</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../Other/openSourceCommunity.html">开源社区</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="移动版导航菜单" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../../index.html">杰理之家开发文档(iOS)</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="页面导航">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../../index.html" class="icon icon-home" aria-label="Home"></a></li>
+      <li class="breadcrumb-item active">2.22 弹窗逻辑接口使用</li>
+      <li class="wy-breadcrumbs-aside">
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section class="tex2jax_ignore mathjax_ignore" id="id1">
+<h1>2.22 弹窗逻辑接口使用<a class="headerlink" href="#id1" title="链接到此标题。"></a></h1>
+<blockquote>
+<div><p>本章基于 JL_BLEKit（含 JL_AdvParse 广播解析库）的公开接口，介绍设备弹窗逻辑所需的数据、状态与回调接口。弹窗 UI 由接入方自行实现，本章描述库为弹窗逻辑提供的数据模型、解析接口、通知回调与使用流程。</p>
+</div></blockquote>
+<hr class="docutils" />
+<section id="id2">
+<h2>2.22.1 接口概述<a class="headerlink" href="#id2" title="链接到此标题。"></a></h2>
+<section id="jl-entitym">
+<h3>2.22.1.1 JL_EntityM — 弹窗数据载体<a class="headerlink" href="#jl-entitym" title="链接到此标题。"></a></h3>
+<div class="highlight-objectivec notranslate"><div class="highlight"><pre><span></span><span class="c1">// JL_BLEKit/JL_BLEKit/JL_EntityM.h</span>
+<span class="cp">#import &lt;JL_BLEKit/JL_BLEKit.h&gt;</span>
+
+<span class="k">typedef</span><span class="w"> </span><span class="n">NS_ENUM</span><span class="p">(</span><span class="n">NSInteger</span><span class="p">,</span><span class="w"> </span><span class="n">JL_EntityM_Status</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="n">JL_EntityM_StatusBleOFF</span><span class="w">         </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span><span class="w">   </span><span class="c1">// BLE蓝牙未开启</span>
+<span class="w">    </span><span class="n">JL_EntityM_StatusConnectFail</span><span class="w">    </span><span class="o">=</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span><span class="w">   </span><span class="c1">// BLE连接失败</span>
+<span class="w">    </span><span class="n">JL_EntityM_StatusConnecting</span><span class="w">     </span><span class="o">=</span><span class="w"> </span><span class="mi">2</span><span class="p">,</span><span class="w">   </span><span class="c1">// BLE正在连接</span>
+<span class="w">    </span><span class="n">JL_EntityM_StatusConnectRepeat</span><span class="w">  </span><span class="o">=</span><span class="w"> </span><span class="mi">3</span><span class="p">,</span><span class="w">   </span><span class="c1">// BLE重复连接</span>
+<span class="w">    </span><span class="n">JL_EntityM_StatusConnectTimeout</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">4</span><span class="p">,</span><span class="w">   </span><span class="c1">// BLE连接超时</span>
+<span class="w">    </span><span class="n">JL_EntityM_StatusConnectRefuse</span><span class="w">  </span><span class="o">=</span><span class="w"> </span><span class="mi">5</span><span class="p">,</span><span class="w">   </span><span class="c1">// BLE被拒绝</span>
+<span class="w">    </span><span class="n">JL_EntityM_StatusPairFail</span><span class="w">       </span><span class="o">=</span><span class="w"> </span><span class="mi">6</span><span class="p">,</span><span class="w">   </span><span class="c1">// 配对失败</span>
+<span class="w">    </span><span class="n">JL_EntityM_StatusPairTimeout</span><span class="w">    </span><span class="o">=</span><span class="w"> </span><span class="mi">7</span><span class="p">,</span><span class="w">   </span><span class="c1">// 配对超时</span>
+<span class="w">    </span><span class="n">JL_EntityM_StatusPaired</span><span class="w">         </span><span class="o">=</span><span class="w"> </span><span class="mi">8</span><span class="p">,</span><span class="w">   </span><span class="c1">// 已配对</span>
+<span class="w">    </span><span class="n">JL_EntityM_StatusMasterChanging</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">9</span><span class="p">,</span><span class="w">   </span><span class="c1">// 正在主从切换</span>
+<span class="w">    </span><span class="n">JL_EntityM_StatusDisconnectOk</span><span class="w">   </span><span class="o">=</span><span class="w"> </span><span class="mi">10</span><span class="p">,</span><span class="w">  </span><span class="c1">// 已断开成功</span>
+<span class="w">    </span><span class="n">JL_EntityM_StatusNull</span><span class="w">           </span><span class="o">=</span><span class="w"> </span><span class="mi">11</span><span class="p">,</span><span class="w">  </span><span class="c1">// Entity为空</span>
+<span class="p">};</span>
+
+<span class="k">typedef</span><span class="w"> </span><span class="n">NS_ENUM</span><span class="p">(</span><span class="n">NSUInteger</span><span class="p">,</span><span class="w"> </span><span class="n">JLEntityConnectType</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="n">JLEntityConnectTypeBLE</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span><span class="w">   </span><span class="c1">// BLE 通讯</span>
+<span class="w">    </span><span class="n">JLEntityConnectTypeSPP</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span><span class="w">   </span><span class="c1">// SPP 通讯</span>
+<span class="w">    </span><span class="n">JLEntityConnectTypeATT</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">2</span><span class="p">,</span><span class="w">   </span><span class="c1">// GATT Over BR/EDR</span>
+<span class="p">};</span>
+
+<span class="k">typedef</span><span class="w"> </span><span class="n">NS_ENUM</span><span class="p">(</span><span class="n">NSInteger</span><span class="p">,</span><span class="w"> </span><span class="n">JL_DeviceType</span><span class="p">)</span><span class="w"> </span><span class="p">{</span><span class="w">  </span><span class="c1">// 定义于 JLAdvParse.h</span>
+<span class="w">    </span><span class="n">JL_DeviceTypeSoundBox</span><span class="w">    </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span><span class="w">   </span><span class="c1">// AI音箱</span>
+<span class="w">    </span><span class="n">JL_DeviceTypeChargingBin</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span><span class="w">   </span><span class="c1">// 充电仓</span>
+<span class="w">    </span><span class="n">JL_DeviceTypeTWS</span><span class="w">         </span><span class="o">=</span><span class="w"> </span><span class="mi">2</span><span class="p">,</span><span class="w">   </span><span class="c1">// TWS耳机</span>
+<span class="w">    </span><span class="n">JL_DeviceTypeHeadset</span><span class="w">     </span><span class="o">=</span><span class="w"> </span><span class="mi">3</span><span class="p">,</span><span class="w">   </span><span class="c1">// 普通耳机</span>
+<span class="w">    </span><span class="n">JL_DeviceTypeSoundCard</span><span class="w">   </span><span class="o">=</span><span class="w"> </span><span class="mi">4</span><span class="p">,</span><span class="w">   </span><span class="c1">// 声卡</span>
+<span class="w">    </span><span class="n">JL_DeviceTypeWatch</span><span class="w">       </span><span class="o">=</span><span class="w"> </span><span class="mi">5</span><span class="p">,</span><span class="w">   </span><span class="c1">// 手表</span>
+<span class="w">    </span><span class="n">JL_DeviceTypeDongle</span><span class="w">      </span><span class="o">=</span><span class="w"> </span><span class="mi">6</span><span class="p">,</span><span class="w">   </span><span class="c1">// Dongle</span>
+<span class="w">    </span><span class="n">JL_DeviceTypeTradition</span><span class="w">   </span><span class="o">=</span><span class="w"> </span><span class="mi">-1</span><span class="p">,</span><span class="w">  </span><span class="c1">// 传统设备</span>
+<span class="p">};</span>
+
+<span class="k">@interface</span> <span class="nc">JL_EntityM</span> : <span class="bp">NSObject</span><span class="o">&lt;</span><span class="bp">NSCopying</span><span class="o">&gt;</span>
+
+<span class="c1">/// 命令中心（连接后可用）</span>
+<span class="k">@property</span><span class="p">(</span><span class="k">nonatomic</span><span class="p">,</span><span class="k">strong</span><span class="p">)</span><span class="w"> </span><span class="n">JL_ManagerM</span><span class="w"> </span><span class="o">*</span><span class="n">mCmdManager</span><span class="p">;</span>
+<span class="c1">/// BLE外设</span>
+<span class="k">@property</span><span class="p">(</span><span class="k">nonatomic</span><span class="p">,</span><span class="k">readonly</span><span class="p">,</span><span class="k">copy</span><span class="p">)</span><span class="w"> </span><span class="bp">CBPeripheral</span><span class="w"> </span><span class="o">*</span><span class="n">_Nullable</span><span class="w"> </span><span class="n">mPeripheral</span><span class="p">;</span>
+<span class="c1">/// 设备名称</span>
+<span class="k">@property</span><span class="p">(</span><span class="k">readonly</span><span class="p">,</span><span class="k">copy</span><span class="p">,</span><span class="k">nonatomic</span><span class="p">)</span><span class="w"> </span><span class="bp">NSString</span><span class="w"> </span><span class="o">*</span><span class="n">mItem</span><span class="p">;</span>
+<span class="c1">/// 设备类型（见 JL_DeviceType）</span>
+<span class="k">@property</span><span class="p">(</span><span class="k">assign</span><span class="p">,</span><span class="k">nonatomic</span><span class="p">)</span><span class="w"> </span><span class="n">JL_DeviceType</span><span class="w"> </span><span class="n">mType</span><span class="p">;</span>
+<span class="c1">/// 设备认证码</span>
+<span class="k">@property</span><span class="p">(</span><span class="k">nonatomic</span><span class="p">,</span><span class="k">copy</span><span class="p">)</span><span class="w"> </span><span class="bp">NSData</span><span class="w"> </span><span class="o">*</span><span class="n">_Nullable</span><span class="w"> </span><span class="n">mAuthKey</span><span class="p">;</span>
+<span class="c1">/// 是否已认证</span>
+<span class="k">@property</span><span class="p">(</span><span class="k">assign</span><span class="p">,</span><span class="k">nonatomic</span><span class="p">)</span><span class="w"> </span><span class="kt">BOOL</span><span class="w"> </span><span class="n">mIsAuth</span><span class="p">;</span>
+<span class="c1">/// 是否需要OTA</span>
+<span class="k">@property</span><span class="p">(</span><span class="k">assign</span><span class="p">,</span><span class="k">nonatomic</span><span class="p">)</span><span class="w"> </span><span class="kt">BOOL</span><span class="w"> </span><span class="n">mBLE_NEED_OTA</span><span class="p">;</span>
+
+<span class="cm">/* --- 电量与充电状态（弹窗展示核心字段） --- */</span>
+<span class="k">@property</span><span class="p">(</span><span class="k">assign</span><span class="p">,</span><span class="k">nonatomic</span><span class="p">)</span><span class="w"> </span><span class="kt">uint8_t</span><span class="w"> </span><span class="n">mPower</span><span class="p">;</span><span class="w">       </span><span class="c1">// 整体电量</span>
+<span class="k">@property</span><span class="p">(</span><span class="k">assign</span><span class="p">,</span><span class="k">nonatomic</span><span class="p">)</span><span class="w"> </span><span class="kt">uint8_t</span><span class="w"> </span><span class="n">mPower_L</span><span class="p">;</span><span class="w">     </span><span class="c1">// 左耳电量</span>
+<span class="k">@property</span><span class="p">(</span><span class="k">assign</span><span class="p">,</span><span class="k">nonatomic</span><span class="p">)</span><span class="w"> </span><span class="kt">uint8_t</span><span class="w"> </span><span class="n">mPower_R</span><span class="p">;</span><span class="w">     </span><span class="c1">// 右耳电量</span>
+<span class="k">@property</span><span class="p">(</span><span class="k">assign</span><span class="p">,</span><span class="k">nonatomic</span><span class="p">)</span><span class="w"> </span><span class="kt">uint8_t</span><span class="w"> </span><span class="n">mPower_C</span><span class="p">;</span><span class="w">     </span><span class="c1">// 充电仓电量</span>
+<span class="k">@property</span><span class="p">(</span><span class="k">assign</span><span class="p">,</span><span class="k">nonatomic</span><span class="p">)</span><span class="w"> </span><span class="kt">BOOL</span><span class="w"> </span><span class="n">isCharging</span><span class="p">;</span><span class="w">      </span><span class="c1">// 是否充电中</span>
+<span class="k">@property</span><span class="p">(</span><span class="k">assign</span><span class="p">,</span><span class="k">nonatomic</span><span class="p">)</span><span class="w"> </span><span class="kt">BOOL</span><span class="w"> </span><span class="n">isCharging_L</span><span class="p">;</span><span class="w">    </span><span class="c1">// 左耳充电中</span>
+<span class="k">@property</span><span class="p">(</span><span class="k">assign</span><span class="p">,</span><span class="k">nonatomic</span><span class="p">)</span><span class="w"> </span><span class="kt">BOOL</span><span class="w"> </span><span class="n">isCharging_R</span><span class="p">;</span><span class="w">    </span><span class="c1">// 右耳充电中</span>
+<span class="k">@property</span><span class="p">(</span><span class="k">assign</span><span class="p">,</span><span class="k">nonatomic</span><span class="p">)</span><span class="w"> </span><span class="kt">BOOL</span><span class="w"> </span><span class="n">isCharging_C</span><span class="p">;</span><span class="w">    </span><span class="c1">// 充电仓充电中</span>
+
+<span class="cm">/* --- 广播信息字段 --- */</span>
+<span class="k">@property</span><span class="p">(</span><span class="k">strong</span><span class="p">,</span><span class="k">nonatomic</span><span class="p">)</span><span class="w"> </span><span class="bp">NSString</span><span class="w"> </span><span class="o">*</span><span class="n">mUID</span><span class="p">;</span><span class="w">       </span><span class="c1">// 厂商唯一标识</span>
+<span class="k">@property</span><span class="p">(</span><span class="k">strong</span><span class="p">,</span><span class="k">nonatomic</span><span class="p">)</span><span class="w"> </span><span class="bp">NSString</span><span class="w"> </span><span class="o">*</span><span class="n">mPID</span><span class="p">;</span><span class="w">       </span><span class="c1">// 产品唯一标识</span>
+<span class="k">@property</span><span class="p">(</span><span class="k">strong</span><span class="p">,</span><span class="k">nonatomic</span><span class="p">)</span><span class="w"> </span><span class="bp">NSString</span><span class="w"> </span><span class="o">*</span><span class="n">mEdr</span><span class="p">;</span><span class="w">       </span><span class="c1">// 经典蓝牙地址</span>
+<span class="k">@property</span><span class="p">(</span><span class="k">assign</span><span class="p">,</span><span class="k">nonatomic</span><span class="p">)</span><span class="w"> </span><span class="kt">uint8_t</span><span class="w"> </span><span class="n">mSeq</span><span class="p">;</span><span class="w">         </span><span class="c1">// 开机序列号（区分是否同一次开机）</span>
+<span class="k">@property</span><span class="p">(</span><span class="k">assign</span><span class="p">,</span><span class="k">nonatomic</span><span class="p">)</span><span class="w"> </span><span class="kt">uint8_t</span><span class="w"> </span><span class="n">mChipType</span><span class="p">;</span><span class="w">    </span><span class="c1">// 芯片类型 0:690x 1:692x 2:693x</span>
+<span class="k">@property</span><span class="p">(</span><span class="k">assign</span><span class="p">,</span><span class="k">nonatomic</span><span class="p">)</span><span class="w"> </span><span class="kt">uint8_t</span><span class="w"> </span><span class="n">mProtocolType</span><span class="p">;</span><span class="c1">// 协议版本（3 = PTLVersion 挂脖耳机）</span>
+<span class="k">@property</span><span class="p">(</span><span class="k">assign</span><span class="p">,</span><span class="k">nonatomic</span><span class="p">)</span><span class="w"> </span><span class="n">JLEntityConnectType</span><span class="w"> </span><span class="n">mConnectWay</span><span class="p">;</span><span class="w">  </span><span class="c1">// 连接方式</span>
+
+<span class="cm">/* --- 弹窗场景（核心路由字段） --- */</span>
+<span class="k">@property</span><span class="p">(</span><span class="k">assign</span><span class="p">,</span><span class="k">nonatomic</span><span class="p">)</span><span class="w"> </span><span class="kt">int8_t</span><span class="w"> </span><span class="n">mScene</span><span class="p">;</span>
+
+<span class="cm">/* --- 充电仓 / LE Audio 扩展 --- */</span>
+<span class="k">@property</span><span class="p">(</span><span class="k">assign</span><span class="p">,</span><span class="k">nonatomic</span><span class="p">)</span><span class="w"> </span><span class="kt">BOOL</span><span class="w"> </span><span class="n">mIsSupportChargeBin</span><span class="p">;</span>
+<span class="k">@property</span><span class="p">(</span><span class="k">assign</span><span class="p">,</span><span class="k">nonatomic</span><span class="p">)</span><span class="w"> </span><span class="kt">BOOL</span><span class="w"> </span><span class="n">mIsSupportLeAudio</span><span class="p">;</span>
+<span class="k">@property</span><span class="p">(</span><span class="k">assign</span><span class="p">,</span><span class="k">nonatomic</span><span class="p">)</span><span class="w"> </span><span class="kt">BOOL</span><span class="w"> </span><span class="n">mLeAudioConnected</span><span class="p">;</span>
+<span class="k">@property</span><span class="p">(</span><span class="k">assign</span><span class="p">,</span><span class="k">nonatomic</span><span class="p">)</span><span class="w"> </span><span class="kt">BOOL</span><span class="w"> </span><span class="n">mLeAudioIsReUseRCSPAddr</span><span class="p">;</span>
+
+<span class="k">@end</span>
+</pre></div>
+</div>
+<section id="mscene">
+<h4>mScene 字段语义（弹窗逻辑核心）<a class="headerlink" href="#mscene" title="链接到此标题。"></a></h4>
+<p><code class="docutils literal notranslate"><span class="pre">mScene</span></code> 由设备广播包携带，经库解析后写入 <code class="docutils literal notranslate"><span class="pre">JL_EntityM</span></code>。接入方弹窗视图应以 <code class="docutils literal notranslate"><span class="pre">mScene</span></code> 为路由依据：</p>
+<div class="highlight-objectivec notranslate"><div class="highlight"><pre><span></span><span class="cm">/**</span>
+<span class="cm"> 0x00 - dismiss 不显示弹窗</span>
+<span class="cm"> 0x01 - unconnected 经典蓝牙未连接</span>
+<span class="cm">    iOS : 不显示电量，请手动连接XXX</span>
+<span class="cm">    Android：不显示电量，显示连接按钮</span>
+<span class="cm"> 0x02 - connected 经典蓝牙已连接</span>
+<span class="cm">    iOS：判断已连接的经典蓝牙名是否一致，若未连接或蓝牙名不一致，</span>
+<span class="cm">         显示&quot;设备已被占用&quot;。若一致，显示电量等信息。</span>
+<span class="cm">    Android：判断已连接的经典蓝牙Mac是否一致，若未连接或蓝牙Mac不一致，</span>
+<span class="cm">             显示&quot;设备已被占用&quot;。若一致，显示电量等信息。</span>
+<span class="cm"> 0x03 - connecting 设备正在自动回连</span>
+<span class="cm">    Android 和 iOS 显示&quot;设备正在自动回连&quot;</span>
+<span class="cm"> 0x04 - connectionless 设备不可连接（需要按下配对按键）</span>
+<span class="cm">    Android 和 iOS 显示配对操作方式</span>
+<span class="cm"> */</span>
+</pre></div>
+</div>
+</section>
+</section>
+<hr class="docutils" />
+<section id="jladvparse">
+<h3>2.22.1.2 JLAdvParse — 广播包解析接口<a class="headerlink" href="#jladvparse" title="链接到此标题。"></a></h3>
+<div class="highlight-objectivec notranslate"><div class="highlight"><pre><span></span><span class="c1">// JL_BLEKit/JL_AdvParse/JLAdvParse.h</span>
+<span class="cp">#import &lt;JL_AdvParse/JL_AdvParse.h&gt;</span>
+
+<span class="k">@interface</span> <span class="nc">JLAdvParse</span> : <span class="bp">NSObject</span>
+
+<span class="c1">/// 打印当前SDK的版本</span>
+<span class="p">+</span> <span class="p">(</span><span class="kt">void</span><span class="p">)</span><span class="nf">sdkVersion</span><span class="p">;</span>
+
+<span class="c1">/// 解析设备广播包内容</span>
+<span class="c1">/// @param key 过滤码(只针对传统设备生效，默认填空即可)</span>
+<span class="c1">/// @param advertData 蓝牙广播字典</span>
+<span class="c1">/// @return 解析后的设备信息字典</span>
+<span class="p">+</span> <span class="p">(</span><span class="bp">NSDictionary</span><span class="w"> </span><span class="o">*</span><span class="p">)</span><span class="nf">bluetoothAdvParse:</span><span class="p">(</span><span class="bp">NSData</span><span class="w"> </span><span class="o">*</span><span class="n">_Nullable</span><span class="p">)</span><span class="nv">key</span>
+<span class="w">                            </span><span class="nl">AdvData</span><span class="p">:(</span><span class="bp">NSDictionary</span><span class="w"> </span><span class="o">*</span><span class="n">_Nonnull</span><span class="p">)</span><span class="nv">advertData</span><span class="p">;</span>
+
+<span class="c1">/// 解析蓝牙广播包</span>
+<span class="c1">/// @param advertData 蓝牙广播报字典</span>
+<span class="c1">/// @param rssi 蓝牙信号强度</span>
+<span class="c1">/// @return 解析后的设备信息字典</span>
+<span class="p">+</span> <span class="p">(</span><span class="bp">NSDictionary</span><span class="w"> </span><span class="o">*</span><span class="p">)</span><span class="nf">bluetoothAdvData:</span><span class="p">(</span><span class="bp">NSDictionary</span><span class="w"> </span><span class="o">*</span><span class="p">)</span><span class="nv">advertData</span>
+<span class="w">                              </span><span class="nl">RSSI</span><span class="p">:(</span><span class="bp">NSNumber</span><span class="w"> </span><span class="o">*</span><span class="p">)</span><span class="nv">rssi</span><span class="p">;</span>
+
+<span class="cp">#pragma mark - 回连广播包信息</span>
+<span class="c1">/// 获取广播包 kCBAdvDataManufacturerData 里面 &#39;JLOTA&#39; 标识的蓝牙地址</span>
+<span class="c1">/// @param kCBAdvDataManufacturerData 广播包</span>
+<span class="p">+</span> <span class="p">(</span><span class="bp">NSString</span><span class="w"> </span><span class="o">*</span><span class="n">_Nullable</span><span class="p">)</span><span class="nf">otaBleMacAddressFromCBAdvDataManufacturerData:</span><span class="p">(</span><span class="bp">NSData</span><span class="w"> </span><span class="o">*</span><span class="p">)</span><span class="nv">kCBAdvDataManufacturerData</span><span class="p">;</span>
+
+<span class="c1">/// 判断当前蓝牙地址是否等于广播包 kCBAdvDataManufacturerData 里面的蓝牙地址</span>
+<span class="c1">/// @param otaBleMacAddress ota升级中设备的蓝牙地址</span>
+<span class="c1">/// @param kCBAdvDataManufacturerData 广播包</span>
+<span class="p">+</span> <span class="p">(</span><span class="kt">Boolean</span><span class="p">)</span><span class="nf">otaBleMacAddress:</span><span class="p">(</span><span class="bp">NSString</span><span class="w"> </span><span class="o">*</span><span class="p">)</span><span class="nv">otaBleMacAddress</span>
+<span class="nl">isEqualToCBAdvDataManufacturerData</span><span class="p">:(</span><span class="bp">NSData</span><span class="w"> </span><span class="o">*</span><span class="p">)</span><span class="nv">kCBAdvDataManufacturerData</span><span class="p">;</span>
+
+<span class="k">@end</span>
+</pre></div>
+</div>
+<p><strong>参数与返回值说明</strong>：</p>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>接口</p></th>
+<th class="head"><p>参数</p></th>
+<th class="head"><p>返回值</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">bluetoothAdvParse:AdvData:</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">key</span></code>：过滤码（仅传统设备生效，通常传 <code class="docutils literal notranslate"><span class="pre">nil</span></code>）；<code class="docutils literal notranslate"><span class="pre">advertData</span></code>：CoreBluetooth 回调的 <code class="docutils literal notranslate"><span class="pre">CBAdvertisementData*</span></code> 字典</p></td>
+<td><p>设备信息字典，包含 UID/PID/类型/电量/EDR 地址等</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">bluetoothAdvData:RSSI:</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">advertData</span></code>：广播字典；<code class="docutils literal notranslate"><span class="pre">rssi</span></code>：信号强度</p></td>
+<td><p>同上的设备信息字典（附带 RSSI 相关解析）</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">otaBleMacAddressFromCBAdvDataManufacturerData:</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">kCBAdvDataManufacturerData</span></code>：厂商数据段</p></td>
+<td><p>OTA 设备的蓝牙地址字符串，无则返回 <code class="docutils literal notranslate"><span class="pre">nil</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">otaBleMacAddress:isEqualToCBAdvDataManufacturerData:</span></code></p></td>
+<td><p>待比对地址 + 厂商数据段</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">YES</span></code> 表示一致</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+<hr class="docutils" />
+<section id="id3">
+<h3>2.22.1.3 设备广播解析模型<a class="headerlink" href="#id3" title="链接到此标题。"></a></h3>
+<p><code class="docutils literal notranslate"><span class="pre">JL_AdvParse</span></code> 框架为各设备类型提供专用解析模型，公共头文件通过 <code class="docutils literal notranslate"><span class="pre">JL_AdvParse.h</span></code> 统一导出：</p>
+<div class="highlight-objectivec notranslate"><div class="highlight"><pre><span></span><span class="c1">// JL_BLEKit/JL_AdvParse/JL_AdvParse.h</span>
+<span class="cp">#import &lt;JL_AdvParse/JLAdvParse.h&gt;</span>
+<span class="cp">#import &lt;JL_AdvParse/JLDevicesAdv.h&gt;</span>
+<span class="cp">#import &lt;JL_AdvParse/JLTwsAdv.h&gt;</span>
+<span class="cp">#import &lt;JL_AdvParse/JLSoundBoxAdv.h&gt;</span>
+<span class="cp">#import &lt;JL_AdvParse/JLSoundCardAdv.h&gt;</span>
+<span class="cp">#import &lt;JL_AdvParse/JLChargingBoxAdv.h&gt;</span>
+<span class="cp">#import &lt;JL_AdvParse/JLEarphoneAdv.h&gt;</span>
+<span class="cp">#import &lt;JL_AdvParse/JLWatchAdv.h&gt;</span>
+<span class="cp">#import &lt;JL_AdvParse/JLOtaAdv.h&gt;</span>
+</pre></div>
+</div>
+<section id="id4">
+<h4>模型继承关系<a class="headerlink" href="#id4" title="链接到此标题。"></a></h4>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span>JLDevicesAdv（基类）
+ ├── JLTwsAdv（TWS 耳机）
+ │    ├── JLSoundBoxAdv（AI 音箱）
+ │    └── JLSoundCardAdv（声卡）
+ ├── JLChargingBoxAdv（充电仓）
+ ├── JLEarphoneAdv（普通耳机）
+ └── JLWatchAdv（手表）
+</pre></div>
+</div>
+</section>
+<section id="id5">
+<h4>各模型关键属性（与弹窗逻辑相关的字段）<a class="headerlink" href="#id5" title="链接到此标题。"></a></h4>
+<p><strong>JLDevicesAdv（基类）</strong></p>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>属性</p></th>
+<th class="head"><p>类型</p></th>
+<th class="head"><p>说明</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">uid</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">uint16_t</span></code></p></td>
+<td><p>客户唯一标识</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">pid</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">uint16_t</span></code></p></td>
+<td><p>产品唯一标识</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">type</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">JL_DeviceType</span></code></p></td>
+<td><p>设备类型</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">version</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">uint8_t</span></code></p></td>
+<td><p>协议版本</p></td>
+</tr>
+</tbody>
+</table>
+<blockquote>
+<div><p><strong>设备类型枚举（V1.15.0 起）</strong>：<code class="docutils literal notranslate"><span class="pre">JL_DeviceType</span></code> 新增 <code class="docutils literal notranslate"><span class="pre">Dongle</span></code> 与 <code class="docutils literal notranslate"><span class="pre">AI眼镜</span></code> 两类，
+广播包类型枚举 <code class="docutils literal notranslate"><span class="pre">JL_AdvType</span></code> 与之对应（含新增的 <code class="docutils literal notranslate"><span class="pre">JL_AdvTypeAIGlasses</span> <span class="pre">=</span> <span class="pre">7</span></code>）。
+业务侧按 <code class="docutils literal notranslate"><span class="pre">type</span></code> 分发弹窗样式时，需要为新增类型补分支，否则会落到默认样式。</p>
+</div></blockquote>
+<div class="highlight-objectivec notranslate"><div class="highlight"><pre><span></span><span class="k">typedef</span><span class="w"> </span><span class="n">NS_ENUM</span><span class="p">(</span><span class="n">NSInteger</span><span class="p">,</span><span class="w"> </span><span class="n">JL_DeviceType</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="n">JL_DeviceTypeSoundBox</span><span class="w">    </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span><span class="w">   </span><span class="c1">// AI 音箱</span>
+<span class="w">    </span><span class="n">JL_DeviceTypeChargingBin</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span><span class="w">   </span><span class="c1">// 充电仓</span>
+<span class="w">    </span><span class="n">JL_DeviceTypeTWS</span><span class="w">         </span><span class="o">=</span><span class="w"> </span><span class="mi">2</span><span class="p">,</span><span class="w">   </span><span class="c1">// TWS 耳机</span>
+<span class="w">    </span><span class="n">JL_DeviceTypeHeadset</span><span class="w">     </span><span class="o">=</span><span class="w"> </span><span class="mi">3</span><span class="p">,</span><span class="w">   </span><span class="c1">// 普通耳机</span>
+<span class="w">    </span><span class="n">JL_DeviceTypeSoundCard</span><span class="w">   </span><span class="o">=</span><span class="w"> </span><span class="mi">4</span><span class="p">,</span><span class="w">   </span><span class="c1">// 声卡</span>
+<span class="w">    </span><span class="n">JL_DeviceTypeWatch</span><span class="w">       </span><span class="o">=</span><span class="w"> </span><span class="mi">5</span><span class="p">,</span><span class="w">   </span><span class="c1">// 手表</span>
+<span class="w">    </span><span class="n">JL_DeviceTypeDongle</span><span class="w">      </span><span class="o">=</span><span class="w"> </span><span class="mi">6</span><span class="p">,</span><span class="w">   </span><span class="c1">// Dongle</span>
+<span class="w">    </span><span class="n">JL_DeviceTypeAIGlasses</span><span class="w">   </span><span class="o">=</span><span class="w"> </span><span class="mi">7</span><span class="p">,</span><span class="w">   </span><span class="c1">// AI 眼镜</span>
+<span class="w">    </span><span class="n">JL_DeviceTypeTradition</span><span class="w">   </span><span class="o">=</span><span class="w"> </span><span class="mi">-1</span><span class="p">,</span><span class="w">  </span><span class="c1">// 传统设备</span>
+<span class="p">};</span>
+</pre></div>
+</div>
+<p>构造方法：<code class="docutils literal notranslate"><span class="pre">-</span> <span class="pre">(instancetype)initWithData:(NSData</span> <span class="pre">*)data;</span></code><br />
+静态工厂：<code class="docutils literal notranslate"><span class="pre">+</span> <span class="pre">(JLDevicesAdv</span> <span class="pre">*_Nullable)advertDataToModel:(NSData</span> <span class="pre">*)basicData;</span></code>、<code class="docutils literal notranslate"><span class="pre">+</span> <span class="pre">(JLDevicesAdv</span> <span class="pre">*_Nullable)advertDataHexStrToModel:(NSString</span> <span class="pre">*)basicHexStr;</span></code></p>
+<p><strong>JLTwsAdv（TWS 耳机）</strong></p>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>属性</p></th>
+<th class="head"><p>类型</p></th>
+<th class="head"><p>说明</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">edrAddr</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">NSString</span></code></p></td>
+<td><p>经典蓝牙地址</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">status</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">uint8_t</span></code></p></td>
+<td><p>耳机状态（0x00~0x04，与 <code class="docutils literal notranslate"><span class="pre">mScene</span></code> 同语义）</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">batteryLeft/Right/Box</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">uint8_t</span></code></p></td>
+<td><p>左/右/仓电量</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">isChargingLeft/Right/Box</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">BOOL</span></code></p></td>
+<td><p>左/右/仓充电状态</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">seq</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">uint8_t</span></code></p></td>
+<td><p>开机序列号</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">bleEnable</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">BOOL</span></code></p></td>
+<td><p>BLE 连接属性（V1）</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">connectWay</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">uint8_t</span></code></p></td>
+<td><p>连接方式 0x00 BLE / 0x01 SPP / 0x02 GATT over BR/EDR（V2）</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">supportLeAudio</span></code> / <code class="docutils literal notranslate"><span class="pre">leAudioConnectedStatus</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">BOOL</span></code></p></td>
+<td><p>LE Audio 支持/连接状态（V4+）</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">protocolVersion</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">uint8_t</span></code></p></td>
+<td><p>协议版本号</p></td>
+</tr>
+</tbody>
+</table>
+<p><strong>JLChargingBoxAdv（充电仓）</strong></p>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>属性</p></th>
+<th class="head"><p>类型</p></th>
+<th class="head"><p>说明</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">edrAddr</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">NSString</span></code></p></td>
+<td><p>经典蓝牙地址</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">isParied</span></code> / <code class="docutils literal notranslate"><span class="pre">isOpen</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">BOOL</span></code></p></td>
+<td><p>是否已配对 / 是否开盖</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">status</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">uint8_t</span></code></p></td>
+<td><p>0x00~0x04 弹窗场景</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">batteryLeft/Right/Box</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">uint8_t</span></code></p></td>
+<td><p>电量</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">isChargingLeft/Right/Box</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">BOOL</span></code></p></td>
+<td><p>充电状态</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">seq</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">uint8_t</span></code></p></td>
+<td><p>开机序列号</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">mode</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">uint8_t</span></code></p></td>
+<td><p>0x00 充电模式 / 0x01 发射模式</p></td>
+</tr>
+</tbody>
+</table>
+<p><strong>JLEarphoneAdv（普通耳机）</strong></p>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>属性</p></th>
+<th class="head"><p>类型</p></th>
+<th class="head"><p>说明</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">batteryLeft/Right</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">uint8_t</span></code></p></td>
+<td><p>左右耳电量</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">isChargingLeft/Right</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">BOOL</span></code></p></td>
+<td><p>充电状态</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">isParied</span></code> / <code class="docutils literal notranslate"><span class="pre">isMaster</span></code> / <code class="docutils literal notranslate"><span class="pre">enableConnect</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">BOOL</span></code></p></td>
+<td><p>配对 / 主机 / 可连接</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">status</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">uint8_t</span></code></p></td>
+<td><p>0x00~0x04 弹窗场景</p></td>
+</tr>
+</tbody>
+</table>
+<p><strong>JLWatchAdv（手表）</strong></p>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>属性</p></th>
+<th class="head"><p>类型</p></th>
+<th class="head"><p>说明</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">edrAddr</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">NSString</span></code></p></td>
+<td><p>经典蓝牙地址</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">connectWay</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">int8_t</span></code></p></td>
+<td><p>0x00 ble / 0x01 spp</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">connectState</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">int8_t</span></code></p></td>
+<td><p>0x00 经典蓝牙未连接 / 0x01 已连接 / 0x02 回连中 / 0x03 不可连接（需手动配对）</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">priorityConnection</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">BOOL</span></code></p></td>
+<td><p>是否需要先连上 BLE</p></td>
+</tr>
+</tbody>
+</table>
+<p><strong>JLSoundBoxAdv / JLSoundCardAdv</strong>：继承 <code class="docutils literal notranslate"><span class="pre">JLTwsAdv</span></code>，额外提供 <code class="docutils literal notranslate"><span class="pre">battery</span></code>（整体电量）。</p>
+<blockquote>
+<div><p>解析模型中的 <code class="docutils literal notranslate"><span class="pre">status</span></code> / <code class="docutils literal notranslate"><span class="pre">connectState</span></code> 字段与 <code class="docutils literal notranslate"><span class="pre">JL_EntityM.mScene</span></code> 语义一致，是弹窗场景值的直接数据来源。</p>
+</div></blockquote>
+</section>
+</section>
+<hr class="docutils" />
+<section id="jl-blemultiple">
+<h3>2.22.1.4 JL_BLEMultiple — 扫描与连接管理<a class="headerlink" href="#jl-blemultiple" title="链接到此标题。"></a></h3>
+<div class="highlight-objectivec notranslate"><div class="highlight"><pre><span></span><span class="c1">// JL_BLEKit/JL_BLEKit/JL_BLEMultiple.h</span>
+
+<span class="k">@interface</span> <span class="nc">JL_BLEMultiple</span> : <span class="bp">NSObject</span>
+
+<span class="c1">/// 过滤码</span>
+<span class="k">@property</span><span class="w"> </span><span class="p">(</span><span class="k">strong</span><span class="p">,</span><span class="w"> </span><span class="k">nonatomic</span><span class="p">)</span><span class="w"> </span><span class="bp">NSData</span><span class="w"> </span><span class="o">*</span><span class="n">_Nullable</span><span class="w"> </span><span class="n">filterKey</span><span class="p">;</span>
+<span class="c1">/// 是否【开启过滤】</span>
+<span class="k">@property</span><span class="w"> </span><span class="p">(</span><span class="k">assign</span><span class="p">,</span><span class="w"> </span><span class="k">nonatomic</span><span class="p">)</span><span class="w"> </span><span class="kt">BOOL</span><span class="w"> </span><span class="n">BLE_FILTER_ENABLE</span><span class="p">;</span>
+<span class="c1">/// 设备认证码</span>
+<span class="k">@property</span><span class="w"> </span><span class="p">(</span><span class="k">copy</span><span class="p">,</span><span class="w"> </span><span class="k">nonatomic</span><span class="p">)</span><span class="w"> </span><span class="bp">NSData</span><span class="w"> </span><span class="o">*</span><span class="n">_Nullable</span><span class="w"> </span><span class="n">authKey</span><span class="p">;</span>
+<span class="c1">/// 是否【开启认证】</span>
+<span class="k">@property</span><span class="w"> </span><span class="p">(</span><span class="k">assign</span><span class="p">,</span><span class="w"> </span><span class="k">nonatomic</span><span class="p">)</span><span class="w"> </span><span class="kt">BOOL</span><span class="w"> </span><span class="n">authEnable</span><span class="p">;</span>
+<span class="c1">/// 连接超时时间</span>
+<span class="k">@property</span><span class="w"> </span><span class="p">(</span><span class="k">assign</span><span class="p">,</span><span class="w"> </span><span class="k">nonatomic</span><span class="p">)</span><span class="w"> </span><span class="kt">int</span><span class="w"> </span><span class="n">BLE_TIMEOUT</span><span class="p">;</span>
+<span class="c1">/// 是否有设备正在连接</span>
+<span class="k">@property</span><span class="w"> </span><span class="p">(</span><span class="k">assign</span><span class="p">,</span><span class="w"> </span><span class="k">nonatomic</span><span class="p">)</span><span class="w"> </span><span class="kt">BOOL</span><span class="w"> </span><span class="n">BLE_IS_CONNECTING</span><span class="p">;</span>
+<span class="c1">/// 当前蓝牙状态</span>
+<span class="k">@property</span><span class="w"> </span><span class="p">(</span><span class="k">assign</span><span class="p">,</span><span class="w"> </span><span class="k">nonatomic</span><span class="p">)</span><span class="w"> </span><span class="n">CBManagerState</span><span class="w"> </span><span class="n">bleManagerState</span><span class="p">;</span>
+<span class="c1">/// 发现的设备列表</span>
+<span class="k">@property</span><span class="w"> </span><span class="p">(</span><span class="k">strong</span><span class="p">,</span><span class="w"> </span><span class="k">nonatomic</span><span class="p">)</span><span class="w"> </span><span class="bp">NSMutableArray</span><span class="o">&lt;</span><span class="n">JL_EntityM</span><span class="w"> </span><span class="o">*&gt;</span><span class="w"> </span><span class="o">*</span><span class="n">blePeripheralArr</span><span class="p">;</span>
+<span class="c1">/// 已连接的设备列表</span>
+<span class="k">@property</span><span class="w"> </span><span class="p">(</span><span class="k">strong</span><span class="p">,</span><span class="w"> </span><span class="k">nonatomic</span><span class="p">)</span><span class="w"> </span><span class="bp">NSMutableArray</span><span class="o">&lt;</span><span class="n">JL_EntityM</span><span class="w"> </span><span class="o">*&gt;</span><span class="w"> </span><span class="o">*</span><span class="n">bleConnectedArr</span><span class="p">;</span>
+
+<span class="c1">/// 开始搜索</span>
+<span class="p">-</span> <span class="p">(</span><span class="kt">void</span><span class="p">)</span><span class="nf">scanStart</span><span class="p">;</span>
+<span class="c1">/// 继续搜索</span>
+<span class="p">-</span> <span class="p">(</span><span class="kt">void</span><span class="p">)</span><span class="nf">scanContinue</span><span class="p">;</span>
+<span class="c1">/// 停止搜索</span>
+<span class="p">-</span> <span class="p">(</span><span class="kt">void</span><span class="p">)</span><span class="nf">scanStop</span><span class="p">;</span>
+
+<span class="c1">/// 通过UUID生成Entity</span>
+<span class="p">-</span> <span class="p">(</span><span class="n">JL_EntityM</span><span class="w"> </span><span class="o">*</span><span class="n">_Nullable</span><span class="p">)</span><span class="nf">makeEntityWithUUID:</span><span class="p">(</span><span class="bp">NSString</span><span class="w"> </span><span class="o">*</span><span class="p">)</span><span class="nv">uuid</span><span class="p">;</span>
+
+<span class="c1">/// 连接设备</span>
+<span class="c1">/// @param entity 蓝牙设备类</span>
+<span class="c1">/// @param result 连接结果回调（JL_EntityM_Status）</span>
+<span class="p">-</span> <span class="p">(</span><span class="kt">void</span><span class="p">)</span><span class="nf">connectEntity:</span><span class="p">(</span><span class="n">JL_EntityM</span><span class="w"> </span><span class="o">*</span><span class="p">)</span><span class="nv">entity</span><span class="w"> </span><span class="nf">Result:</span><span class="p">(</span><span class="n">JL_EntityM_STATUS_BK</span><span class="p">)</span><span class="nv">result</span><span class="p">;</span>
+
+<span class="c1">/// 根据设备 ADV 广播报中的 Mac 连接设备</span>
+<span class="p">-</span> <span class="p">(</span><span class="kt">void</span><span class="p">)</span><span class="nf">connectEntityWithAdvMac:</span><span class="p">(</span><span class="bp">NSString</span><span class="w"> </span><span class="o">*</span><span class="p">)</span><span class="nv">advMac</span><span class="w"> </span><span class="nf">Result:</span><span class="p">(</span><span class="n">JL_EntityM_STATUS_BK</span><span class="p">)</span><span class="nv">result</span><span class="p">;</span>
+
+<span class="c1">/// 根据设备Mac去回连</span>
+<span class="p">-</span> <span class="p">(</span><span class="kt">void</span><span class="p">)</span><span class="nf">connectEntityForMac:</span><span class="p">(</span><span class="bp">NSString</span><span class="w"> </span><span class="o">*</span><span class="p">)</span><span class="nv">mac</span><span class="w"> </span><span class="nf">Result:</span><span class="p">(</span><span class="n">JL_EntityM_STATUS_BK</span><span class="p">)</span><span class="nv">result</span><span class="p">;</span>
+
+<span class="c1">/// 断开连接</span>
+<span class="p">-</span> <span class="p">(</span><span class="kt">void</span><span class="p">)</span><span class="nf">disconnectEntity:</span><span class="p">(</span><span class="n">JL_EntityM</span><span class="w"> </span><span class="o">*</span><span class="p">)</span><span class="nv">entity</span><span class="w"> </span><span class="nf">Result:</span><span class="p">(</span><span class="n">JL_EntityM_STATUS_BK</span><span class="p">)</span><span class="nv">result</span><span class="p">;</span>
+
+<span class="c1">/// 返回经典蓝牙信息</span>
+<span class="c1">/// @return @{@&quot;ADDRESS&quot;:@&quot;7c9a1da7330e&quot;, @&quot;TYPE&quot;:@&quot;BluetoothA2DPOutput&quot;, @&quot;NAME&quot;:@&quot;earphone&quot;}</span>
+<span class="p">+</span> <span class="p">(</span><span class="bp">NSDictionary</span><span class="w"> </span><span class="o">*</span><span class="p">)</span><span class="nf">outputEdrInfo</span><span class="p">;</span>
+
+<span class="c1">/// 返回经典蓝牙edr列表</span>
+<span class="p">+</span> <span class="p">(</span><span class="bp">NSArray</span><span class="o">&lt;</span><span class="bp">NSString</span><span class="w"> </span><span class="o">*&gt;</span><span class="w"> </span><span class="o">*</span><span class="p">)</span><span class="nf">outputEdrList</span><span class="p">;</span>
+
+<span class="c1">/// 获取当前正在连接的entity</span>
+<span class="p">-</span> <span class="p">(</span><span class="n">JL_EntityM</span><span class="w"> </span><span class="o">*</span><span class="n">_Nullable</span><span class="p">)</span><span class="nf">connectingEntity</span><span class="p">;</span>
+
+<span class="k">@end</span>
+</pre></div>
+</div>
+</section>
+<hr class="docutils" />
+<section id="jl-twsmanager">
+<h3>2.22.1.5 JL_TwsManager — 耳机广播数据<a class="headerlink" href="#jl-twsmanager" title="链接到此标题。"></a></h3>
+<p>连接成功后，库通过耳机广播通知持续推送电量等实时数据，用于弹窗内容刷新：</p>
+<div class="highlight-objectivec notranslate"><div class="highlight"><pre><span></span><span class="c1">// JL_BLEKit/JL_BLEKit/AudioDevices/JL_TwsManager/JL_TwsManager.h</span>
+
+<span class="c1">/// 设备广播通知(耳机)</span>
+<span class="c1">/// 通知 object 为 NSDictionary，键如下：</span>
+<span class="c1">/// @{@&quot;JLID&quot;:  杰理ID,</span>
+<span class="c1">///   @&quot;UID&quot;:   厂商ID,</span>
+<span class="c1">///   @&quot;PID&quot;:   产品ID,</span>
+<span class="c1">///   @&quot;EDR&quot;:   经典蓝牙地址,</span>
+<span class="c1">///   @&quot;SCENE&quot;: 场景值,</span>
+<span class="c1">///   @&quot;ISCHARGING_L&quot;: 左耳充电中,</span>
+<span class="c1">///   @&quot;ISCHARGING_R&quot;: 右耳充电中,</span>
+<span class="c1">///   @&quot;ISCHARGING_C&quot;: 充电仓充电中,</span>
+<span class="c1">///   @&quot;POWER_L&quot;: 左耳电量,</span>
+<span class="c1">///   @&quot;POWER_R&quot;: 右耳电量,</span>
+<span class="c1">///   @&quot;POWER_C&quot;: 充电仓电量,</span>
+<span class="c1">///   @&quot;CHIP_TYPE&quot;: 芯片类型,</span>
+<span class="c1">///   @&quot;PROTOCOL_TYPE&quot;: 协议类型,</span>
+<span class="c1">///   @&quot;SEQ&quot;: 开机序列号};</span>
+<span class="k">extern</span><span class="w"> </span><span class="bp">NSString</span><span class="w"> </span><span class="o">*</span><span class="n">kJL_MANAGER_HEADSET_ADV</span><span class="p">;</span>
+
+<span class="c1">/// 关闭或开启设备广播(耳机)</span>
+<span class="c1">/// @param enable 使能位</span>
+<span class="p">-</span> <span class="p">(</span><span class="kt">void</span><span class="p">)</span><span class="nf">cmdHeadsetAdvEnable:</span><span class="p">(</span><span class="kt">BOOL</span><span class="p">)</span><span class="nv">enable</span><span class="p">;</span>
+
+<span class="c1">/// 耳机广播通知的通用键（JL_ManagerM.h）</span>
+<span class="k">extern</span><span class="w"> </span><span class="bp">NSString</span><span class="w"> </span><span class="o">*</span><span class="n">kJL_MANAGER_KEY_UUID</span><span class="p">;</span><span class="w">    </span><span class="c1">// 当前设备的UUID</span>
+<span class="k">extern</span><span class="w"> </span><span class="bp">NSString</span><span class="w"> </span><span class="o">*</span><span class="n">kJL_MANAGER_KEY_OBJECT</span><span class="p">;</span><span class="w">  </span><span class="c1">// 外抛的对象</span>
+</pre></div>
+</div>
+<blockquote>
+<div><p>接入方可订阅 <code class="docutils literal notranslate"><span class="pre">kJL_MANAGER_HEADSET_ADV</span></code> 通知，在主线程中刷新弹窗内的电量/充电状态展示。</p>
+</div></blockquote>
+</section>
+<hr class="docutils" />
+<section id="id6">
+<h3>2.22.1.6 库通知列表<a class="headerlink" href="#id6" title="链接到此标题。"></a></h3>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>通知常量</p></th>
+<th class="head"><p>触发时机</p></th>
+<th class="head"><p>弹窗逻辑用途</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">kJL_BLE_M_FOUND</span></code></p></td>
+<td><p>发现设备</p></td>
+<td><p>弹窗数据来源（携带 <code class="docutils literal notranslate"><span class="pre">JL_EntityM</span></code>）</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">kJL_BLE_M_FOUND_SINGLE</span></code></p></td>
+<td><p>发现单个设备</p></td>
+<td><p>弹窗数据来源（单设备场景）</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">kJL_BLE_M_ENTITY_CONNECTED</span></code></p></td>
+<td><p>连接有更新</p></td>
+<td><p>连接成功后刷新弹窗状态</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">kJL_BLE_M_ENTITY_DISCONNECTED</span></code></p></td>
+<td><p>断开连接</p></td>
+<td><p>关闭弹窗</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">kJL_BLE_M_OFF</span></code></p></td>
+<td><p>BLE 关闭</p></td>
+<td><p>关闭弹窗</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">kJL_BLE_M_ON</span></code></p></td>
+<td><p>BLE 开启</p></td>
+<td><p>恢复扫描</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">kJL_BLE_M_EDR_CHANGE</span></code></p></td>
+<td><p>经典蓝牙输出通道变化</p></td>
+<td><p>刷新 EDR 占用判断</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">kJL_MANAGER_HEADSET_ADV</span></code></p></td>
+<td><p>耳机广播数据</p></td>
+<td><p>实时刷新电量/充电状态</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+</section>
+<hr class="docutils" />
+<section id="id7">
+<h2>2.22.2 接口使用指南<a class="headerlink" href="#id7" title="链接到此标题。"></a></h2>
+<section id="id8">
+<h3>2.22.2.1 弹窗数据链路<a class="headerlink" href="#id8" title="链接到此标题。"></a></h3>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span>BLE 扫描发现设备
+    │  kJL_BLE_M_FOUND（携带 JL_EntityM）
+    ▼
+JL_EntityM（库自动填充 mScene / 电量 / EDR 等字段）
+    │
+    ├─ 若需自行解析原始广播：调用 [JLAdvParse bluetoothAdvParse:AdvData:]
+    │   └─ 或用各设备模型解析：[JLTwsAdv advertDataToModel:...]
+    ▼
+接入方弹窗视图读取 entity.mScene 路由展示：
+    0x00 → 不弹窗
+    0x01 → 提示手动连接经典蓝牙
+    0x02 → 判断 EDR 占用 → 显示电量
+    0x03 → 显示&quot;设备正在自动回连&quot;
+    0x04 → 显示配对操作引导
+    │
+    ▼
+用户点击按钮 → [bleMultiple connectEntity:Result:] → 状态回调
+    │
+    ▼
+连接成功 → 订阅 kJL_MANAGER_HEADSET_ADV → 实时刷新电量
+</pre></div>
+</div>
+</section>
+<section id="id9">
+<h3>2.22.2.2 mScene 场景值与弹窗行为对照<a class="headerlink" href="#id9" title="链接到此标题。"></a></h3>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>mScene</p></th>
+<th class="head"><p>场景名</p></th>
+<th class="head"><p>iOS 推荐行为</p></th>
+<th class="head"><p>Android 参考行为</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">0x00</span></code></p></td>
+<td><p>dismiss</p></td>
+<td><p>不显示弹窗</p></td>
+<td><p>不显示弹窗</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">0x01</span></code></p></td>
+<td><p>unconnected</p></td>
+<td><p>不显示电量，提示用户手动连接经典蓝牙</p></td>
+<td><p>不显示电量，显示&quot;连接&quot;按钮</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">0x02</span></code></p></td>
+<td><p>connected</p></td>
+<td><p>比对已连接经典蓝牙<strong>名称</strong>：未连接或名称不一致 → “设备已被占用”；一致 → 显示电量等信息</p></td>
+<td><p>比对已连接经典蓝牙 <strong>Mac</strong>：未连接或 Mac 不一致 → “设备已被占用”；一致 → 显示电量</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">0x03</span></code></p></td>
+<td><p>connecting</p></td>
+<td><p>显示&quot;设备正在自动回连&quot;</p></td>
+<td><p>显示&quot;设备正在自动回连&quot;</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">0x04</span></code></p></td>
+<td><p>connectionless</p></td>
+<td><p>显示配对操作方式（需按配对键）</p></td>
+<td><p>显示配对操作方式</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="id10">
+<h3>2.22.2.3 扫描与发现流程<a class="headerlink" href="#id10" title="链接到此标题。"></a></h3>
+<ol class="arabic simple">
+<li><p>创建 <code class="docutils literal notranslate"><span class="pre">JL_BLEMultiple</span></code> 实例（或复用 SDK 单例持有的实例），按需设置 <code class="docutils literal notranslate"><span class="pre">filterKey</span></code> / <code class="docutils literal notranslate"><span class="pre">authKey</span></code> / <code class="docutils literal notranslate"><span class="pre">BLE_FILTER_ENABLE</span></code> / <code class="docutils literal notranslate"><span class="pre">authEnable</span></code> / <code class="docutils literal notranslate"><span class="pre">BLE_TIMEOUT</span></code>。</p></li>
+<li><p>调用 <code class="docutils literal notranslate"><span class="pre">[bleMultiple</span> <span class="pre">scanStart]</span></code> 开始扫描。</p></li>
+<li><p>监听 <code class="docutils literal notranslate"><span class="pre">kJL_BLE_M_FOUND</span></code> 通知，从 <code class="docutils literal notranslate"><span class="pre">note.object</span></code> 取 <code class="docutils literal notranslate"><span class="pre">JL_EntityM</span></code>。</p></li>
+<li><p>读取 <code class="docutils literal notranslate"><span class="pre">entity.mScene</span></code>：</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">0x00</span></code>：忽略，不弹窗。</p></li>
+<li><p>其他值：按 2.22.2.2 节 路由弹窗内容。</p></li>
+</ul>
+</li>
+<li><p>弹窗展示期间持续接收广播刷新：每次 <code class="docutils literal notranslate"><span class="pre">kJL_BLE_M_FOUND</span></code> 到达，用新 <code class="docutils literal notranslate"><span class="pre">JL_EntityM</span></code> 更新弹窗内的电量/充电状态，并重置超时计时。</p></li>
+</ol>
+</section>
+<section id="id11">
+<h3>2.22.2.4 连接流程<a class="headerlink" href="#id11" title="链接到此标题。"></a></h3>
+<p>用户点击弹窗按钮后的标准连接流程：</p>
+<ol class="arabic simple">
+<li><p>检查蓝牙状态：<code class="docutils literal notranslate"><span class="pre">bleMultiple.bleManagerState</span> <span class="pre">==</span> <span class="pre">CBManagerStatePoweredOff</span></code> 时直接提示并返回。</p></li>
+<li><p>检查连接方式 <code class="docutils literal notranslate"><span class="pre">entity.mConnectWay</span></code>：</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">JLEntityConnectTypeATT</span></code>（GATT over BR/EDR）：引导用户先到系统设置完成经典蓝牙配对，再发起连接。</p></li>
+</ul>
+</li>
+<li><p>调用 <code class="docutils literal notranslate"><span class="pre">[bleMultiple</span> <span class="pre">connectEntity:entity</span> <span class="pre">Result:^(JL_EntityM_Status</span> <span class="pre">status){...}]</span></code>。</p></li>
+<li><p>在回调中处理 <code class="docutils literal notranslate"><span class="pre">JL_EntityM_Status</span></code>：</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">JL_EntityM_StatusPaired</span></code>（8）：连接成功，关闭弹窗、订阅耳机广播。</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">JL_EntityM_StatusMasterChanging</span></code>（9）：正在主从切换，等待即可。</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">JL_EntityM_StatusConnectTimeout</span></code>（4）/ <code class="docutils literal notranslate"><span class="pre">ConnectRefuse</span></code>（5）/ <code class="docutils literal notranslate"><span class="pre">PairFail</span></code>（6）/ <code class="docutils literal notranslate"><span class="pre">PairTimeout</span></code>（7）：提示失败原因。</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">JL_EntityM_StatusBleOFF</span></code>（0）：提示开启蓝牙。</p></li>
+</ul>
+</li>
+<li><p>连接成功后建议停止扫描（<code class="docutils literal notranslate"><span class="pre">scanStop</span></code>），避免持续收到广播包干扰弹窗状态。</p></li>
+</ol>
+</section>
+<section id="id12">
+<h3>2.22.2.5 电量实时刷新流程<a class="headerlink" href="#id12" title="链接到此标题。"></a></h3>
+<ol class="arabic simple">
+<li><p>连接成功（<code class="docutils literal notranslate"><span class="pre">JL_EntityM_StatusPaired</span></code>）后订阅 <code class="docutils literal notranslate"><span class="pre">kJL_MANAGER_HEADSET_ADV</span></code> 通知。</p></li>
+<li><p>通知回调中，先用 <code class="docutils literal notranslate"><span class="pre">kJL_MANAGER_KEY_UUID</span></code> 比对当前设备 UUID（多设备连接时避免串数据），再用 <code class="docutils literal notranslate"><span class="pre">kJL_MANAGER_KEY_OBJECT</span></code> 取出字典。</p></li>
+<li><p>从字典读取 <code class="docutils literal notranslate"><span class="pre">POWER_L</span></code> / <code class="docutils literal notranslate"><span class="pre">POWER_R</span></code> / <code class="docutils literal notranslate"><span class="pre">POWER_C</span></code> / <code class="docutils literal notranslate"><span class="pre">ISCHARGING_*</span></code> 字段，在主线程刷新弹窗 UI。</p></li>
+<li><p>若需控制设备是否持续上报广播，可调用 <code class="docutils literal notranslate"><span class="pre">[twsManager</span> <span class="pre">cmdHeadsetAdvEnable:YES/NO]</span></code>。</p></li>
+</ol>
+</section>
+</section>
+<hr class="docutils" />
+<section id="id13">
+<h2>2.22.3 示例代码<a class="headerlink" href="#id13" title="链接到此标题。"></a></h2>
+<blockquote>
+<div><p>以下示例仅使用 JL_BLEKit / JL_AdvParse 库公开接口。弹窗视图类为接入方实现，示例中以 <code class="docutils literal notranslate"><span class="pre">MyAlertView</span></code> 代指。</p>
+</div></blockquote>
+<section id="id14">
+<h3>2.22.3.1 示例一：解析广播包并驱动弹窗展示<a class="headerlink" href="#id14" title="链接到此标题。"></a></h3>
+<div class="highlight-objectivec notranslate"><div class="highlight"><pre><span></span><span class="cp">#import &lt;JL_BLEKit/JL_BLEKit.h&gt;</span>
+<span class="cp">#import &lt;JL_AdvParse/JL_AdvParse.h&gt;</span>
+
+<span class="k">@interface</span> <span class="nc">MyAlertManager</span> : <span class="bp">NSObject</span>
+<span class="k">@property</span><span class="w"> </span><span class="p">(</span><span class="k">nonatomic</span><span class="p">,</span><span class="w"> </span><span class="k">strong</span><span class="p">)</span><span class="w"> </span><span class="n">JL_BLEMultiple</span><span class="w"> </span><span class="o">*</span><span class="n">bleMultiple</span><span class="p">;</span>
+<span class="k">@end</span>
+
+<span class="k">@implementation</span> <span class="nc">MyAlertManager</span>
+
+<span class="p">-</span> <span class="p">(</span><span class="kt">instancetype</span><span class="p">)</span><span class="nf">init</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="nb">self</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">[</span><span class="nb">super</span><span class="w"> </span><span class="n">init</span><span class="p">];</span>
+<span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="nb">self</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="n">_bleMultiple</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">[[</span><span class="n">JL_BLEMultiple</span><span class="w"> </span><span class="n">alloc</span><span class="p">]</span><span class="w"> </span><span class="n">init</span><span class="p">];</span>
+<span class="w">        </span><span class="n">_bleMultiple</span><span class="p">.</span><span class="n">BLE_FILTER_ENABLE</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nb">YES</span><span class="p">;</span>
+<span class="w">        </span><span class="n">_bleMultiple</span><span class="p">.</span><span class="n">filterKey</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nb">nil</span><span class="p">;</span><span class="w">           </span><span class="c1">// 默认过滤码，按需配置</span>
+<span class="w">        </span><span class="n">_bleMultiple</span><span class="p">.</span><span class="n">BLE_TIMEOUT</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">10</span><span class="p">;</span><span class="w">          </span><span class="c1">// 连接超时10秒</span>
+
+<span class="w">        </span><span class="c1">// 监听设备发现</span>
+<span class="w">        </span><span class="p">[</span><span class="n">JL_Tools</span><span class="w"> </span><span class="n">add</span><span class="o">:</span><span class="n">kJL_BLE_M_FOUND</span><span class="w"> </span><span class="n">action</span><span class="o">:</span><span class="k">@selector</span><span class="p">(</span><span class="n">onDeviceFound</span><span class="o">:</span><span class="p">)</span><span class="w"> </span><span class="n">Own</span><span class="o">:</span><span class="nb">self</span><span class="p">];</span>
+<span class="w">        </span><span class="c1">// 监听断开</span>
+<span class="w">        </span><span class="p">[</span><span class="n">JL_Tools</span><span class="w"> </span><span class="n">add</span><span class="o">:</span><span class="n">kJL_BLE_M_ENTITY_DISCONNECTED</span><span class="w"> </span><span class="n">action</span><span class="o">:</span><span class="k">@selector</span><span class="p">(</span><span class="n">onDeviceDisconnected</span><span class="o">:</span><span class="p">)</span><span class="w"> </span><span class="n">Own</span><span class="o">:</span><span class="nb">self</span><span class="p">];</span>
+<span class="w">        </span><span class="c1">// 监听BLE关闭</span>
+<span class="w">        </span><span class="p">[</span><span class="n">JL_Tools</span><span class="w"> </span><span class="n">add</span><span class="o">:</span><span class="n">kJL_BLE_M_OFF</span><span class="w"> </span><span class="n">action</span><span class="o">:</span><span class="k">@selector</span><span class="p">(</span><span class="n">onBleOff</span><span class="o">:</span><span class="p">)</span><span class="w"> </span><span class="n">Own</span><span class="o">:</span><span class="nb">self</span><span class="p">];</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="nb">self</span><span class="p">;</span>
+<span class="p">}</span>
+
+<span class="p">-</span> <span class="p">(</span><span class="kt">void</span><span class="p">)</span><span class="nf">startScan</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="p">[</span><span class="n">_bleMultiple</span><span class="w"> </span><span class="n">scanStart</span><span class="p">];</span>
+<span class="p">}</span>
+
+<span class="p">-</span> <span class="p">(</span><span class="kt">void</span><span class="p">)</span><span class="nf">onDeviceFound:</span><span class="p">(</span><span class="bp">NSNotification</span><span class="w"> </span><span class="o">*</span><span class="p">)</span><span class="nv">note</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="n">JL_EntityM</span><span class="w"> </span><span class="o">*</span><span class="n">entity</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">note</span><span class="p">.</span><span class="n">object</span><span class="p">;</span>
+<span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">entity</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="nb">nil</span><span class="p">)</span><span class="w"> </span><span class="k">return</span><span class="p">;</span>
+
+<span class="w">    </span><span class="c1">// 方式一：直接使用库已填充的实体</span>
+<span class="w">    </span><span class="p">[</span><span class="nb">self</span><span class="w"> </span><span class="n">routeAlertByScene</span><span class="o">:</span><span class="n">entity</span><span class="p">];</span>
+
+<span class="w">    </span><span class="c1">// 方式二（可选）：自行用 JLAdvParse 解析原始广播做校验/过滤</span>
+<span class="w">    </span><span class="c1">// NSDictionary *advDict = note.userInfo;  // 原始广播字典</span>
+<span class="w">    </span><span class="c1">// NSDictionary *parsed = [JLAdvParse bluetoothAdvParse:nil AdvData:advDict];</span>
+<span class="w">    </span><span class="c1">// NSLog(@&quot;parsed: %@&quot;, parsed);</span>
+<span class="p">}</span>
+
+<span class="p">-</span> <span class="p">(</span><span class="kt">void</span><span class="p">)</span><span class="nf">routeAlertByScene:</span><span class="p">(</span><span class="n">JL_EntityM</span><span class="w"> </span><span class="o">*</span><span class="p">)</span><span class="nv">entity</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="k">switch</span><span class="w"> </span><span class="p">(</span><span class="n">entity</span><span class="p">.</span><span class="n">mScene</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="k">case</span><span class="w"> </span><span class="mh">0x00</span><span class="p">:</span><span class="w">   </span><span class="c1">// dismiss</span>
+<span class="w">            </span><span class="p">[</span><span class="n">MyAlertView</span><span class="w"> </span><span class="n">dismissForEntity</span><span class="o">:</span><span class="n">entity</span><span class="p">];</span>
+<span class="w">            </span><span class="k">break</span><span class="p">;</span>
+<span class="w">        </span><span class="k">case</span><span class="w"> </span><span class="mh">0x01</span><span class="p">:</span><span class="w">   </span><span class="c1">// unconnected：经典蓝牙未连接</span>
+<span class="w">            </span><span class="p">[</span><span class="n">MyAlertView</span><span class="w"> </span><span class="n">showManualConnectTip</span><span class="o">:</span><span class="n">entity</span><span class="p">];</span><span class="w">   </span><span class="c1">// iOS：提示手动连接，不显示电量</span>
+<span class="w">            </span><span class="k">break</span><span class="p">;</span>
+<span class="w">        </span><span class="k">case</span><span class="w"> </span><span class="mh">0x02</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="c1">// connected：经典蓝牙已连接</span>
+<span class="w">            </span><span class="c1">// iOS 按设备名比对，Android 按 Mac 比对</span>
+<span class="w">            </span><span class="bp">NSDictionary</span><span class="w"> </span><span class="o">*</span><span class="n">edrInfo</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">[</span><span class="n">JL_BLEMultiple</span><span class="w"> </span><span class="n">outputEdrInfo</span><span class="p">];</span>
+<span class="w">            </span><span class="bp">NSString</span><span class="w"> </span><span class="o">*</span><span class="n">currentEdr</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">edrInfo</span><span class="p">[</span><span class="s">@&quot;ADDRESS&quot;</span><span class="p">];</span>
+<span class="w">            </span><span class="k">if</span><span class="w"> </span><span class="p">([</span><span class="n">entity</span><span class="p">.</span><span class="n">mEdr</span><span class="w"> </span><span class="n">isEqualToString</span><span class="o">:</span><span class="n">currentEdr</span><span class="p">])</span><span class="w"> </span><span class="p">{</span>
+<span class="w">                </span><span class="p">[</span><span class="n">MyAlertView</span><span class="w"> </span><span class="n">showBatteryInfo</span><span class="o">:</span><span class="n">entity</span><span class="p">];</span><span class="w">     </span><span class="c1">// EDR 一致：显示电量</span>
+<span class="w">            </span><span class="p">}</span><span class="w"> </span><span class="k">else</span><span class="w"> </span><span class="p">{</span>
+<span class="w">                </span><span class="p">[</span><span class="n">MyAlertView</span><span class="w"> </span><span class="n">showOccupiedTip</span><span class="o">:</span><span class="n">entity</span><span class="p">];</span><span class="w">     </span><span class="c1">// 不一致：&quot;设备已被占用&quot;</span>
+<span class="w">            </span><span class="p">}</span>
+<span class="w">            </span><span class="k">break</span><span class="p">;</span>
+<span class="w">        </span><span class="p">}</span>
+<span class="w">        </span><span class="k">case</span><span class="w"> </span><span class="mh">0x03</span><span class="p">:</span><span class="w">   </span><span class="c1">// connecting：设备正在自动回连</span>
+<span class="w">            </span><span class="p">[</span><span class="n">MyAlertView</span><span class="w"> </span><span class="n">showRelinkingTip</span><span class="o">:</span><span class="n">entity</span><span class="p">];</span>
+<span class="w">            </span><span class="k">break</span><span class="p">;</span>
+<span class="w">        </span><span class="k">case</span><span class="w"> </span><span class="mh">0x04</span><span class="p">:</span><span class="w">   </span><span class="c1">// connectionless：设备不可连接，需按配对键</span>
+<span class="w">            </span><span class="p">[</span><span class="n">MyAlertView</span><span class="w"> </span><span class="n">showPairGuide</span><span class="o">:</span><span class="n">entity</span><span class="p">];</span>
+<span class="w">            </span><span class="k">break</span><span class="p">;</span>
+<span class="w">        </span><span class="k">default</span><span class="o">:</span>
+<span class="w">            </span><span class="k">break</span><span class="p">;</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="p">}</span>
+
+<span class="p">-</span> <span class="p">(</span><span class="kt">void</span><span class="p">)</span><span class="nf">onDeviceDisconnected:</span><span class="p">(</span><span class="bp">NSNotification</span><span class="w"> </span><span class="o">*</span><span class="p">)</span><span class="nv">note</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="p">[</span><span class="n">MyAlertView</span><span class="w"> </span><span class="n">dismiss</span><span class="p">];</span>
+<span class="p">}</span>
+
+<span class="p">-</span> <span class="p">(</span><span class="kt">void</span><span class="p">)</span><span class="nf">onBleOff:</span><span class="p">(</span><span class="bp">NSNotification</span><span class="w"> </span><span class="o">*</span><span class="p">)</span><span class="nv">note</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="p">[</span><span class="n">MyAlertView</span><span class="w"> </span><span class="n">dismiss</span><span class="p">];</span>
+<span class="p">}</span>
+
+<span class="k">@end</span>
+</pre></div>
+</div>
+</section>
+<section id="id15">
+<h3>2.22.3.2 示例二：弹窗按钮触发连接并处理结果<a class="headerlink" href="#id15" title="链接到此标题。"></a></h3>
+<div class="highlight-objectivec notranslate"><div class="highlight"><pre><span></span><span class="p">-</span> <span class="p">(</span><span class="kt">void</span><span class="p">)</span><span class="nf">onConnectButtonTappedForEntity:</span><span class="p">(</span><span class="n">JL_EntityM</span><span class="w"> </span><span class="o">*</span><span class="p">)</span><span class="nv">entity</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="c1">// 1. 蓝牙状态检查</span>
+<span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">_bleMultiple</span><span class="p">.</span><span class="n">bleManagerState</span><span class="w"> </span><span class="o">!=</span><span class="w"> </span><span class="n">CBManagerStatePoweredOn</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="p">[</span><span class="n">MyAlertView</span><span class="w"> </span><span class="n">showText</span><span class="o">:</span><span class="s">@&quot;请先开启蓝牙&quot;</span><span class="p">];</span>
+<span class="w">        </span><span class="k">return</span><span class="p">;</span>
+<span class="w">    </span><span class="p">}</span>
+
+<span class="w">    </span><span class="c1">// 2. ATT 连接方式特殊处理（GATT over BR/EDR）</span>
+<span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">entity</span><span class="p">.</span><span class="n">mConnectWay</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="n">JLEntityConnectTypeATT</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="p">[</span><span class="n">MyAlertView</span><span class="w"> </span><span class="n">showAttGuide</span><span class="p">];</span><span class="w">   </span><span class="c1">// 引导去系统设置配对经典蓝牙</span>
+<span class="w">        </span><span class="k">return</span><span class="p">;</span>
+<span class="w">    </span><span class="p">}</span>
+
+<span class="w">    </span><span class="c1">// 3. 发起连接</span>
+<span class="w">    </span><span class="k">__weak</span><span class="w"> </span><span class="k">typeof</span><span class="p">(</span><span class="nb">self</span><span class="p">)</span><span class="w"> </span><span class="n">weakSelf</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nb">self</span><span class="p">;</span>
+<span class="w">    </span><span class="p">[</span><span class="n">_bleMultiple</span><span class="w"> </span><span class="n">connectEntity</span><span class="o">:</span><span class="n">entity</span><span class="w"> </span><span class="n">Result</span><span class="o">:^</span><span class="p">(</span><span class="n">JL_EntityM_Status</span><span class="w"> </span><span class="n">status</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="n">dispatch_async</span><span class="p">(</span><span class="n">dispatch_get_main_queue</span><span class="p">(),</span><span class="w"> </span><span class="o">^</span><span class="p">{</span>
+<span class="w">            </span><span class="p">[</span><span class="n">weakSelf</span><span class="w"> </span><span class="n">handleConnectStatus</span><span class="o">:</span><span class="n">status</span><span class="w"> </span><span class="n">entity</span><span class="o">:</span><span class="n">entity</span><span class="p">];</span>
+<span class="w">        </span><span class="p">});</span>
+<span class="w">    </span><span class="p">}];</span>
+<span class="p">}</span>
+
+<span class="p">-</span> <span class="p">(</span><span class="kt">void</span><span class="p">)</span><span class="nf">handleConnectStatus:</span><span class="p">(</span><span class="n">JL_EntityM_Status</span><span class="p">)</span><span class="nv">status</span><span class="w"> </span><span class="nf">entity:</span><span class="p">(</span><span class="n">JL_EntityM</span><span class="w"> </span><span class="o">*</span><span class="p">)</span><span class="nv">entity</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="k">switch</span><span class="w"> </span><span class="p">(</span><span class="n">status</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="k">case</span><span class="w"> </span><span class="no">JL_EntityM_StatusPaired</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">            </span><span class="c1">// 连接成功：停止扫描、关闭弹窗、订阅电量广播</span>
+<span class="w">            </span><span class="p">[</span><span class="n">_bleMultiple</span><span class="w"> </span><span class="n">scanStop</span><span class="p">];</span>
+<span class="w">            </span><span class="p">[</span><span class="n">MyAlertView</span><span class="w"> </span><span class="n">dismiss</span><span class="p">];</span>
+<span class="w">            </span><span class="p">[</span><span class="n">MyAlertView</span><span class="w"> </span><span class="n">showConnected</span><span class="o">:</span><span class="n">entity</span><span class="p">];</span>
+<span class="w">            </span><span class="c1">// 订阅耳机广播见 3.3 节</span>
+<span class="w">            </span><span class="k">break</span><span class="p">;</span>
+<span class="w">        </span><span class="p">}</span>
+<span class="w">        </span><span class="k">case</span><span class="w"> </span><span class="no">JL_EntityM_StatusMasterChanging</span><span class="p">:</span>
+<span class="w">            </span><span class="c1">// 主从切换中，保持弹窗，等待完成</span>
+<span class="w">            </span><span class="p">[</span><span class="n">MyAlertView</span><span class="w"> </span><span class="n">showRelinkingTip</span><span class="o">:</span><span class="n">entity</span><span class="p">];</span>
+<span class="w">            </span><span class="k">break</span><span class="p">;</span>
+<span class="w">        </span><span class="k">case</span><span class="w"> </span><span class="no">JL_EntityM_StatusConnectTimeout</span><span class="p">:</span>
+<span class="w">            </span><span class="p">[</span><span class="n">MyAlertView</span><span class="w"> </span><span class="n">showText</span><span class="o">:</span><span class="s">@&quot;连接超时&quot;</span><span class="p">];</span>
+<span class="w">            </span><span class="k">break</span><span class="p">;</span>
+<span class="w">        </span><span class="k">case</span><span class="w"> </span><span class="no">JL_EntityM_StatusConnectRefuse</span><span class="p">:</span>
+<span class="w">            </span><span class="p">[</span><span class="n">MyAlertView</span><span class="w"> </span><span class="n">showText</span><span class="o">:</span><span class="s">@&quot;设备拒绝连接&quot;</span><span class="p">];</span>
+<span class="w">            </span><span class="k">break</span><span class="p">;</span>
+<span class="w">        </span><span class="k">case</span><span class="w"> </span><span class="no">JL_EntityM_StatusPairFail</span><span class="p">:</span>
+<span class="w">        </span><span class="k">case</span><span class="w"> </span><span class="no">JL_EntityM_StatusPairTimeout</span><span class="p">:</span>
+<span class="w">            </span><span class="p">[</span><span class="n">MyAlertView</span><span class="w"> </span><span class="n">showText</span><span class="o">:</span><span class="s">@&quot;配对失败&quot;</span><span class="p">];</span>
+<span class="w">            </span><span class="k">break</span><span class="p">;</span>
+<span class="w">        </span><span class="k">case</span><span class="w"> </span><span class="no">JL_EntityM_StatusBleOFF</span><span class="p">:</span>
+<span class="w">            </span><span class="p">[</span><span class="n">MyAlertView</span><span class="w"> </span><span class="n">showText</span><span class="o">:</span><span class="s">@&quot;蓝牙已关闭&quot;</span><span class="p">];</span>
+<span class="w">            </span><span class="k">break</span><span class="p">;</span>
+<span class="w">        </span><span class="k">default</span><span class="o">:</span>
+<span class="w">            </span><span class="p">[</span><span class="n">MyAlertView</span><span class="w"> </span><span class="n">dismiss</span><span class="p">];</span>
+<span class="w">            </span><span class="k">break</span><span class="p">;</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="p">}</span>
+</pre></div>
+</div>
+</section>
+<section id="id16">
+<h3>2.22.3.3 示例三：连接成功后订阅耳机广播刷新电量<a class="headerlink" href="#id16" title="链接到此标题。"></a></h3>
+<div class="highlight-objectivec notranslate"><div class="highlight"><pre><span></span><span class="p">-</span> <span class="p">(</span><span class="kt">void</span><span class="p">)</span><span class="nf">subscribeHeadsetAdv</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="p">[</span><span class="n">JL_Tools</span><span class="w"> </span><span class="n">add</span><span class="o">:</span><span class="n">kJL_MANAGER_HEADSET_ADV</span><span class="w"> </span><span class="n">action</span><span class="o">:</span><span class="k">@selector</span><span class="p">(</span><span class="n">onHeadsetAdv</span><span class="o">:</span><span class="p">)</span><span class="w"> </span><span class="n">Own</span><span class="o">:</span><span class="nb">self</span><span class="p">];</span>
+<span class="p">}</span>
+
+<span class="p">-</span> <span class="p">(</span><span class="kt">void</span><span class="p">)</span><span class="nf">onHeadsetAdv:</span><span class="p">(</span><span class="bp">NSNotification</span><span class="w"> </span><span class="o">*</span><span class="p">)</span><span class="nv">note</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="bp">NSDictionary</span><span class="w"> </span><span class="o">*</span><span class="n">info</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">note</span><span class="p">.</span><span class="n">object</span><span class="p">;</span>
+
+<span class="w">    </span><span class="c1">// 多设备场景：校验 UUID 属于当前弹窗设备</span>
+<span class="w">    </span><span class="bp">NSString</span><span class="w"> </span><span class="o">*</span><span class="n">uuid</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">info</span><span class="p">[</span><span class="n">kJL_MANAGER_KEY_UUID</span><span class="p">];</span>
+<span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="o">!</span><span class="p">[</span><span class="n">uuid</span><span class="w"> </span><span class="n">isEqualToString</span><span class="o">:</span><span class="n">_bleMultiple</span><span class="p">.</span><span class="n">connectingEntity</span><span class="p">.</span><span class="n">mPeripheral</span><span class="p">.</span><span class="n">identifier</span><span class="p">.</span><span class="n">UUIDString</span><span class="p">])</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="k">return</span><span class="p">;</span>
+<span class="w">    </span><span class="p">}</span>
+
+<span class="w">    </span><span class="bp">NSDictionary</span><span class="w"> </span><span class="o">*</span><span class="n">dict</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">info</span><span class="p">[</span><span class="n">kJL_MANAGER_KEY_OBJECT</span><span class="p">];</span>
+<span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">dict</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="nb">nil</span><span class="p">)</span><span class="w"> </span><span class="k">return</span><span class="p">;</span>
+
+<span class="w">    </span><span class="n">dispatch_async</span><span class="p">(</span><span class="n">dispatch_get_main_queue</span><span class="p">(),</span><span class="w"> </span><span class="o">^</span><span class="p">{</span>
+<span class="w">        </span><span class="kt">uint8_t</span><span class="w"> </span><span class="n">powerL</span><span class="w">  </span><span class="o">=</span><span class="w"> </span><span class="p">[</span><span class="n">dict</span><span class="p">[</span><span class="s">@&quot;POWER_L&quot;</span><span class="p">]</span><span class="w"> </span><span class="n">unsignedCharValue</span><span class="p">];</span>
+<span class="w">        </span><span class="kt">uint8_t</span><span class="w"> </span><span class="n">powerR</span><span class="w">  </span><span class="o">=</span><span class="w"> </span><span class="p">[</span><span class="n">dict</span><span class="p">[</span><span class="s">@&quot;POWER_R&quot;</span><span class="p">]</span><span class="w"> </span><span class="n">unsignedCharValue</span><span class="p">];</span>
+<span class="w">        </span><span class="kt">uint8_t</span><span class="w"> </span><span class="n">powerC</span><span class="w">  </span><span class="o">=</span><span class="w"> </span><span class="p">[</span><span class="n">dict</span><span class="p">[</span><span class="s">@&quot;POWER_C&quot;</span><span class="p">]</span><span class="w"> </span><span class="n">unsignedCharValue</span><span class="p">];</span>
+<span class="w">        </span><span class="kt">BOOL</span><span class="w"> </span><span class="n">chargingL</span><span class="w">  </span><span class="o">=</span><span class="w"> </span><span class="p">[</span><span class="n">dict</span><span class="p">[</span><span class="s">@&quot;ISCHARGING_L&quot;</span><span class="p">]</span><span class="w"> </span><span class="n">boolValue</span><span class="p">];</span>
+<span class="w">        </span><span class="kt">BOOL</span><span class="w"> </span><span class="n">chargingR</span><span class="w">  </span><span class="o">=</span><span class="w"> </span><span class="p">[</span><span class="n">dict</span><span class="p">[</span><span class="s">@&quot;ISCHARGING_R&quot;</span><span class="p">]</span><span class="w"> </span><span class="n">boolValue</span><span class="p">];</span>
+<span class="w">        </span><span class="kt">BOOL</span><span class="w"> </span><span class="n">chargingC</span><span class="w">  </span><span class="o">=</span><span class="w"> </span><span class="p">[</span><span class="n">dict</span><span class="p">[</span><span class="s">@&quot;ISCHARGING_C&quot;</span><span class="p">]</span><span class="w"> </span><span class="n">boolValue</span><span class="p">];</span>
+<span class="w">        </span><span class="kt">uint8_t</span><span class="w"> </span><span class="n">scene</span><span class="w">   </span><span class="o">=</span><span class="w"> </span><span class="p">[</span><span class="n">dict</span><span class="p">[</span><span class="s">@&quot;SCENE&quot;</span><span class="p">]</span><span class="w"> </span><span class="n">unsignedCharValue</span><span class="p">];</span>
+
+<span class="w">        </span><span class="c1">// 刷新弹窗：电量、充电图标、场景</span>
+<span class="w">        </span><span class="p">[</span><span class="n">MyAlertView</span><span class="w"> </span><span class="n">updatePowerLeft</span><span class="o">:</span><span class="n">powerL</span><span class="w"> </span><span class="n">right</span><span class="o">:</span><span class="n">powerR</span><span class="w"> </span><span class="n">box</span><span class="o">:</span><span class="n">powerC</span>
+<span class="w">                          </span><span class="nl">chargingL</span><span class="p">:</span><span class="n">chargingL</span><span class="w"> </span><span class="n">chargingR</span><span class="o">:</span><span class="n">chargingR</span><span class="w"> </span><span class="n">chargingC</span><span class="o">:</span><span class="n">chargingC</span>
+<span class="w">                              </span><span class="nl">scene</span><span class="p">:</span><span class="n">scene</span><span class="p">];</span>
+<span class="w">    </span><span class="p">});</span>
+<span class="p">}</span>
+
+<span class="c1">/// 控制设备是否上报广播（按需调用）</span>
+<span class="p">-</span> <span class="p">(</span><span class="kt">void</span><span class="p">)</span><span class="nf">enableHeadsetAdv:</span><span class="p">(</span><span class="kt">BOOL</span><span class="p">)</span><span class="nv">enable</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="n">JL_EntityM</span><span class="w"> </span><span class="o">*</span><span class="n">entity</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">_bleMultiple</span><span class="p">.</span><span class="n">connectingEntity</span><span class="p">;</span>
+<span class="w">    </span><span class="p">[</span><span class="n">entity</span><span class="p">.</span><span class="n">mCmdManager</span><span class="p">.</span><span class="n">mTwsManager</span><span class="w"> </span><span class="n">cmdHeadsetAdvEnable</span><span class="o">:</span><span class="n">enable</span><span class="p">];</span>
+<span class="p">}</span>
+</pre></div>
+</div>
+</section>
+<section id="ota">
+<h3>2.22.3.4 示例四：OTA 场景的广播地址解析<a class="headerlink" href="#ota" title="链接到此标题。"></a></h3>
+<div class="highlight-objectivec notranslate"><div class="highlight"><pre><span></span><span class="p">-</span> <span class="p">(</span><span class="kt">void</span><span class="p">)</span><span class="nf">handleOtaAdvertisement:</span><span class="p">(</span><span class="bp">NSDictionary</span><span class="w"> </span><span class="o">*</span><span class="p">)</span><span class="nv">advertisementData</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="bp">NSData</span><span class="w"> </span><span class="o">*</span><span class="n">manufacturerData</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">advertisementData</span><span class="p">[</span><span class="n">CBAdvertisementDataManufacturerDataKey</span><span class="p">];</span>
+<span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">manufacturerData</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="nb">nil</span><span class="p">)</span><span class="w"> </span><span class="k">return</span><span class="p">;</span>
+
+<span class="w">    </span><span class="c1">// 1. 从广播包提取 OTA 蓝牙地址（&#39;JLOTA&#39; 标识）</span>
+<span class="w">    </span><span class="bp">NSString</span><span class="w"> </span><span class="o">*</span><span class="n">otaMac</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">[</span><span class="n">JLAdvParse</span><span class="w"> </span><span class="n">otaBleMacAddressFromCBAdvDataManufacturerData</span><span class="o">:</span><span class="n">manufacturerData</span><span class="p">];</span>
+<span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">otaMac</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="nb">nil</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="n">NSLog</span><span class="p">(</span><span class="s">@&quot;非 OTA 广播包&quot;</span><span class="p">);</span>
+<span class="w">        </span><span class="k">return</span><span class="p">;</span>
+<span class="w">    </span><span class="p">}</span>
+
+<span class="w">    </span><span class="c1">// 2. 与正在升级的设备地址比对，匹配则弹窗引导回连</span>
+<span class="w">    </span><span class="bp">NSString</span><span class="w"> </span><span class="o">*</span><span class="n">upgradingMac</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nb">self</span><span class="p">.</span><span class="n">currentOtaDeviceMac</span><span class="p">;</span>
+<span class="w">    </span><span class="kt">BOOL</span><span class="w"> </span><span class="n">matched</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">[</span><span class="n">JLAdvParse</span><span class="w"> </span><span class="n">otaBleMacAddress</span><span class="o">:</span><span class="n">upgradingMac</span>
+<span class="w">           </span><span class="nl">isEqualToCBAdvDataManufacturerData</span><span class="p">:</span><span class="n">manufacturerData</span><span class="p">];</span>
+<span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">matched</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="p">[</span><span class="n">MyAlertView</span><span class="w"> </span><span class="n">showOtaReconnectTip</span><span class="o">:</span><span class="n">otaMac</span><span class="p">];</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="p">}</span>
+
+<span class="c1">/// 根据广播 Mac 发起回连</span>
+<span class="p">-</span> <span class="p">(</span><span class="kt">void</span><span class="p">)</span><span class="nf">relinkOtaDeviceWithMac:</span><span class="p">(</span><span class="bp">NSString</span><span class="w"> </span><span class="o">*</span><span class="p">)</span><span class="nv">mac</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="p">[</span><span class="n">_bleMultiple</span><span class="w"> </span><span class="n">connectEntityWithAdvMac</span><span class="o">:</span><span class="n">mac</span><span class="w"> </span><span class="n">Result</span><span class="o">:^</span><span class="p">(</span><span class="n">JL_EntityM_Status</span><span class="w"> </span><span class="n">status</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">status</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="n">JL_EntityM_StatusPaired</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">            </span><span class="n">NSLog</span><span class="p">(</span><span class="s">@&quot;OTA 回连成功&quot;</span><span class="p">);</span>
+<span class="w">        </span><span class="p">}</span>
+<span class="w">    </span><span class="p">}];</span>
+<span class="p">}</span>
+</pre></div>
+</div>
+</section>
+</section>
+<hr class="docutils" />
+<section id="id17">
+<h2>2.22.4 注意事项<a class="headerlink" href="#id17" title="链接到此标题。"></a></h2>
+<section id="id18">
+<h3>2.22.4.1 调用限制条件<a class="headerlink" href="#id18" title="链接到此标题。"></a></h3>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>限制项</p></th>
+<th class="head"><p>说明</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><strong>主线程约束</strong></p></td>
+<td><p>通知回调默认不在主线程；涉及 UI 的弹窗更新须 <code class="docutils literal notranslate"><span class="pre">dispatch_async(dispatch_get_main_queue(),</span> <span class="pre">...)</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p><strong>mScene 0x00 过滤</strong></p></td>
+<td><p>设备广播为 <code class="docutils literal notranslate"><span class="pre">0x00</span></code> 时不弹窗；扫描首包即为 0x00 时应忽略</p></td>
+</tr>
+<tr class="row-even"><td><p><strong>单弹窗互斥</strong></p></td>
+<td><p>接入方应自行保证同一时刻仅展示一个弹窗，避免多设备广播同时触发</p></td>
+</tr>
+<tr class="row-odd"><td><p><strong>EDR 比对口径</strong></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">mScene</span> <span class="pre">==</span> <span class="pre">0x02</span></code> 时 iOS 按经典蓝牙<strong>名称</strong>、Android 按 <strong>Mac 地址</strong>比对，两端接入方需按平台实现</p></td>
+</tr>
+<tr class="row-even"><td><p><strong>ATT 连接方式</strong></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">mConnectWay</span> <span class="pre">==</span> <span class="pre">JLEntityConnectTypeATT</span></code> 时，需先完成系统级经典蓝牙配对，否则连接必然失败</p></td>
+</tr>
+<tr class="row-odd"><td><p><strong>挂脖耳机</strong></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">mProtocolType</span> <span class="pre">==</span> <span class="pre">3</span></code>（PTLVersion）的 TWS 设备，广播字段与常规 TWS 不同，解析需走对应协议分支</p></td>
+</tr>
+<tr class="row-even"><td><p><strong>LE Audio 设备</strong></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">mIsSupportLeAudio</span></code> 为真且 <code class="docutils literal notranslate"><span class="pre">mLeAudioConnected</span></code> 且 <code class="docutils literal notranslate"><span class="pre">mLeAudioIsReUseRCSPAddr</span></code> 时，建议跳过弹窗（避免与 LE Audio 连接流程冲突）</p></td>
+</tr>
+<tr class="row-odd"><td><p><strong>seq 用途</strong></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">mSeq</span></code> 用于区分设备是否同一次开机，可用作弹窗重复抑制的判据（同一次开机只弹一次）</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="id19">
+<h3>2.22.4.2 错误处理方式<a class="headerlink" href="#id19" title="链接到此标题。"></a></h3>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>错误场景</p></th>
+<th class="head"><p>处理建议</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">entity</span> <span class="pre">==</span> <span class="pre">nil</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">kJL_BLE_M_FOUND</span></code> 通知对象为空时直接返回</p></td>
+</tr>
+<tr class="row-odd"><td><p>蓝牙未开启</p></td>
+<td><p>检查 <code class="docutils literal notranslate"><span class="pre">bleManagerState</span></code>，弹窗内引导开启蓝牙</p></td>
+</tr>
+<tr class="row-even"><td><p>连接超时 / 拒绝 / 配对失败</p></td>
+<td><p>依据 <code class="docutils literal notranslate"><span class="pre">JL_EntityM_Status</span></code> 展示对应文案；对超时/失败设备做冷却，避免用户连续点击</p></td>
+</tr>
+<tr class="row-odd"><td><p>经典蓝牙未连接（mScene=0x01）</p></td>
+<td><p>不展示电量数据；iOS 引导手动连接，Android 提供连接按钮</p></td>
+</tr>
+<tr class="row-even"><td><p>EDR 地址为空</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">mEdr</span></code> 为空时无法做占用判断，按&quot;未连接&quot;处理</p></td>
+</tr>
+<tr class="row-odd"><td><p>OTA 广播无地址</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">otaBleMacAddress...</span></code> 返回 <code class="docutils literal notranslate"><span class="pre">nil</span></code>，按非 OTA 包处理</p></td>
+</tr>
+<tr class="row-even"><td><p>设备广播数据缺失</p></td>
+<td><p>使用 <code class="docutils literal notranslate"><span class="pre">JLDevicesAdv</span> <span class="pre">advertDataToModel:</span></code> 解析失败返回 <code class="docutils literal notranslate"><span class="pre">nil</span></code>，弹窗展示默认占位图</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="id20">
+<h3>2.22.4.3 性能优化建议<a class="headerlink" href="#id20" title="链接到此标题。"></a></h3>
+<ol class="arabic simple">
+<li><p><strong>广播去重</strong>：<code class="docutils literal notranslate"><span class="pre">kJL_BLE_M_FOUND</span></code> 高频触发（约每秒多次），接入方应按 <code class="docutils literal notranslate"><span class="pre">mSeq</span> <span class="pre">+</span> <span class="pre">mScene</span></code> 组合做去重，避免弹窗 UI 无意义重建。</p></li>
+<li><p><strong>电量刷新节流</strong>：耳机广播 <code class="docutils literal notranslate"><span class="pre">kJL_MANAGER_HEADSET_ADV</span></code> 通知频繁，可对相同电量值做过滤，仅在数值变化时刷新 UI。</p></li>
+<li><p><strong>图片缓存</strong>：设备产品图（按 UID/PID 下发）建议按 UUID 本地缓存，避免每次弹窗重复网络请求。</p></li>
+<li><p><strong>扫描与弹窗协调</strong>：弹窗展示期间可保持扫描以持续刷新状态；连接成功后调用 <code class="docutils literal notranslate"><span class="pre">scanStop</span></code> 降低功耗。</p></li>
+<li><p><strong>通知生命周期</strong>：遵守&quot;谁注册谁移除&quot;原则，在视图 <code class="docutils literal notranslate"><span class="pre">dealloc</span></code> 时移除所有 <code class="docutils literal notranslate"><span class="pre">JL_Tools</span></code> 通知观察者（传入 <code class="docutils literal notranslate"><span class="pre">Own:</span></code> 可自动回收）。</p></li>
+</ol>
+</section>
+<section id="id21">
+<h3>2.22.4.4 兼容性说明<a class="headerlink" href="#id21" title="链接到此标题。"></a></h3>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>项目</p></th>
+<th class="head"><p>说明</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><strong>最低 iOS 版本</strong></p></td>
+<td><p>iOS 15.0（<code class="docutils literal notranslate"><span class="pre">JL_BLEKit.framework</span></code> 的 MinimumOSVersion；Demo 主工程同为 iOS 15.0）</p></td>
+</tr>
+<tr class="row-odd"><td><p><strong>库依赖</strong></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">JL_BLEKit.framework</span></code>（主库）、<code class="docutils literal notranslate"><span class="pre">JL_AdvParse.framework</span></code>（广播解析）、<code class="docutils literal notranslate"><span class="pre">JLLogHelper</span></code>（日志）</p></td>
+</tr>
+<tr class="row-even"><td><p><strong>协议版本</strong></p></td>
+<td><p>广播解析支持 V0~V6，通过 <code class="docutils literal notranslate"><span class="pre">protocolVersion</span></code> / <code class="docutils literal notranslate"><span class="pre">connectWay</span></code> / <code class="docutils literal notranslate"><span class="pre">supportLeAudio</span></code> 等字段区分，接入方需按版本分支处理</p></td>
+</tr>
+<tr class="row-odd"><td><p><strong>设备类型</strong></p></td>
+<td><p>覆盖音箱 / 充电仓 / TWS / 普通耳机 / 声卡 / 手表 / Dongle / 传统设备</p></td>
+</tr>
+<tr class="row-even"><td><p><strong>平台差异</strong></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">mScene</span></code> 语义双端一致，但 0x01/0x02 的交互（连接按钮 vs 手动引导、名称 vs Mac 比对）iOS/Android 不同</p></td>
+</tr>
+<tr class="row-odd"><td><p><strong>多语言</strong></p></td>
+<td><p>弹窗文案建议使用 <code class="docutils literal notranslate"><span class="pre">LanguageCls</span></code> 本地化机制，覆盖中/英/日</p></td>
+</tr>
+<tr class="row-even"><td><p><strong>主题切换</strong></p></td>
+<td><p>若工程存在 <code class="docutils literal notranslate"><span class="pre">kJL_UI_SERIES</span></code> 主题宏，弹窗配色需适配两套主题</p></td>
+</tr>
+<tr class="row-odd"><td><p><strong>弃用接口</strong></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">mPairKey</span></code>/<code class="docutils literal notranslate"><span class="pre">mBLE_PAIR_ENABLE</span></code>/<code class="docutils literal notranslate"><span class="pre">mBLE_IS_PAIRED</span></code>/<code class="docutils literal notranslate"><span class="pre">mVID</span></code> 已标记 deprecated，应使用 <code class="docutils literal notranslate"><span class="pre">mAuthKey</span></code>/<code class="docutils literal notranslate"><span class="pre">mAuthEnable</span></code>/<code class="docutils literal notranslate"><span class="pre">mIsAuth</span></code>/<code class="docutils literal notranslate"><span class="pre">mUID</span></code></p></td>
+</tr>
+</tbody>
+</table>
+</section>
+</section>
+<hr class="docutils" />
+<section id="jl-advparse">
+<h2>2.22.5 设备广播包解析详解（JL_AdvParse）<a class="headerlink" href="#jl-advparse" title="链接到此标题。"></a></h2>
+<blockquote>
+<div><p>本章基于 <code class="docutils literal notranslate"><span class="pre">JL_BLEKit/JL_AdvParse</span></code> 库的公开接口与实现，对杰理设备 BLE 广播包（<code class="docutils literal notranslate"><span class="pre">kCBAdvDataManufacturerData</span></code> 厂商数据段）做逐字节拆解，并给出<strong>字典式</strong>（<code class="docutils literal notranslate"><span class="pre">JLAdvParse</span></code>）与<strong>模型式</strong>（<code class="docutils literal notranslate"><span class="pre">JLDevicesAdv</span></code> 子类）两种解析用法。协议格式参考 <code class="docutils literal notranslate"><span class="pre">JL_BLEKit/JL_BLEKit.docc/JLBleKit/docs/TWS耳机类型的数据格式.md</span></code>。</p>
+</div></blockquote>
+<section id="id22">
+<h3>2.22.5.1 广播包总体结构<a class="headerlink" href="#id22" title="链接到此标题。"></a></h3>
+<p>杰理设备广播包携带在 CoreBluetooth 扫描回调的 <code class="docutils literal notranslate"><span class="pre">CBAdvertisementDataManufacturerDataKey</span></code>（即 <code class="docutils literal notranslate"><span class="pre">kCBAdvDataManufacturerData</span></code>）字段中。所有杰理广播包以 <strong>VID 厂商识别码 <code class="docutils literal notranslate"><span class="pre">0xD605</span></code></strong> 开头（大端 2 字节），其后为通用头与设备特定数据段：</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span>Offset 0-1 : VID（厂商识别码，固定 D6 05）
+Offset 2-3 : UID（客户唯一标识，2 字节）
+Offset 4-5 : PID（产品唯一标识，2 字节）
+Offset 6   : Bit7-4 设备类型(Type) + Bit3-0 协议版本(Version)
+Offset 7…  : 设备类型特定的可变数据段（见 5.3 ~ 5.9 各节）
+</pre></div>
+</div>
+<p>其中 Offset 6 的字节拆解：</p>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Bit7-4 值</p></th>
+<th class="head"><p>设备类型（JL_DeviceType）</p></th>
+<th class="head"><p>对应解析模型</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">0x0</span></code></p></td>
+<td><p>SoundBox（AI 音箱）</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">JLSoundBoxAdv</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">0x1</span></code></p></td>
+<td><p>ChargingBin（充电仓）</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">JLChargingBoxAdv</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">0x2</span></code></p></td>
+<td><p>TWS（TWS 耳机）</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">JLTwsAdv</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">0x3</span></code></p></td>
+<td><p>Headset（普通耳机）</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">JLEarphoneAdv</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">0x4</span></code></p></td>
+<td><p>SoundCard（声卡）</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">JLSoundCardAdv</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">0x5</span></code></p></td>
+<td><p>Watch（手表）</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">JLWatchAdv</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">0x6</span></code></p></td>
+<td><p>Tradition（传统设备，无 D605 头走此分支）</p></td>
+<td><p>无（字典解析）</p></td>
+</tr>
+</tbody>
+</table>
+<blockquote>
+<div><p><strong>OTA 回连专供包</strong>例外：当 Offset 2-6 为 ASCII <code class="docutils literal notranslate"><span class="pre">&quot;JLOTA&quot;</span></code>（hex <code class="docutils literal notranslate"><span class="pre">41</span> <span class="pre">54</span> <span class="pre">4F</span> <span class="pre">4C</span> <span class="pre">4A</span></code>）时，不再按通用头解析，而是走 OTA 地址解析，见 2.22.5.8 节。</p>
+</div></blockquote>
+<p>库提供两条解析入口：</p>
+<div class="highlight-objectivec notranslate"><div class="highlight"><pre><span></span><span class="c1">// 入口一：字典式 —— 传入完整广播字典，返回统一字段的 NSDictionary</span>
+<span class="bp">NSDictionary</span><span class="w"> </span><span class="o">*</span><span class="n">info</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">[</span><span class="n">JLAdvParse</span><span class="w"> </span><span class="n">bluetoothAdvParse</span><span class="o">:</span><span class="nb">nil</span><span class="w"> </span><span class="n">AdvData</span><span class="o">:</span><span class="n">advertisementData</span><span class="p">];</span>
+
+<span class="c1">// 入口二：模型式 —— 传入厂商数据段，返回类型化模型（自动分派到具体子类）</span>
+<span class="n">JLDevicesAdv</span><span class="w"> </span><span class="o">*</span><span class="n">model</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">[</span><span class="n">JLDevicesAdv</span><span class="w"> </span><span class="n">advertDataToModel</span><span class="o">:</span><span class="n">manufacturerData</span><span class="p">];</span>
+</pre></div>
+</div>
+<p>两者内部共用同一套字节布局；字典式适合快速路由（字段名与 <code class="docutils literal notranslate"><span class="pre">JL_EntityM</span></code> 对齐），模型式适合需要强类型字段的场景。</p>
+</section>
+<section id="jldevicesadv">
+<h3>2.22.5.2 通用头字段解析（JLDevicesAdv 基类）<a class="headerlink" href="#jldevicesadv" title="链接到此标题。"></a></h3>
+<p><code class="docutils literal notranslate"><span class="pre">JLDevicesAdv</span></code> 是所有设备模型的基类，负责解析通用头：</p>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>字段</p></th>
+<th class="head"><p>字节位置（厂商数据段内）</p></th>
+<th class="head"><p>解析方式</p></th>
+<th class="head"><p>说明</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">uid</span></code></p></td>
+<td><p>Offset 2-3</p></td>
+<td><p>小端 <code class="docutils literal notranslate"><span class="pre">uint16_t</span></code></p></td>
+<td><p>客户唯一标识</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">pid</span></code></p></td>
+<td><p>Offset 4-5</p></td>
+<td><p>小端 <code class="docutils literal notranslate"><span class="pre">uint16_t</span></code></p></td>
+<td><p>产品唯一标识</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">type</span></code></p></td>
+<td><p>Offset 6 高 4 位</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">&gt;&gt;</span> <span class="pre">4</span></code></p></td>
+<td><p>设备类型</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">version</span></code></p></td>
+<td><p>Offset 6 低 4 位</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">&amp;</span> <span class="pre">0x0F</span></code></p></td>
+<td><p>协议版本</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">variableData</span></code></p></td>
+<td><p>Offset 7 起</p></td>
+<td><p>剩余全部字节</p></td>
+<td><p>各子类解析的可变数据段</p></td>
+</tr>
+</tbody>
+</table>
+<p>基类工厂方法 <code class="docutils literal notranslate"><span class="pre">advertDataToModel:</span></code> 内部流程：校验前 2 字节是否为 <code class="docutils literal notranslate"><span class="pre">0xD605</span></code> → 校验 Offset 2-6 是否 <code class="docutils literal notranslate"><span class="pre">&quot;JLOTA&quot;</span></code>（是则返回 <code class="docutils literal notranslate"><span class="pre">JLOtaAdv</span></code>）→ 按 <code class="docutils literal notranslate"><span class="pre">type</span></code> 分派到具体子类模型。非杰理广播包返回 <code class="docutils literal notranslate"><span class="pre">nil</span></code>。</p>
+<div class="highlight-objectivec notranslate"><div class="highlight"><pre><span></span><span class="c1">// 十六进制字符串同样支持（便于用抓包数据调试）</span>
+<span class="n">JLDevicesAdv</span><span class="w"> </span><span class="o">*</span><span class="n">model</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">[</span><span class="n">JLDevicesAdv</span><span class="w"> </span><span class="n">advertDataHexStrToModel</span><span class="o">:</span><span class="s">@&quot;d6050800050122...&quot;</span><span class="p">];</span>
+<span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">model</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="nb">nil</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="n">NSLog</span><span class="p">(</span><span class="s">@&quot;非杰理广播包&quot;</span><span class="p">);</span>
+<span class="p">}</span>
+</pre></div>
+</div>
+</section>
+<section id="tws-jltwsadv">
+<h3>2.22.5.3 TWS 耳机广播包（JLTwsAdv）<a class="headerlink" href="#tws-jltwsadv" title="链接到此标题。"></a></h3>
+<p>TWS 耳机（Type=2）协议版本 V0~V6 均在 Offset 6 低 4 位区分。电量字节统一格式：<strong>Bit7 = 充电中（1 充电 / 0 未充电），Bit6-0 = 电量百分比（0~100）</strong>；电量为 0 视为设备不在线。</p>
+<section id="v0-v5-offset-7">
+<h4>V0 ~ V5 数据段（Offset 7 起）<a class="headerlink" href="#v0-v5-offset-7" title="链接到此标题。"></a></h4>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>数据段偏移</p></th>
+<th class="head"><p>全局偏移</p></th>
+<th class="head"><p>长度</p></th>
+<th class="head"><p>字段</p></th>
+<th class="head"><p>说明</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>5-10</p></td>
+<td><p>7-12</p></td>
+<td><p>6</p></td>
+<td><p>经典蓝牙地址 <code class="docutils literal notranslate"><span class="pre">edrAddr</span></code></p></td>
+<td><p>V4 且 LE Audio 已连接时，此字段为 LE Audio 通道地址</p></td>
+</tr>
+<tr class="row-odd"><td><p>11</p></td>
+<td><p>13</p></td>
+<td><p>1</p></td>
+<td><p>设备状态 <code class="docutils literal notranslate"><span class="pre">status</span></code></p></td>
+<td><p>Bit0-3，见下方 mScene 对照</p></td>
+</tr>
+<tr class="row-even"><td><p>12</p></td>
+<td><p>14</p></td>
+<td><p>1</p></td>
+<td><p>左耳电量</p></td>
+<td><p>Bit7 充电位 + Bit6-0 电量；V3 挂脖耳机此位为整机电量</p></td>
+</tr>
+<tr class="row-odd"><td><p>13</p></td>
+<td><p>15</p></td>
+<td><p>1</p></td>
+<td><p>右耳电量</p></td>
+<td><p>V3 挂脖耳机恒为 0</p></td>
+</tr>
+<tr class="row-even"><td><p>14</p></td>
+<td><p>16</p></td>
+<td><p>1</p></td>
+<td><p>充电仓电量</p></td>
+<td><p>V3 挂脖耳机恒为 0</p></td>
+</tr>
+<tr class="row-odd"><td><p>15</p></td>
+<td><p>17</p></td>
+<td><p>1</p></td>
+<td><p>开机序列号 <code class="docutils literal notranslate"><span class="pre">seq</span></code></p></td>
+<td><p>每次开机或断开后 +1，用于区分是否同一次开机</p></td>
+</tr>
+<tr class="row-even"><td><p>16</p></td>
+<td><p>18</p></td>
+<td><p>1</p></td>
+<td><p>配置标志 <code class="docutils literal notranslate"><span class="pre">flag</span></code></p></td>
+<td><p>按版本位定义不同，见下表</p></td>
+</tr>
+<tr class="row-odd"><td><p>17-18</p></td>
+<td><p>19-20</p></td>
+<td><p>2</p></td>
+<td><p>保留位</p></td>
+<td><p>—</p></td>
+</tr>
+<tr class="row-even"><td><p>19-26</p></td>
+<td><p>21-28</p></td>
+<td><p>8</p></td>
+<td><p>加密 Hash 校验值</p></td>
+<td><p>低位填入；由 Offset 0-15 加密后取奇数索引 8 字节生成</p></td>
+</tr>
+</tbody>
+</table>
+<blockquote>
+<div><p>数据段偏移从 Offset 5 开始（与协议文档一致，不含 VID）；全局偏移 = 数据段偏移 + 2。</p>
+</div></blockquote>
+<p><code class="docutils literal notranslate"><span class="pre">flag</span></code> 字节（Offset 18）按版本位定义：</p>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>版本</p></th>
+<th class="head"><p>Bit0</p></th>
+<th class="head"><p>Bit1</p></th>
+<th class="head"><p>Bit2</p></th>
+<th class="head"><p>Bit3</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>V0</p></td>
+<td><p>—（保留，16-18 共 3 字节保留）</p></td>
+<td><p></p></td>
+<td><p></p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-odd"><td><p>V1</p></td>
+<td><p>BLE 连接属性（0 可连 / 1 不可连）</p></td>
+<td><p>支持智能充电仓</p></td>
+<td><p></p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-even"><td><p>V2</p></td>
+<td><p>连接方式（0 BLE / 1 SPP）</p></td>
+<td><p>支持智能充电仓</p></td>
+<td><p></p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-odd"><td><p>V3</p></td>
+<td><p>连接方式（0 BLE / 1 SPP，挂脖耳机）</p></td>
+<td><p></p></td>
+<td><p></p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-even"><td><p>V4</p></td>
+<td><p>连接方式</p></td>
+<td><p>支持智能充电仓</p></td>
+<td><p>支持 LE Audio</p></td>
+<td><p>LE Audio 已连接</p></td>
+</tr>
+<tr class="row-odd"><td><p>V5</p></td>
+<td><p>Bit0-3 连接方式（iOS 端：0 BLE / 1 SPP / 2 GATT over BR/EDR）</p></td>
+<td><p></p></td>
+<td><p></p></td>
+<td><p></p></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="v6-offset-7">
+<h4>V6 数据段（Offset 7 起）<a class="headerlink" href="#v6-offset-7" title="链接到此标题。"></a></h4>
+<p>V6 引入了「设备数量」扩展，可表示多设备集合（如耳机 + 充电仓分别广播）：</p>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>全局偏移</p></th>
+<th class="head"><p>长度</p></th>
+<th class="head"><p>字段</p></th>
+<th class="head"><p>说明</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>7</p></td>
+<td><p>1</p></td>
+<td><p>状态字节</p></td>
+<td><p>Bit0-3 = <code class="docutils literal notranslate"><span class="pre">status</span></code>；Bit4-7 = 设备数量 <code class="docutils literal notranslate"><span class="pre">deviceQuantity</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p>8-13</p></td>
+<td><p>6</p></td>
+<td><p>经典蓝牙地址</p></td>
+<td><p>—</p></td>
+</tr>
+<tr class="row-even"><td><p>14…</p></td>
+<td><p>n</p></td>
+<td><p>设备电量</p></td>
+<td><p>按数量依次排列：≥1 左耳、≥2 右耳、≥3 充电仓，每字节 Bit7 充电位 + Bit6-0 电量</p></td>
+</tr>
+<tr class="row-odd"><td><p>14+n</p></td>
+<td><p>1</p></td>
+<td><p>开机序列号 <code class="docutils literal notranslate"><span class="pre">seq</span></code></p></td>
+<td><p>—</p></td>
+</tr>
+<tr class="row-even"><td><p>15+n</p></td>
+<td><p>1</p></td>
+<td><p>Cfg1 配置区</p></td>
+<td><p>Bit0 是否需要加密校验；Bit1-3 Android 优先连接方式；Bit4-6 iOS 优先连接方式（0 BLE / 1 SPP / 2 GATT over BR/EDR）；Bit7 是否有后续配置区</p></td>
+</tr>
+<tr class="row-odd"><td><p>16+n</p></td>
+<td><p>1</p></td>
+<td><p>Cfg2 配置区（可选）</p></td>
+<td><p>Bit0 支持 LE Audio；Bit1 LE Audio 已连接；Bit2 RCSP 是否复用 LE Audio 地址；Bit7 是否有后续配置区</p></td>
+</tr>
+<tr class="row-even"><td><p>…</p></td>
+<td><p>0/8</p></td>
+<td><p>Hash</p></td>
+<td><p>由 Cfg1 Bit0 决定是否存在，存在时在全部配置区之后</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="v2">
+<h4>解析示例（V2 广播包）<a class="headerlink" href="#v2" title="链接到此标题。"></a></h4>
+<p>以广播包 hex <code class="docutils literal notranslate"><span class="pre">d60508000501227c9a1da7330e0250c830030000001122334455667788</span></code> 为例逐字节拆解：</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span>d6 05                 → VID = 0xD605（杰理厂商识别码）
+08 00                 → UID = 0x0008
+05 01                 → PID = 0x0105
+22                    → Type = 0x2（TWS 耳机）, Version = 0x2
+7c 9a 1d a7 33 0e     → 经典蓝牙地址 EDR = &quot;7c9a1da7330e&quot;
+02                    → status = 0x02（经典蓝牙已连接）
+50                    → 左耳电量 = 0x50 = 80%，Bit7=0 未充电
+c8                    → 右耳电量 = 0x48 = 72%，Bit7=1 充电中
+30                    → 充电仓电量 = 0x30 = 48%，Bit7=0 未充电
+03                    → seq = 0x03（第 3 次开机）
+00                    → flag = 0x00（V2：BLE 通讯、不支持智能充电仓）
+00 00                 → 保留位
+11 22 33 44 55 66 77 88 → Hash 校验值
+</pre></div>
+</div>
+<p><strong>字典式解析</strong>：</p>
+<div class="highlight-objectivec notranslate"><div class="highlight"><pre><span></span><span class="bp">NSDictionary</span><span class="w"> </span><span class="o">*</span><span class="n">advDict</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="l">@{</span><span class="s">@&quot;kCBAdvDataLocalName&quot;</span><span class="o">:</span><span class="w"> </span><span class="s">@&quot;JL-TWS&quot;</span><span class="p">,</span>
+<span class="w">                          </span><span class="s">@&quot;kCBAdvDataManufacturerData&quot;</span><span class="o">:</span><span class="w"> </span><span class="p">[</span><span class="n">JL_Tools</span><span class="w"> </span><span class="n">HexToData</span><span class="o">:</span><span class="s">@&quot;d60508000501227c9a1da7330e0250c830030000001122334455667788&quot;</span><span class="p">]</span><span class="l">}</span><span class="p">;</span>
+<span class="bp">NSDictionary</span><span class="w"> </span><span class="o">*</span><span class="n">info</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">[</span><span class="n">JLAdvParse</span><span class="w"> </span><span class="n">bluetoothAdvParse</span><span class="o">:</span><span class="nb">nil</span><span class="w"> </span><span class="n">AdvData</span><span class="o">:</span><span class="n">advDict</span><span class="p">];</span>
+<span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">info</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="nb">nil</span><span class="p">)</span><span class="w"> </span><span class="k">return</span><span class="p">;</span>
+<span class="c1">// info 关键字段：</span>
+<span class="c1">//   TYPE=2(NSNumber) UID=0008 PID=0105 EDR=7c9a1da7330e</span>
+<span class="c1">//   SCENE=2 ISLINKED=1 ISBOUND=1</span>
+<span class="c1">//   POWER_L=80 POWER_R=72 POWER_C=48</span>
+<span class="c1">//   ISCHARGING_L=0 ISCHARGING_R=1 ISCHARGING_C=0</span>
+<span class="c1">//   SEQ=3 CHIP_TYPE=2 PROTOCOL_TYPE=2</span>
+</pre></div>
+</div>
+<p><strong>模型式解析</strong>：</p>
+<div class="highlight-objectivec notranslate"><div class="highlight"><pre><span></span><span class="n">JLDevicesAdv</span><span class="w"> </span><span class="o">*</span><span class="n">model</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">[</span><span class="n">JLDevicesAdv</span><span class="w"> </span><span class="n">advertDataHexStrToModel</span><span class="o">:</span><span class="s">@&quot;d60508000501227c9a1da7330e0250c830030000001122334455667788&quot;</span><span class="p">];</span>
+<span class="k">if</span><span class="w"> </span><span class="p">([</span><span class="n">model</span><span class="w"> </span><span class="n">isKindOfClass</span><span class="o">:</span><span class="p">[</span><span class="n">JLTwsAdv</span><span class="w"> </span><span class="k">class</span><span class="p">]])</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="n">JLTwsAdv</span><span class="w"> </span><span class="o">*</span><span class="n">tws</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">(</span><span class="n">JLTwsAdv</span><span class="w"> </span><span class="o">*</span><span class="p">)</span><span class="n">model</span><span class="p">;</span>
+<span class="w">    </span><span class="n">NSLog</span><span class="p">(</span><span class="s">@&quot;UID:%d PID:%d type:%d version:%d&quot;</span><span class="p">,</span><span class="w"> </span><span class="n">tws</span><span class="p">.</span><span class="n">uid</span><span class="p">,</span><span class="w"> </span><span class="n">tws</span><span class="p">.</span><span class="n">pid</span><span class="p">,</span><span class="w"> </span><span class="n">tws</span><span class="p">.</span><span class="n">type</span><span class="p">,</span><span class="w"> </span><span class="n">tws</span><span class="p">.</span><span class="n">version</span><span class="p">);</span>
+<span class="w">    </span><span class="n">NSLog</span><span class="p">(</span><span class="s">@&quot;EDR:%@ status:%d&quot;</span><span class="p">,</span><span class="w"> </span><span class="n">tws</span><span class="p">.</span><span class="n">edrAddr</span><span class="p">,</span><span class="w"> </span><span class="n">tws</span><span class="p">.</span><span class="n">status</span><span class="p">);</span>
+<span class="w">    </span><span class="n">NSLog</span><span class="p">(</span><span class="s">@&quot;电量 左:%d%%(充电%d) 右:%d%%(充电%d) 仓:%d%%(充电%d)&quot;</span><span class="p">,</span>
+<span class="w">          </span><span class="n">tws</span><span class="p">.</span><span class="n">batteryLeft</span><span class="p">,</span><span class="w"> </span><span class="n">tws</span><span class="p">.</span><span class="n">isChargingLeft</span><span class="p">,</span>
+<span class="w">          </span><span class="n">tws</span><span class="p">.</span><span class="n">batteryRight</span><span class="p">,</span><span class="w"> </span><span class="n">tws</span><span class="p">.</span><span class="n">isChargingRight</span><span class="p">,</span>
+<span class="w">          </span><span class="n">tws</span><span class="p">.</span><span class="n">batteryBox</span><span class="p">,</span><span class="w"> </span><span class="n">tws</span><span class="p">.</span><span class="n">isChargingBox</span><span class="p">);</span>
+<span class="w">    </span><span class="n">NSLog</span><span class="p">(</span><span class="s">@&quot;seq:%d connectWay:%d&quot;</span><span class="p">,</span><span class="w"> </span><span class="n">tws</span><span class="p">.</span><span class="n">seq</span><span class="p">,</span><span class="w"> </span><span class="n">tws</span><span class="p">.</span><span class="n">connectWay</span><span class="p">);</span>
+<span class="p">}</span>
+</pre></div>
+</div>
+<blockquote>
+<div><p>注意：<code class="docutils literal notranslate"><span class="pre">model.status</span></code> / <code class="docutils literal notranslate"><span class="pre">info[&#64;&quot;SCENE&quot;]</span></code> 与 <code class="docutils literal notranslate"><span class="pre">JL_EntityM.mScene</span></code> 语义一致（0x00 不弹窗 / 0x01 未连接 / 0x02 已连接 / 0x03 回连中 / 0x04 不可连接）。</p>
+</div></blockquote>
+</section>
+</section>
+<section id="jlchargingboxadv">
+<h3>2.22.5.4 充电仓广播包（JLChargingBoxAdv）<a class="headerlink" href="#jlchargingboxadv" title="链接到此标题。"></a></h3>
+<p>充电仓（Type=1）广播包数据段：</p>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>全局偏移</p></th>
+<th class="head"><p>长度</p></th>
+<th class="head"><p>字段</p></th>
+<th class="head"><p>说明</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>7-12</p></td>
+<td><p>6</p></td>
+<td><p>经典蓝牙地址 <code class="docutils literal notranslate"><span class="pre">edrAddr</span></code></p></td>
+<td><p>—</p></td>
+</tr>
+<tr class="row-odd"><td><p>13</p></td>
+<td><p>1</p></td>
+<td><p>状态字节</p></td>
+<td><p>Bit7 已配对；Bit6 开盖；Bit0-3 耳机状态（0x00~0x04 同 mScene）</p></td>
+</tr>
+<tr class="row-even"><td><p>14</p></td>
+<td><p>1</p></td>
+<td><p>左耳电量</p></td>
+<td><p>Bit7 充电位 + Bit6-0 电量</p></td>
+</tr>
+<tr class="row-odd"><td><p>15</p></td>
+<td><p>1</p></td>
+<td><p>右耳电量</p></td>
+<td><p>同上</p></td>
+</tr>
+<tr class="row-even"><td><p>16</p></td>
+<td><p>1</p></td>
+<td><p>充电仓电量</p></td>
+<td><p>同上</p></td>
+</tr>
+<tr class="row-odd"><td><p>17</p></td>
+<td><p>1</p></td>
+<td><p>开机序列号 <code class="docutils literal notranslate"><span class="pre">seq</span></code></p></td>
+<td><p>—</p></td>
+</tr>
+<tr class="row-even"><td><p>18</p></td>
+<td><p>1</p></td>
+<td><p>模式 <code class="docutils literal notranslate"><span class="pre">mode</span></code></p></td>
+<td><p>Bit0：0 充电模式 / 1 发射模式</p></td>
+</tr>
+<tr class="row-odd"><td><p>19-20</p></td>
+<td><p>2</p></td>
+<td><p>保留位</p></td>
+<td><p>—</p></td>
+</tr>
+<tr class="row-even"><td><p>21-28</p></td>
+<td><p>8</p></td>
+<td><p>加密 Hash 校验值</p></td>
+<td><p>—</p></td>
+</tr>
+</tbody>
+</table>
+<section id="v1">
+<h4>解析示例（V1 广播包）<a class="headerlink" href="#v1" title="链接到此标题。"></a></h4>
+<p>hex：<code class="docutils literal notranslate"><span class="pre">d60508000501117c9a1da7330ea150c830020100001122334455667788</span></code></p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span>d6 05          → VID = 0xD605
+08 00          → UID = 0x0008
+05 01          → PID = 0x0105
+11             → Type = 0x1（充电仓）, Version = 0x1
+7c 9a 1d a7 33 0e → EDR = &quot;7c9a1da7330e&quot;
+a1             → 状态字节 = 1010 0001：Bit7=1 已配对, Bit6=0 关盖, status=0x01（经典蓝牙未连接）
+50             → 左耳 80%，未充电
+c8             → 右耳 72%，充电中
+30             → 仓 48%，未充电
+02             → seq = 0x02
+01             → mode = 0x01（发射模式）
+00 00          → 保留
+11 22 33 44 55 66 77 88 → Hash
+</pre></div>
+</div>
+<p><strong>模型式解析</strong>：</p>
+<div class="highlight-objectivec notranslate"><div class="highlight"><pre><span></span><span class="n">JLDevicesAdv</span><span class="w"> </span><span class="o">*</span><span class="n">model</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">[</span><span class="n">JLDevicesAdv</span><span class="w"> </span><span class="n">advertDataHexStrToModel</span><span class="o">:</span><span class="s">@&quot;d60508000501117c9a1da7330ea150c830020100001122334455667788&quot;</span><span class="p">];</span>
+<span class="k">if</span><span class="w"> </span><span class="p">([</span><span class="n">model</span><span class="w"> </span><span class="n">isKindOfClass</span><span class="o">:</span><span class="p">[</span><span class="n">JLChargingBoxAdv</span><span class="w"> </span><span class="k">class</span><span class="p">]])</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="n">JLChargingBoxAdv</span><span class="w"> </span><span class="o">*</span><span class="n">box</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">(</span><span class="n">JLChargingBoxAdv</span><span class="w"> </span><span class="o">*</span><span class="p">)</span><span class="n">model</span><span class="p">;</span>
+<span class="w">    </span><span class="n">NSLog</span><span class="p">(</span><span class="s">@&quot;已配对:%d 开盖:%d status:%d mode:%d&quot;</span><span class="p">,</span>
+<span class="w">          </span><span class="n">box</span><span class="p">.</span><span class="n">isParied</span><span class="p">,</span><span class="w"> </span><span class="n">box</span><span class="p">.</span><span class="n">isOpen</span><span class="p">,</span><span class="w"> </span><span class="n">box</span><span class="p">.</span><span class="n">status</span><span class="p">,</span><span class="w"> </span><span class="n">box</span><span class="p">.</span><span class="n">mode</span><span class="p">);</span>
+<span class="w">    </span><span class="n">NSLog</span><span class="p">(</span><span class="s">@&quot;电量 左:%d%% 右:%d%% 仓:%d%%&quot;</span><span class="p">,</span>
+<span class="w">          </span><span class="n">box</span><span class="p">.</span><span class="n">batteryLeft</span><span class="p">,</span><span class="w"> </span><span class="n">box</span><span class="p">.</span><span class="n">batteryRight</span><span class="p">,</span><span class="w"> </span><span class="n">box</span><span class="p">.</span><span class="n">batteryBox</span><span class="p">);</span>
+<span class="p">}</span>
+</pre></div>
+</div>
+<blockquote>
+<div><p>库内部对充电仓 <code class="docutils literal notranslate"><span class="pre">status</span></code> 的位定义与字典解析保持一致（Bit0-3 为耳机状态），弹窗路由仍以 <code class="docutils literal notranslate"><span class="pre">SCENE</span></code>/<code class="docutils literal notranslate"><span class="pre">mScene</span></code> 为准。</p>
+</div></blockquote>
+</section>
+</section>
+<section id="jlearphoneadv">
+<h3>2.22.5.5 普通耳机广播包（JLEarphoneAdv）<a class="headerlink" href="#jlearphoneadv" title="链接到此标题。"></a></h3>
+<p>普通耳机（Type=3）广播包数据段：</p>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>全局偏移</p></th>
+<th class="head"><p>长度</p></th>
+<th class="head"><p>字段</p></th>
+<th class="head"><p>说明</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>7</p></td>
+<td><p>1</p></td>
+<td><p>左耳电量</p></td>
+<td><p>Bit7 充电位 + Bit6-0 电量</p></td>
+</tr>
+<tr class="row-odd"><td><p>8</p></td>
+<td><p>1</p></td>
+<td><p>右耳电量</p></td>
+<td><p>同上</p></td>
+</tr>
+<tr class="row-even"><td><p>9</p></td>
+<td><p>1</p></td>
+<td><p>状态字节</p></td>
+<td><p>Bit7 已配对；Bit6 是否主机；Bit5 是否可连（0 可连 / 1 不可连）；Bit0-3 耳机状态</p></td>
+</tr>
+</tbody>
+</table>
+<section id="v3">
+<h4>解析示例（V3 广播包）<a class="headerlink" href="#v3" title="链接到此标题。"></a></h4>
+<p>hex：<code class="docutils literal notranslate"><span class="pre">d605080005013350c8c1</span></code></p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span>d6 05    → VID = 0xD605
+08 00    → UID = 0x0008
+05 01    → PID = 0x0105
+33       → Type = 0x3（普通耳机）, Version = 0x3
+50       → 左耳 80%，未充电
+c8       → 右耳 72%，充电中
+c1       → 状态字节 = 1100 0001：Bit7=1 已配对, Bit6=1 主机, Bit5=0 可连, status=0x01
+</pre></div>
+</div>
+<div class="highlight-objectivec notranslate"><div class="highlight"><pre><span></span><span class="n">JLDevicesAdv</span><span class="w"> </span><span class="o">*</span><span class="n">model</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">[</span><span class="n">JLDevicesAdv</span><span class="w"> </span><span class="n">advertDataHexStrToModel</span><span class="o">:</span><span class="s">@&quot;d605080005013350c8c1&quot;</span><span class="p">];</span>
+<span class="k">if</span><span class="w"> </span><span class="p">([</span><span class="n">model</span><span class="w"> </span><span class="n">isKindOfClass</span><span class="o">:</span><span class="p">[</span><span class="n">JLEarphoneAdv</span><span class="w"> </span><span class="k">class</span><span class="p">]])</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="n">JLEarphoneAdv</span><span class="w"> </span><span class="o">*</span><span class="n">ep</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">(</span><span class="n">JLEarphoneAdv</span><span class="w"> </span><span class="o">*</span><span class="p">)</span><span class="n">model</span><span class="p">;</span>
+<span class="w">    </span><span class="n">NSLog</span><span class="p">(</span><span class="s">@&quot;已配对:%d 主机:%d 可连:%d status:%d&quot;</span><span class="p">,</span>
+<span class="w">          </span><span class="n">ep</span><span class="p">.</span><span class="n">isParied</span><span class="p">,</span><span class="w"> </span><span class="n">ep</span><span class="p">.</span><span class="n">isMaster</span><span class="p">,</span><span class="w"> </span><span class="n">ep</span><span class="p">.</span><span class="n">enableConnect</span><span class="p">,</span><span class="w"> </span><span class="n">ep</span><span class="p">.</span><span class="n">status</span><span class="p">);</span>
+<span class="w">    </span><span class="n">NSLog</span><span class="p">(</span><span class="s">@&quot;电量 左:%d%% 右:%d%%&quot;</span><span class="p">,</span><span class="w"> </span><span class="n">ep</span><span class="p">.</span><span class="n">batteryLeft</span><span class="p">,</span><span class="w"> </span><span class="n">ep</span><span class="p">.</span><span class="n">batteryRight</span><span class="p">);</span>
+<span class="p">}</span>
+</pre></div>
+</div>
+</section>
+</section>
+<section id="ai-jlsoundboxadv-jlsoundcardadv">
+<h3>2.22.5.6 AI 音箱 / 声卡广播包（JLSoundBoxAdv / JLSoundCardAdv）<a class="headerlink" href="#ai-jlsoundboxadv-jlsoundcardadv" title="链接到此标题。"></a></h3>
+<p>AI 音箱（Type=0）与声卡（Type=4）的数据段布局与 TWS 的 V0 起始结构一致（EDR / status / 三段电量 / seq / 保留 / Hash），并额外提供整体电量 <code class="docutils literal notranslate"><span class="pre">battery</span></code>（等价于 <code class="docutils literal notranslate"><span class="pre">batteryLeft</span></code>）：</p>
+<div class="highlight-objectivec notranslate"><div class="highlight"><pre><span></span><span class="n">JLDevicesAdv</span><span class="w"> </span><span class="o">*</span><span class="n">model</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">[</span><span class="n">JLDevicesAdv</span><span class="w"> </span><span class="n">advertDataToModel</span><span class="o">:</span><span class="n">manufacturerData</span><span class="p">];</span>
+<span class="k">if</span><span class="w"> </span><span class="p">([</span><span class="n">model</span><span class="w"> </span><span class="n">isKindOfClass</span><span class="o">:</span><span class="p">[</span><span class="n">JLSoundBoxAdv</span><span class="w"> </span><span class="k">class</span><span class="p">]])</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="n">JLSoundBoxAdv</span><span class="w"> </span><span class="o">*</span><span class="n">box</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">(</span><span class="n">JLSoundBoxAdv</span><span class="w"> </span><span class="o">*</span><span class="p">)</span><span class="n">model</span><span class="p">;</span>
+<span class="w">    </span><span class="n">NSLog</span><span class="p">(</span><span class="s">@&quot;音箱整机电量:%d%% status:%d&quot;</span><span class="p">,</span><span class="w"> </span><span class="n">box</span><span class="p">.</span><span class="n">battery</span><span class="p">,</span><span class="w"> </span><span class="n">box</span><span class="p">.</span><span class="n">status</span><span class="p">);</span>
+<span class="p">}</span>
+<span class="c1">// 声卡同理：isKindOfClass:[JLSoundCardAdv class]，字段一致</span>
+</pre></div>
+</div>
+</section>
+<section id="jlwatchadv">
+<h3>2.22.5.7 手表广播包（JLWatchAdv）<a class="headerlink" href="#jlwatchadv" title="链接到此标题。"></a></h3>
+<p>手表（Type=5）广播包数据段：</p>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>全局偏移</p></th>
+<th class="head"><p>长度</p></th>
+<th class="head"><p>字段</p></th>
+<th class="head"><p>说明</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>7-12</p></td>
+<td><p>6</p></td>
+<td><p>经典蓝牙地址 <code class="docutils literal notranslate"><span class="pre">edrAddr</span></code></p></td>
+<td><p>—</p></td>
+</tr>
+<tr class="row-odd"><td><p>13</p></td>
+<td><p>1</p></td>
+<td><p>状态字节</p></td>
+<td><p>Bit7 连接方式（0 BLE / 1 SPP）；Bit6 是否需要先连 GATT over BR/EDR；Bit0-3 手表状态</p></td>
+</tr>
+</tbody>
+</table>
+<p>手表状态 <code class="docutils literal notranslate"><span class="pre">connectState</span></code>：<code class="docutils literal notranslate"><span class="pre">0x00</span></code> 经典蓝牙未连接 / <code class="docutils literal notranslate"><span class="pre">0x01</span></code> 已连接 / <code class="docutils literal notranslate"><span class="pre">0x02</span></code> 回连中 / <code class="docutils literal notranslate"><span class="pre">0x03</span></code> 不可连接（需手动配对）。</p>
+<section id="id23">
+<h4>解析示例（V2 广播包）<a class="headerlink" href="#id23" title="链接到此标题。"></a></h4>
+<p>hex：<code class="docutils literal notranslate"><span class="pre">d60508000501527c9a1da7330e81</span></code></p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span>d6 05    → VID = 0xD605
+08 00    → UID = 0x0008
+05 01    → PID = 0x0105
+52       → Type = 0x5（手表）, Version = 0x2
+7c 9a 1d a7 33 0e → EDR = &quot;7c9a1da7330e&quot;
+81       → 状态字节 = 1000 0001：Bit7=1 SPP 连接, Bit6=0 无需先连 BLE, state=0x01（已连接）
+</pre></div>
+</div>
+<div class="highlight-objectivec notranslate"><div class="highlight"><pre><span></span><span class="n">JLDevicesAdv</span><span class="w"> </span><span class="o">*</span><span class="n">model</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">[</span><span class="n">JLDevicesAdv</span><span class="w"> </span><span class="n">advertDataHexStrToModel</span><span class="o">:</span><span class="s">@&quot;d60508000501527c9a1da7330e81&quot;</span><span class="p">];</span>
+<span class="k">if</span><span class="w"> </span><span class="p">([</span><span class="n">model</span><span class="w"> </span><span class="n">isKindOfClass</span><span class="o">:</span><span class="p">[</span><span class="n">JLWatchAdv</span><span class="w"> </span><span class="k">class</span><span class="p">]])</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="n">JLWatchAdv</span><span class="w"> </span><span class="o">*</span><span class="n">watch</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">(</span><span class="n">JLWatchAdv</span><span class="w"> </span><span class="o">*</span><span class="p">)</span><span class="n">model</span><span class="p">;</span>
+<span class="w">    </span><span class="n">NSLog</span><span class="p">(</span><span class="s">@&quot;EDR:%@ 连接方式:%d 状态:%d 需先连BLE:%d&quot;</span><span class="p">,</span>
+<span class="w">          </span><span class="n">watch</span><span class="p">.</span><span class="n">edrAddr</span><span class="p">,</span><span class="w"> </span><span class="n">watch</span><span class="p">.</span><span class="n">connectWay</span><span class="p">,</span><span class="w"> </span><span class="n">watch</span><span class="p">.</span><span class="n">connectState</span><span class="p">,</span><span class="w"> </span><span class="n">watch</span><span class="p">.</span><span class="n">priorityConnection</span><span class="p">);</span>
+<span class="p">}</span>
+</pre></div>
+</div>
+</section>
+</section>
+<section id="ota-jlotaadv">
+<h3>2.22.5.8 OTA 回连广播包（JLOtaAdv）<a class="headerlink" href="#ota-jlotaadv" title="链接到此标题。"></a></h3>
+<p>OTA 升级中的设备会广播带 <code class="docutils literal notranslate"><span class="pre">&quot;JLOTA&quot;</span></code> 标识的特殊包，用于告知其<strong>升级后的新蓝牙地址</strong>（升级前广播中带升级后地址，便于应用按地址回连）。格式：</p>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>全局偏移</p></th>
+<th class="head"><p>长度</p></th>
+<th class="head"><p>字段</p></th>
+<th class="head"><p>说明</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>0-1</p></td>
+<td><p>2</p></td>
+<td><p>VID</p></td>
+<td><p>固定 <code class="docutils literal notranslate"><span class="pre">D6</span> <span class="pre">05</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p>2-6</p></td>
+<td><p>5</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">&quot;JLOTA&quot;</span></code> 标识</p></td>
+<td><p>hex <code class="docutils literal notranslate"><span class="pre">41</span> <span class="pre">54</span> <span class="pre">4F</span> <span class="pre">4C</span> <span class="pre">4A</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p>7</p></td>
+<td><p>1</p></td>
+<td><p>OTA 版本标识</p></td>
+<td><p>当前解析流程中暂不使用</p></td>
+</tr>
+<tr class="row-odd"><td><p>8-13</p></td>
+<td><p>6</p></td>
+<td><p>目标蓝牙地址</p></td>
+<td><p>OTA 完成后设备的 BLE 地址</p></td>
+</tr>
+<tr class="row-even"><td><p>14-15</p></td>
+<td><p>2</p></td>
+<td><p>UID（V1 扩展，广播长度 &gt; 14 字节时存在）</p></td>
+<td><p>客户唯一标识</p></td>
+</tr>
+<tr class="row-odd"><td><p>16-17</p></td>
+<td><p>2</p></td>
+<td><p>PID（V1 扩展）</p></td>
+<td><p>产品唯一标识</p></td>
+</tr>
+<tr class="row-even"><td><p>18</p></td>
+<td><p>1</p></td>
+<td><p>类型+版本（V1 扩展）</p></td>
+<td><p>Bit7-4 类型 / Bit3-0 版本</p></td>
+</tr>
+<tr class="row-odd"><td><p>19</p></td>
+<td><p>1</p></td>
+<td><p>电量（V1 扩展）</p></td>
+<td><p>—</p></td>
+</tr>
+</tbody>
+</table>
+<section id="v1-ota">
+<h4>解析示例（V1 OTA 回连包）<a class="headerlink" href="#v1-ota" title="链接到此标题。"></a></h4>
+<p>hex：<code class="docutils literal notranslate"><span class="pre">d60541544f4c4a007c9a1da7330e080005012250</span></code></p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span>d6 05             → VID = 0xD605
+41 54 4F 4C 4A    → &quot;JLOTA&quot; 标识
+00                → OTA 版本标识（暂未使用）
+7c 9a 1d a7 33 0e → OTA 完成后目标蓝牙地址
+08 00             → UID = 0x0008
+05 01             → PID = 0x0105
+22                → 类型 0x2（TWS）, 版本 0x2
+50                → 电量 80%
+</pre></div>
+</div>
+<p><strong>使用示范</strong>（与 <code class="docutils literal notranslate"><span class="pre">JLOtaReConnectMgr</span></code> 的回连逻辑一致）：</p>
+<div class="highlight-objectivec notranslate"><div class="highlight"><pre><span></span><span class="c1">// 1. 从扫描到的广播包中提取 OTA 设备的目标蓝牙地址</span>
+<span class="bp">NSString</span><span class="w"> </span><span class="o">*</span><span class="n">otaMac</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">[</span><span class="n">JLAdvParse</span><span class="w"> </span><span class="n">otaBleMacAddressFromCBAdvDataManufacturerData</span><span class="o">:</span><span class="n">manufacturerData</span><span class="p">];</span>
+<span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">otaMac</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="c1">// 2. 与正在 OTA 的设备地址比对，命中则说明该广播属于 OTA 中的设备</span>
+<span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">([</span><span class="n">JLAdvParse</span><span class="w"> </span><span class="n">otaBleMacAddress</span><span class="o">:</span><span class="n">otaMac</span><span class="w"> </span><span class="n">isEqualToCBAdvDataManufacturerData</span><span class="o">:</span><span class="n">manufacturerData</span><span class="p">])</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="c1">// 3. 通过地址回连（升级完成前 BLE 会短暂断开，靠该地址重新连接）</span>
+<span class="w">        </span><span class="p">[</span><span class="n">_bleMultiple</span><span class="w"> </span><span class="n">connectEntityForMac</span><span class="o">:</span><span class="n">otaMac</span><span class="w"> </span><span class="n">Result</span><span class="o">:^</span><span class="p">(</span><span class="n">JL_EntityM_Status</span><span class="w"> </span><span class="n">status</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">            </span><span class="n">NSLog</span><span class="p">(</span><span class="s">@&quot;OTA 回连结果: %ld&quot;</span><span class="p">,</span><span class="w"> </span><span class="p">(</span><span class="kt">long</span><span class="p">)</span><span class="n">status</span><span class="p">);</span>
+<span class="w">        </span><span class="p">}];</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="p">}</span>
+</pre></div>
+</div>
+</section>
+</section>
+<section id="id24">
+<h3>2.22.5.9 传统设备广播包<a class="headerlink" href="#id24" title="链接到此标题。"></a></h3>
+<p>不携带 <code class="docutils literal notranslate"><span class="pre">0xD605</span></code> 头或无法归入上述类型的设备走传统设备解析。传统包在厂商数据段内以「段头 + 数据」形式分段存放：</p>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>段结构</p></th>
+<th class="head"><p>段头（2 字节）</p></th>
+<th class="head"><p>数据</p></th>
+<th class="head"><p>说明</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>过滤码段</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">0x08</span> <span class="pre">0x00</span></code></p></td>
+<td><p>8 字节 <code class="docutils literal notranslate"><span class="pre">&quot;JLAISDK&quot;</span></code>（默认过滤码，可用 <code class="docutils literal notranslate"><span class="pre">filterKey</span></code> 覆盖）</p></td>
+<td><p>用于确认设备归属</p></td>
+</tr>
+<tr class="row-odd"><td><p>PID 段</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">0x04</span> <span class="pre">0x03</span></code></p></td>
+<td><p>PID（2 字节，小端）+ 绑定标志（1 字节）</p></td>
+<td><p>—</p></td>
+</tr>
+<tr class="row-even"><td><p>EDR 段</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">0x09</span> <span class="pre">0x04</span></code></p></td>
+<td><p>EDR（6 字节）+ 已连接标志（1 字节）+ 电量（1 字节）</p></td>
+<td><p>电量 Bit7 充电位 + Bit6-0 电量</p></td>
+</tr>
+</tbody>
+</table>
+<section id="id25">
+<h4>解析示例<a class="headerlink" href="#id25" title="链接到此标题。"></a></h4>
+<p>hex：<code class="docutils literal notranslate"><span class="pre">d60508004a4c414953444b040305010109047c9a1da7330e0150</span></code></p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span>d6 05                      → VID = 0xD605
+08 00                      → 过滤码段头（长度 8、类型 0）
+4a 4c 41 49 53 44 4b       → &quot;JLAISDK&quot;（7 字节 + 段头长度字节）
+04 03                      → PID 段头
+05 01                      → PID = 0x0105
+01                         → 已绑定
+09 04                      → EDR 段头
+7c 9a 1d a7 33 0e          → EDR 地址
+01                         → 经典蓝牙已连接
+50                         → 电量 80%（Bit7=0 未充电）
+</pre></div>
+</div>
+<div class="highlight-objectivec notranslate"><div class="highlight"><pre><span></span><span class="bp">NSDictionary</span><span class="w"> </span><span class="o">*</span><span class="n">info</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">[</span><span class="n">JLAdvParse</span><span class="w"> </span><span class="n">bluetoothAdvParse</span><span class="o">:</span><span class="n">filterKey</span><span class="w"> </span><span class="n">AdvData</span><span class="o">:</span><span class="n">advertisementData</span><span class="p">];</span>
+<span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">info</span><span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="p">[</span><span class="n">info</span><span class="p">[</span><span class="s">@&quot;TYPE&quot;</span><span class="p">]</span><span class="w"> </span><span class="n">intValue</span><span class="p">]</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="n">JL_DeviceTypeTradition</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="n">NSLog</span><span class="p">(</span><span class="s">@&quot;传统设备 UID:%@ PID:%@ ISOK:%d EDR:%@ 电量:%d%% 充电:%d&quot;</span><span class="p">,</span>
+<span class="w">          </span><span class="n">info</span><span class="p">[</span><span class="s">@&quot;UID&quot;</span><span class="p">],</span><span class="w"> </span><span class="n">info</span><span class="p">[</span><span class="s">@&quot;PID&quot;</span><span class="p">],</span><span class="w"> </span><span class="p">[</span><span class="n">info</span><span class="p">[</span><span class="s">@&quot;ISOK&quot;</span><span class="p">]</span><span class="w"> </span><span class="n">boolValue</span><span class="p">],</span>
+<span class="w">          </span><span class="n">info</span><span class="p">[</span><span class="s">@&quot;EDR&quot;</span><span class="p">],</span><span class="w"> </span><span class="p">[</span><span class="n">info</span><span class="p">[</span><span class="s">@&quot;POWER&quot;</span><span class="p">]</span><span class="w"> </span><span class="n">intValue</span><span class="p">],</span><span class="w"> </span><span class="p">[</span><span class="n">info</span><span class="p">[</span><span class="s">@&quot;ISCHARGING&quot;</span><span class="p">]</span><span class="w"> </span><span class="n">boolValue</span><span class="p">]);</span>
+<span class="p">}</span>
+</pre></div>
+</div>
+<blockquote>
+<div><p>传统设备的过滤码参数 <code class="docutils literal notranslate"><span class="pre">key</span></code> 仅在传统设备分支生效；对带 <code class="docutils literal notranslate"><span class="pre">0xD605</span></code> 头的设备传 <code class="docutils literal notranslate"><span class="pre">nil</span></code> 即可。</p>
+</div></blockquote>
+</section>
+</section>
+<section id="id26">
+<h3>2.22.5.10 解析方式对比与综合使用示例<a class="headerlink" href="#id26" title="链接到此标题。"></a></h3>
+<p><strong>字典式 vs 模型式</strong>：</p>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>维度</p></th>
+<th class="head"><p>字典式 <code class="docutils literal notranslate"><span class="pre">bluetoothAdvParse:</span></code></p></th>
+<th class="head"><p>模型式 <code class="docutils literal notranslate"><span class="pre">advertDataToModel:</span></code></p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>输入</p></td>
+<td><p>完整广播字典（<code class="docutils literal notranslate"><span class="pre">CBAdvertisementData*</span></code>）</p></td>
+<td><p>厂商数据段 <code class="docutils literal notranslate"><span class="pre">NSData</span></code> / hex 字符串</p></td>
+</tr>
+<tr class="row-odd"><td><p>输出</p></td>
+<td><p>统一键名 <code class="docutils literal notranslate"><span class="pre">NSDictionary</span></code></p></td>
+<td><p>类型化模型（按设备类型分派）</p></td>
+</tr>
+<tr class="row-even"><td><p>典型场景</p></td>
+<td><p>快速路由（TYPE/SCENE/POWER 字段名与 <code class="docutils literal notranslate"><span class="pre">JL_EntityM</span></code> 对齐）</p></td>
+<td><p>需要 <code class="docutils literal notranslate"><span class="pre">edrAddr</span></code>/<code class="docutils literal notranslate"><span class="pre">connectWay</span></code>/<code class="docutils literal notranslate"><span class="pre">mode</span></code> 等强类型字段</p></td>
+</tr>
+<tr class="row-odd"><td><p>Hash 校验</p></td>
+<td><p>由上层 <code class="docutils literal notranslate"><span class="pre">JL_BLEAction</span></code> 通过 <code class="docutils literal notranslate"><span class="pre">IS_NEED_AUTH</span></code> 触发</p></td>
+<td><p>模型不内建 Hash 校验</p></td>
+</tr>
+</tbody>
+</table>
+<p><strong>综合示例：扫描回调中解析广播并驱动弹窗</strong>（对应第 2.22.3.1 节示例一的手动解析版）：</p>
+<div class="highlight-objectivec notranslate"><div class="highlight"><pre><span></span><span class="p">-</span> <span class="p">(</span><span class="kt">void</span><span class="p">)</span><span class="nf">onDeviceFound:</span><span class="p">(</span><span class="bp">NSNotification</span><span class="w"> </span><span class="o">*</span><span class="p">)</span><span class="nv">note</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="n">JL_EntityM</span><span class="w"> </span><span class="o">*</span><span class="n">entity</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">note</span><span class="p">.</span><span class="n">object</span><span class="p">;</span>
+<span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">entity</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="nb">nil</span><span class="p">)</span><span class="w"> </span><span class="k">return</span><span class="p">;</span>
+
+<span class="w">    </span><span class="c1">// 拿到原始广播字典（库通过 userInfo 透传）</span>
+<span class="w">    </span><span class="bp">NSDictionary</span><span class="w"> </span><span class="o">*</span><span class="n">advertisementData</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">note</span><span class="p">.</span><span class="n">userInfo</span><span class="p">;</span>
+<span class="w">    </span><span class="bp">NSData</span><span class="w"> </span><span class="o">*</span><span class="n">manufacturerData</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">advertisementData</span><span class="p">[</span><span class="n">CBAdvertisementDataManufacturerDataKey</span><span class="p">];</span>
+<span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">manufacturerData</span><span class="p">.</span><span class="n">length</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="mi">0</span><span class="p">)</span><span class="w"> </span><span class="k">return</span><span class="p">;</span>
+
+<span class="w">    </span><span class="c1">// 1. 字典式快速路由</span>
+<span class="w">    </span><span class="bp">NSDictionary</span><span class="w"> </span><span class="o">*</span><span class="n">info</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">[</span><span class="n">JLAdvParse</span><span class="w"> </span><span class="n">bluetoothAdvParse</span><span class="o">:</span><span class="nb">nil</span><span class="w"> </span><span class="n">AdvData</span><span class="o">:</span><span class="n">advertisementData</span><span class="p">];</span>
+<span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">info</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="nb">nil</span><span class="p">)</span><span class="w"> </span><span class="k">return</span><span class="p">;</span>
+<span class="w">    </span><span class="n">NSLog</span><span class="p">(</span><span class="s">@&quot;发现设备 type=%@ scene=%@ power=%@&quot;</span><span class="p">,</span><span class="w"> </span><span class="n">info</span><span class="p">[</span><span class="s">@&quot;TYPE&quot;</span><span class="p">],</span><span class="w"> </span><span class="n">info</span><span class="p">[</span><span class="s">@&quot;SCENE&quot;</span><span class="p">],</span><span class="w"> </span><span class="n">info</span><span class="p">[</span><span class="s">@&quot;POWER_L&quot;</span><span class="p">]);</span>
+
+<span class="w">    </span><span class="c1">// 2. 模型式获取强类型字段（如需要进一步区分版本行为时）</span>
+<span class="w">    </span><span class="n">JLDevicesAdv</span><span class="w"> </span><span class="o">*</span><span class="n">model</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">[</span><span class="n">JLDevicesAdv</span><span class="w"> </span><span class="n">advertDataToModel</span><span class="o">:</span><span class="n">manufacturerData</span><span class="p">];</span>
+<span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">([</span><span class="n">model</span><span class="w"> </span><span class="n">isKindOfClass</span><span class="o">:</span><span class="p">[</span><span class="n">JLTwsAdv</span><span class="w"> </span><span class="k">class</span><span class="p">]])</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="n">JLTwsAdv</span><span class="w"> </span><span class="o">*</span><span class="n">tws</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">(</span><span class="n">JLTwsAdv</span><span class="w"> </span><span class="o">*</span><span class="p">)</span><span class="n">model</span><span class="p">;</span>
+<span class="w">        </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">tws</span><span class="p">.</span><span class="n">protocolVersion</span><span class="w"> </span><span class="o">&gt;=</span><span class="w"> </span><span class="mi">4</span><span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="n">tws</span><span class="p">.</span><span class="n">supportLeAudio</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">            </span><span class="n">NSLog</span><span class="p">(</span><span class="s">@&quot;LE Audio 设备，连接状态:%d&quot;</span><span class="p">,</span><span class="w"> </span><span class="n">tws</span><span class="p">.</span><span class="n">leAudioConnectedStatus</span><span class="p">);</span>
+<span class="w">        </span><span class="p">}</span>
+<span class="w">    </span><span class="p">}</span>
+
+<span class="w">    </span><span class="c1">// 3. 以 mScene 为最终路由依据（库已把广播 SCENE 同步到 entity.mScene）</span>
+<span class="w">    </span><span class="p">[</span><span class="nb">self</span><span class="w"> </span><span class="n">routeAlertByScene</span><span class="o">:</span><span class="n">entity</span><span class="p">];</span>
+<span class="p">}</span>
+</pre></div>
+</div>
+<blockquote>
+<div><p>弹窗路由仍以 <code class="docutils literal notranslate"><span class="pre">JL_EntityM.mScene</span></code> 为准（库在收到广播时已同步填充）；本章的 <code class="docutils literal notranslate"><span class="pre">SCENE</span></code> / <code class="docutils literal notranslate"><span class="pre">status</span></code> 字段用于自查、调试与二次校验。</p>
+</div></blockquote>
+</section>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="页脚">
+        <a href="cmd_device_dial_transport.html" class="btn btn-neutral float-left" title="2.21 表盘文件（资源文件）传输" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> 上一页</a>
+        <a href="cmd_device_pid_vid.html" class="btn btn-neutral float-right" title="2.23 PID/VID 设备产品图与配置接口" accesskey="n" rel="next">下一页 <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; 版权所有 2026, 珠海市杰理科技股份有限公司。
+      <span class="lastupdated">最后更新于 12月 28, 2026.
+      </span></p>
+  </div>
+
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

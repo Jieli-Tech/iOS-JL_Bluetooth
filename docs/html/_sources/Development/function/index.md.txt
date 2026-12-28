@@ -1,0 +1,219 @@
+# 2.功能模块开发说明
+
+本章节详细介绍 SDK 各功能模块的使用方法。
+
+---
+
+## 目录
+
+- [1.设备信息与系统信息](./cmd_system_device_info.md)
+  - 核心数据模型 (JLModel_Device)
+  - 设备功能模式 (JLModelDevFunc)
+  - 闹钟相关模型
+  - 文件模型
+  - FM 模型
+  - TWS 耳机参数
+  - 蓝牙参数
+  - 均衡器模型
+  - 降噪模型
+  - Flash 操作模型
+  - 存储管理模型
+
+- [2 音量控制](./cmd_device_volume.md)
+  - 设备音量设置
+  - 示例代码
+
+- [3 设备音乐控制](./cmd_device_media_controller.md)
+  - 功能描述
+  - 示例代码
+  - 相关接口
+  - JLDevPlayerCtrl 新接口
+
+- [4 均衡器调试](./cmd_device_eq.md)
+  - 功能描述
+  - 数据结构
+  - API 接口
+  - 使用示例
+  - 动态 EQ Slider 实现
+  - 监听 EQ 变化
+  - 混响/限幅设置
+  - 注意事项
+
+- [5 闹钟功能](./cmd_device_alarm.md)
+  - 功能描述
+  - 数据模型
+  - API 接口
+  - 使用示例
+  - 监听闹钟事件
+  - 完整示例代码
+  - 注意事项
+
+- [6 外接设备控制（LineIn）](./cmd_device_linein.md)
+  - 功能描述
+  - 数据模型
+  - API 接口
+  - 使用示例
+  - 注意事项
+
+- [7 FM 控制功能](./cmd_device_fm.md)
+  - 功能描述
+  - 数据模型
+  - API 接口
+  - 使用示例
+  - 注意事项
+
+- [8 灯光控制功能](./cmd_device_light.md)
+  - 功能描述
+  - 数据模型
+  - API 接口
+  - 使用示例
+  - 注意事项
+
+- [9 ID3 信息控制功能](./cmd_device_id3.md)
+  - 功能描述
+  - 控制类 API 接口
+  - 监听 ID3 信息
+  - 设备 LRC 歌词显示
+  - 注意事项
+
+- [10 TWS 耳机功能](./cmd_device_tws.md)
+  - 功能描述
+  - 数据模型
+  - API 接口
+  - 使用示例
+  - 注意事项
+
+- [11 声卡功能配置](./cmd_device_soundcard.md)
+  - 功能描述
+  - 数据模型
+  - API 接口
+  - 使用示例
+  - 配置文档
+  - 注意事项
+
+- [12 查找设备功能](./cmd_device_find.md)
+  - 功能描述
+  - 数据模型
+  - API 接口
+  - 使用示例
+  - 注意事项
+
+- [13 用户自定义命令功能](./cmd_device_custom.md)
+  - 功能描述
+  - 数据模型
+  - API 接口
+  - 使用示例
+  - 注意事项
+
+- [14 OTA 升级功能](./cmd_device_ota.md)
+  - 功能描述
+  - 升级状态
+  - 返回结果
+  - API 接口
+  - 使用示例
+  - 单备份回连
+  - 注意事项
+
+- [15 设备提示音替换](./cmd_device_tips_voice.md)
+  - 功能描述
+  - 音频文件转码
+  - 打包/解包音频文件
+  - 获取设备提示音信息
+  - 替换设备提示音
+  - 注意事项
+
+- [16 彩屏充电仓功能](./cmd_device_screen.md)
+  - 功能描述
+  - 屏幕亮度设置/获取
+  - 手电筒设置/获取
+  - 屏显信息获取
+  - 屏幕保护程序背景获取
+  - 屏幕图片设置
+  - 同步天气到设备
+  - 注意事项
+
+- [17 SPDIF 模式](./cmd_device_spdif.md)
+  - 功能描述
+  - 更新 SPDIF 模式
+  - 获取 SPDIF 模式状态
+  - 设置播放状态
+  - 设置音源
+  - 注意事项
+
+- [18 PC 从机模式](./cmd_device_pc_server.md)
+  - 功能描述
+  - 更新 PC 从机模式
+  - 获取 PC 从机模式状态
+  - 设置播放状态
+  - 设置操作类型
+  - 注意事项
+
+- [19 设备录音传输](./cmd_device_record.md)
+  - 功能描述
+  - 使用步骤
+  - 完整示例代码
+  - 注意事项
+
+- [20 普通文件传输](./cmd_device_file_transport.md)
+  - 功能描述
+  - 使用步骤
+  - 使用示例
+  - Swift 完整示例
+  - API 参考
+  - 数据模型
+  - 注意事项
+
+- [21 表盘文件传输](./cmd_device_dial_transport.md)
+  - 功能描述
+  - 使用步骤
+  - 使用示例
+  - Swift 完整示例
+  - API 参考
+  - 数据模型
+  - 注意事项
+
+- [22 弹窗逻辑接口使用](./cmd_device_popup.md)
+  - 接口概述
+  - 接口使用指南
+  - 示例代码
+  - 注意事项
+  - 设备广播包解析详解
+
+- [23 PID/VID 设备产品图与配置接口](./cmd_device_pid_vid.md)
+  - 概述
+  - 获取 pid/vid
+  - API 签名
+  - Scene 清单
+  - 内部流程
+  - 代码示例
+  - 注意事项
+
+---
+
+## 快速导航
+
+| 序号 | 功能模块 | 说明 |
+|-----|---------|------|
+| 1 | [设备信息与系统信息](./cmd_system_device_info.md) | 获取设备状态、属性、支持的功能 |
+| 2 | [音量控制](./cmd_device_volume.md) | 设置/获取设备音量 |
+| 3 | [设备音乐控制](./cmd_device_media_controller.md) | 控制设备音乐播放 |
+| 4 | [均衡器调试](./cmd_device_eq.md) | EQ 设置、混响调节 |
+| 5 | [闹钟功能](./cmd_device_alarm.md) | 设备闹钟设置与管理 |
+| 6 | [外接设备控制（LineIn）](./cmd_device_linein.md) | LineIn 模式控制 |
+| 7 | [FM 控制功能](./cmd_device_fm.md) | FM 收音机控制 |
+| 8 | [灯光控制功能](./cmd_device_light.md) | 设备灯光效果控制 |
+| 9 | [ID3 信息控制功能](./cmd_device_id3.md) | 音乐 ID3 信息与歌词显示 |
+| 10 | [TWS 耳机功能](./cmd_device_tws.md) | TWS 耳机参数与 ANC 控制 |
+| 11 | [声卡功能配置](./cmd_device_soundcard.md) | 声卡效果配置 |
+| 12 | [查找设备功能](./cmd_device_find.md) | 查找设备位置 |
+| 13 | [用户自定义命令功能](./cmd_device_custom.md) | 自定义命令交互 |
+| 14 | [OTA 升级功能](./cmd_device_ota.md) | 固件 OTA 升级 |
+| 15 | [设备提示音替换](./cmd_device_tips_voice.md) | 提示音文件替换 |
+| 16 | [彩屏充电仓功能](./cmd_device_screen.md) | 屏幕、天气、亮度设置 |
+| 17 | [SPDIF 模式](./cmd_device_spdif.md) | SPDIF 音频源控制 |
+| 18 | [PC 从机模式](./cmd_device_pc_server.md) | PC 从机播放控制 |
+| 19 | [设备录音传输](./cmd_device_record.md) | 设备录音控制与数据传输 |
+| 20 | [普通文件传输](./cmd_device_file_transport.md) | 设备与 APP 双向文件传输 |
+| 21 | [表盘文件传输](./cmd_device_dial_transport.md) | 智能手表表盘文件传输与管理 |
+| 22 | [弹窗逻辑接口使用](./cmd_device_popup.md) | 设备弹窗数据、状态与回调接口 |
+| 23 | [PID/VID 设备产品图与配置接口](./cmd_device_pid_vid.md) | 设备产品图、按键设置与声卡配置下载 |

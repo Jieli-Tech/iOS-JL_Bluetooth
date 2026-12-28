@@ -6,11 +6,11 @@
 	<dict>
 		<key>Headers/ECBDTManager.h</key>
 		<data>
-		/K1fGzPuVURBNDEkYVRubgV3IOE=
+		BD2QvN1RXdK5sgnKO1rlHaEj2dU=
 		</data>
 		<key>Headers/ECBDTObjc.h</key>
 		<data>
-		PLzO7DWyRyICPwEHPNf+MJ7XHBI=
+		dFwa/1/MRxL13uTKAehZ32sW0Ls=
 		</data>
 		<key>Headers/ECOneToMorePtl.h</key>
 		<data>
@@ -24,9 +24,29 @@
 		<data>
 		8nEg6KuaGKY/nU5LG5st3WNp7wo=
 		</data>
+		<key>Headers/JLAIChatManager.h</key>
+		<data>
+		r+BnOaeJX3/49x5JK+U7mOQnMPo=
+		</data>
 		<key>Headers/JLAIDialManager.h</key>
 		<data>
 		doT0jl94QXsR5Oj3+3xuYBj7XAY=
+		</data>
+		<key>Headers/JLAVCaptureModel.h</key>
+		<data>
+		yu83nMxXxC87jcd0TUvESHwIv90=
+		</data>
+		<key>Headers/JLAVControlManager.h</key>
+		<data>
+		uNdvP5Sv42NhDiUkFzwlZUP+KTE=
+		</data>
+		<key>Headers/JLAVRecordConfig.h</key>
+		<data>
+		KpQF2DNubfV4o2ZYsigQNUNqJ4g=
+		</data>
+		<key>Headers/JLAVRecordStatus.h</key>
+		<data>
+		O/gYr/v6jwxhdE1EaruogBDOFyY=
 		</data>
 		<key>Headers/JLAiManager.h</key>
 		<data>
@@ -56,6 +76,10 @@
 		<data>
 		Zi7C6uYi1W4SzDCcXLaf36whP3M=
 		</data>
+		<key>Headers/JLBDTAIPayload.h</key>
+		<data>
+		WFVmv8BbLks3RPTXIMJE1ZDLSN8=
+		</data>
 		<key>Headers/JLBroadcastDataModel.h</key>
 		<data>
 		HG1TAdf4gsYhNlmcQKNpKVyO308=
@@ -63,6 +87,10 @@
 		<key>Headers/JLCmdBasic.h</key>
 		<data>
 		u/3MF/n2x3jZOLeb6LfQTODUMuk=
+		</data>
+		<key>Headers/JLConnectWaySwitcher.h</key>
+		<data>
+		hPD7kTb1ZUqEcryuH6i2FL7rpSQ=
 		</data>
 		<key>Headers/JLConsequentHeartRateModel.h</key>
 		<data>
@@ -74,7 +102,7 @@
 		</data>
 		<key>Headers/JLDevAudioManager.h</key>
 		<data>
-		57TE8bTSFYj5BViYfFOHinpgtus=
+		pT5hqaLko0E4cO8TvYtUbdc1Gvk=
 		</data>
 		<key>Headers/JLDevPlayerCtrl.h</key>
 		<data>
@@ -82,23 +110,27 @@
 		</data>
 		<key>Headers/JLDeviceConfig.h</key>
 		<data>
-		72l+C9Lov4yVCO1YeFoBsJtkH1Y=
+		Galb1/p16EwagUXom3X1YYMswMg=
+		</data>
+		<key>Headers/JLDeviceConfigAIGlasses.h</key>
+		<data>
+		0fYybsLNoVDhPeocrTD8xKCW1fs=
 		</data>
 		<key>Headers/JLDeviceConfigDongle.h</key>
 		<data>
-		MdkPOH8uBFR627IOyWz08hQ5dRw=
+		g5sAisLH3hMWAvdYTNny57WfcKo=
 		</data>
 		<key>Headers/JLDeviceConfigFuncModel.h</key>
 		<data>
-		0zauZVFjfVWbvYuiEY3rPznmg0Y=
+		nsuE+xrrYEHJhPFiEVROi+/9IAw=
 		</data>
 		<key>Headers/JLDeviceConfigSoundBox.h</key>
 		<data>
-		dIcm86szFWtHdxDqhZWZQAGXdvg=
+		EmpBufh5/6AplNo8waPKL6sCkyE=
 		</data>
 		<key>Headers/JLDeviceConfigTws.h</key>
 		<data>
-		ypa+GNoYcjD3xYh/A/vsL8vEoVc=
+		mhjztj9n7eYHInMv9bEpjS4EIX4=
 		</data>
 		<key>Headers/JLDhaFitting.h</key>
 		<data>
@@ -186,7 +218,7 @@
 		</data>
 		<key>Headers/JLModel_Device.h</key>
 		<data>
-		fVXu6DR6WX1j56LdPYGPLCFDdKo=
+		BicKv5FeR3QJZERAHU28Du7D3TY=
 		</data>
 		<key>Headers/JLModel_EQ.h</key>
 		<data>
@@ -234,11 +266,11 @@
 		</data>
 		<key>Headers/JLPublicSetting.h</key>
 		<data>
-		JmQFw0ilSmX82iGoVqghdmnWy5Q=
+		IO26wo/j4OUTfOCHx0BOnaZ5zxw=
 		</data>
 		<key>Headers/JLPublicSettingBlocks.h</key>
 		<data>
-		78FyGkoIoVyZ5ai+huILmhf5Qmk=
+		PRkSN351/LmNDQM7Z0YRsYt24VU=
 		</data>
 		<key>Headers/JLSedentaryRmdModel.h</key>
 		<data>
@@ -260,6 +292,18 @@
 		<data>
 		cGAuYe44LwYH2ZMBDPIdeoDJXEA=
 		</data>
+		<key>Headers/JLStreamDataModel.h</key>
+		<data>
+		HIjYcwtEkmygP58ny1S8jmXF21w=
+		</data>
+		<key>Headers/JLStreamDataPusher.h</key>
+		<data>
+		eRoFD5d8DHZRooLSEB/2xtLWqqE=
+		</data>
+		<key>Headers/JLStreamTransfer.h</key>
+		<data>
+		8Ejvk+hYSnXEDaD68iAM96V3M2s=
+		</data>
 		<key>Headers/JLTaskChain.h</key>
 		<data>
 		zh9qvivU3urYqC6MEpSsNNgHTr4=
@@ -272,17 +316,57 @@
 		<data>
 		I7vFedEHCdNQtZdLts7Dycpnl0c=
 		</data>
+		<key>Headers/JLTranslateCentralManager.h</key>
+		<data>
+		MbokSJo/xhzBIcJquE+/ELoK1eo=
+		</data>
+		<key>Headers/JLTranslateConnectionMgr.h</key>
+		<data>
+		U/FnrfCelnuoWGUaEmhpmUg7QcE=
+		</data>
+		<key>Headers/JLTranslateDeviceInfo.h</key>
+		<data>
+		zjqd3mpIB9yrD1ASBX/1YA4RU+k=
+		</data>
+		<key>Headers/JLTranslateProtocolHandler.h</key>
+		<data>
+		sRqQSYnKohWTGLeMD1ufaWVoTbU=
+		</data>
+		<key>Headers/JLTranslateQueueStats.h</key>
+		<data>
+		K+RRCsIacuhcZs71bVbTyFfAQ9M=
+		</data>
 		<key>Headers/JLTranslateSet.h</key>
 		<data>
-		kB3osNXpyR8T2l7W1NnW2bMiPTo=
+		W3IARrhnnsW71dZNSI41ywwK0hQ=
 		</data>
 		<key>Headers/JLTranslateSetMode.h</key>
 		<data>
-		dhgkOfIUzBcL0zNT3ELUTjMqteg=
+		telZ+yycfRT2ndNSaMLom/OpPZk=
+		</data>
+		<key>Headers/JLTranslateTWSEngine.h</key>
+		<data>
+		VtPKF274apHQHZjZXXC/ngTZHDo=
+		</data>
+		<key>Headers/JLTranslateTWSExceptionHandler.h</key>
+		<data>
+		PNKwmVhZmPwZIffF+IYarDADltA=
+		</data>
+		<key>Headers/JLTranslateTWSStateMachine.h</key>
+		<data>
+		wzepgpsAq1SzSV8EmPaNh4zRtRY=
+		</data>
+		<key>Headers/JLTranslateTimeoutManager.h</key>
+		<data>
+		yvVX4YQjWJPXQYYx8CZ2eR0MYnc=
+		</data>
+		<key>Headers/JLTranslateTimeoutPolicy.h</key>
+		<data>
+		0reVR/jlmd2sHJqded6TncCZUQk=
 		</data>
 		<key>Headers/JLTranslationManager.h</key>
 		<data>
-		i0LBB10pWl25ON2sZ+pgD8N6hPM=
+		HUM52eD4KFzJaQB93xiOyA2DujE=
 		</data>
 		<key>Headers/JLTwsHealthConfig.h</key>
 		<data>
@@ -326,7 +410,7 @@
 		</data>
 		<key>Headers/JLWearable.h</key>
 		<data>
-		Fslgb9Y4Nu8rS4/L9fSrLn2jCbw=
+		61sbv9mM9vXB/FGXKHDgVhvdiLU=
 		</data>
 		<key>Headers/JLWristLiftDetectionModel.h</key>
 		<data>
@@ -338,7 +422,7 @@
 		</data>
 		<key>Headers/JL_Assist.h</key>
 		<data>
-		JmeqEfLSOWlrtfMvA3oj2ZB4vlA=
+		77hrr2YQwR7rpdjnPWkSNGdolvg=
 		</data>
 		<key>Headers/JL_BLEAction.h</key>
 		<data>
@@ -346,11 +430,11 @@
 		</data>
 		<key>Headers/JL_BLEKit.h</key>
 		<data>
-		9fqfj5BrRc+lW5T5pvtbhjPbv50=
+		/vuRvKieJyBmdjx7Sla4BnG09m0=
 		</data>
 		<key>Headers/JL_BLEMultiple.h</key>
 		<data>
-		SECbwMRJWb0nnvQ+sLNT6+7dUzo=
+		owG+z9WPRoVsMRmhFxG5Q1Bw41M=
 		</data>
 		<key>Headers/JL_BatchManger.h</key>
 		<data>
@@ -358,7 +442,7 @@
 		</data>
 		<key>Headers/JL_BigDataManager.h</key>
 		<data>
-		0H4OxUB9s3829r2dyeTaPS1pl/Q=
+		p6WiEZyCbvhlOzE3zZzBg3PGX0g=
 		</data>
 		<key>Headers/JL_BinChargeManager.h</key>
 		<data>
@@ -378,11 +462,11 @@
 		</data>
 		<key>Headers/JL_EntityM.h</key>
 		<data>
-		UoaqQQBLfrwfy6hfZL0ef1dbmnQ=
+		gpXc+M3mkbPnxYj4n/Zp/wSV37s=
 		</data>
 		<key>Headers/JL_FileManager.h</key>
 		<data>
-		8PrvExpwQePfiXzGjePc5IqUPSs=
+		BcCuqC2cqIKDGraWXo6ZbCgQY5I=
 		</data>
 		<key>Headers/JL_FindDeviceManager.h</key>
 		<data>
@@ -422,7 +506,7 @@
 		</data>
 		<key>Headers/JL_ManagerM.h</key>
 		<data>
-		CCCYqknn4+UMFuzdCljyqq8ZDoI=
+		9AURuo35ZFnL0+VcbBCLzkx8cdI=
 		</data>
 		<key>Headers/JL_MusicControlManager.h</key>
 		<data>
@@ -434,7 +518,7 @@
 		</data>
 		<key>Headers/JL_OpCode.h</key>
 		<data>
-		0FgqORHvycdKp93cl4la0voPY50=
+		R8sBaS3xKkueIP+d3yxwVTX17rE=
 		</data>
 		<key>Headers/JL_RCSP.h</key>
 		<data>
@@ -498,11 +582,11 @@
 		</data>
 		<key>Headers/JL_SpeexManager.h</key>
 		<data>
-		y4YdUUnbeQpH4u+Woye3yaYsQNM=
+		j58jfbSkzFssGltbMXzADvTn4rc=
 		</data>
 		<key>Headers/JL_SystemEQ.h</key>
 		<data>
-		/7uh88rbOld2qDwKfN1fsCMmc+g=
+		i2O/h7fOKW6idb4BKp6KBRlIa3E=
 		</data>
 		<key>Headers/JL_SystemTime.h</key>
 		<data>
@@ -510,15 +594,15 @@
 		</data>
 		<key>Headers/JL_SystemVolume.h</key>
 		<data>
-		3QMUuvqZ1TPUMHZr26rqQVdf4hI=
+		OqE5CoT+BDnDFi4d0LuKC5VOrjw=
 		</data>
 		<key>Headers/JL_Tools.h</key>
 		<data>
-		VKwguP48VGX961vA/uqC26vyuGE=
+		fQs/nl4O482h4LXkOl6RMaWZh2g=
 		</data>
 		<key>Headers/JL_TwsManager.h</key>
 		<data>
-		oj2UkJe8eSmFh+W8mERD9j5mXP0=
+		Ow2TsFa4fFHVbT0XLTfitPOkLw8=
 		</data>
 		<key>Headers/JL_TypeEnum.h</key>
 		<data>
@@ -562,43 +646,35 @@
 		</data>
 		<key>Info.plist</key>
 		<data>
-		yC2tvxHK9zeu0iv6XzfwGbzHI0w=
+		T4kwvJOJVFdPmI77loD7N45PcPI=
 		</data>
 		<key>Modules/module.modulemap</key>
 		<data>
 		ksULlN/jw1ds9CMKoL2JmSfl9y8=
+		</data>
+		<key>PrivacyInfo.xcprivacy</key>
+		<data>
+		HwOiC0Y9g4VkwuJ9aN0gEP8jCSA=
 		</data>
 	</dict>
 	<key>files2</key>
 	<dict>
 		<key>Headers/ECBDTManager.h</key>
 		<dict>
-			<key>hash</key>
-			<data>
-			/K1fGzPuVURBNDEkYVRubgV3IOE=
-			</data>
 			<key>hash2</key>
 			<data>
-			zdaQc1xYqiI4q3HQxp0bcNTqn9Tq5kvZz3FmGLLlTx4=
+			wMYGIpOf/TDqDfjcxt0IthzbWyCXw9AEyDBSi+rlkx8=
 			</data>
 		</dict>
 		<key>Headers/ECBDTObjc.h</key>
 		<dict>
-			<key>hash</key>
-			<data>
-			PLzO7DWyRyICPwEHPNf+MJ7XHBI=
-			</data>
 			<key>hash2</key>
 			<data>
-			Bx3fWo4d+4BW2pc1vJunwBXoLb2Q3LqBGELl1/5PXYc=
+			Ug4UfZrHjkMljYyyboVZMqcCTfr+6e9vDjWu9XAM3es=
 			</data>
 		</dict>
 		<key>Headers/ECOneToMorePtl.h</key>
 		<dict>
-			<key>hash</key>
-			<data>
-			jdYvasKZkc3HBxsZKt3Gh336J8I=
-			</data>
 			<key>hash2</key>
 			<data>
 			q8ZRn4PfOrljpKJuB1NCWics1ZDVJ1TCBY7PhtqpArk=
@@ -606,10 +682,6 @@
 		</dict>
 		<key>Headers/ECThreadHelper.h</key>
 		<dict>
-			<key>hash</key>
-			<data>
-			kS2jpYaJSrE4PLOItONs24hnhaI=
-			</data>
 			<key>hash2</key>
 			<data>
 			r19TdGRAkYYGAd5TFriGhq2Ma7cZmTwm1GhHZox2uYM=
@@ -617,32 +689,55 @@
 		</dict>
 		<key>Headers/JL4GUpgradeManager.h</key>
 		<dict>
-			<key>hash</key>
-			<data>
-			8nEg6KuaGKY/nU5LG5st3WNp7wo=
-			</data>
 			<key>hash2</key>
 			<data>
 			My0oawaBmVWjcY9u22W/xUIA2IIfP8R6P2o7IJVUGQ8=
 			</data>
 		</dict>
+		<key>Headers/JLAIChatManager.h</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			w3cjxbEfIsQUWmp6VkMQ9gMmZ216O7pOJACdD8Y0T1M=
+			</data>
+		</dict>
 		<key>Headers/JLAIDialManager.h</key>
 		<dict>
-			<key>hash</key>
-			<data>
-			doT0jl94QXsR5Oj3+3xuYBj7XAY=
-			</data>
 			<key>hash2</key>
 			<data>
 			mzb3df/lj/3DU7okas1K2gkRHbxTW8py8M9USF0SElQ=
 			</data>
 		</dict>
+		<key>Headers/JLAVCaptureModel.h</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			HIPVS7leKMZEjI9W646/YdMuQld17cmDN6Bynj2PH7s=
+			</data>
+		</dict>
+		<key>Headers/JLAVControlManager.h</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			pjD7Ayq58kky8WwV4Lh8AbTLfFYg/by1Z2+9pazIDPQ=
+			</data>
+		</dict>
+		<key>Headers/JLAVRecordConfig.h</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			zrIFZXFYK26jv0aLmkSFE3al25d3LeghWgyAslgD+1s=
+			</data>
+		</dict>
+		<key>Headers/JLAVRecordStatus.h</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			JOohFUnvPRUXKqN1WJB1fEP1srvNiKHTqDfrf8fP3Oo=
+			</data>
+		</dict>
 		<key>Headers/JLAiManager.h</key>
 		<dict>
-			<key>hash</key>
-			<data>
-			7i5AqDNBgxp21oOJg6dP0Oa5rzo=
-			</data>
 			<key>hash2</key>
 			<data>
 			+K7/U5toSGsb+zmmjpk8Fh7aQx9DLG8Hlcb1ssUPH14=
@@ -650,10 +745,6 @@
 		</dict>
 		<key>Headers/JLAuracastDevStateModel.h</key>
 		<dict>
-			<key>hash</key>
-			<data>
-			SLMa70GzYRgN/9cov657yI4i50M=
-			</data>
 			<key>hash2</key>
 			<data>
 			k/NZaCoP2QCf1lbhtvUJGGE1n+zqY+f9rrNyHDCJxRs=
@@ -661,10 +752,6 @@
 		</dict>
 		<key>Headers/JLAuracastLancerManager.h</key>
 		<dict>
-			<key>hash</key>
-			<data>
-			hU0z7Jgz01nroGmTfj+iEWg113s=
-			</data>
 			<key>hash2</key>
 			<data>
 			9AM0DrEVWK2jd2DI19TCwP5o/4xS4HuNsexniRjEH1g=
@@ -672,10 +759,6 @@
 		</dict>
 		<key>Headers/JLAuracastLancerSettingMode.h</key>
 		<dict>
-			<key>hash</key>
-			<data>
-			Oq/Gnx/o9pbWIjwwUzS1jEPaeLs=
-			</data>
 			<key>hash2</key>
 			<data>
 			N/BiCgAgcNfV3M1yhP2/Xw+axe34Vj/86xkKnxvGQwo=
@@ -683,10 +766,6 @@
 		</dict>
 		<key>Headers/JLAuracastManager.h</key>
 		<dict>
-			<key>hash</key>
-			<data>
-			8e6dZRcWFZ15Ig94A7WkDKnY6QE=
-			</data>
 			<key>hash2</key>
 			<data>
 			UC+RmGt4voFKkiPuayREp97HPt99UVDGrve/SYraQHA=
@@ -694,10 +773,6 @@
 		</dict>
 		<key>Headers/JLAutoConfigAnc.h</key>
 		<dict>
-			<key>hash</key>
-			<data>
-			bzNmru2o+dvhnNRh/6iSWk2RzoU=
-			</data>
 			<key>hash2</key>
 			<data>
 			cWp5JbwhvpAZXUZGpXyPbms2R1ln13j0yjtr+RCgl4c=
@@ -705,21 +780,20 @@
 		</dict>
 		<key>Headers/JLAutoPressureModel.h</key>
 		<dict>
-			<key>hash</key>
-			<data>
-			Zi7C6uYi1W4SzDCcXLaf36whP3M=
-			</data>
 			<key>hash2</key>
 			<data>
 			8J9ntv9stBSLpb0ueNhHFCDJwi0f0TayXYkUlY0nJws=
 			</data>
 		</dict>
+		<key>Headers/JLBDTAIPayload.h</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			enU+tGfoZ7B+ukp4yBB22/sS9b/my9xphsZ/f4GbarQ=
+			</data>
+		</dict>
 		<key>Headers/JLBroadcastDataModel.h</key>
 		<dict>
-			<key>hash</key>
-			<data>
-			HG1TAdf4gsYhNlmcQKNpKVyO308=
-			</data>
 			<key>hash2</key>
 			<data>
 			ZTLXnj1UzFsvOjMcj9T/X38XpQyrqnuHgQCJPWYGQW0=
@@ -727,21 +801,20 @@
 		</dict>
 		<key>Headers/JLCmdBasic.h</key>
 		<dict>
-			<key>hash</key>
-			<data>
-			u/3MF/n2x3jZOLeb6LfQTODUMuk=
-			</data>
 			<key>hash2</key>
 			<data>
 			oLlBIDN+kWVBbQ6uE/jKFO9gbOJeGUHNfO4kYJUXoHg=
 			</data>
 		</dict>
+		<key>Headers/JLConnectWaySwitcher.h</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			a3ONPIFqraFFmMFF1/oXVa06Bgvype/tcV234QsvE08=
+			</data>
+		</dict>
 		<key>Headers/JLConsequentHeartRateModel.h</key>
 		<dict>
-			<key>hash</key>
-			<data>
-			zDNyJtT4IsaaIDEFLgrZuarEA50=
-			</data>
 			<key>hash2</key>
 			<data>
 			/PmGLXWJoB7JLEBuCZVfy30xLNtuEbnFWZKNyEWdVWg=
@@ -749,10 +822,6 @@
 		</dict>
 		<key>Headers/JLDevAudioAIttsHandler.h</key>
 		<dict>
-			<key>hash</key>
-			<data>
-			G7pQ5MrpdKqnSMU6sIV5+Up5Uhg=
-			</data>
 			<key>hash2</key>
 			<data>
 			Fh3Mr3abKiPNFd0QPs0PaQg+L9abllhAU88vjF7vhyc=
@@ -760,21 +829,13 @@
 		</dict>
 		<key>Headers/JLDevAudioManager.h</key>
 		<dict>
-			<key>hash</key>
-			<data>
-			57TE8bTSFYj5BViYfFOHinpgtus=
-			</data>
 			<key>hash2</key>
 			<data>
-			VXFqCzgGjpqVp240BnoXFkoJO2Sk95TXMs7iiDcOJMs=
+			ig1DKCT9iwsh6dtU1Lfi2kuTp4ImmsqXl0Dcx34lVMM=
 			</data>
 		</dict>
 		<key>Headers/JLDevPlayerCtrl.h</key>
 		<dict>
-			<key>hash</key>
-			<data>
-			Y0lxOpFVxI9K8HSgcB4qgG7wo+A=
-			</data>
 			<key>hash2</key>
 			<data>
 			eip5+4CuPSMykjFguWYrvNVmnVhgPKAP+MqZ+JJjsUU=
@@ -782,65 +843,48 @@
 		</dict>
 		<key>Headers/JLDeviceConfig.h</key>
 		<dict>
-			<key>hash</key>
-			<data>
-			72l+C9Lov4yVCO1YeFoBsJtkH1Y=
-			</data>
 			<key>hash2</key>
 			<data>
-			xKUGR0TxWQhSAUqFw06Blb/p8XrFa+5Bg4lW5G/+MBs=
+			AMMCkIXVoQq4j2TTg1Yx5FXvLwOb3qSmSMzM3GHjLmc=
+			</data>
+		</dict>
+		<key>Headers/JLDeviceConfigAIGlasses.h</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			mwHv3lw5SvZ9OyPtfu8uBeYlPmoce46POrICfQb3/Y0=
 			</data>
 		</dict>
 		<key>Headers/JLDeviceConfigDongle.h</key>
 		<dict>
-			<key>hash</key>
-			<data>
-			MdkPOH8uBFR627IOyWz08hQ5dRw=
-			</data>
 			<key>hash2</key>
 			<data>
-			IdIAQgL4/PtfGzkLeHYcT8+7ymC5/7/2YFT76tj46j4=
+			ppt5dO2T6bFjEIioWgGZxsMpo/AP3AdMu2A7UMOF3X0=
 			</data>
 		</dict>
 		<key>Headers/JLDeviceConfigFuncModel.h</key>
 		<dict>
-			<key>hash</key>
-			<data>
-			0zauZVFjfVWbvYuiEY3rPznmg0Y=
-			</data>
 			<key>hash2</key>
 			<data>
-			mokBD6jy3SsolrLOvcR/oqGmG4fXd7UdeznWyk7/LzE=
+			S62YxS8mYp7SQDPgndR+4MWK74AVdsemzxbL5yoUzEY=
 			</data>
 		</dict>
 		<key>Headers/JLDeviceConfigSoundBox.h</key>
 		<dict>
-			<key>hash</key>
-			<data>
-			dIcm86szFWtHdxDqhZWZQAGXdvg=
-			</data>
 			<key>hash2</key>
 			<data>
-			MZspm4TK+abVKInKpcfBkIB/jZ3dbT33TVzsL0YGsMk=
+			oLpyO+8COItoFe9A/sqvrN68J2KMWg446PBud8S07RI=
 			</data>
 		</dict>
 		<key>Headers/JLDeviceConfigTws.h</key>
 		<dict>
-			<key>hash</key>
-			<data>
-			ypa+GNoYcjD3xYh/A/vsL8vEoVc=
-			</data>
 			<key>hash2</key>
 			<data>
-			1NDH+W7o21M7cjWMbIC6zkqbjBjuJZB44qzigNi4sRM=
+			bSauRJCw8qisdzy+swQWXG6uGg1iKIBP1yeYtNpJoGg=
 			</data>
 		</dict>
 		<key>Headers/JLDhaFitting.h</key>
 		<dict>
-			<key>hash</key>
-			<data>
-			N0LW3A6XoLmONIFcEk/M0kIEL70=
-			</data>
 			<key>hash2</key>
 			<data>
 			+zXJpgAs/CuzaUv99XfUaYDW/9gLJ5Jm2izQTB8g1o4=
@@ -848,10 +892,6 @@
 		</dict>
 		<key>Headers/JLDialInfoExtentManager.h</key>
 		<dict>
-			<key>hash</key>
-			<data>
-			8BOSFHw+AW/j2DuhwXyVKUBL54s=
-			</data>
 			<key>hash2</key>
 			<data>
 			G2yDd7rL6Agb9jLcyuHNunPhRj8GTAe+w7e0DjLK6Xs=
@@ -859,10 +899,6 @@
 		</dict>
 		<key>Headers/JLDialInfoExtentedModel.h</key>
 		<dict>
-			<key>hash</key>
-			<data>
-			u05R1xDr/Goqgu1SLpflf0Okryc=
-			</data>
 			<key>hash2</key>
 			<data>
 			dLH0g5OaY6mg+cEo6jDF9a/xSBcoI/Tt+Ukmbk+2cJE=
@@ -870,10 +906,6 @@
 		</dict>
 		<key>Headers/JLDisconnectRemindModel.h</key>
 		<dict>
-			<key>hash</key>
-			<data>
-			gJdYeRaPB5xgbo5qZimkvHDRJgo=
-			</data>
 			<key>hash2</key>
 			<data>
 			BpNeELwL2CtrSKxPVudUMmpAYkA4+NDBPWESibNow8I=
@@ -881,10 +913,6 @@
 		</dict>
 		<key>Headers/JLEcTimerHelper.h</key>
 		<dict>
-			<key>hash</key>
-			<data>
-			TcLs2ys3PCLPeAxfmbrwGOq/fd4=
-			</data>
 			<key>hash2</key>
 			<data>
 			SBE6DjOp9tBHnBahHv4ko1rKOvqSORWc4Toxz/qKSLg=
@@ -892,10 +920,6 @@
 		</dict>
 		<key>Headers/JLEmergencyContactModel.h</key>
 		<dict>
-			<key>hash</key>
-			<data>
-			Cqu3yqWTTtcfPop5l4AQQY7fSmk=
-			</data>
 			<key>hash2</key>
 			<data>
 			KTp5zEBqgzlwd07404okKcNbkzO2Tm9W0PiAkcdS3XA=
@@ -903,10 +927,6 @@
 		</dict>
 		<key>Headers/JLExerciseHeartRateRemindModel.h</key>
 		<dict>
-			<key>hash</key>
-			<data>
-			69qKI39OqTHCkwDNFZUyBv507qk=
-			</data>
 			<key>hash2</key>
 			<data>
 			/bR5JpJl/aH6hBOyuyVokTKaec7T7UoGhWMnhF5NbUA=
@@ -914,10 +934,6 @@
 		</dict>
 		<key>Headers/JLFallDetectionModel.h</key>
 		<dict>
-			<key>hash</key>
-			<data>
-			AhNiPEWSjbmL4UzfcEPRJsLHIlA=
-			</data>
 			<key>hash2</key>
 			<data>
 			BEEYzZkHfUlHFL1wzfMXY+LczYIZGpOAYI+EwiAyQUY=
@@ -925,10 +941,6 @@
 		</dict>
 		<key>Headers/JLFlashOpMgr.h</key>
 		<dict>
-			<key>hash</key>
-			<data>
-			dgXE3RsDYY5sH8ixKLn9y2dZ/jI=
-			</data>
 			<key>hash2</key>
 			<data>
 			fA4VnP05t4oiVSfpfvcXw7O3MDsQgmIpG9xD4zYNq2k=
@@ -936,10 +948,6 @@
 		</dict>
 		<key>Headers/JLHttpHelper.h</key>
 		<dict>
-			<key>hash</key>
-			<data>
-			jjC8gsI1TXut5f4lkIPDqw3qzJw=
-			</data>
 			<key>hash2</key>
 			<data>
 			Mbwmwm2HRJRvk5vPsVpDEdQGvCzUtEhCfUW2Hg6VM0w=
@@ -947,10 +955,6 @@
 		</dict>
 		<key>Headers/JLModelCardInfo.h</key>
 		<dict>
-			<key>hash</key>
-			<data>
-			6+vDn6HM1UUNx1OsvLE9cFXdf7I=
-			</data>
 			<key>hash2</key>
 			<data>
 			FXdMPPKpwcn+pPUAvARZU99GP5OhPWTy+3giSSc0xT0=
@@ -958,10 +962,6 @@
 		</dict>
 		<key>Headers/JLModelDevFunc.h</key>
 		<dict>
-			<key>hash</key>
-			<data>
-			Nc0COyjuycHz2mMpWD0+oERainE=
-			</data>
 			<key>hash2</key>
 			<data>
 			62dR1nCKnNRFhHjX3oPmp90wGc9g+axCypXWYrpCOGE=
@@ -969,10 +969,6 @@
 		</dict>
 		<key>Headers/JLModelNoiseDetection.h</key>
 		<dict>
-			<key>hash</key>
-			<data>
-			YYHB0VoKToHS2kHiUSpOgxNWuQk=
-			</data>
 			<key>hash2</key>
 			<data>
 			u0pLOy+T/9zv2G7JCnraLRbgyKbvvmvFJyHJJPbiSV8=
@@ -980,10 +976,6 @@
 		</dict>
 		<key>Headers/JLModelPCServer.h</key>
 		<dict>
-			<key>hash</key>
-			<data>
-			Fax9Paiky8kcVRqnh6t2HBB+wP8=
-			</data>
 			<key>hash2</key>
 			<data>
 			+EZ6c45o6P6vR0+XT5yCWPiwRzXJm5we7HpK9DlGUU8=
@@ -991,10 +983,6 @@
 		</dict>
 		<key>Headers/JLModelSceneNoiseReduction.h</key>
 		<dict>
-			<key>hash</key>
-			<data>
-			pAPi7IqB+jDZAuTE54KlAoOZzIM=
-			</data>
 			<key>hash2</key>
 			<data>
 			gl0NnEqcauxpIifHskgb1+vjqt4lN67RVuPy5JiuDtU=
@@ -1002,10 +990,6 @@
 		</dict>
 		<key>Headers/JLModelSmartPickFree.h</key>
 		<dict>
-			<key>hash</key>
-			<data>
-			8oBHUqGTP/WAdtsuTFPdd9yykmo=
-			</data>
 			<key>hash2</key>
 			<data>
 			H0yXYY+wO6VmQaEuuwKuTPsjYkBaDuHAH1JLNWrndQU=
@@ -1013,10 +997,6 @@
 		</dict>
 		<key>Headers/JLModelSpdif.h</key>
 		<dict>
-			<key>hash</key>
-			<data>
-			O4GVFCaiEyYlUYIeI1XtgzCsz+U=
-			</data>
 			<key>hash2</key>
 			<data>
 			tRydigdTJRPM0TcFHGICii7Xsvdvy4fWhDmRIkR//TY=
@@ -1024,10 +1004,6 @@
 		</dict>
 		<key>Headers/JLModelVocalBoost.h</key>
 		<dict>
-			<key>hash</key>
-			<data>
-			It2EYFwMdW7dOvbFAjjAw48QoNY=
-			</data>
 			<key>hash2</key>
 			<data>
 			f1oWY6EuwCOGlEvMBz5VgMnFH0B6Cgq4hzTyu1PB9Mo=
@@ -1035,10 +1011,6 @@
 		</dict>
 		<key>Headers/JLModel_ANC.h</key>
 		<dict>
-			<key>hash</key>
-			<data>
-			LLdGRTZFENdwbONYs9fUb0IrvbU=
-			</data>
 			<key>hash2</key>
 			<data>
 			WZshfGQjICk3I4rS2eIZmP+fvFEZZuTtycJTIaABj5o=
@@ -1046,10 +1018,6 @@
 		</dict>
 		<key>Headers/JLModel_AlarmSetting.h</key>
 		<dict>
-			<key>hash</key>
-			<data>
-			vBLw0ClfK26fIou6fgMhjf+03f4=
-			</data>
 			<key>hash2</key>
 			<data>
 			koAxWEK72VXOGj8DmCdsYCSdwC4sp/pTaBPmhsDGaIc=
@@ -1057,10 +1025,6 @@
 		</dict>
 		<key>Headers/JLModel_BT.h</key>
 		<dict>
-			<key>hash</key>
-			<data>
-			tyLNvtZ+s98h37qGTk3YE5yHy0c=
-			</data>
 			<key>hash2</key>
 			<data>
 			h+nhPvDwlqLbWfaOuoNgsFy4fMWq359qA4O0ut6mAfo=
@@ -1068,21 +1032,13 @@
 		</dict>
 		<key>Headers/JLModel_Device.h</key>
 		<dict>
-			<key>hash</key>
-			<data>
-			fVXu6DR6WX1j56LdPYGPLCFDdKo=
-			</data>
 			<key>hash2</key>
 			<data>
-			/B5ryI5onPpveJ062SVVWcUAeD3uEy2tKg3Jlq5EciA=
+			2gQS+YYuHpiNFK3+ZBqvatayqAkqnlQ9/hN4UYhD0u4=
 			</data>
 		</dict>
 		<key>Headers/JLModel_EQ.h</key>
 		<dict>
-			<key>hash</key>
-			<data>
-			YNrVDiv5jIKKI69MFapRNX0J+vs=
-			</data>
 			<key>hash2</key>
 			<data>
 			Mh8r8kI5ctPyvPXX3QKT7ppcZjnUEgO0SXs7NNCJaLw=
@@ -1090,10 +1046,6 @@
 		</dict>
 		<key>Headers/JLModel_FM.h</key>
 		<dict>
-			<key>hash</key>
-			<data>
-			zvphPHSPoyAvW1P28pN6+fhte+0=
-			</data>
 			<key>hash2</key>
 			<data>
 			h47HCrZbxMK2Xut1WcAXZmGfUavSLZoWoCwuVmLSlE8=
@@ -1101,10 +1053,6 @@
 		</dict>
 		<key>Headers/JLModel_File.h</key>
 		<dict>
-			<key>hash</key>
-			<data>
-			5m4sJ45ySIdu0iCNNIyoas8FIes=
-			</data>
 			<key>hash2</key>
 			<data>
 			synLaplr03oHVcDvP1yG+ZOxhGf+/5qpDhjotwg2cuk=
@@ -1112,10 +1060,6 @@
 		</dict>
 		<key>Headers/JLModel_Flash.h</key>
 		<dict>
-			<key>hash</key>
-			<data>
-			hs4fTAyq4VrP5E75/Eu5V6emlGE=
-			</data>
 			<key>hash2</key>
 			<data>
 			Y9Mz84tuYov1JaAbL/HB6k4QEF8N55hbbevEFTnXSjc=
@@ -1123,10 +1067,6 @@
 		</dict>
 		<key>Headers/JLModel_Headset.h</key>
 		<dict>
-			<key>hash</key>
-			<data>
-			V+FSzltianAC6K4Pr04KhCZzq48=
-			</data>
 			<key>hash2</key>
 			<data>
 			kg8UDREkW9Bfu0TcEQ7qNxGPM/HYXDV7EGQzI5hs39o=
@@ -1134,10 +1074,6 @@
 		</dict>
 		<key>Headers/JLModel_RTC.h</key>
 		<dict>
-			<key>hash</key>
-			<data>
-			VBz/S6zkxJsnHc1Y6FY5Z4N4HyY=
-			</data>
 			<key>hash2</key>
 			<data>
 			g5FpiHv2JMW25sUIl+Lu9FHp4TALKMeEAmF0kuSwRmY=
@@ -1145,10 +1081,6 @@
 		</dict>
 		<key>Headers/JLModel_Ring.h</key>
 		<dict>
-			<key>hash</key>
-			<data>
-			WtmNtcTFe5OWPNwoHPF0MoeXeHk=
-			</data>
 			<key>hash2</key>
 			<data>
 			2q7empYDFyUs4uKonc84cN9h/Z+Y6aBYstv5qZURoD0=
@@ -1156,10 +1088,6 @@
 		</dict>
 		<key>Headers/JLModel_SPEEX.h</key>
 		<dict>
-			<key>hash</key>
-			<data>
-			WRsFCCEdcNz0dy7S1QWxnzuGFR8=
-			</data>
 			<key>hash2</key>
 			<data>
 			VFvVDHv6nblf5KfD8mlr6PnRk6i4xCo8E/qiZlMJj+4=
@@ -1167,10 +1095,6 @@
 		</dict>
 		<key>Headers/JLModel_SmallFile.h</key>
 		<dict>
-			<key>hash</key>
-			<data>
-			RBJXmE82+tfllfTlLykjkDYIUzA=
-			</data>
 			<key>hash2</key>
 			<data>
 			xT/Zjm1Hg79bvQaNAeub3PXfkvfOLnWdE7oUD6H9Law=
@@ -1178,10 +1102,6 @@
 		</dict>
 		<key>Headers/JLOxygenSturationRemindModel.h</key>
 		<dict>
-			<key>hash</key>
-			<data>
-			G0eBxtfxmd5doXMJEZkCooDUeSs=
-			</data>
 			<key>hash2</key>
 			<data>
 			e8R4Fy+iEQhSjRA9kvg8u+QFIG8JYlKSVAn2AX4VPZY=
@@ -1189,10 +1109,6 @@
 		</dict>
 		<key>Headers/JLPersonInfoModel.h</key>
 		<dict>
-			<key>hash</key>
-			<data>
-			5rS7/fBZGnArkVzBAb3cBfeg6yc=
-			</data>
 			<key>hash2</key>
 			<data>
 			PE78aK6zry0CtG7vmYKOu8Knf6SG/mihGP4pp+HtA0Y=
@@ -1200,32 +1116,20 @@
 		</dict>
 		<key>Headers/JLPublicSetting.h</key>
 		<dict>
-			<key>hash</key>
-			<data>
-			JmQFw0ilSmX82iGoVqghdmnWy5Q=
-			</data>
 			<key>hash2</key>
 			<data>
-			dQVvMWT4lxEQXr8nNE650kfOTUel+hAzi878Ei6vFaE=
+			7IbLnX1zIutnaEt65X0Qs9LqHnVfcJTvj4hK2fm8sVg=
 			</data>
 		</dict>
 		<key>Headers/JLPublicSettingBlocks.h</key>
 		<dict>
-			<key>hash</key>
-			<data>
-			78FyGkoIoVyZ5ai+huILmhf5Qmk=
-			</data>
 			<key>hash2</key>
 			<data>
-			3F2CNf6Yz9J7HpBtvzkjLwi4p8PlLZKpmE8cciY8ySs=
+			ZhwfTuix0lRb6RgdikJ38rXUejzHH+AuSp8cPrflPoI=
 			</data>
 		</dict>
 		<key>Headers/JLSedentaryRmdModel.h</key>
 		<dict>
-			<key>hash</key>
-			<data>
-			XphnJB0ZRj8VL0WGok/R+C/OPNM=
-			</data>
 			<key>hash2</key>
 			<data>
 			Rf3fCAxgf2gsYIpmzK+Rv/0J85cAKYx4ya5DXD6zAfg=
@@ -1233,10 +1137,6 @@
 		</dict>
 		<key>Headers/JLSensorFuncModel.h</key>
 		<dict>
-			<key>hash</key>
-			<data>
-			IWZVZ8dVK3Jvjc0WSUOIDhmwp/w=
-			</data>
 			<key>hash2</key>
 			<data>
 			NJ+59JOH/aSK4nrhMOrKErN9guE+27R2Sv2Aa2mEU8g=
@@ -1244,10 +1144,6 @@
 		</dict>
 		<key>Headers/JLSleepMonitorModel.h</key>
 		<dict>
-			<key>hash</key>
-			<data>
-			yQ0S85l0i7Lj95Au1I0U7WRH7DQ=
-			</data>
 			<key>hash2</key>
 			<data>
 			2j7aUsdFo1IwQJbqUtPKMDOICbx286nOPY0h1ZPgq4Q=
@@ -1255,10 +1151,6 @@
 		</dict>
 		<key>Headers/JLSpdifPCManager.h</key>
 		<dict>
-			<key>hash</key>
-			<data>
-			TQb1kSpR7862x6ClRVqAAB4yOMc=
-			</data>
 			<key>hash2</key>
 			<data>
 			Z7FP44msb4f/JsYrEI8vASB5R4dyKF4DCViDvTmgoM4=
@@ -1266,21 +1158,34 @@
 		</dict>
 		<key>Headers/JLSportDataModel.h</key>
 		<dict>
-			<key>hash</key>
-			<data>
-			cGAuYe44LwYH2ZMBDPIdeoDJXEA=
-			</data>
 			<key>hash2</key>
 			<data>
 			7ElCH9JqVqLmjB+GMFKYWMa9S3EHnysmartqaXDNtwg=
 			</data>
 		</dict>
+		<key>Headers/JLStreamDataModel.h</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			WNvi6ExEYA6iQXksD0af3dX/x529C4sLjvfi4dAKMR4=
+			</data>
+		</dict>
+		<key>Headers/JLStreamDataPusher.h</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			7HTnhbVZVxtwKuUZNeesRjedx61CKjyaxNX1vb68H+4=
+			</data>
+		</dict>
+		<key>Headers/JLStreamTransfer.h</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			AwhDWg7+ueCh3BUYpeBAraiHvmEkSB2P25OyuNnrh58=
+			</data>
+		</dict>
 		<key>Headers/JLTaskChain.h</key>
 		<dict>
-			<key>hash</key>
-			<data>
-			zh9qvivU3urYqC6MEpSsNNgHTr4=
-			</data>
 			<key>hash2</key>
 			<data>
 			sEj5DitzfGIwrDEVI54r0U5wyxZz2zKIhBafqYRxOc4=
@@ -1288,10 +1193,6 @@
 		</dict>
 		<key>Headers/JLTipsSoundReplaceMgr.h</key>
 		<dict>
-			<key>hash</key>
-			<data>
-			zcaXeAHg8YTihN4YTIHfClVSTLM=
-			</data>
 			<key>hash2</key>
 			<data>
 			0I+uSD5jcj6mKTD083bDq7ymGhjlNsENpGHwnpSv0ag=
@@ -1299,54 +1200,104 @@
 		</dict>
 		<key>Headers/JLTranslateAudio.h</key>
 		<dict>
-			<key>hash</key>
-			<data>
-			I7vFedEHCdNQtZdLts7Dycpnl0c=
-			</data>
 			<key>hash2</key>
 			<data>
 			cnNbIlKeyRU4q00Du9fug1FcqSx78VnZETyERCJdkr0=
 			</data>
 		</dict>
-		<key>Headers/JLTranslateSet.h</key>
+		<key>Headers/JLTranslateCentralManager.h</key>
 		<dict>
-			<key>hash</key>
-			<data>
-			kB3osNXpyR8T2l7W1NnW2bMiPTo=
-			</data>
 			<key>hash2</key>
 			<data>
-			ftnluh9XjNGfVZN066J7BmocXUlbhofIct6pCDUUl2U=
+			zILuNG+9+8B5S1lWslV20X91t301KIlT5ezThiPnVRk=
+			</data>
+		</dict>
+		<key>Headers/JLTranslateConnectionMgr.h</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			DNSVFg8WEvkuLq++t6lJsFiOymWPsnXSl3oLHde/m+4=
+			</data>
+		</dict>
+		<key>Headers/JLTranslateDeviceInfo.h</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			d8Y4uIeb4787uWSkhNdWBfCs/Wfq0C04LxhQnkczmG0=
+			</data>
+		</dict>
+		<key>Headers/JLTranslateProtocolHandler.h</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			vEzUgI66jXwjytlhGcpRokQyvDYl1SY/Co0ymbFszA8=
+			</data>
+		</dict>
+		<key>Headers/JLTranslateQueueStats.h</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			8wET/ipi7dHVbWEzhKWoSwmS6ndZGN3YCYQZRH9sHWM=
+			</data>
+		</dict>
+		<key>Headers/JLTranslateSet.h</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			EbYJhxfY5+QvzL7gge0DjEJlSfX1D7qQo5DdDv8KyiU=
 			</data>
 		</dict>
 		<key>Headers/JLTranslateSetMode.h</key>
 		<dict>
-			<key>hash</key>
-			<data>
-			dhgkOfIUzBcL0zNT3ELUTjMqteg=
-			</data>
 			<key>hash2</key>
 			<data>
-			PxWaOt3VO+zofrCgKKp/x4Fqh2drlUPu03g+bU9/pbI=
+			welz+p7Q/NBJSlIv/kHvz0aCsUewzaozmFF2wVONXeY=
+			</data>
+		</dict>
+		<key>Headers/JLTranslateTWSEngine.h</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			4r586//tDt5fu4dayt4BgygUEHxVsMEoezYKcEdAmMQ=
+			</data>
+		</dict>
+		<key>Headers/JLTranslateTWSExceptionHandler.h</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			l3CV09TemDDFkHyO4GLkqmZpY1dqy7W+2lRHhVVJhpw=
+			</data>
+		</dict>
+		<key>Headers/JLTranslateTWSStateMachine.h</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			j55J+Ioz5s2/4dmxdhse5oj172BX/WMo1zRSqagh/TY=
+			</data>
+		</dict>
+		<key>Headers/JLTranslateTimeoutManager.h</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			HwseRHBxYBLRsx+Bw4Kl5jLMBwWq7U3lKeQHCPjkoQ8=
+			</data>
+		</dict>
+		<key>Headers/JLTranslateTimeoutPolicy.h</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			Tqsim2L+CClErYX0B7wO+GK4glV4K265aRcEsKJljgE=
 			</data>
 		</dict>
 		<key>Headers/JLTranslationManager.h</key>
 		<dict>
-			<key>hash</key>
-			<data>
-			i0LBB10pWl25ON2sZ+pgD8N6hPM=
-			</data>
 			<key>hash2</key>
 			<data>
-			sOidTEwfzg7Xm/2Z8QLu5O+Q4ISCEAX/dxb1DCVFcIU=
+			4oT96zSaObHGtv3JUfD7Na5Wfx7F6DBpTFpQz3q4FJA=
 			</data>
 		</dict>
 		<key>Headers/JLTwsHealthConfig.h</key>
 		<dict>
-			<key>hash</key>
-			<data>
-			GwMoM7TIZI/s4T3IYbnL1tmkDo4=
-			</data>
 			<key>hash2</key>
 			<data>
 			lbVytLXQqiBVLjACgcNU1xbS1++P6YpXGtsEBMd/c4s=
@@ -1354,10 +1305,6 @@
 		</dict>
 		<key>Headers/JLTwsHealthHeartRateModel.h</key>
 		<dict>
-			<key>hash</key>
-			<data>
-			x0k0ll58aEAvpai26maj3eMFAH8=
-			</data>
 			<key>hash2</key>
 			<data>
 			8kprknEZ32W0EW6hWl9eulSy9CVtbFKR+JLyQD6pJgM=
@@ -1365,10 +1312,6 @@
 		</dict>
 		<key>Headers/JLTwsHealthManager.h</key>
 		<dict>
-			<key>hash</key>
-			<data>
-			Gz0UnupkyDR+14HD/oMXTa6G/x0=
-			</data>
 			<key>hash2</key>
 			<data>
 			XmGLWo+IZkMHn8d48MkEWvQi5ZSDFPB7TUmpXjAyjkw=
@@ -1376,10 +1319,6 @@
 		</dict>
 		<key>Headers/JLTwsSupportFuncs.h</key>
 		<dict>
-			<key>hash</key>
-			<data>
-			1z25Nh/MBQgMUPf1j90gu/CjdvU=
-			</data>
 			<key>hash2</key>
 			<data>
 			rWGlCf/HqU8Rc5aafN7WyfIZeBTATX8heBL1jo91rh4=
@@ -1387,10 +1326,6 @@
 		</dict>
 		<key>Headers/JLWatchEnum.h</key>
 		<dict>
-			<key>hash</key>
-			<data>
-			eMr2/gkNQ3EdPrG0RobV+bUH/OU=
-			</data>
 			<key>hash2</key>
 			<data>
 			xV6gKnB4zCamhqm1ZhJtsnj2jKnMaCNexubMKBRyF9w=
@@ -1398,10 +1333,6 @@
 		</dict>
 		<key>Headers/JLWearSync.h</key>
 		<dict>
-			<key>hash</key>
-			<data>
-			5BoNwEEMETcnNHVOzxUzMCsnpQs=
-			</data>
 			<key>hash2</key>
 			<data>
 			G8vTp/Svxk8Y/AW8ZWulCdAYv0bj6dSBFH4GV1l3LxY=
@@ -1409,10 +1340,6 @@
 		</dict>
 		<key>Headers/JLWearSyncCustom.h</key>
 		<dict>
-			<key>hash</key>
-			<data>
-			sNSqTlnwmDx3DHZqyxL270VIDDA=
-			</data>
 			<key>hash2</key>
 			<data>
 			lSUejhDBA3qusUb4BxYjdpKi2QOCHqwaldHQDz7GZK0=
@@ -1420,10 +1347,6 @@
 		</dict>
 		<key>Headers/JLWearSyncFinishModel.h</key>
 		<dict>
-			<key>hash</key>
-			<data>
-			cX2hlPp35ukFz5qReBHysUeiraQ=
-			</data>
 			<key>hash2</key>
 			<data>
 			tnWteLJPLEJ7I47VYxO0VHpcC3Rmsw/Bxgci1rEhjhI=
@@ -1431,10 +1354,6 @@
 		</dict>
 		<key>Headers/JLWearSyncInfoModel.h</key>
 		<dict>
-			<key>hash</key>
-			<data>
-			Y1p8HqaxiUMEqzbWEg2GlIfwgaM=
-			</data>
 			<key>hash2</key>
 			<data>
 			S8zpGUS4YbZtDNNdqTICCaZDznXLFdXcZ+ZKTxdT83U=
@@ -1442,10 +1361,6 @@
 		</dict>
 		<key>Headers/JLWearSyncRealTimeModel.h</key>
 		<dict>
-			<key>hash</key>
-			<data>
-			pzoiNMZQdrax/iqHYU4Fo7Pb4w4=
-			</data>
 			<key>hash2</key>
 			<data>
 			/I1fuKTigGRqzisx7coUJuyFKog3fb5qM5bYEPBAhso=
@@ -1453,21 +1368,13 @@
 		</dict>
 		<key>Headers/JLWearable.h</key>
 		<dict>
-			<key>hash</key>
-			<data>
-			Fslgb9Y4Nu8rS4/L9fSrLn2jCbw=
-			</data>
 			<key>hash2</key>
 			<data>
-			2JVGgqHtDFyRy/9Qte2mcBMOv0v8sNualMa1dPqnev8=
+			93l2/LCvT6z3lXq5sNf68zg8y8KUUW55GHlJ/l1fiBA=
 			</data>
 		</dict>
 		<key>Headers/JLWristLiftDetectionModel.h</key>
 		<dict>
-			<key>hash</key>
-			<data>
-			VzlO6M8h6tGhz5WXRo7s2l3zzDw=
-			</data>
 			<key>hash2</key>
 			<data>
 			WQpz55dOkBBHo+yynSIXqeJhxlHzzHY3QmIPGMl6XNY=
@@ -1475,10 +1382,6 @@
 		</dict>
 		<key>Headers/JL_AlarmClockManager.h</key>
 		<dict>
-			<key>hash</key>
-			<data>
-			NGxszc5x6jmeEiUxtrDg3+HwI6Y=
-			</data>
 			<key>hash2</key>
 			<data>
 			XCidfSb9CWuRKiYhFxDwjKJciKdDh9nwNjNdIMYRZDo=
@@ -1486,21 +1389,13 @@
 		</dict>
 		<key>Headers/JL_Assist.h</key>
 		<dict>
-			<key>hash</key>
-			<data>
-			JmeqEfLSOWlrtfMvA3oj2ZB4vlA=
-			</data>
 			<key>hash2</key>
 			<data>
-			6QbcztusftVvRuOkEEH+xwPBC+QfHfVjy2JNe4WUOIM=
+			NQow6PvoPftiF6wNxpybLYdn7OUJvB2Y9OUxiQi3dkQ=
 			</data>
 		</dict>
 		<key>Headers/JL_BLEAction.h</key>
 		<dict>
-			<key>hash</key>
-			<data>
-			+hqZikenxU0BtDRjRRYsPuPL4uA=
-			</data>
 			<key>hash2</key>
 			<data>
 			Z1rprcGXgLahKuETba/XmrNEgz53KSDkgD4YbsGWUB4=
@@ -1508,32 +1403,20 @@
 		</dict>
 		<key>Headers/JL_BLEKit.h</key>
 		<dict>
-			<key>hash</key>
-			<data>
-			9fqfj5BrRc+lW5T5pvtbhjPbv50=
-			</data>
 			<key>hash2</key>
 			<data>
-			5HCKo2q25H3OX0yRgNctaX2Q3ZPKaAoh1p7c0P2/z64=
+			0yXhOS+3QcdBgrM8dBcZfRUNTDWEYGxUltCzvc/cVJM=
 			</data>
 		</dict>
 		<key>Headers/JL_BLEMultiple.h</key>
 		<dict>
-			<key>hash</key>
-			<data>
-			SECbwMRJWb0nnvQ+sLNT6+7dUzo=
-			</data>
 			<key>hash2</key>
 			<data>
-			qw1uN1+/BG5iuUalCb88gHxkeZBwhx0hw/0KvQAV8mM=
+			lpBupHHm7m9XYG/d+J8YuATnr62zs7Tq/J4f9tTpg50=
 			</data>
 		</dict>
 		<key>Headers/JL_BatchManger.h</key>
 		<dict>
-			<key>hash</key>
-			<data>
-			g/UfKLnDn85sdUiUlpp3FRKcVLU=
-			</data>
 			<key>hash2</key>
 			<data>
 			BVy4mKrQHFQ+TImiQ/kMUWj1SoYRcIj0RwF2y6x+hR4=
@@ -1541,21 +1424,13 @@
 		</dict>
 		<key>Headers/JL_BigDataManager.h</key>
 		<dict>
-			<key>hash</key>
-			<data>
-			0H4OxUB9s3829r2dyeTaPS1pl/Q=
-			</data>
 			<key>hash2</key>
 			<data>
-			C06V9e5hCPXcd+vF7CHrsc2DlqRtWw/EQMmxAPmN6bA=
+			QVZxP/LgKkWqoN6CQCJUMo5R7+MfF2O6I8JTqs3SZ48=
 			</data>
 		</dict>
 		<key>Headers/JL_BinChargeManager.h</key>
 		<dict>
-			<key>hash</key>
-			<data>
-			FkL15pXgiE/VE6XplZ3gup+MXFE=
-			</data>
 			<key>hash2</key>
 			<data>
 			BwlLjYpRS/dafZ0tLDxSdDYM+koBQpcKOIQiTQWUqh8=
@@ -1563,10 +1438,6 @@
 		</dict>
 		<key>Headers/JL_CallManager.h</key>
 		<dict>
-			<key>hash</key>
-			<data>
-			Y9krvMGNbcMiULhJ8lLYcvpD3qM=
-			</data>
 			<key>hash2</key>
 			<data>
 			Bp965bHAhKvTnyPFJRLZgW8mDTqMEVImfk6q0diH8xw=
@@ -1574,10 +1445,6 @@
 		</dict>
 		<key>Headers/JL_CustomManager.h</key>
 		<dict>
-			<key>hash</key>
-			<data>
-			haCZrZKtA7aTCgAb0qmMqhvyyxo=
-			</data>
 			<key>hash2</key>
 			<data>
 			xJcZSXpyYnkMampSGcY5pp156xQXor7R+56KY0A7RwY=
@@ -1585,10 +1452,6 @@
 		</dict>
 		<key>Headers/JL_DeviceLogs.h</key>
 		<dict>
-			<key>hash</key>
-			<data>
-			5wEQXWXiCGR5FukwKM/KeGEXlJY=
-			</data>
 			<key>hash2</key>
 			<data>
 			a8kUhVH/CsuDtjO3GAH84Ruz5BY8Ixy9b4z2Ja7pqHg=
@@ -1596,32 +1459,20 @@
 		</dict>
 		<key>Headers/JL_EntityM.h</key>
 		<dict>
-			<key>hash</key>
-			<data>
-			UoaqQQBLfrwfy6hfZL0ef1dbmnQ=
-			</data>
 			<key>hash2</key>
 			<data>
-			h+7alQwFzH8HZPXhABlmdwdqivrfxGMh8dl4PdmuCzw=
+			+ckukOPzT0WCptGnB4Rv9tuim5+izCKorBLAzg3q9yE=
 			</data>
 		</dict>
 		<key>Headers/JL_FileManager.h</key>
 		<dict>
-			<key>hash</key>
-			<data>
-			8PrvExpwQePfiXzGjePc5IqUPSs=
-			</data>
 			<key>hash2</key>
 			<data>
-			GB6qIBce0gRLJ4POtesYM17BpwuvAkqzgdq0QbmjziE=
+			tO/sj8z1PPODgGJxQpKBJofAWtPWcB7x/jQVwwlOyK8=
 			</data>
 		</dict>
 		<key>Headers/JL_FindDeviceManager.h</key>
 		<dict>
-			<key>hash</key>
-			<data>
-			qxOjwYhKuuEnfm322oe7plaJ4l4=
-			</data>
 			<key>hash2</key>
 			<data>
 			Z4JSpje9l7PvQAI1I58oGF5sV8n0+2lRdQdcnpW84uY=
@@ -1629,10 +1480,6 @@
 		</dict>
 		<key>Headers/JL_FlashOperateManager.h</key>
 		<dict>
-			<key>hash</key>
-			<data>
-			x3BIj8qkUf8JwXtoepylG+EPKzk=
-			</data>
 			<key>hash2</key>
 			<data>
 			3xJk6FxTxrOSWdFQjua0R08Ff8cyuKq83EsxLFtB0OY=
@@ -1640,10 +1487,6 @@
 		</dict>
 		<key>Headers/JL_FmManager.h</key>
 		<dict>
-			<key>hash</key>
-			<data>
-			W0p7UquCvJQIinZWE5n4PvHRKhc=
-			</data>
 			<key>hash2</key>
 			<data>
 			aurIzqq8ihpL5GeTeIISMv7Amo5aVlPLLjbOUT4Em6o=
@@ -1651,10 +1494,6 @@
 		</dict>
 		<key>Headers/JL_FunctionBaseManager.h</key>
 		<dict>
-			<key>hash</key>
-			<data>
-			baIeH2YfB7IK19nSMwpQSKZcFio=
-			</data>
 			<key>hash2</key>
 			<data>
 			whq1ckDVm5YaHpfkje+hX/CP1Ncv34yUU3q2zbhujE4=
@@ -1662,10 +1501,6 @@
 		</dict>
 		<key>Headers/JL_Handle.h</key>
 		<dict>
-			<key>hash</key>
-			<data>
-			zFSVTkZ+4yr5z63H67+UNTqvwMo=
-			</data>
 			<key>hash2</key>
 			<data>
 			5UMvxnQBFNKmKoK1BhObPSUE8WZLL0mQ4A5M82+vIOE=
@@ -1673,10 +1508,6 @@
 		</dict>
 		<key>Headers/JL_LRCManager.h</key>
 		<dict>
-			<key>hash</key>
-			<data>
-			RsTyjW9+uOT+OM15OqSvqVtIz1o=
-			</data>
 			<key>hash2</key>
 			<data>
 			b5eJch2086yG6gT39FHQdRkKb9yCCfYfqBmtk+SwRXs=
@@ -1684,10 +1515,6 @@
 		</dict>
 		<key>Headers/JL_LightManager.h</key>
 		<dict>
-			<key>hash</key>
-			<data>
-			nLhad5wf0X5KhF8jwJGmk67xJz8=
-			</data>
 			<key>hash2</key>
 			<data>
 			LSbD5SkwqrTGQph50O/yVsBYbsY33ugjzMupU1cbR/o=
@@ -1695,10 +1522,6 @@
 		</dict>
 		<key>Headers/JL_MSG_Func.h</key>
 		<dict>
-			<key>hash</key>
-			<data>
-			ZDanAXjZnIVx9bl4t/ybkPUtUuE=
-			</data>
 			<key>hash2</key>
 			<data>
 			EGaCo3aE+ni4oIzWSa3Y4dgv8BqQR1i/DdTN4Laeivk=
@@ -1706,10 +1529,6 @@
 		</dict>
 		<key>Headers/JL_MSG_Weather.h</key>
 		<dict>
-			<key>hash</key>
-			<data>
-			U/13swPtdTgYt8x/VmKsWFEPdiE=
-			</data>
 			<key>hash2</key>
 			<data>
 			nusUgc6cQjsAciBaQQW0bOy+bOLEY24LpTuNVTUNGUo=
@@ -1717,21 +1536,13 @@
 		</dict>
 		<key>Headers/JL_ManagerM.h</key>
 		<dict>
-			<key>hash</key>
-			<data>
-			CCCYqknn4+UMFuzdCljyqq8ZDoI=
-			</data>
 			<key>hash2</key>
 			<data>
-			ShggDNasxnLJdt0lVaj5weA1svKQ93rzuenaxliDqng=
+			oJQEwJ2W8ykTWRWOqW7rfDa3LNwKSi+npH+uijU43Xg=
 			</data>
 		</dict>
 		<key>Headers/JL_MusicControlManager.h</key>
 		<dict>
-			<key>hash</key>
-			<data>
-			iSATrK5dSthYmsJg5J2nlY8slKE=
-			</data>
 			<key>hash2</key>
 			<data>
 			C6xtl2G9hat06vRy9a7rpz3j8K7uyVrKHuCiT7Zm2yw=
@@ -1739,10 +1550,6 @@
 		</dict>
 		<key>Headers/JL_NFC.h</key>
 		<dict>
-			<key>hash</key>
-			<data>
-			JS5Uh61khe7PRMUYUhOBXtHYzbM=
-			</data>
 			<key>hash2</key>
 			<data>
 			sIxEX/BPxGs/1/zE8VgiF+Nf+SZ03bGtUkah3ldiquY=
@@ -1750,21 +1557,13 @@
 		</dict>
 		<key>Headers/JL_OpCode.h</key>
 		<dict>
-			<key>hash</key>
-			<data>
-			0FgqORHvycdKp93cl4la0voPY50=
-			</data>
 			<key>hash2</key>
 			<data>
-			KzYv4a2p4NC6diPGqSlpynrFWlTaBOR77dvMwl+zKL8=
+			i5lLa/uxj9d8qFeo/JfYHldjBJCiK069XQIpMm/VojY=
 			</data>
 		</dict>
 		<key>Headers/JL_RCSP.h</key>
 		<dict>
-			<key>hash</key>
-			<data>
-			YjyjnC3n9s3uFsep6u9MxZlmnic=
-			</data>
 			<key>hash2</key>
 			<data>
 			ubjhq5pzBlDEgjstlfwuGoSYV/dl3abKWv4eS9ju4y4=
@@ -1772,10 +1571,6 @@
 		</dict>
 		<key>Headers/JL_SDM_AirPressure.h</key>
 		<dict>
-			<key>hash</key>
-			<data>
-			AwfP1CuXtweh7EQz0HlW/lz2oZ4=
-			</data>
 			<key>hash2</key>
 			<data>
 			SDfosgZLq5d7xxiCW0Z5BTyP7U3CZHDAObWMK/KeIR0=
@@ -1783,10 +1578,6 @@
 		</dict>
 		<key>Headers/JL_SDM_Altitude.h</key>
 		<dict>
-			<key>hash</key>
-			<data>
-			Owc+Nl/fitRERR7nJE6uc5qd+hs=
-			</data>
 			<key>hash2</key>
 			<data>
 			WXlSTtTMC2/yrelPfE167zyNVAkyn8m/Gebp9jLTle0=
@@ -1794,10 +1585,6 @@
 		</dict>
 		<key>Headers/JL_SDM_Header.h</key>
 		<dict>
-			<key>hash</key>
-			<data>
-			U/0eLMt22CEwFBszCFcEUzTp8DQ=
-			</data>
 			<key>hash2</key>
 			<data>
 			3KFFyn+1NSWMgd5OoNuOMent310WaIJU4IDNm42k1Jc=
@@ -1805,10 +1592,6 @@
 		</dict>
 		<key>Headers/JL_SDM_HeartRate.h</key>
 		<dict>
-			<key>hash</key>
-			<data>
-			H/bqbk02QFbcIpKW5PYWhuMgvss=
-			</data>
 			<key>hash2</key>
 			<data>
 			N7sakJKvt/AY7O/fpoh58csmYbyraQgiziCCHkvJYIU=
@@ -1816,10 +1599,6 @@
 		</dict>
 		<key>Headers/JL_SDM_MaxOxg.h</key>
 		<dict>
-			<key>hash</key>
-			<data>
-			TIglezXCUNzKVtOpKEBXIvMRQvU=
-			</data>
 			<key>hash2</key>
 			<data>
 			dgZR14/o0DprbG/f9yqk/uNTUfEKpaLA877KeBC5tyc=
@@ -1827,10 +1606,6 @@
 		</dict>
 		<key>Headers/JL_SDM_MoveSteps.h</key>
 		<dict>
-			<key>hash</key>
-			<data>
-			mLWe93aq9tmomm3iK5Zm9VD3P8E=
-			</data>
 			<key>hash2</key>
 			<data>
 			aAPrX4LY5jEbifgHGzZ7WjAivHajz69lNMtluexLhDA=
@@ -1838,10 +1613,6 @@
 		</dict>
 		<key>Headers/JL_SDM_OxSaturation.h</key>
 		<dict>
-			<key>hash</key>
-			<data>
-			7cYKmgvn1Ui3R9NtaVPHb8bkQaw=
-			</data>
 			<key>hash2</key>
 			<data>
 			OjTMxAr4jaFNjO13425u4poQd1fYe8Tg0TKNzwZK0Vc=
@@ -1849,10 +1620,6 @@
 		</dict>
 		<key>Headers/JL_SDM_RecTime.h</key>
 		<dict>
-			<key>hash</key>
-			<data>
-			kuwtX2H7QkbDx6DydCjAlwh931A=
-			</data>
 			<key>hash2</key>
 			<data>
 			cLWfo8URGQerXIk/O/oK1CYfBdqyHQJnJ2KsqIS1NGg=
@@ -1860,10 +1627,6 @@
 		</dict>
 		<key>Headers/JL_SDM_SportMessage.h</key>
 		<dict>
-			<key>hash</key>
-			<data>
-			IoxfEgehBG3USIIphI4Yx0N09MM=
-			</data>
 			<key>hash2</key>
 			<data>
 			KzvGsrc3IuBU3Q8VNyFeI7ohjtU/EXTRMootvcghYbI=
@@ -1871,10 +1634,6 @@
 		</dict>
 		<key>Headers/JL_SDM_Stress.h</key>
 		<dict>
-			<key>hash</key>
-			<data>
-			67OcCO4EzxFuCqhI0zO8tTGpjRA=
-			</data>
 			<key>hash2</key>
 			<data>
 			vWfOWfJEiVOyqhajvaTujRnH+XnLzwks6mh3ZjT9iXw=
@@ -1882,10 +1641,6 @@
 		</dict>
 		<key>Headers/JL_SDM_TrainLoad.h</key>
 		<dict>
-			<key>hash</key>
-			<data>
-			bNW/qyqHaI6UR/IUZ5HwlVcYMqk=
-			</data>
 			<key>hash2</key>
 			<data>
 			nnPGLOqtWDz/DPLn7dVN79tDYFm7f52qcJe1MeDotMQ=
@@ -1893,10 +1648,6 @@
 		</dict>
 		<key>Headers/JL_SmallFileManager.h</key>
 		<dict>
-			<key>hash</key>
-			<data>
-			KPAzLX4K/vzroFuHVFvf2BJs6Fg=
-			</data>
 			<key>hash2</key>
 			<data>
 			T7dgNGdyRj9bWAoSCGg5YewZb8CVCBmuSDc6wNgKXqs=
@@ -1904,10 +1655,6 @@
 		</dict>
 		<key>Headers/JL_SoundCardManager.h</key>
 		<dict>
-			<key>hash</key>
-			<data>
-			lcD5hFPFvd7rx6OJYlG7c8vmG6o=
-			</data>
 			<key>hash2</key>
 			<data>
 			YAinCHWDhOcb/jGOUcUHjOaALdssIF99F8A3nYskfkw=
@@ -1915,10 +1662,6 @@
 		</dict>
 		<key>Headers/JL_SpeechAIttsHandler.h</key>
 		<dict>
-			<key>hash</key>
-			<data>
-			/1JVZ7+TKa3eaVQ8Atn8AtNO63M=
-			</data>
 			<key>hash2</key>
 			<data>
 			mjceOlt/1EYraAzrzpg1skVBl6OYYxtJ2qQkwPTXIJI=
@@ -1926,32 +1669,20 @@
 		</dict>
 		<key>Headers/JL_SpeexManager.h</key>
 		<dict>
-			<key>hash</key>
-			<data>
-			y4YdUUnbeQpH4u+Woye3yaYsQNM=
-			</data>
 			<key>hash2</key>
 			<data>
-			Xex7n9mos+U/wl5rnzyRCqo/gVn5Wal3mdeMhaTKZZE=
+			cXKDU3p/fh9USOnqGE1FnNwiZL5MBO4dLR1YJUaa3fw=
 			</data>
 		</dict>
 		<key>Headers/JL_SystemEQ.h</key>
 		<dict>
-			<key>hash</key>
-			<data>
-			/7uh88rbOld2qDwKfN1fsCMmc+g=
-			</data>
 			<key>hash2</key>
 			<data>
-			9sJya7O8ws4pP92e3ubrWmauOOv6S+JmF7o3oILphww=
+			QmN8BjtSlV7Ik0i1tbrg3ZhgAoUd81GC8GyGJMLrmjk=
 			</data>
 		</dict>
 		<key>Headers/JL_SystemTime.h</key>
 		<dict>
-			<key>hash</key>
-			<data>
-			psSlGdWLxpRL9VRcyTVKJDjW+ek=
-			</data>
 			<key>hash2</key>
 			<data>
 			nlvlTX46ik7b2VBv23tMNGccW97ruFU9r8zjNzybIvk=
@@ -1959,43 +1690,27 @@
 		</dict>
 		<key>Headers/JL_SystemVolume.h</key>
 		<dict>
-			<key>hash</key>
-			<data>
-			3QMUuvqZ1TPUMHZr26rqQVdf4hI=
-			</data>
 			<key>hash2</key>
 			<data>
-			gy3XB9wLcbETplW+9ACExzwC4eeyQEb/oFNufvLPh5c=
+			lA9DMYD2CnmK9bTsGG/Mj6jvVv1HjhdOC2QdK9AZGgM=
 			</data>
 		</dict>
 		<key>Headers/JL_Tools.h</key>
 		<dict>
-			<key>hash</key>
-			<data>
-			VKwguP48VGX961vA/uqC26vyuGE=
-			</data>
 			<key>hash2</key>
 			<data>
-			k7jwF0tZ2Vcfpa/zAer+scYCExtW77dEcnONdd/Qfqs=
+			QjDftMtNGd2PgMAw/4QM8P2pAYeq93oLbb51YIErwVk=
 			</data>
 		</dict>
 		<key>Headers/JL_TwsManager.h</key>
 		<dict>
-			<key>hash</key>
-			<data>
-			oj2UkJe8eSmFh+W8mERD9j5mXP0=
-			</data>
 			<key>hash2</key>
 			<data>
-			3r8kAsxCHWyYNdzZW0dpKcrkI0g5/hPRPNXtCMsi2bc=
+			FIODmIGijmRN2koo2vdnFNLf0AhT/2g9gqUGMiZBvtM=
 			</data>
 		</dict>
 		<key>Headers/JL_TypeEnum.h</key>
 		<dict>
-			<key>hash</key>
-			<data>
-			7KiFpJt/7mcYoGjpK3+1sjQAor4=
-			</data>
 			<key>hash2</key>
 			<data>
 			np8Pwl2PZc+tdT9ugnlcslxgw9ngo1nXxw/9riKc9qQ=
@@ -2003,10 +1718,6 @@
 		</dict>
 		<key>Headers/JL_WatchProtocol.h</key>
 		<dict>
-			<key>hash</key>
-			<data>
-			+ZxUVZD+pxrman+io+WwJiI7geE=
-			</data>
 			<key>hash2</key>
 			<data>
 			wKe/lEVXOomoDa1pffBgfc59MtAK37WzeSAAz9WTqck=
@@ -2014,10 +1725,6 @@
 		</dict>
 		<key>Headers/JL_WatchSyncProtocol.h</key>
 		<dict>
-			<key>hash</key>
-			<data>
-			hSHKnLfFbr79HRSw02o2hrnE87s=
-			</data>
 			<key>hash2</key>
 			<data>
 			ckNSF3KndBZKOKZu4kljJZVh9RwjcEbz+cSwvTVg4Eg=
@@ -2025,10 +1732,6 @@
 		</dict>
 		<key>Headers/JL_vad.h</key>
 		<dict>
-			<key>hash</key>
-			<data>
-			bmh/o2T+sVZ/M8mqSYZeAPL4hpc=
-			</data>
 			<key>hash2</key>
 			<data>
 			SSpFdCJvsyWAEsGxM0x66CmvgbESwyZZI6u9cResuYE=
@@ -2036,10 +1739,6 @@
 		</dict>
 		<key>Headers/JLeSimManager.h</key>
 		<dict>
-			<key>hash</key>
-			<data>
-			oZyAgO8UIoqjm+2kAvrzAzFzS3U=
-			</data>
 			<key>hash2</key>
 			<data>
 			qG5SBG40Tf5Ii9lQxvzqtnybMcO/gYsKsTqIMy4XepE=
@@ -2047,10 +1746,6 @@
 		</dict>
 		<key>Headers/JLwSettingModel.h</key>
 		<dict>
-			<key>hash</key>
-			<data>
-			x8fkySafqtBLHOqtwZvMFENfZ58=
-			</data>
 			<key>hash2</key>
 			<data>
 			SUukDWhP8r4k/4qV+jXJVl4WBDHoa3Sa9duZGMY/lGQ=
@@ -2058,10 +1753,6 @@
 		</dict>
 		<key>Headers/NSData+ToUnit.h</key>
 		<dict>
-			<key>hash</key>
-			<data>
-			McQUGE4naXVF5ql2tooqiTd+7Yc=
-			</data>
 			<key>hash2</key>
 			<data>
 			tKg0idkIajB88qeOPShazqcNg3XOn0MbLX/1GC6JgrU=
@@ -2069,10 +1760,6 @@
 		</dict>
 		<key>Headers/NSObject+JLTools.h</key>
 		<dict>
-			<key>hash</key>
-			<data>
-			t/QDlFLrTuBrGlDlBh0bE3R0JmE=
-			</data>
 			<key>hash2</key>
 			<data>
 			IpAVxi9qJ1Q3rxveSGr5hf73WZl+f6a7HFFqAqea+LU=
@@ -2080,10 +1767,6 @@
 		</dict>
 		<key>Headers/NfcModel.h</key>
 		<dict>
-			<key>hash</key>
-			<data>
-			WXYs4dshALOjJ1F1tCDKotxcs/M=
-			</data>
 			<key>hash2</key>
 			<data>
 			tAMSsAd1QRvK8JLtR684Ug4AvjF/gJa2dhIZharHO1o=
@@ -2091,10 +1774,6 @@
 		</dict>
 		<key>Headers/RTC_RingInfo.h</key>
 		<dict>
-			<key>hash</key>
-			<data>
-			xZOJbHsy3RLLeM5Jh6waRMrAo44=
-			</data>
 			<key>hash2</key>
 			<data>
 			9rkHMvU6TK25JBAVknO2OPGrLrHCTAFXlNC5QRKSjNo=
@@ -2102,13 +1781,16 @@
 		</dict>
 		<key>Modules/module.modulemap</key>
 		<dict>
-			<key>hash</key>
-			<data>
-			ksULlN/jw1ds9CMKoL2JmSfl9y8=
-			</data>
 			<key>hash2</key>
 			<data>
 			GmqS29lJ4xfkc+4xaB0gHt7wDmcUyPJ9ANAIq1ETqTw=
+			</data>
+		</dict>
+		<key>PrivacyInfo.xcprivacy</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			MKVacFkh0qhgwvmNeJ/+oDJ1mUB+/zrLUgtWxA2fHfA=
 			</data>
 		</dict>
 	</dict>

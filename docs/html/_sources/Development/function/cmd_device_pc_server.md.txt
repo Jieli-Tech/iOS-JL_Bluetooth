@@ -1,0 +1,197 @@
+# 2.18 PC 从机模式
+
+## 2.18.1 功能描述
+
+PC 从机模式功能可调用功能设置相关 RCSP 的底层接口，通过 0x07/0x08/0x09 等命令进行获取/设置和推送等，其功能在于控制设备端的播放状态、上下曲。
+
+---
+
+## 2.18.2 更新 PC 从机模式
+
+### 接口说明
+
+```objectivec
+/// 更新PC从机模式
+/// - Parameter pcServerModel: PC Server
+- (void)updatePcServerModel:(JLModelPCServer *)pcServerModel;
+```
+
+### ViewModel 调用代码示例
+
+```swift
+let pcServerModelListen = PublishSubject<JLModelPCServer>()
+
+extension SpdifPcViewModel: JLSpdifPCProtocol {
+    func updatePcServerModel(_ pcServerModel: JLModelPCServer) {
+        self.pcServerModelListen.onNext(pcServerModel)
+    }
+}
+```
+
+### UI 层调用代码示例
+
+```swift
+SpdifPcViewModel.share.pcServerModelListen.subscribe() { [weak self] model in
+    guard let `self` = self else { return }
+    if model.playStatus {
+        // 更新播放暂停按钮，播放状态下的图片
+    } else {
+        // 更新播放暂停按钮，暂停状态下的图片
+    }
+}.disposed(by: disposeBag)
+```
+
+---
+
+## 2.18.3 获取 PC 从机模式的状态
+
+### 接口说明
+
+```objectivec
+/// 获取PC从机模式的状态
+/// - Parameter manager: 设备对象
+/// - Parameter callBack: 回调
+- (void)getPcServerStatus:(JL_ManagerM *)manager callBack:(JL_CMD_RESPOND)callBack;
+```
+
+### ViewModel 调用代码示例
+
+```swift
+let manager = JLSpdifPCManager()
+
+func getPcServiceStatus(_ mgr: JL_EntityM? = nil) {
+    if mgr == nil {
+        guard let mgr = JL_RunSDK.sharedMe().mBleEntityM?.mCmdManager else { return }
+        manager.getPcServerStatus(mgr) { _, _, _ in
+        }
+    } else {
+        manager.getPcServerStatus(mgr!.mCmdManager) { _, _, _ in
+        }
+    }
+}
+```
+
+---
+
+## 2.18.4 设置 PC 从机模式的播放状态
+
+### 接口说明
+
+```objectivec
+/// 设置PC从机模式的播放状态
+/// - Parameter status: 播放状态
+/// - Parameter manager: 设备对象
+/// - Parameter callBack: 回调
+- (void)setPcServerPlayStatus:(BOOL)status Manager:(JL_ManagerM *)manager callBack:(JL_CMD_RESPOND)callBack;
+```
+
+### ViewModel 调用代码示例
+
+```swift
+func setPCPlayStatus() {
+    guard let mgr = JL_RunSDK.sharedMe().mBleEntityM?.mCmdManager else { return }
+    let manager = JLSpdifPCManager()
+    let status = manager.pcServerModel.playStatus
+    manager.setPcServerPlayStatus(!status, manager: mgr) { status, _, _ in
+        if status == .success {
+            self.manager.pcServerModel.playStatus = !self.manager.pcServerModel.playStatus
+            self.pcServerModelListen.onNext(self.manager.pcServerModel)
+        }
+    }
+}
+```
+
+### UI 层调用代码示例
+
+```swift
+func pcPPState() {
+    SpdifPcViewModel.share.setPCPlayStatus()
+}
+```
+
+---
+
+## 2.18.5 设置 PC 从机模式的操作类型
+
+### 接口说明
+
+```objectivec
+/// 设置PC从机模式的操作类型
+/// - Parameter type: 操作类型
+/// - Parameter manager: 设备对象
+/// - Parameter callBack: 回调
+- (void)setPcServerAction:(JLPcServerOpType)type Manager:(JL_ManagerM *)manager callBack:(JL_CMD_RESPOND)callBack;
+```
+
+### 操作类型
+
+| 类型 | 说明 |
+|------|------|
+| `previous` | 上一曲 |
+| `next` | 下一曲 |
+
+### ViewModel 调用代码示例
+
+```swift
+func pcNextOrPrivious(_ type: JLPcServerOpType) {
+    guard let mgr = JL_RunSDK.sharedMe().mBleEntityM?.mCmdManager else { return }
+    let manager = JLSpdifPCManager()
+    manager.setPcServerAction(type, manager: mgr, callBack: { status, _, _ in
+    })
+}
+```
+
+### UI 层调用代码示例
+
+```swift
+func pcPrivious() {
+    SpdifPcViewModel.share.pcNextOrPrivious(.previous)
+}
+
+func pcNext() {
+    SpdifPcViewModel.share.pcNextOrPrivious(.next)
+}
+```
+
+---
+
+## 2.18.6 USB 在线状态
+
+PC 从机模式通过 USB 接入主机时，设备会在系统信息扩展区上报 USB 在线状态与 VID/PID。
+这些字段挂在设备模型 `JLModel_Device` 上，随设备信息一起刷新，可直接 KVO 监听：
+
+| 属性 | 类型 | 说明 |
+|------|------|------|
+| `pcSlaveUSBOnline` | BOOL | PC 从机模式的 USB 在线状态（V1.15.0 新增） |
+| `usbVid` | uint16_t | USB VID，设备支持 PC 从机模式时由扩展区上报 |
+| `usbPid` | uint16_t | USB PID，设备支持 PC 从机模式时由扩展区上报 |
+
+```swift
+let deviceModel = manager.outputDeviceModel()
+if deviceModel.pcSlaveUSBOnline {
+    // USB 已接入主机，可展示 PC 从机模式相关控制
+} else {
+    // 未接入 USB，隐藏或置灰相关入口
+}
+```
+
+```objc
+// 监听 USB 在线状态变化
+[[manager outputDeviceModel] addObserver:self
+                              forKeyPath:@"pcSlaveUSBOnline"
+                                 options:NSKeyValueObservingOptionNew
+                                 context:nil];
+```
+
+> **注意**：`usbVid` / `usbPid` 只有在设备支持 PC 从机模式、且扩展区携带这两个字段时才有意义；
+> 为 0 时应视为「未上报」，不要用来判断设备能力。详见《[常见问题（FAQ）](../../Other/faq.md)》2.2。
+
+---
+
+## 2.18.7 注意事项
+
+1. **RCSP 命令**：使用 0x07/0x08/0x09 等命令进行获取/设置和推送
+2. **播放控制**：支持播放/暂停状态控制
+3. **曲目切换**：支持上一曲/下一曲操作
+4. **状态监听**：通过 `JLSpdifPCProtocol` 协议监听状态变化
+

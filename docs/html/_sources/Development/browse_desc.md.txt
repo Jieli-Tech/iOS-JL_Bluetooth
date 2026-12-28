@@ -1,0 +1,1033 @@
+# 3. 目录浏览
+
+## 3.1 功能描述
+
+对设备端的 SD 卡或者 U 盘（以及 Flash 等外置存储设备）进行目录浏览。通过该功能可以：
+
+- 读取并展示设备存储上的**文件夹**与**文件**
+- 向下**进入子目录**、向上**返回父目录**
+- 在同一个目录中**分页加载更多**数据
+- **点播**目录中的音乐等媒体文件（播放成功回调）
+- 配合 `JL_FileManager` 的其他接口完成**文件删除、内容读取、上传**等扩展操作
+
+> **注意：** 目录浏览是普通文件传输的一部分。如需了解完整的文件传输功能（包括文件上传、下载、删除等），请参考 [普通文件传输](./function/cmd_device_file_transport.md)。
+
+### 3.1.1 涉及的核心类
+
+| 类名 | 作用 |
+|------|------|
+| `JL_FileManager` | 文件浏览与下载、上传、删除等操作的**管理类** |
+| `JLModel_File` | 单个文件 / 文件夹的**数据模型** |
+| `JLModel_Device` / `JLModelCardInfo` | 提供设备支持的存储卡信息及各存储卡文件**句柄** |
+
+### 3.1.2 核心类 `JL_FileManager` 说明
+
+`JL_FileManager` 继承自 `JL_FunctionBaseManager`，可通过设备命令管理器 `mCmdManager` 获取：
+
+```objc
+JL_ManagerM *manager = [JL_RunSDK sharedMe].mBleEntityM.mCmdManager;
+JL_FileManager *fileManager = manager.mFileManager;
+```
+
+**常用属性：**
+
+| 属性 | 说明 |
+|------|------|
+| `maxTimeout` | 命令超时时间 |
+| `isOtherEncode` | 大文件名是否使用其他编码（默认 `NO`） |
+| `encodeType` | 大文件名使用的编码（默认 `NSUTF16LittleEndianStringEncoding`） |
+
+---
+
+## 3.2 数据模型与枚举
+
+### 3.2.1 `JLModel_File` 数据模型
+
+| 属性 | 类型 | 说明 |
+|------|------|------|
+| `fileType` | `JL_BrowseType` | 文件类型：文件夹 / 文件 |
+| `cardType` | `JL_CardType` | 所在存储卡类型 |
+| `fileClus` | `uint32_t` | 文件簇号 |
+| `fileIndex` | `uint16_t` | 文件索引 |
+| `fileHandle` | `NSString` | 文件承载的存储卡句柄（十六进制字符串） |
+| `fileName` | `NSString` | 文件 / 文件夹名称 |
+| `folderName` | `NSString` | 文件夹名称 |
+| `pathData` | `NSData?` | 路径数据（用于层级判断） |
+
+### 3.2.2 枚举：`JL_BrowseType`（文件类型）
+
+| 枚举值 | 值 | 说明 |
+|--------|----|------|
+| `JL_BrowseTypeFolder` | 0 | 文件夹 |
+| `JL_BrowseTypeFile` | 1 | 文件 |
+
+### 3.2.3 枚举：`JL_CardType`（存储卡类型）
+
+| 枚举值 | 值 | 说明 |
+|--------|----|------|
+| `JL_CardTypeUSB` | 0 | USB |
+| `JL_CardTypeSD_0` | 1 | SD 卡槽 0 |
+| `JL_CardTypeSD_1` | 2 | SD 卡槽 1 |
+| `JL_CardTypeFLASH` | 3 | Flash |
+| `JL_CardTypeLineIn` | 4 | LineIn |
+| `JL_CardTypeFLASH2` | 5 | Flash 2 |
+| `JL_CardTypeFLASH3` | 6 | Flash 3 |
+| `JL_CardTypeReservedArea` | 7 | 保留区域 |
+
+### 3.2.4 枚举：`JL_BrowseReason`（目录浏览回调原因）
+
+| 枚举值 | 值 | 说明 |
+|--------|----|------|
+| `JL_BrowseReasonCommandEnd` | 0 | 读取完当前命令请求的文件（一次 `cmdBrowseModel` 请求的数据返回完毕） |
+| `JL_BrowseReasonFolderEnd` | 1 | 读取完当前目录的所有文件 |
+| `JL_BrowseReasonPlaySuccess` | 2 | 点播成功 |
+| `JL_BrowseReasonBusy` | 3 | 设备繁忙 |
+| `JL_BrowseReasonDataFail` | 4 | 目录数据发送失败 |
+| `JL_BrowseReasonReading` | 0x0f | 正在读取中（会分批携带数据） |
+| `JL_BrowseReasonUnknown` | 0x10 | 未知原因 |
+
+---
+
+## 3.3 功能流程
+
+目录浏览的整体流程如下：
+
+1. **获取存储卡信息**：通过系统信息命令获取设备支持的存储卡（`cardInfo.cardArray`），确保目标卡已在线。
+2. **设置当前存储设备**：使用 `setCurrentFileHandleType:` 指定要浏览的存储卡。
+3. **构造根目录模型**：创建 `JLModel_File` 作为根目录（`cardType`、`fileHandle` 对应目标卡）。
+4. **发起浏览**：调用 `cmdBrowseModel:Number:Result:` 发起目录读取请求。
+5. **监听目录数据**：通过 `cmdBrowseMonitorResult:` 接收分级回调：
+   - `.reading`：分批收到数据（需累计 / 刷新列表）
+   - `.commandEnd`：一次请求的数据读取完毕（如有剩余可再次请求继续分页）
+   - `.folderEnd`：整个目录读取完毕
+6. **进入 / 返回目录**：点击文件夹继续 `cmdBrowseModel`；点击层级标题返回父级。
+7. **点播文件**：对 `fileType == .file` 的模型再次发起浏览即触发点播，成功后回调 `.playSuccess`。
+
+### 3.3.1 增量刷新与目录缓存（Refresh）
+
+普通浏览按设备返回顺序读取目录；`Refresh:YES` 会保留已缓存的目录内容，只向设备请求缓存之后的新增条目，适合录音文件、下载记录等需要频繁检查新增文件的场景。
+
+```objc
+// 普通浏览：首次读取或需要完整目录时使用
+[fileManager cmdBrowseModel:folder Number:20 Result:^(JL_CMDStatus status, uint8_t sn, NSData *data) {}];
+
+// 增量刷新：保留缓存内容，仅请求新增条目
+[fileManager cmdBrowseModel:folder Number:20 Refresh:YES Result:^(JL_CMDStatus status, uint8_t sn, NSData *data) {}];
+
+// 清除指定目录缓存：目录结构变化或需要全量重读时使用
+[fileManager cmdCleanCacheWithModel:folder];
+```
+
+| 场景 | 回调结果 |
+|------|----------|
+| 设备无新增 | `.folderEnd`，`array` 为缓存内容 |
+| 设备有新增 | `.reading` 追加新条目，随后 `.folderEnd` 返回完整数组 |
+| 首次浏览 / 无缓存 | 与普通浏览一致，从第一条开始读取 |
+| 需要全量重读 | 先 `cmdCleanCacheWithModel:` 清理目标目录缓存，再发起浏览 |
+
+```mermaid
+flowchart TD
+    A[发起 cmdBrowseModel Refresh:YES] --> B{该目录已有缓存?}
+    B -- 否 --> C[从第一条向设备请求]
+    B -- 是 --> D[返回缓存内容 + 从缓存数量+1 请求]
+    C --> E{设备还有数据?}
+    D --> E
+    E -- 有 --> F[追加条目并回调 Reading]
+    F --> E
+    E -- 无 --> G[回调 FolderEnd]
+```
+
+**缓存策略：**
+
+- 增量刷新只在缓存后追加，不主动感知设备端删除
+- 设备格式化、目录重建后，调用 `cmdCleanCacheWithModel:` 清理目标目录缓存再重新浏览
+- 缓存按「存储卡 + 目录」隔离，清理一个目录不影响其他目录
+- 根目录缓存建议仅用于首次定位目标目录；拿到目标目录的 `fileClus` / `fileHandle` 后可缓存目录模型，后续直接刷新目标目录，避免每次从根目录逐层遍历
+
+> **常见问题**：增量刷新后仍能看到设备端已删除的文件，属于设计行为（只追加、不感知删除），
+> 处理方式见《[常见问题（FAQ）](../Other/faq.md)》4.1。
+
+### 3.3.2 录音文件同步推荐流程
+
+录音文件同步只需要获取新增文件时，推荐缓存录音目录簇号，后续直接增量刷新录音目录：
+
+```mermaid
+flowchart TD
+    A[开始同步] --> B{已缓存录音目录簇号?}
+    B -- 是 --> C[直接浏览录音目录 Refresh:YES]
+    B -- 否 --> D[浏览根目录定位录音目录]
+    D --> E[记录录音目录簇号]
+    C --> F{目录浏览成功?}
+    F -- 否 --> G[清录音目录与根目录缓存]
+    G --> D
+    F -- 是 --> H[得到最新录音文件列表]
+    E --> H
+    H --> I[与本地记录按簇号比对]
+    I --> J[只下载缺失文件]
+```
+
+**要点：**
+
+1. 首次同步从根目录逐层定位录音目录，记录录音目录模型的 `fileClus` / `fileHandle`
+2. 后续启动直接用缓存的目录模型发起 `Refresh:YES`，只请求新增录音文件
+3. 浏览失败时清理录音目录与根目录缓存，回到根目录重新定位
+4. 下载前按 `fileClus` 与本地已下载记录比对，只下载缺失文件，避免重复传输
+
+---
+
+## 3.4 示例代码（Objective-C，完整封装示例）
+
+> 以下为杰理官方推荐的文件浏览封装（`DMusicHandler`），完整覆盖了目录缓存、层级导航、分页、点播等能力。使用 iOS 的原生语言 Objective-C 实现，可直接作为业务参考模板。
+
+### 3.4.1 示例代码（监听回调）
+
+```objc
+[[[JL_RunSDK sharedMe] mBleEntityM].mCmdManager cmdBrowseMonitorResult:^(NSArray * _Nullable array, JL_BrowseReason reason) {
+switch (reason) {
+    case JL_BrowseReasonReading:{
+        [wself updateData:array];
+
+        NSLogEx(@"正在读取:%lu",(unsigned long)array.count);
+    }break;
+    case JL_BrowseReasonCommandEnd:{
+        [wself updateData:array];
+        self->reqNum-=10;
+        if (self->reqNum>0) {
+            [wself request:self->reqModel];
+        }
+        NSLogEx(@"读取命令结束:%lu delegate:%@",(unsigned long)array.count,self->_delegate);
+    }break;
+    case JL_BrowseReasonFolderEnd:{
+        [wself updateData:array];
+
+        if (array.count == 0 && self->reqNum != -1) {
+            if ([self->_delegate respondsToSelector:@selector(dmHandleWithItemModelArray:)]) {
+                [self->_delegate dmHandleWithItemModelArray:array];
+            }
+        }
+        self->reqNum = -1;
+        NSLogEx(@"目录读取结束:%lu delegate:%@",(unsigned long)array.count,self->_delegate);
+    }break;
+    case JL_BrowseReasonBusy:{
+        NSLogEx(@"设备在忙");
+    }break;
+    case JL_BrowseReasonDataFail:{
+        NSLogEx(@"数据读取失败");
+    }break;
+    case JL_BrowseReasonPlaySuccess:{
+        [wself updatePlay];
+        self->playItem = NO;
+        NSLogEx(@"播放成功");
+    }break;
+    case JL_BrowseReasonUnknown:{
+        NSLogEx(@"未知错误");
+        self->reqNum = -1;
+        self->playItem = NO;
+        [self requestWith:self->reqModel Number:10];
+    }
+    default:
+        break;
+}
+}];
+```
+
+### 3.4.2 相关接口
+
+```objc
+typedef NS_ENUM(UInt8, JL_FileOperationEnvironmentType) {
+    JL_FileOperationEnvironmentTypeBigFileTransmission      = 0x00, //大文件传输
+    JL_FileOperationEnvironmentTypeDeleteFile               = 0x01, //删除文件
+    JL_FileOperationEnvironmentTypeFormatting               = 0x02, //格式化
+    JL_FileOperationEnvironmentTypeFatfsTransmission        = 0x03, //FAT文件传输
+};
+typedef NS_ENUM(UInt8, JL_DeleteFileLastType) {
+    JL_DeleteFileLastTypeIsNotLast                  = 0x00, //不是最后一个文件
+    JL_DeleteFileLastTypeIsLast                     = 0x01, //是最后一个文件
+};
+typedef NS_ENUM(UInt8, JL_BrowseReason) {
+    JL_BrowseReasonCommandEnd       = 0,    //读取完当前命令请求的文件
+    JL_BrowseReasonFolderEnd        = 1,    //读取完当前目录的文件
+    JL_BrowseReasonPlaySuccess      = 2,    //点播成功
+    JL_BrowseReasonBusy             = 3,    //设备繁忙
+    JL_BrowseReasonDataFail         = 4,    //目录数据发送失败
+    JL_BrowseReasonReading          = 0x0f, //正在读取中
+    JL_BrowseReasonUnknown,                 //未知原因
+};
+typedef NS_ENUM(UInt8, JL_FileContentResult) {
+    JL_FileContentResultStart       = 0x00, //开始传输
+    JL_FileContentResultReading     = 0x01, //正在读取
+    JL_FileContentResultEnd         = 0x02, //读取结束
+    JL_FileContentResultCancel      = 0x03, //取消读取
+    JL_FileContentResultFail        = 0x04, //读取失败
+    JL_FileContentResultNull        = 0x05, //文件不存在
+    JL_FileContentResultDataError   = 0x06, //数据错误
+    JL_FileContentResultCrcFail     = 0x07, //crc校验失败
+};
+typedef NS_ENUM(UInt8, JL_FileDataType) {
+    JL_FileDataTypeDo               = 0,    //开始传输文件数据
+    JL_FileDataTypeDone             = 1,    //结束传输文件数据
+    JL_FileDataTypeDoing            = 2,    //正在传输文件数据
+    JL_FileDataTypeCancel           = 3,    //取消传输文件数据
+    JL_FileDataTypeError            = 4,    //传输文件数据出错
+    JL_FileDataTypeUnknown,
+};
+typedef NS_ENUM(UInt8, JL_BigFileTransferCode) {
+    JL_BigFileTransferCodeSuccess       = 0x00, //成功
+    JL_BigFileTransferCodeFail          = 0x01, //写失败
+    JL_BigFileTransferCodeOutOfRange    = 0x02, //数据超出范围
+    JL_BigFileTransferCodeCrcFail       = 0x03, //crc校验失败
+    JL_BigFileTransferCodeOutOfMemory   = 0x04, //内存不足
+};
+typedef NS_ENUM(UInt8, JL_BigFileResult) {
+    JL_BigFileTransferStart         = 0x00, //开始大文件数据传输
+    JL_BigFileTransferDownload      = 0x01, //传输大文件有效数据
+    JL_BigFileTransferEnd           = 0x02, //结束大文件数据传输
+    JL_BigFileTransferOutOfRange    = 0x03, //大文件传输数据超范围
+    JL_BigFileTransferFail          = 0x04, //大文件传输失败
+    JL_BigFileCrcError              = 0x05, //大文件校验失败
+    JL_BigFileOutOfMemory           = 0x06, //空间不足
+    JL_BigFileTransferCancel        = 0x07, //取消传输
+    JL_BigFileTransferNoResponse    = 0xF1, //设备没有响应
+};
+
+typedef void(^JL_FILE_BK)(NSArray* __nullable array,JL_BrowseReason reason);
+typedef void(^JL_FILE_CONTENT_BK)(JL_FileContentResult result, uint32_t size, NSData* __nullable data, float progress);
+typedef void(^JL_FILE_DATA_BK)(NSData* __nullable data, NSString* __nullable path, uint16_t size, JL_FileDataType type);
+typedef void(^JL_BIGFILE_BK)(NSArray* __nullable array);
+typedef void(^JL_BIGFILE_RT)(JL_BigFileResult result, float progress);
+
+@interface JL_FileManager : JL_FunctionBaseManager
+
+- (void)closeTimer;
+
+#pragma mark ---> 监听目录数据
+/**
+ @param result 状态回复
+ */
+-(void)cmdBrowseMonitorResult:(JL_FILE_BK __nullable)result;
+
+#pragma mark ---> 浏览目录
+/**
+ @param model 文件Model
+ @param number 读取的数量
+ */
+-(void)cmdBrowseModel:(JLModel_File*)model
+               Number:(uint8_t)number
+               Result:(JL_CMD_RESPOND __nullable)result;
+
+#pragma mark ---> 浏览目录（支持增量刷新）
+/**
+ @param model 文件Model
+ @param number 读取的数量
+ @param refresh YES 时保留已缓存目录内容，仅向设备请求新增条目；NO 时按普通浏览处理
+ */
+-(void)cmdBrowseModel:(JLModel_File*)model
+               Number:(uint8_t)number
+              Refresh:(BOOL)refresh
+               Result:(JL_CMD_RESPOND __nullable)result;
+
+#pragma mark ---> 删除文件(必须异步执行)
+/**
+ @param array 文件Model数组
+ */
+-(BOOL)cmdDeleteFileModels:(NSArray*)array;
+/**
+ *  删除单个JLModel_File文件
+ *  @param model JLModel_File对象
+ *  @param last 是否最后一个文件
+ *  @param result 删除成功回调
+ */
+-(void)cmdDeleteFile:(JLModel_File*)model
+             IsLast:(JL_DeleteFileLastType)last
+             Result:(JL_CMD_RESPOND __nullable)result;
+
+#pragma mark 设备格式化
+//@param model 设备句柄
+-(void)cmdDeviceFormat:(NSString*)handle Result:(JL_CMD_RESPOND __nullable)result;
+
+#pragma mark ---> 清除设备音乐缓存记录
+/**
+ @param type 卡的类型
+ */
+-(void)cmdCleanCacheType:(JL_CardType)type;
+
+#pragma mark ---> 清除指定目录缓存
+/**
+ @param model 目录模型（与浏览时使用的 fileHandle / fileClus / pathData 保持一致）
+ */
+-(void)cmdCleanCacheWithModel:(JLModel_File *)model;
+
+#pragma mark --->【文件传输 固件-->APP】
+#pragma mark 1.监听文件数据
+-(void)cmdFileDataMonitorResult:(JL_FILE_DATA_BK __nullable)result;
+
+#pragma mark 2.允许传输文件数据
+-(void)cmdAllowFileData;
+
+#pragma mark 3.拒绝传输文件数据
+-(void)cmdRejectFileData;
+
+#pragma mark 4.停止传输文件数据
+-(void)cmdStopFileData;
+
+#pragma mark --->【文件传输 APP-->固件】
+#pragma mark 5.请求传输文件给设备
+-(void)cmdFileDataSize:(uint8_t)size
+              SavePath:(NSString*)path;
+
+#pragma mark 6.推送文件数据给设备
+-(void)cmdPushFileData:(NSData*)data;
+
+#pragma mark 【大文件传输 App-->固件】
+// @param  path       大文件下载文件路径
+// @param  fileName   大文件下载文件名称
+// @param  result     大文件下载结果
+-(void)cmdBigFileData:(NSString *)path WithFileName:(NSString *)fileName
+               Result:(JL_BIGFILE_RT __nullable)result;
+
+#pragma mark 取消文件传输
+-(void)cmdStopBigFileData;
+
+#pragma mark 通知固件进行环境准备
+// @param  environment 0:大文件传输 1:删除文件 2：格式化
+-(void)cmdPreEnvironment:(JL_FileOperationEnvironmentType)environment Result:(JL_CMD_RESPOND __nullable)result;
+
+#pragma mark 通过名字删除文件
+-(void)cmdFileDeleteWithName:(NSString*)name Result:(JL_CMD_RESPOND __nullable)result;
+
+#pragma mark 设置文件传输句柄
+/**
+ *  大文件传输，设置当前传输句柄 for crc16
+ */
+- (void)setCurrentFileHandleType:(JL_FileHandleType)currentFileHandleType;
+- (JL_FileHandleType)getCurrentFileHandleType;
+
+#pragma mark ---> 读取外置卡的文件内容
+-(void)cmdFileReadContentWithName:(NSString*)name Result:(JL_FILE_CONTENT_BK __nullable)result;
+
+#pragma mark ---> 簇号方式读取外置卡的文件内容
+- (void)cmdFileReadContentWithFileClus:(uint32_t)fileClus Result:(JL_FILE_CONTENT_BK __nullable)result;
+
+#pragma mark ---> 取消读取外置卡的文件内容
+-(void)cmdFileReadContentCancel;
+
+@end
+```
+
+### 3.4.3 流程说明（初始化）
+
+```objc
+@interface DMusicHandler(){
+    /**
+    层级结构
+        {
+        "uuid0": {//设备uuid
+            "card": [
+            "fm model0",
+            "fm model1",
+            "fm model2"
+            ]
+        },
+        "uuid1": {
+            "card1": "value",
+            "usb": [
+            "fm model0",
+            "fm model1",
+            "fm model2"
+            ]
+        },
+        "uuid2": {
+            "card1": [
+            "fm model0",
+            "fm model1",
+            "fm model2"
+            ],
+            "usb": "usbq"
+        }
+        }
+    */
+    NSMutableDictionary *saveDict;
+    NSString *bleUuid;
+    JL_CardType nowType;
+    NSInteger reqNum;
+    JLModel_File *reqModel;
+    BOOL    playItem;
+}
+@end
+
+@implementation DMusicHandler
+
+static dispatch_once_t onceToken;
+static DMusicHandler *_dmh;
+
++(instancetype)sharedInstance{
+    dispatch_once(&onceToken, ^{
+        _dmh = [[DMusicHandler alloc] init];
+    });
+    return _dmh;
+}
+
++(void)deallocDMusic{
+    onceToken = 0;
+    _dmh = nil;
+}
+
+- (instancetype)init
+{
+    self = [super init];
+    if (self) {
+        saveDict = [NSMutableDictionary new];
+        [self handleFileMonitor];
+        [self addNote];
+        playItem = NO;
+    }
+    return self;
+}
+
+#pragma mark ///处理返回数组
+-(void)handleFileMonitor{
+    __weak typeof(self) wself = self;
+    [[[JL_RunSDK sharedMe] mBleEntityM].mCmdManager.mFileManager cmdBrowseMonitorResult:^(NSArray * _Nullable array, JL_BrowseReason reason) {
+        switch (reason) {
+            case JL_BrowseReasonReading:{
+                [wself updateData:array];
+            
+                NSLogEx(@"正在读取:%lu",(unsigned long)array.count);
+            }break;
+            case JL_BrowseReasonCommandEnd:{
+                [wself updateData:array];
+                unsigned long shouldDown = self->reqNum - array.count;
+                if (shouldDown>0) {
+                    [wself request:self->reqModel];
+                }else{
+                    self->reqNum = -1;
+                }
+                NSLogEx(@"读取命令结束:%lu delegate:%@",(unsigned long)array.count,self->_delegate);
+            }break;
+            case JL_BrowseReasonFolderEnd:{
+                [wself updateData:array];
+                if (array.count == 0 && self->reqNum != -1) {
+                    if ([self->_delegate respondsToSelector:@selector(dmHandleWithItemModelArray:)]) {
+                        [self->_delegate dmHandleWithItemModelArray:array];
+                    }
+                }
+                self->reqNum = -1;
+                NSLogEx(@"目录读取结束:%lu delegate:%@",(unsigned long)array.count,self->_delegate);
+            }break;
+            case JL_BrowseReasonBusy:{
+                NSLogEx(@"设备在忙");
+            }break;
+            case JL_BrowseReasonDataFail:{
+                NSLogEx(@"数据读取失败");
+            }break;
+            case JL_BrowseReasonPlaySuccess:{
+                [wself updatePlay];
+                self->playItem = NO;
+                NSLogEx(@"播放成功");
+            }break;
+            case JL_BrowseReasonUnknown:{
+                NSLogEx(@"未知错误");
+                self->reqNum = -1;
+                self->playItem = NO;
+                [self requestWith:self->reqModel Number:10];
+            }
+            default:
+                break;
+        }
+    }];
+}
+
+#pragma mark ///更新数据时的通知处理
+-(void)addNote{
+    [JL_Tools add:kJL_BLE_M_ENTITY_DISCONNECTED Action:@selector(bleDisconnectAction:) Own:self];
+    [JLModel_Device observeModelProperty:@"currentClus" Action:@selector(noteCurrentClus:) Own:self];
+    [JLModel_Device observeModelProperty:@"cardArray" Action:@selector(noteCardArray:) Own:self];
+}
+
+
+-(void)bleDisconnectAction:(NSNotification *)note{
+    CBPeripheral *pl = [note object];
+    NSMutableDictionary *dict = saveDict[pl.identifier.UUIDString];
+    [dict removeAllObjects];
+}
+
+-(void)noteCardArray:(NSNotification *)note{
+    
+    BOOL isOk = [JL_RunSDK isCurrentDeviceCmd:note];
+    if (isOk == NO)return;
+    
+    NSDictionary *tmpDict = [note object];
+    NSString *uuid = tmpDict[kJL_MANAGER_KEY_UUID];
+    if (![uuid isEqualToString:[[JL_RunSDK sharedMe] mBleUUID]]) {
+        return;
+    }
+    NSArray *array = tmpDict[kJL_MANAGER_KEY_OBJECT];
+    NSArray *tmpA = @[@(JL_CardTypeUSB),@(JL_CardTypeSD_0),@(JL_CardTypeSD_1),@(JL_CardTypeFLASH),@(JL_CardTypeLineIn)];
+    for (int i  = 0;i<tmpA.count;i++) {
+        if (![array containsObject:tmpA[i]]) {
+            JL_CardType type = [tmpA[i] integerValue];
+            NSMutableDictionary *dict = saveDict[uuid];
+            [dict removeObjectForKey:[self keyByType:type]];
+        }
+    }
+    if ([_delegate respondsToSelector:@selector(dmCardMessageDismiss:)]) {
+        [_delegate dmCardMessageDismiss:array];
+    }
+}
+
+-(void)noteCurrentClus:(NSNotification *)note{
+    BOOL isOk = [JL_RunSDK isCurrentDeviceCmd:note];
+    if (isOk == NO)return;
+    
+    dispatch_async(dispatch_get_main_queue(), ^{
+        [self updatePlay];
+    });
+}
+```
+
+### 3.4.4 接口声明
+
+```objc
+typedef enum : NSUInteger {
+    DM_ERROR_Max_Fold,
+    DM_ERROR_Unknown
+} DM_ERROR;
+NS_ASSUME_NONNULL_BEGIN
+@protocol DMHandlerDelegate <NSObject>
+
+-(void)dmHandleWithTabTitleArray:(NSArray<JLModel_File *> *)modelA;
+
+-(void)dmHandleWithItemModelArray:(NSArray<JLModel_File *> *)modelB;
+
+-(void)dmHandleWithPlayItemOK;
+
+-(void)dmLoadFailed:(DM_ERROR)err;
+
+-(void)dmCardMessageDismiss:(NSArray *)nowArray;
+
+@end
+
+@interface DMusicHandler : NSObject
+@property(nonatomic,weak)id<DMHandlerDelegate> delegate;
+@property(nonatomic,weak)JL_EntityM *nowEntity;
++(instancetype)sharedInstance;
+
+-(void)loadModeData:(JL_CardType)type;
+/// 点击对应的Title时更新目录
+/// @param model fileModel
+-(void)tabArraySelect:(JLModel_File *)model;
+
+/// 请求目录列表或者点播该文件
+/// @param model jlfilemodel
+/// @param n 数目
+-(void)requestWith:(JLModel_File *)model Number:(NSInteger)n;
+
+/// 在同一个根目录下加载更多的数据
+/// @param num 行数
+-(void)requestModelBy:(NSInteger)num;
+```
+
+### 3.4.5 接口实现
+
+```objc
+#pragma mark ///请求数据
+
+-(void)loadModeData:(JL_CardType)type{
+    nowType = type;
+    BOOL result = [self checkCaChe:type];
+    if (!result) {
+        [self firstLoadData];
+    }else{
+        NSMutableArray *arr = [self checkoutArray:type];
+        if ([_delegate respondsToSelector:@selector(dmHandleWithTabTitleArray:)]) {
+            [_delegate dmHandleWithTabTitleArray:arr];
+        }
+        JLModel_File *model = [self lastPathRequest];
+        [self request:model];
+    }
+}
+-(void)firstLoadData{
+    JL_EntityM *entity = [[JL_RunSDK sharedMe] mBleEntityM];
+    JLModel_Device *model = [entity.mCmdManager outputDeviceModel];
+    JLModel_File *fileModel = [JLModel_File new];
+    fileModel.fileType   = JL_BrowseTypeFolder;
+    NSMutableArray *mutbA = [NSMutableArray new];
+    NSMutableDictionary *sDict = saveDict[bleUuid];
+    switch (nowType) {
+        case JL_CardTypeUSB:{
+            fileModel.cardType   = JL_CardTypeUSB;
+            fileModel.fileName   = @"USB";
+            fileModel.folderName = @"USB";
+            fileModel.fileHandle = model.handleUSB;
+            fileModel.fileClus   = 0;
+            [mutbA addObject:fileModel];
+            [sDict setValue:mutbA forKey:USB_Card];
+        }break;
+        case JL_CardTypeSD_0:{
+            fileModel.cardType   = JL_CardTypeSD_0;
+            fileModel.fileName   = @"SD Card";
+            fileModel.folderName = @"SD Card";
+            fileModel.fileHandle = model.handleSD_0;
+            fileModel.fileClus   = 0;
+            [mutbA addObject:fileModel];
+            [sDict setValue:mutbA forKey:SD_0_Card];
+        }break;
+        case JL_CardTypeSD_1:{
+            fileModel.cardType   = JL_CardTypeSD_1;
+            fileModel.fileName   = @"SD Card 2";
+            fileModel.folderName = @"SD Card 2";
+            fileModel.fileHandle = model.handleSD_1;
+            fileModel.fileClus   = 0;
+            [mutbA addObject:fileModel];
+            [sDict setValue:mutbA forKey:SD_1_Card];
+        }break;
+        case JL_CardTypeFLASH:{
+            fileModel.cardType   = JL_CardTypeFLASH;
+            fileModel.fileName   = @"FLASH";
+            fileModel.folderName = @"FLASH";
+            fileModel.fileHandle = model.handleFlash;
+            fileModel.fileClus   = 0;
+            [mutbA addObject:fileModel];
+            [sDict setValue:mutbA forKey:FLASH_Card];
+        }break;
+        default:
+            break;
+    }
+    [self requestWith:fileModel Number:20];
+}
+
+
+-(void)requestWith:(JLModel_File *)model Number:(NSInteger)n{
+    reqModel = model;
+    if (model.fileType == JL_BrowseTypeFile) {
+        if (playItem == YES) {
+            return;
+        }
+        playItem = YES;
+        JL_EntityM *entity = [[JL_RunSDK sharedMe] mBleEntityM];
+        [entity.mCmdManager.mFileManager cmdBrowseModel:model Number:1 Result:nil];
+    }else{
+        if (reqNum>0) {
+            NSLogEx(@"取消请求%@",model.fileName);
+            return;
+        }
+        reqNum = n;
+        [self addTabArray:model];
+        [self request:model];
+        NSLogEx(@"%@",model.fileName);
+    }
+}
+
+-(void)request:(JLModel_File *)model{
+    JL_EntityM *entity = [[JL_RunSDK sharedMe] mBleEntityM];
+    [entity.mCmdManager.mFileManager cmdBrowseModel:model Number:10 Result:nil];
+}
+
+-(void)requestModelBy:(NSInteger)num{
+    JLModel_File *fm = [self lastPathRequest];
+    [self requestWith:fm Number:num];
+}    
+/// 点击对应的Title时更新目录
+/// @param model fileModel
+-(void)tabArraySelect:(JLModel_File *)model{
+    if (reqNum>0) {
+        NSLogEx(@"取消请求%@",model.fileName);
+        return;
+    }
+    if (playItem == YES) {
+        NSLogEx(@"需要等待播放成功之后才可以继续操控");
+        return;
+    }
+    NSMutableArray *array = [self checkoutArray:nowType];
+    NSMutableArray *newArray = [NSMutableArray new];
+    for (int i = 0; i<array.count; i++) {
+        JLModel_File *fm = array[i];
+        [newArray addObject:array[i]];
+        if ([fm.pathData isEqualToData:model.pathData]) {
+            break;
+        }
+        if (model.pathData == nil) {
+            break;
+        }
+    }
+    NSMutableDictionary *dict = saveDict[bleUuid];
+    NSString *key = [self keyByType:nowType];
+    [dict setValue:newArray forKey:key];
+    if ([_delegate respondsToSelector:@selector(dmHandleWithTabTitleArray:)]) {
+        [_delegate dmHandleWithTabTitleArray:newArray];
+    }
+    JLModel_File *backModel = [self lastPathRequest];
+    reqNum = -1;
+    [self requestWith:backModel Number:20];
+}
+
+-(BOOL)shouldBeUpdate:(JLModel_File *)model{
+    NSMutableArray *arr = [self checkoutArray:nowType];
+    JLModel_File *item = [arr lastObject];
+    if (item.pathData == nil) {
+        return YES;
+    }
+    if ([item.pathData isEqualToData:model.pathData]) {
+        return YES;
+    }else{
+        return NO;
+    }
+}
+```
+
+> **注意：** 使用时注意添加对应的协议 `DMHandlerDelegate`。
+
+---
+
+## 3.5 示例代码（Swift）
+
+> 以下示例假定已在项目中接入 `JL_BLEKit`，并通过 `BleManager` 持有了当前已连接设备的命令管理器（`currentCmdMgr`）。与 3.4 节的 OC 封装实现的是**同一套**目录浏览逻辑，供 Swift 工程参考。
+
+### 3.5.1 初始化与获取文件管理器
+
+```swift
+import JLLogHelper
+
+// 获取文件管理器
+let cmdMgr = BleManager.shared.currentCmdMgr
+guard let fileManager = cmdMgr?.mFileManager else { return }
+```
+
+### 3.5.2 获取存储卡信息并选择存储设备
+
+先查询设备系统信息，读取设备支持的存储卡类型，再通过 `setCurrentFileHandleType` 指定当前要浏览的存储卡：
+
+```swift
+cmdMgr?.cmdGetSystemInfo(.COMMON) { [weak self] status, _, _ in
+    guard status == .success,
+          let device = cmdMgr?.getDeviceModel() else { return }
+    let cards = device.cardInfo.cardArray          // 设备支持/在线的存储卡数组
+    JLLogManager.logLevel(.DEBUG, content: "支持存储卡：\(cards)")
+
+    // 根据用户选择或业务逻辑指定当前存储设备（示例：SD_0）
+    fileManager.setCurrentFileHandleType(.SD_0)
+    self?.loadRootDirectory()
+}
+```
+
+### 3.5.3 构造根目录模型并发起浏览
+
+```swift
+private func loadRootDirectory() {
+    guard let fileManager = BleManager.shared.currentCmdMgr?.mFileManager else { return }
+
+    let root = JLModel_File()
+    root.fileName   = "Root"                              // 根目录名称
+    root.fileType   = .folder                             // 文件夹
+    root.fileClus   = 0                                   // 根目录簇号为 0
+    // 当前选中的存储卡类型与句柄
+    root.cardType   = fileManager.getCurrentFileHandleType().beCardType()
+    root.fileHandle = fileManager.currentDeviceHandleData().eHex
+
+    // 场景 A：首次读取 / 需要完整目录
+    // 清理目标目录缓存，确保读到最新完整数据
+    fileManager.cmdCleanCacheWithModel(root)
+
+    // 发起浏览：单次建议读取 < 20 条
+    fileManager.cmdBrowseModel(root, number: 10)
+
+    // 场景 B：增量刷新（已有目录缓存，只取新增）
+    // fileManager.cmdBrowseModel(root, number: 10, refresh: true, result: nil)
+}
+```
+
+> **建议**：首次进入或目录结构变化时，先调用 `cmdCleanCacheWithModel:` 清除目标目录缓存再全量浏览；需要频繁检查新增文件时使用 `refresh: true` 增量刷新，避免每次从根目录逐层遍历。
+>
+> 增量刷新只追加、不感知设备端删除；设备格式化或目录重建后必须清理目标目录缓存。
+
+### 3.5.4 监听目录数据回调
+
+监听回调会多次触发，需要根据 `JL_BrowseReason` 区分不同阶段：
+
+```swift
+override func initData() {
+    super.initData()
+
+    BleManager.shared.currentCmdMgr?.mFileManager.cmdBrowseMonitorResult { [weak self] items, reason in
+        guard let self = self else { return }
+        switch reason {
+        case .reading:
+            // 正在读取：分批收到数据，直接刷新列表
+            if let arr = items as? [JLModel_File] {
+                DispatchQueue.main.async {
+                    self.subItemsArray.accept(arr)
+                }
+            }
+        case .commandEnd:
+            // 一次请求的数据读取完毕（如果有剩余可继续分页）
+            break
+        case .folderEnd:
+            // 整个目录读取完毕
+            self.subItemsTable.mj_footer?.endRefreshing()
+        case .playSuccess:
+            // 点播成功
+            JLLogManager.logLevel(.DEBUG, content: "play files")
+        case .busy:
+            // 设备繁忙，可稍后重试
+            JLLogManager.logLevel(.DEBUG, content: "设备繁忙")
+        case .dataFail:
+            // 目录数据发送失败
+            JLLogManager.logLevel(.DEBUG, content: "Data reading failed")
+        case .unknown:
+            break
+        @unknown default:
+            break
+        }
+    }
+}
+```
+
+### 3.5.5 分页加载更多
+
+当上拉加载更多时，针对**当前目录**再次发起 `cmdBrowseModel`，SDK 会接着返回后续数据：
+
+```swift
+@objc func loadMoreData() {
+    guard let nowModel = nowModel else { return }
+    BleManager.shared.currentCmdMgr?.mFileManager
+        .cmdBrowseModel(nowModel, number: 10)
+}
+```
+
+### 3.5.6 进入子目录 / 点播文件
+
+点击列表项时区分文件夹与文件：
+
+```swift
+subItemsTable.rx.modelSelected(JLModel_File.self).subscribe(onNext: { [weak self] model in
+    guard let self = self else { return }
+    if model.fileType == .folder {
+        // 文件夹：作为当前目录并请求其内容
+        self.nowModel = model
+        BleManager.shared.currentCmdMgr?.mFileManager.cmdBrowseModel(model, number: 10)
+    } else {
+        // 文件：通常为媒体文件，发起点播
+        BleManager.shared.currentCmdMgr?.mFileManager.cmdBrowseModel(model, number: 1)
+    }
+}).disposed(by: disposeBag)
+```
+
+### 3.5.7 返回上一级（面包屑导航）
+
+维护一个目录层级栈（如 `[JLModel_File]`），点击上层标题时截断到对应位置并重新请求：
+
+```swift
+titleColoct.rx.modelSelected(JLModel_File.self).subscribe(onNext: { [weak self] model in
+    guard let self = self else { return }
+    var newArr: [JLModel_File] = []
+    for item in self.titleItemsArray.value {
+        newArr.append(item)
+        if item.fileClus == model.fileClus { break }   // 截断到点击的层级
+    }
+    self.titleItemsArray.accept(newArr)
+    self.nowModel = model
+    BleManager.shared.currentCmdMgr?.mFileManager.cmdBrowseModel(model, number: 10)
+}).disposed(by: disposeBag)
+```
+
+### 3.5.8 删除文件
+
+删除文件需要**异步执行**，可以单个删除或批量删除：
+
+```swift
+// 批量删除
+let result = fileManager.cmdDeleteFileModels([modelA, modelB])
+if !result {
+    JLLogManager.logLevel(.DEBUG, content: "删除命令未成功发送")
+}
+
+// 或单个删除，并指定是否为最后一个文件
+fileManager.cmdDeleteFile(model,
+                          isLast: .isNotLast) { status, _, _ in
+    JLLogManager.logLevel(.DEBUG, content: "删除回调：\(status)")
+}
+```
+
+### 3.5.9 读取外置卡的文件内容（下载）
+
+浏览到具体文件后，可以按文件名或按簇号读取其内容并保存到本地：
+
+```swift
+private var readSavePath = ""
+
+fileManager.cmdFileReadContent(withName: model.fileName, result: { st, _, data, progress in
+    self.handleDownloadProgress(st, data, progress, model)
+})
+// 或者使用簇号方式：
+// fileManager.cmdFileReadContent(withFileClus: model.fileClus, result: { st, _, data, progress in ... })
+
+// 取消读取
+// fileManager.cmdFileReadContentCancel()
+```
+
+进度与数据落盘处理：
+
+```swift
+private func handleDownloadProgress(_ result: JL_FileContentResult,
+                                    _ data: Data?,
+                                    _ progress: Float,
+                                    _ model: JLModel_File) {
+    switch result {
+    case .start:
+        // 开始传输：创建本地目标文件
+        readSavePath = _R.path.transportFilePath + "/" + model.fileName
+        try? FileManager.default.removeItem(atPath: readSavePath)
+        FileManager.default.createFile(atPath: readSavePath, contents: data)
+        isTransporting = true
+    case .reading:
+        // 正在读取：追加数据并更新进度
+        JL_Tools.write(data ?? Data(), endFile: readSavePath)
+        progressView.progress = progress
+    case .end:
+        // 读取结束
+        isTransporting = false
+    default: // cancel / fail / null / dataError / crcFail 等异常情况
+        isTransporting = false
+    }
+}
+```
+
+---
+
+## 3.6 相关接口速查
+
+| 接口 | 说明 |
+|------|------|
+| `cmdBrowseModel:Number:Result:` | 发起目录浏览 / 点播（`number` 单次建议 `< 20`） |
+| `cmdBrowseModel:Number:Refresh:Result:` | 增量刷新目录：`Refresh:YES` 保留缓存，只请求新增条目 |
+| `cmdBrowseMonitorResult:` | 监听目录数据回调（`array` + `JL_BrowseReason`） |
+| `cmdCleanCacheType:` | 指定卡类型，清除该卡的音乐目录缓存 |
+| `cmdCleanCacheWithModel:` | 清除指定目录缓存（按 `fileHandle` / `fileClus` / `pathData` 定位） |
+| `setCurrentFileHandleType:` / `getCurrentFileHandleType` | 设置 / 获取当前操作的存储设备句柄 |
+| `currentDeviceHandleData` | 获取当前存储设备的句柄数据 |
+| `cmdSetDeviceStorage:Result:` | 设置当前使用的外置存储设备 |
+| `cmdDeleteFile:IsLast:Result:` | 删除单个文件（异步） |
+| `cmdDeleteFileModels:` | 批量删除文件（异步） |
+| `cmdFileDeleteWithName:Result:` | 按文件名删除（设备需支持唯一文件名） |
+| `cmdFileReadContentWithName:Result:` | 按文件名读取外置卡文件内容（固件→APP） |
+| `cmdFileReadContentWithFileClus:Result:` | 按簇号读取外置卡文件内容（固件→APP） |
+| `cmdFileReadContentCancel` | 取消读取外置卡文件内容 |
+| `cmdDeviceFormat:Result:` | 格式化存储设备 |
+
+> 文件的**上传**（APP→固件）建议使用 `cmdBigFileData:WithFileName:Result:`（大文件传输）；上传前先调用 `cmdPreEnvironment:Result:` 通知固件进行环境准备。完整说明见 [普通文件传输](./function/cmd_device_file_transport.md)。
+
+---
+
+## 3.7 注意事项
+
+1. **单次读取数量**：`cmdBrowseModel` 的 `number` 单次建议 `< 20` 条。数据量较大时可配合分页多次请求。
+2. **回调是分级的**：一次请求数据可能通过多次 `.reading` 分批返回，收到 `.commandEnd` 才代表本次请求完成；收到 `.folderEnd` 才代表整个目录读取完毕。
+3. **点播**：对 `fileType == .file` 的模型再次发起浏览（`number:1`）即可触发设备点播，成功回调 `.playSuccess`。点播期间建议暂停其他目录操作。
+4. **缓存清理**：首次进入目录或目录结构变化时，使用 `cmdCleanCacheWithModel:` 清除目标目录缓存后全量浏览；需要频繁检查新增文件时使用 `Refresh:YES` 增量刷新。增量刷新不处理设备端删除，设备格式化/目录重建后必须清缓存重读。
+5. **设备繁忙**：收到 `.busy` 时应避免继续并发发送浏览命令，可稍后重试。
+6. **句柄与存储设备**：浏览前需确认对应存储卡已在线，并使用该卡正确的文件句柄。可通过设备系统信息中的 `cardInfo` 筛选在线卡。
+7. **编码设置**：若文件中存在中文等长文件名，且设备要求其他编码时，需设置 `isOtherEncode = YES` 及对应的 `encodeType`。
+8. **删除 / 传输**：删除文件必须异步执行；涉及大文件上传、格式化等操作前，建议先调用 `cmdPreEnvironment:` 做准备。
+
+> 增量刷新看不到设备端删除等问题的排查，见
+> 《[常见问题（FAQ）](../Other/faq.md)》第 4 章「文件与目录浏览」。

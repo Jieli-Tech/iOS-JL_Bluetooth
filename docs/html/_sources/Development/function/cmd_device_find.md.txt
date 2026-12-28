@@ -1,0 +1,419 @@
+# 2.12 查找设备功能
+
+## 2.12.1 功能描述
+
+查找设备功能提供了双向查找能力：
+- **手机查找设备**：手机发送命令到设备，设备发出声响，帮助用户找到设备
+- **设备查找手机**：设备发送命令到手机，手机播放音频，帮助用户找到手机
+
+该功能适用于 TWS 耳机、音箱等设备，方便用户在丢失设备时快速定位。
+
+## 2.12.2 数据模型
+
+### 2.12.2.1 JLFindDeviceOperation - 查找设备参数
+
+```objectivec
+/// 查找设备参数
+@interface JLFindDeviceOperation : NSObject
+
+/// 播放方式 way:
+///   0. 全部播放
+///   1. 左侧播放
+///   2. 右侧播放
+///   3. 全部暂停
+@property(nonatomic,assign)uint8_t playWay;
+
+/// 超时时间
+/// 0 表示不限制时间
+/// 默认时间 60
+@property(nonatomic,assign)uint16_t timeout;
+
+/// 铃声操作
+/// 0x00: 关闭铃声
+/// 0x01: 播放铃声
+@property(nonatomic,assign)uint8_t sound;
+
+@end
+```
+
+### 2.12.2.2 JLFindPhoneModel - 查找手机参数
+
+```objectivec
+/// 查找手机参数
+@interface JLFindPhoneModel : NSObject
+
+/// 铃声操作
+/// 0x00: 关闭铃声
+/// 0x01: 播放铃声
+@property(nonatomic,assign)uint8_t sound;
+
+/// 超时时间
+/// 0 表示不限制时间
+/// 默认时间 10
+@property(nonatomic,assign)uint16_t timeout;
+
+@end
+```
+
+### 2.12.2.3 JL_FindDeviceDelegate - 查找设备代理协议
+
+```objectivec
+@protocol JL_FindDeviceDelegate <NSObject>
+
+/// 设备查找手机回调
+/// - Parameter model: JLFindPhoneModel
+-(void)findDeviceStartFindMyPhone:(JLFindPhoneModel *)model;
+
+/// 查询设备当前状态
+/// 当前回调需要先查询设备状态 cmdFindDeviceCheckStatus
+/// - Parameter model: JLFindDeviceOperation
+-(void)findDeviceCheckStatus:(JLFindDeviceOperation *)model;
+
+@end
+```
+
+## 2.12.3 API 接口
+
+### 2.12.3.1 通知常量
+
+```objectivec
+/// 设备查找手机的通知
+/// 携带了响铃时长
+/// dict = @{@"op":@(操作类型), @"timeout":@(超时时间)};
+extern NSString *kJL_MANAGER_FIND_PHONE;
+
+/// 手机查找设备
+/// 携带是否停止响铃
+/// dict = @{@"op":@(操作类型), @"timeout":@(超时时间)};
+extern NSString *kJL_MANAGER_FIND_DEVICE;
+
+/// 查询固件设备查找状态回调
+/// JLFindDeviceOperation 作为回调对象
+extern NSString *kJL_MANAGER_FIND_DEVICE_STATUS;
+```
+
+### 2.12.3.2 查找设备命令（已弃用）
+
+```objectivec
+/// 查找设备命令（已弃用，建议使用 cmdFindDeviceWith:）
+/// @param isVoice 是否发声
+/// @param timeout 超时时间
+/// @param isIphone 是否设备查找手机（默认是手机找设备）
+/// @param opDict 这是一个可选项，若tws未连接，则该值无效，默认是全部播放
+/// 字典键值对说明：
+/// 播放方式 way: 0  全部播放
+///             1  左侧播放
+///             2  右侧播放
+/// 播放源 player: 0 APP端播放
+///               1 设备端播放
+/// etc.全部播放&APP播放音效
+/// opDict：@{@"way":@"0", @"player":@"0"}
+-(void)cmdFindDevice:(BOOL)isVoice
+             timeOut:(uint16_t)timeout
+          findIphone:(BOOL)isIphone
+           Operation:(NSDictionary * _Nullable)opDict
+  __attribute__((deprecated("This method will be replaced with subcommands cmdFindDeviceWith and proxy etc.")));
+```
+
+### 2.12.3.3 查找设备命令（推荐）
+
+```objectivec
+/// 查找设备命令
+/// - Parameter operation: 查找设备对象
+-(void)cmdFindDeviceWith:(JLFindDeviceOperation *)operation;
+```
+
+### 2.12.3.4 查询设备查找状态
+
+```objectivec
+typedef void(^JL_FIND_DEVICE_CHECK_RESPOND)(JL_CMDStatus status, JLFindDeviceOperation * _Nullable model);
+
+/// 查询一次固件查找设备的状态
+/// - Parameter result: 状态回调
+-(void)cmdFindDeviceCheckStatus:(JL_FIND_DEVICE_CHECK_RESPOND _Nullable)result;
+```
+
+## 2.12.4 使用示例
+
+### 2.12.4.1 设置代理
+
+```objectivec
+@interface MyViewController () <JL_FindDeviceDelegate>
+@end
+
+@implementation MyViewController
+
+- (void)viewDidLoad {
+    [super viewDidLoad];
+    
+    // 设置查找设备代理
+    JL_RunSDK *bleSDK = [JL_RunSDK sharedMe];
+    bleSDK.mBleEntityM.mCmdManager.mFindDeviceManager.delegate = self;
+}
+
+#pragma mark - JL_FindDeviceDelegate
+
+/// 设备查找手机回调
+- (void)findDeviceStartFindMyPhone:(JLFindPhoneModel *)model {
+    if (model.sound == 0x01) {
+        // 播放铃声
+        NSLog(@"设备正在查找手机，播放铃声，超时时间: %d", model.timeout);
+        [self playRingtone];
+    } else {
+        // 停止铃声
+        NSLog(@"停止播放铃声");
+        [self stopRingtone];
+    }
+}
+
+/// 查询设备当前状态回调
+- (void)findDeviceCheckStatus:(JLFindDeviceOperation *)model {
+    NSLog(@"设备查找状态 - 播放方式: %d, 超时: %d, 铃声: %d", 
+          model.playWay, model.timeout, model.sound);
+}
+
+- (void)playRingtone {
+    // 实现播放铃声逻辑
+}
+
+- (void)stopRingtone {
+    // 实现停止铃声逻辑
+}
+
+@end
+```
+
+### 2.12.4.2 手机查找设备
+
+```objectivec
+// 方式1：使用旧接口（已弃用）
+JL_RunSDK *bleSDK = [JL_RunSDK sharedMe];
+[[bleSDK.mBleEntityM mCmdManager].mFindDeviceManager cmdFindDevice:NO 
+                                                           timeOut:10 
+                                                        findIphone:NO 
+                                                         Operation:nil];
+
+// 方式2：使用新接口（推荐）
+JLFindDeviceOperation *operation = [[JLFindDeviceOperation alloc] init];
+operation.playWay = 0;    // 全部播放
+operation.timeout = 10;   // 超时时间10秒
+operation.sound = 0x01;   // 播放铃声
+
+[[bleSDK.mBleEntityM mCmdManager].mFindDeviceManager cmdFindDeviceWith:operation];
+```
+
+### 2.12.4.3 查询设备查找状态
+
+```objectivec
+JL_RunSDK *bleSDK = [JL_RunSDK sharedMe];
+[[bleSDK.mBleEntityM mCmdManager].mFindDeviceManager cmdFindDeviceCheckStatus:^(JL_CMDStatus status, JLFindDeviceOperation * _Nullable model) {
+    if (status == JL_CMDStatusSuccess && model) {
+        NSLog(@"查询成功");
+        NSLog(@"播放方式: %d", model.playWay);
+        NSLog(@"超时时间: %d", model.timeout);
+        NSLog(@"铃声状态: %d", model.sound);
+    } else {
+        NSLog(@"查询失败");
+    }
+}];
+```
+
+### 2.12.4.4 监听设备查找手机通知
+
+```objectivec
+// 在 viewDidLoad 中添加监听
+- (void)viewDidLoad {
+    [super viewDidLoad];
+    
+    [[NSNotificationCenter defaultCenter] addObserver:self 
+                                             selector:@selector(handleFindPhone:) 
+                                                 name:kJL_MANAGER_FIND_PHONE 
+                                               object:nil];
+}
+
+// 处理设备查找手机通知
+- (void)handleFindPhone:(NSNotification *)notification {
+    NSDictionary *dict = notification.object;
+    uint8_t op = [dict[@"op"] unsignedIntValue];
+    uint16_t timeout = [dict[@"timeout"] unsignedIntValue];
+    
+    NSLog(@"设备查找手机 - 操作: %d, 超时: %d", op, timeout);
+    
+    if (op == 0x01) {
+        // 开始播放铃声
+        [self playRingtone];
+    } else {
+        // 停止播放铃声
+        [self stopRingtone];
+    }
+}
+
+// 移除监听
+- (void)dealloc {
+    [[NSNotificationCenter defaultCenter] removeObserver:self];
+}
+```
+
+### 2.12.4.5 监听手机查找设备通知
+
+```objectivec
+// 添加监听
+[[NSNotificationCenter defaultCenter] addObserver:self 
+                                         selector:@selector(handleFindDevice:) 
+                                             name:kJL_MANAGER_FIND_DEVICE 
+                                           object:nil];
+
+// 处理手机查找设备通知
+- (void)handleFindDevice:(NSNotification *)notification {
+    NSDictionary *dict = notification.object;
+    uint8_t op = [dict[@"op"] unsignedIntValue];
+    uint16_t timeout = [dict[@"timeout"] unsignedIntValue];
+    
+    NSLog(@"手机查找设备 - 操作: %d, 超时: %d", op, timeout);
+}
+```
+
+### 2.12.4.6 完整示例：查找设备页面
+
+```objectivec
+@interface FindDeviceViewController () <JL_FindDeviceDelegate>
+@property (nonatomic, strong) AVAudioPlayer *audioPlayer;
+@end
+
+@implementation FindDeviceViewController
+
+- (void)viewDidLoad {
+    [super viewDidLoad];
+    
+    // 设置代理
+    JL_RunSDK *bleSDK = [JL_RunSDK sharedMe];
+    bleSDK.mBleEntityM.mCmdManager.mFindDeviceManager.delegate = self;
+    
+    // 添加通知监听
+    [[NSNotificationCenter defaultCenter] addObserver:self 
+                                             selector:@selector(handleFindPhone:) 
+                                                 name:kJL_MANAGER_FIND_PHONE 
+                                               object:nil];
+}
+
+#pragma mark - 按钮事件
+
+// 查找设备按钮
+- (IBAction)findDeviceButtonTapped:(id)sender {
+    JLFindDeviceOperation *operation = [[JLFindDeviceOperation alloc] init];
+    operation.playWay = 0;    // 全部播放
+    operation.timeout = 15;   // 15秒超时
+    operation.sound = 0x01;   // 播放铃声
+    
+    JL_RunSDK *bleSDK = [JL_RunSDK sharedMe];
+    [[bleSDK.mBleEntityM mCmdManager].mFindDeviceManager cmdFindDeviceWith:operation];
+    
+    NSLog(@"开始查找设备...");
+}
+
+// 停止查找按钮
+- (IBAction)stopFindDeviceButtonTapped:(id)sender {
+    JLFindDeviceOperation *operation = [[JLFindDeviceOperation alloc] init];
+    operation.playWay = 3;    // 全部暂停
+    operation.timeout = 0;
+    operation.sound = 0x00;   // 关闭铃声
+    
+    JL_RunSDK *bleSDK = [JL_RunSDK sharedMe];
+    [[bleSDK.mBleEntityM mCmdManager].mFindDeviceManager cmdFindDeviceWith:operation];
+    
+    NSLog(@"停止查找设备");
+}
+
+// 查询设备状态按钮
+- (IBAction)checkStatusButtonTapped:(id)sender {
+    JL_RunSDK *bleSDK = [JL_RunSDK sharedMe];
+    [[bleSDK.mBleEntityM mCmdManager].mFindDeviceManager cmdFindDeviceCheckStatus:^(JL_CMDStatus status, JLFindDeviceOperation * _Nullable model) {
+        if (status == JL_CMDStatusSuccess) {
+            NSString *playWayStr;
+            switch (model.playWay) {
+                case 0: playWayStr = @"全部播放"; break;
+                case 1: playWayStr = @"左侧播放"; break;
+                case 2: playWayStr = @"右侧播放"; break;
+                case 3: playWayStr = @"全部暂停"; break;
+                default: playWayStr = @"未知"; break;
+            }
+            
+            NSLog(@"设备状态 - 播放方式: %@, 超时: %d秒, 铃声: %@", 
+                  playWayStr, model.timeout, model.sound == 0x01 ? @"开启" : @"关闭");
+        }
+    }];
+}
+
+#pragma mark - JL_FindDeviceDelegate
+
+- (void)findDeviceStartFindMyPhone:(JLFindPhoneModel *)model {
+    if (model.sound == 0x01) {
+        [self playRingtone];
+    } else {
+        [self stopRingtone];
+    }
+}
+
+- (void)findDeviceCheckStatus:(JLFindDeviceOperation *)model {
+    // 处理状态查询结果
+}
+
+#pragma mark - 通知处理
+
+- (void)handleFindPhone:(NSNotification *)notification {
+    NSDictionary *dict = notification.object;
+    uint8_t op = [dict[@"op"] unsignedIntValue];
+    
+    if (op == 0x01) {
+        [self playRingtone];
+    } else {
+        [self stopRingtone];
+    }
+}
+
+#pragma mark - 铃声播放
+
+- (void)playRingtone {
+    // 实现铃声播放逻辑
+    NSLog(@"播放铃声...");
+}
+
+- (void)stopRingtone {
+    // 实现停止铃声逻辑
+    NSLog(@"停止铃声");
+}
+
+- (void)dealloc {
+    [[NSNotificationCenter defaultCenter] removeObserver:self];
+}
+
+@end
+```
+
+## 2.12.5 注意事项
+
+1. **代理设置**：使用查找设备功能前必须先设置代理，以接收设备查找手机的回调。
+
+2. **超时时间**：
+   - 查找设备默认超时时间为 60 秒
+   - 查找手机默认超时时间为 10 秒
+   - 设置为 0 表示不限制时间
+
+3. **播放方式**：
+   - `0`：全部播放
+   - `1`：左侧播放（适用于 TWS 耳机）
+   - `2`：右侧播放（适用于 TWS 耳机）
+   - `3`：全部暂停
+
+4. **接口选择**：
+   - `cmdFindDevice:timeOut:findIphone:Operation:` 已弃用，建议使用 `cmdFindDeviceWith:`
+   - 新接口使用 `JLFindDeviceOperation` 对象封装参数，更加清晰
+
+5. **通知与代理**：
+   - 设备查找手机可以通过代理方法 `findDeviceStartFindMyPhone:` 接收
+   - 也可以通过监听 `kJL_MANAGER_FIND_PHONE` 通知接收
+   - 建议同时使用两种方式，确保不遗漏消息
+
+6. **线程安全**：所有回调方法都在主线程执行，可直接更新 UI。
+
+7. **铃声播放**：当设备查找手机时，APP 需要自行实现铃声播放逻辑，可以使用 `AVAudioPlayer` 或其他音频播放方式。

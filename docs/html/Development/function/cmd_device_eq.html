@@ -1,0 +1,809 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="zh-CN" data-content_root="../../">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>2.4 均衡器调试功能 &mdash; 杰理之家开发文档(iOS) 1.16.0 文档</title>
+      <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="../../_static/css/theme.css?v=9edc463e" />
+      <link rel="stylesheet" type="text/css" href="../../_static/graphviz.css?v=4ae1632d" />
+      <link rel="stylesheet" type="text/css" href="https://doc.zh-jieli.com/Apps/static/css/custom.css" />
+
+  
+      <script src="../../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../../_static/documentation_options.js?v=ba97674d"></script>
+      <script src="../../_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="../../_static/sphinx_highlight.js?v=6ffebe34"></script>
+      <script src="../../_static/translations.js?v=540d3cec"></script>
+      <script src="https://doc.zh-jieli.com/Apps/static/js/custom.js"></script>
+    <script src="../../_static/js/theme.js"></script>
+    <link rel="index" title="索引" href="../../genindex.html" />
+    <link rel="search" title="搜索" href="../../search.html" />
+    <link rel="next" title="2.5 闹钟功能" href="cmd_device_alarm.html" />
+    <link rel="prev" title="2.3 设备音乐控制" href="cmd_device_media_controller.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../../index.html">
+            
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../../search.html" method="get">
+    <input type="text" name="q" placeholder="搜索文档" aria-label="搜索文档" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="导航菜单">
+              <p class="caption" role="heading"><span class="caption-text">开发框架</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../Framework/framework.html">SDK架构</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">开发说明</span></p>
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="../import_desc.html">1. 接入流程</a></li>
+<li class="toctree-l1"><a class="reference internal" href="index.html">2.功能模块开发说明</a></li>
+<li class="toctree-l1"><a class="reference internal" href="cmd_system_device_info.html">2.1. 设备信息与系统信息</a></li>
+<li class="toctree-l1"><a class="reference internal" href="cmd_device_volume.html">2.2. 音量控制功能</a></li>
+<li class="toctree-l1"><a class="reference internal" href="cmd_device_media_controller.html">2.3 设备音乐控制</a></li>
+<li class="toctree-l1 current"><a class="current reference internal" href="#">2.4 均衡器调试功能</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="#id2">2.4.1 功能描述</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#id3">2.4.2 数据结构</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#jl-systemeq">JL_SystemEQ 属性</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#jl-eqmode">JL_EQMode 枚举</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#jl-systemeqdelegate">JL_SystemEQDelegate 协议</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="#api">2.4.3 API 接口</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#eq">设置系统 EQ</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#id4">查询系统 EQ</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="#id5">2.4.4 使用示例</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#objective-c">Objective-C 示例</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#swift">Swift 示例</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="#eq-slider">2.4.5 动态 EQ Slider 实现</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#id6">核心实现思路</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#id7">示例日志</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#id8">动态布局关键代码</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="#id9">2.4.6 监听 EQ 变化</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#delegate">推荐方式：Delegate 监听</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#id10">Delegate 回调说明</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#kvo">备选方式：KVO 监听（兼容旧版本）</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#id11">可监听的属性（KVO 方式）</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#id12">变化检测逻辑</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="#id13">2.4.7 混响/限幅设置（可选）</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#id14">判断设备支持情况</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#id15">设置混响值</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#id16">混响设置示例</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="#id17">2.4.8 注意事项</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="cmd_device_alarm.html">2.5 闹钟功能</a></li>
+<li class="toctree-l1"><a class="reference internal" href="cmd_device_linein.html">2.6 外接设备控制功能（LineIn）</a></li>
+<li class="toctree-l1"><a class="reference internal" href="cmd_device_fm.html">2.7 FM 控制功能</a></li>
+<li class="toctree-l1"><a class="reference internal" href="cmd_device_light.html">2.8 灯光控制功能</a></li>
+<li class="toctree-l1"><a class="reference internal" href="cmd_device_id3.html">2.9 ID3 信息控制功能</a></li>
+<li class="toctree-l1"><a class="reference internal" href="cmd_device_tws.html">2.10 TWS 耳机功能</a></li>
+<li class="toctree-l1"><a class="reference internal" href="cmd_device_soundcard.html">2.11 声卡功能配置</a></li>
+<li class="toctree-l1"><a class="reference internal" href="cmd_device_find.html">2.12 查找设备功能</a></li>
+<li class="toctree-l1"><a class="reference internal" href="cmd_device_custom.html">2.13 用户自定义命令功能</a></li>
+<li class="toctree-l1"><a class="reference internal" href="cmd_device_ota.html">2.14 OTA 升级功能</a></li>
+<li class="toctree-l1"><a class="reference internal" href="cmd_device_tips_voice.html">2.15 设备提示音替换</a></li>
+<li class="toctree-l1"><a class="reference internal" href="cmd_device_screen.html">2.16 彩屏充电仓功能</a></li>
+<li class="toctree-l1"><a class="reference internal" href="cmd_device_spdif.html">2.17 SPDIF/PC 模式</a></li>
+<li class="toctree-l1"><a class="reference internal" href="cmd_device_pc_server.html">2.18 PC 从机模式</a></li>
+<li class="toctree-l1"><a class="reference internal" href="cmd_device_record.html">2.19 设备录音传输</a></li>
+<li class="toctree-l1"><a class="reference internal" href="cmd_device_file_transport.html">2.20 普通文件传输</a></li>
+<li class="toctree-l1"><a class="reference internal" href="cmd_device_dial_transport.html">2.21  表盘文件（资源文件）传输</a></li>
+<li class="toctree-l1"><a class="reference internal" href="cmd_device_popup.html">2.22 弹窗逻辑接口使用</a></li>
+<li class="toctree-l1"><a class="reference internal" href="cmd_device_pid_vid.html">2.23 PID/VID 设备产品图与配置接口</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../browse_desc.html">3. 目录浏览</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../translation_desc.html">4. 翻译传输功能使用</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../auracast_desc.html">5. Auracast 设备广播与发射设置交互</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../gatt_over_edr_desc.html">6. GATT Over Edr 连接</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../JLStreamTransfer.html">7. 流媒体传输</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../av_control_desc.html">8. 音视频控制（拍照 / 录像 / 录音）</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">工程介绍</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../resource/index.html">1. SDK开发包介绍</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../resource/index.html#id1">2. 功能实现参考</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../resource/JLBmpConvertKit.html">3. 资源处理框架 (JLBmpConvertKit)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../resource/JLVideoTool.html">4. 图片处理与视频编码工具库 (JLVideoTool)</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">其他</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../Other/debug.html">测试调试</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../Other/faq.html">常见问题（FAQ）</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../Other/AccessorySetupKit.html">AccessorySetupKit 接入指南(<span class="xref std std-ref">🌟BETA🌟</span>)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../Other/version.html">发布记录</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../Other/openSourceCommunity.html">开源社区</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="移动版导航菜单" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../../index.html">杰理之家开发文档(iOS)</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="页面导航">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../../index.html" class="icon icon-home" aria-label="Home"></a></li>
+      <li class="breadcrumb-item active">2.4 均衡器调试功能</li>
+      <li class="wy-breadcrumbs-aside">
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section class="tex2jax_ignore mathjax_ignore" id="id1">
+<h1>2.4 均衡器调试功能<a class="headerlink" href="#id1" title="链接到此标题。"></a></h1>
+<section id="id2">
+<h2>2.4.1 功能描述<a class="headerlink" href="#id2" title="链接到此标题。"></a></h2>
+<p>均衡器调试功能用于对设备的 EQ（均衡器）进行设置和调节。支持多种预设 EQ 模式，也支持自定义 EQ 参数。</p>
+</section>
+<section id="id3">
+<h2>2.4.2 数据结构<a class="headerlink" href="#id3" title="链接到此标题。"></a></h2>
+<section id="jl-systemeq">
+<h3>JL_SystemEQ 属性<a class="headerlink" href="#jl-systemeq" title="链接到此标题。"></a></h3>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>属性名</p></th>
+<th class="head"><p>类型</p></th>
+<th class="head"><p>说明</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">eqMode</span></code></p></td>
+<td><p>JL_EQMode</p></td>
+<td><p>当前 EQ 模式</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">eqType</span></code></p></td>
+<td><p>JL_EQType</p></td>
+<td><p>EQ 段数类型</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">eqArray</span></code></p></td>
+<td><p>NSArray</p></td>
+<td><p>EQ 参数值数组（仅 CUSTOM 模式有效）</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">eqCustomArray</span></code></p></td>
+<td><p>NSArray</p></td>
+<td><p>自定义 EQ 数组</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">eqFrequencyArray</span></code></p></td>
+<td><p>NSArray</p></td>
+<td><p>EQ 频率数组</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">eqDefaultArray</span></code></p></td>
+<td><p>NSArray&lt;JLModel_EQ*&gt;</p></td>
+<td><p>EQ 预设值数组</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">delegate</span></code></p></td>
+<td><p>id&lt;JL_SystemEQDelegate&gt;</p></td>
+<td><p>代理，用于监听 EQ 数据更新（推荐方式）</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="jl-eqmode">
+<h3>JL_EQMode 枚举<a class="headerlink" href="#jl-eqmode" title="链接到此标题。"></a></h3>
+<div class="highlight-objc notranslate"><div class="highlight"><pre><span></span><span class="k">typedef</span><span class="w"> </span><span class="n">NS_ENUM</span><span class="p">(</span><span class="kt">UInt8</span><span class="p">,</span><span class="w"> </span><span class="n">JL_EQMode</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="n">JL_EQModeNORMAL</span><span class="w">     </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span><span class="w">    </span><span class="c1">// 自然</span>
+<span class="w">    </span><span class="n">JL_EQModeROCK</span><span class="w">       </span><span class="o">=</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span><span class="w">    </span><span class="c1">// 摇滚</span>
+<span class="w">    </span><span class="n">JL_EQModePOP</span><span class="w">        </span><span class="o">=</span><span class="w"> </span><span class="mi">2</span><span class="p">,</span><span class="w">    </span><span class="c1">// 流行</span>
+<span class="w">    </span><span class="n">JL_EQModeCLASSIC</span><span class="w">    </span><span class="o">=</span><span class="w"> </span><span class="mi">3</span><span class="p">,</span><span class="w">    </span><span class="c1">// 古典</span>
+<span class="w">    </span><span class="n">JL_EQModeJAZZ</span><span class="w">       </span><span class="o">=</span><span class="w"> </span><span class="mi">4</span><span class="p">,</span><span class="w">    </span><span class="c1">// 爵士</span>
+<span class="w">    </span><span class="n">JL_EQModeCOUNTRY</span><span class="w">    </span><span class="o">=</span><span class="w"> </span><span class="mi">5</span><span class="p">,</span><span class="w">    </span><span class="c1">// 乡村</span>
+<span class="w">    </span><span class="n">JL_EQModeCUSTOM</span><span class="w">     </span><span class="o">=</span><span class="w"> </span><span class="mi">6</span><span class="p">,</span><span class="w">    </span><span class="c1">// 自定义</span>
+<span class="w">    </span><span class="n">JL_EQModeLATIN</span><span class="w">      </span><span class="o">=</span><span class="w"> </span><span class="mi">7</span><span class="p">,</span><span class="w">    </span><span class="c1">// 拉丁</span>
+<span class="w">    </span><span class="n">JL_EQModeDANCE</span><span class="w">      </span><span class="o">=</span><span class="w"> </span><span class="mi">8</span><span class="p">,</span><span class="w">    </span><span class="c1">// 舞曲</span>
+<span class="p">};</span>
+</pre></div>
+</div>
+</section>
+<section id="jl-systemeqdelegate">
+<h3>JL_SystemEQDelegate 协议<a class="headerlink" href="#jl-systemeqdelegate" title="链接到此标题。"></a></h3>
+<div class="highlight-objc notranslate"><div class="highlight"><pre><span></span><span class="k">@protocol</span> <span class="nc">JL_SystemEQDelegate</span> <span class="o">&lt;</span><span class="bp">NSObject</span><span class="o">&gt;</span>
+<span class="k">@optional</span>
+<span class="c1">/// EQ 模式发生变更</span>
+<span class="o">-</span><span class="p">(</span><span class="kt">void</span><span class="p">)</span><span class="n">jlSystemEQ</span><span class="o">:</span><span class="p">(</span><span class="n">JL_SystemEQ</span><span class="w"> </span><span class="o">*</span><span class="p">)</span><span class="n">systemEQ</span><span class="w"> </span><span class="n">didChangeMode</span><span class="o">:</span><span class="p">(</span><span class="n">JL_EQMode</span><span class="p">)</span><span class="n">mode</span><span class="p">;</span>
+<span class="c1">/// EQ 参数值发生变更</span>
+<span class="p">-(</span><span class="kt">void</span><span class="p">)</span><span class="nf">jlSystemEQ:</span><span class="p">(</span><span class="n">JL_SystemEQ</span><span class="w"> </span><span class="o">*</span><span class="p">)</span><span class="nv">systemEQ</span><span class="w"> </span><span class="nf">didChangeArray:</span><span class="p">(</span><span class="bp">NSArray</span><span class="w"> </span><span class="o">*</span><span class="p">)</span><span class="nv">eqArray</span><span class="p">;</span>
+<span class="c1">/// EQ 段数类型发生变更</span>
+<span class="p">-(</span><span class="kt">void</span><span class="p">)</span><span class="nf">jlSystemEQ:</span><span class="p">(</span><span class="n">JL_SystemEQ</span><span class="w"> </span><span class="o">*</span><span class="p">)</span><span class="nv">systemEQ</span><span class="w"> </span><span class="nf">didChangeType:</span><span class="p">(</span><span class="n">JL_EQType</span><span class="p">)</span><span class="nv">type</span><span class="p">;</span>
+<span class="c1">/// EQ 频率数组发生变更</span>
+<span class="p">-(</span><span class="kt">void</span><span class="p">)</span><span class="nf">jlSystemEQ:</span><span class="p">(</span><span class="n">JL_SystemEQ</span><span class="w"> </span><span class="o">*</span><span class="p">)</span><span class="nv">systemEQ</span><span class="w"> </span><span class="nf">didChangeFrequencyArray:</span><span class="p">(</span><span class="bp">NSArray</span><span class="w"> </span><span class="o">*</span><span class="p">)</span><span class="nv">freqArray</span><span class="p">;</span>
+<span class="c1">/// EQ 预设值数组发生变更</span>
+<span class="p">-(</span><span class="kt">void</span><span class="p">)</span><span class="nf">jlSystemEQ:</span><span class="p">(</span><span class="n">JL_SystemEQ</span><span class="w"> </span><span class="o">*</span><span class="p">)</span><span class="nv">systemEQ</span><span class="w"> </span><span class="nf">didChangeDefaultArray:</span><span class="p">(</span><span class="bp">NSArray</span><span class="o">&lt;</span><span class="n">JLModel_EQ</span><span class="w"> </span><span class="o">*&gt;</span><span class="w"> </span><span class="o">*</span><span class="p">)</span><span class="nv">defaultArray</span><span class="p">;</span>
+<span class="c1">/// 综合更新回调（任何以上变更都会额外触发，便于简单场景一次性处理）</span>
+<span class="p">-(</span><span class="kt">void</span><span class="p">)</span><span class="nf">jlSystemEQDidUpdate:</span><span class="p">(</span><span class="n">JL_SystemEQ</span><span class="w"> </span><span class="o">*</span><span class="p">)</span><span class="nv">systemEQ</span><span class="p">;</span>
+<span class="k">@end</span>
+</pre></div>
+</div>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>回调方法</p></th>
+<th class="head"><p>触发时机</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">jlSystemEQ:didChangeMode:</span></code></p></td>
+<td><p>EQ 模式切换时</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">jlSystemEQ:didChangeArray:</span></code></p></td>
+<td><p>EQ 参数值变化时</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">jlSystemEQ:didChangeType:</span></code></p></td>
+<td><p>EQ 段数类型变化时</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">jlSystemEQ:didChangeFrequencyArray:</span></code></p></td>
+<td><p>EQ 频率数组变化时</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">jlSystemEQ:didChangeDefaultArray:</span></code></p></td>
+<td><p>EQ 预设值数组变化时</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">jlSystemEQDidUpdate:</span></code></p></td>
+<td><p>任何以上变更时额外触发（聚合回调）</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+</section>
+<section id="api">
+<h2>2.4.3 API 接口<a class="headerlink" href="#api" title="链接到此标题。"></a></h2>
+<section id="eq">
+<h3>设置系统 EQ<a class="headerlink" href="#eq" title="链接到此标题。"></a></h3>
+<div class="highlight-objc notranslate"><div class="highlight"><pre><span></span><span class="c1">/// 设置系统 EQ</span>
+<span class="c1">/// - Parameters:</span>
+<span class="c1">///   - eqMode: EQ 模式</span>
+<span class="c1">///   - params: EQ 参数数组（仅 CUSTOM 模式需要传入）</span>
+<span class="p">-(</span><span class="kt">void</span><span class="p">)</span><span class="nf">cmdSetSystemEQ:</span><span class="p">(</span><span class="n">JL_EQMode</span><span class="p">)</span><span class="nv">eqMode</span><span class="w"> </span><span class="nf">Params:</span><span class="p">(</span><span class="bp">NSArray</span><span class="o">*</span><span class="w"> </span><span class="n">__nullable</span><span class="p">)</span><span class="nv">params</span><span class="p">;</span>
+</pre></div>
+</div>
+</section>
+<section id="id4">
+<h3>查询系统 EQ<a class="headerlink" href="#id4" title="链接到此标题。"></a></h3>
+<div class="highlight-objc notranslate"><div class="highlight"><pre><span></span><span class="c1">/// 查询系统 EQ 内容</span>
+<span class="c1">/// - Parameter result: 回调结果</span>
+<span class="p">-(</span><span class="kt">void</span><span class="p">)</span><span class="nf">cmdGetSystemEQ:</span><span class="p">(</span><span class="n">JLSystemEQResult</span><span class="p">)</span><span class="nv">result</span><span class="p">;</span>
+</pre></div>
+</div>
+</section>
+</section>
+<section id="id5">
+<h2>2.4.4 使用示例<a class="headerlink" href="#id5" title="链接到此标题。"></a></h2>
+<section id="objective-c">
+<h3>Objective-C 示例<a class="headerlink" href="#objective-c" title="链接到此标题。"></a></h3>
+<div class="highlight-objc notranslate"><div class="highlight"><pre><span></span><span class="c1">// 获取 SystemEQ 管理器</span>
+<span class="n">JL_SystemEQ</span><span class="w"> </span><span class="o">*</span><span class="n">systemEQ</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">bleSDK</span><span class="p">.</span><span class="n">mBleEntityM</span><span class="p">.</span><span class="n">mCmdManager</span><span class="p">.</span><span class="n">mSystemEQ</span><span class="p">;</span>
+
+<span class="c1">// 查询当前 EQ 设置</span>
+<span class="p">[</span><span class="n">systemEQ</span><span class="w"> </span><span class="n">cmdGetSystemEQ</span><span class="o">:^</span><span class="p">(</span><span class="n">JL_CMDStatus</span><span class="w"> </span><span class="n">status</span><span class="p">,</span><span class="w"> </span><span class="n">JL_SystemEQ</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">_Nullable</span><span class="w"> </span><span class="n">model</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">status</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="n">JL_CMDStatusSuccess</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="n">NSLog</span><span class="p">(</span><span class="s">@&quot;当前 EQ 模式: %d&quot;</span><span class="p">,</span><span class="w"> </span><span class="n">model</span><span class="p">.</span><span class="n">eqMode</span><span class="p">);</span>
+<span class="w">        </span><span class="n">NSLog</span><span class="p">(</span><span class="s">@&quot;EQ 参数: %@&quot;</span><span class="p">,</span><span class="w"> </span><span class="n">model</span><span class="p">.</span><span class="n">eqArray</span><span class="p">);</span>
+<span class="w">        </span><span class="n">NSLog</span><span class="p">(</span><span class="s">@&quot;EQ 频率: %@&quot;</span><span class="p">,</span><span class="w"> </span><span class="n">model</span><span class="p">.</span><span class="n">eqFrequencyArray</span><span class="p">);</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="p">}];</span>
+
+<span class="c1">// 设置预设 EQ 模式（以摇滚为例）</span>
+<span class="p">[</span><span class="n">systemEQ</span><span class="w"> </span><span class="n">cmdSetSystemEQ</span><span class="o">:</span><span class="n">JL_EQModeROCK</span><span class="w"> </span><span class="n">Params</span><span class="o">:</span><span class="nb">nil</span><span class="p">];</span>
+
+<span class="c1">// 设置自定义 EQ（传入 EQ 参数数组）</span>
+<span class="bp">NSArray</span><span class="w"> </span><span class="o">*</span><span class="n">customEQ</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="l">@[@(</span><span class="mi">2</span><span class="l">)</span><span class="p">,</span><span class="w"> </span><span class="l">@(</span><span class="mi">3</span><span class="l">)</span><span class="p">,</span><span class="w"> </span><span class="l">@(</span><span class="mi">2</span><span class="l">)</span><span class="p">,</span><span class="w"> </span><span class="l">@(</span><span class="mi">2</span><span class="l">)</span><span class="p">,</span><span class="w"> </span><span class="l">@(</span><span class="mi">8</span><span class="l">)</span><span class="p">,</span><span class="w"> </span><span class="l">@(</span><span class="mi">0</span><span class="l">)</span><span class="p">,</span><span class="w"> </span><span class="l">@(</span><span class="mi">4</span><span class="l">)]</span><span class="p">;</span>
+<span class="p">[</span><span class="n">systemEQ</span><span class="w"> </span><span class="n">cmdSetSystemEQ</span><span class="o">:</span><span class="n">JL_EQModeCUSTOM</span><span class="w"> </span><span class="n">Params</span><span class="o">:</span><span class="n">customEQ</span><span class="p">];</span>
+</pre></div>
+</div>
+</section>
+<section id="swift">
+<h3>Swift 示例<a class="headerlink" href="#swift" title="链接到此标题。"></a></h3>
+<div class="highlight-swift notranslate"><div class="highlight"><pre><span></span><span class="c1">// 获取 SystemEQ 管理器</span>
+<span class="k">guard</span><span class="w"> </span><span class="kd">let</span><span class="w"> </span><span class="nv">systemEQ</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="n">BleManager</span><span class="p">.</span><span class="n">shared</span><span class="p">.</span><span class="n">currentCmdMgr</span><span class="p">?.</span><span class="n">mSystemEQ</span><span class="w"> </span><span class="k">else</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">return</span><span class="w"> </span><span class="p">}</span>
+
+<span class="c1">// 查询当前 EQ 设置</span>
+<span class="n">systemEQ</span><span class="p">.</span><span class="n">cmdGet</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">status</span><span class="p">,</span><span class="w"> </span><span class="n">model</span><span class="w"> </span><span class="k">in</span>
+<span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="n">status</span><span class="w"> </span><span class="p">==</span><span class="w"> </span><span class="p">.</span><span class="n">success</span><span class="p">,</span><span class="w"> </span><span class="kd">let</span><span class="w"> </span><span class="nv">model</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="n">model</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="bp">print</span><span class="p">(</span><span class="s">&quot;当前 EQ 模式: </span><span class="si">\(</span><span class="n">model</span><span class="p">.</span><span class="n">eqMode</span><span class="si">)</span><span class="s">&quot;</span><span class="p">)</span>
+<span class="w">        </span><span class="bp">print</span><span class="p">(</span><span class="s">&quot;EQ 参数: </span><span class="si">\(</span><span class="n">model</span><span class="p">.</span><span class="n">eqArray</span><span class="si">)</span><span class="s">&quot;</span><span class="p">)</span>
+<span class="w">        </span><span class="bp">print</span><span class="p">(</span><span class="s">&quot;EQ 频率: </span><span class="si">\(</span><span class="n">model</span><span class="p">.</span><span class="n">eqFrequencyArray</span><span class="si">)</span><span class="s">&quot;</span><span class="p">)</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="p">}</span>
+
+<span class="c1">// 设置预设 EQ 模式</span>
+<span class="n">systemEQ</span><span class="p">.</span><span class="n">cmdSetSystemEQ</span><span class="p">(.</span><span class="n">ROCK</span><span class="p">,</span><span class="w"> </span><span class="n">params</span><span class="p">:</span><span class="w"> </span><span class="kc">nil</span><span class="p">)</span>
+
+<span class="c1">// 设置自定义 EQ</span>
+<span class="kd">let</span><span class="w"> </span><span class="nv">customEQ</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="p">[</span><span class="mi">2</span><span class="p">,</span><span class="w"> </span><span class="mi">3</span><span class="p">,</span><span class="w"> </span><span class="mi">2</span><span class="p">,</span><span class="w"> </span><span class="mi">2</span><span class="p">,</span><span class="w"> </span><span class="mi">8</span><span class="p">,</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span><span class="w"> </span><span class="mi">4</span><span class="p">].</span><span class="bp">map</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="bp">NSNumber</span><span class="p">(</span><span class="n">value</span><span class="p">:</span><span class="w"> </span><span class="nv">$0</span><span class="p">)</span><span class="w"> </span><span class="p">}</span>
+<span class="n">systemEQ</span><span class="p">.</span><span class="n">cmdSetSystemEQ</span><span class="p">(.</span><span class="n">CUSTOM</span><span class="p">,</span><span class="w"> </span><span class="n">params</span><span class="p">:</span><span class="w"> </span><span class="n">customEQ</span><span class="p">)</span>
+</pre></div>
+</div>
+</section>
+</section>
+<section id="eq-slider">
+<h2>2.4.5 动态 EQ Slider 实现<a class="headerlink" href="#eq-slider" title="链接到此标题。"></a></h2>
+<p>根据设备返回的 EQ 参数动态生成 Slider，避免固定数量造成的显示问题。</p>
+<section id="id6">
+<h3>核心实现思路<a class="headerlink" href="#id6" title="链接到此标题。"></a></h3>
+<ol class="arabic simple">
+<li><p><strong>获取 EQ 数据</strong>：通过 <code class="docutils literal notranslate"><span class="pre">cmdGetSystemEQ</span></code> 获取设备的 EQ 参数和频率信息</p></li>
+<li><p><strong>动态创建 Slider</strong>：根据 <code class="docutils literal notranslate"><span class="pre">eqArray.count</span></code> 动态创建对应数量的 Slider</p></li>
+<li><p><strong>显示频率值</strong>：将 <code class="docutils literal notranslate"><span class="pre">eqFrequencyArray</span></code> 的值显示在对应 Slider 旁边</p></li>
+<li><p><strong>调整布局</strong>：根据 Slider 数量动态调整模式按钮的位置</p></li>
+</ol>
+</section>
+<section id="id7">
+<h3>示例日志<a class="headerlink" href="#id7" title="链接到此标题。"></a></h3>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">JL</span><span class="p">[</span><span class="n">INFO</span><span class="p">]</span> <span class="o">---&gt;</span><span class="n">EQ</span> <span class="n">Param</span><span class="p">(</span><span class="n">M</span><span class="p">):</span> <span class="o">-</span><span class="mi">2</span> <span class="mi">2</span> <span class="mi">4</span> <span class="o">-</span><span class="mi">2</span> <span class="o">-</span><span class="mi">2</span> <span class="mi">0</span> <span class="mi">4</span>
+<span class="n">JL</span><span class="p">[</span><span class="n">INFO</span><span class="p">]</span> <span class="o">---&gt;</span><span class="n">EQ</span> <span class="n">Frequency</span><span class="p">(</span><span class="n">M</span><span class="p">):</span> <span class="mi">31</span> <span class="mi">125</span> <span class="mi">250</span> <span class="mi">500</span> <span class="mi">1000</span> <span class="mi">4000</span> <span class="mi">16000</span>
+<span class="n">JL</span><span class="p">[</span><span class="n">INFO</span><span class="p">]</span> <span class="o">---&gt;</span><span class="n">EQ</span> <span class="n">Default</span> <span class="n">Count</span><span class="p">(</span><span class="n">M</span><span class="p">):</span> <span class="mi">7</span>
+</pre></div>
+</div>
+<p>根据上述日志，界面应生成 <strong>7 个 Slider</strong>，分别对应 7 个频率值。</p>
+</section>
+<section id="id8">
+<h3>动态布局关键代码<a class="headerlink" href="#id8" title="链接到此标题。"></a></h3>
+<div class="highlight-swift notranslate"><div class="highlight"><pre><span></span><span class="c1">// 根据设备返回的数据设置 Slider</span>
+<span class="kd">func</span><span class="w"> </span><span class="nf">setupSliders</span><span class="p">(</span><span class="bp">count</span><span class="p">:</span><span class="w"> </span><span class="nb">Int</span><span class="p">,</span><span class="w"> </span><span class="n">frequencies</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="nb">String</span><span class="p">])</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="c1">// 清除旧的 Slider</span>
+<span class="w">    </span><span class="n">clearSliders</span><span class="p">()</span>
+<span class="w">    </span>
+<span class="w">    </span><span class="c1">// 动态创建 Slider</span>
+<span class="w">    </span><span class="k">for</span><span class="w"> </span><span class="n">i</span><span class="w"> </span><span class="k">in</span><span class="w"> </span><span class="mf">0.</span><span class="p">.&lt;</span><span class="bp">count</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="kd">let</span><span class="w"> </span><span class="nv">slider</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="bp">UISlider</span><span class="p">()</span>
+<span class="w">        </span><span class="n">slider</span><span class="p">.</span><span class="n">minimumValue</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="o">-</span><span class="mi">8</span>
+<span class="w">        </span><span class="n">slider</span><span class="p">.</span><span class="n">maximumValue</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="mi">8</span>
+<span class="w">        </span><span class="c1">// ... 配置 Slider</span>
+<span class="w">        </span>
+<span class="w">        </span><span class="c1">// 显示频率值</span>
+<span class="w">        </span><span class="kd">let</span><span class="w"> </span><span class="nv">freqLabel</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="bp">UILabel</span><span class="p">()</span>
+<span class="w">        </span><span class="n">freqLabel</span><span class="p">.</span><span class="n">text</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="n">frequencies</span><span class="p">[</span><span class="n">i</span><span class="p">]</span>
+<span class="w">        </span><span class="c1">// ... 配置标签</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="w">    </span>
+<span class="w">    </span><span class="c1">// 调整按钮位置</span>
+<span class="w">    </span><span class="n">updateModeButtonsPosition</span><span class="p">(</span><span class="n">sliderCount</span><span class="p">:</span><span class="w"> </span><span class="bp">count</span><span class="p">)</span>
+<span class="p">}</span>
+</pre></div>
+</div>
+</section>
+</section>
+<section id="id9">
+<h2>2.4.6 监听 EQ 变化<a class="headerlink" href="#id9" title="链接到此标题。"></a></h2>
+<p>当设备端 EQ 设置发生变化时（如通过其他 APP 或物理按键修改），需要监听这些变化并更新 UI。</p>
+<section id="delegate">
+<h3>推荐方式：Delegate 监听<a class="headerlink" href="#delegate" title="链接到此标题。"></a></h3>
+<p><code class="docutils literal notranslate"><span class="pre">JL_SystemEQ</span></code> 提供 <code class="docutils literal notranslate"><span class="pre">JL_SystemEQDelegate</span></code> 协议，通过设置 <code class="docutils literal notranslate"><span class="pre">delegate</span></code> 属性即可监听 EQ 数据更新，无需手动管理 KVO。</p>
+<p><strong>Swift 示例：</strong></p>
+<div class="highlight-swift notranslate"><div class="highlight"><pre><span></span><span class="kd">class</span><span class="w"> </span><span class="nc">EQViewController</span><span class="p">:</span><span class="w"> </span><span class="bp">UIViewController</span><span class="p">,</span><span class="w"> </span><span class="n">JL_SystemEQDelegate</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="kd">private</span><span class="w"> </span><span class="kd">var</span><span class="w"> </span><span class="nv">systemEQ</span><span class="p">:</span><span class="w"> </span><span class="n">JL_SystemEQ</span><span class="p">?</span>
+<span class="w">    </span><span class="kd">private</span><span class="w"> </span><span class="kd">var</span><span class="w"> </span><span class="nv">sliders</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="bp">UISlider</span><span class="p">]</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="p">[]</span>
+<span class="w">    </span><span class="kd">private</span><span class="w"> </span><span class="kd">var</span><span class="w"> </span><span class="nv">eqLabels</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="bp">UILabel</span><span class="p">]</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="p">[]</span>
+<span class="w">    </span><span class="kd">private</span><span class="w"> </span><span class="kd">var</span><span class="w"> </span><span class="nv">freqLabels</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="bp">UILabel</span><span class="p">]</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="p">[]</span>
+
+<span class="w">    </span><span class="kr">override</span><span class="w"> </span><span class="kd">func</span><span class="w"> </span><span class="nf">viewDidLoad</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="kc">super</span><span class="p">.</span><span class="n">viewDidLoad</span><span class="p">()</span>
+<span class="w">        </span><span class="n">setupEQDelegate</span><span class="p">()</span>
+<span class="w">    </span><span class="p">}</span>
+
+<span class="w">    </span><span class="c1">// MARK: - 设置 EQ Delegate 监听</span>
+<span class="w">    </span><span class="kd">private</span><span class="w"> </span><span class="kd">func</span><span class="w"> </span><span class="nf">setupEQDelegate</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="k">guard</span><span class="w"> </span><span class="kd">let</span><span class="w"> </span><span class="nv">entity</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="n">JL_RunSDK</span><span class="p">.</span><span class="n">sharedMe</span><span class="p">().</span><span class="n">mBleEntityM</span><span class="w"> </span><span class="k">else</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">return</span><span class="w"> </span><span class="p">}</span>
+<span class="w">        </span><span class="n">systemEQ</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="n">entity</span><span class="p">.</span><span class="n">mCmdManager</span><span class="p">.</span><span class="n">mSystemEQ</span>
+<span class="w">        </span><span class="n">systemEQ</span><span class="p">?.</span><span class="n">delegate</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="kc">self</span>
+<span class="w">    </span><span class="p">}</span>
+
+<span class="w">    </span><span class="c1">// MARK: - JL_SystemEQDelegate</span>
+<span class="w">    </span><span class="kd">func</span><span class="w"> </span><span class="nf">jlSystemEQ</span><span class="p">(</span><span class="kc">_</span><span class="w"> </span><span class="n">systemEQ</span><span class="p">:</span><span class="w"> </span><span class="n">JL_SystemEQ</span><span class="p">,</span><span class="w"> </span><span class="n">didChangeMode</span><span class="w"> </span><span class="n">mode</span><span class="p">:</span><span class="w"> </span><span class="n">JL_EQMode</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="bp">print</span><span class="p">(</span><span class="s">&quot;EQ 模式变化：</span><span class="si">\(</span><span class="n">mode</span><span class="p">.</span><span class="n">rawValue</span><span class="si">)</span><span class="s">&quot;</span><span class="p">)</span>
+<span class="w">        </span><span class="n">updateEQModeUI</span><span class="p">(</span><span class="n">mode</span><span class="p">:</span><span class="w"> </span><span class="n">mode</span><span class="p">)</span>
+<span class="w">    </span><span class="p">}</span>
+
+<span class="w">    </span><span class="kd">func</span><span class="w"> </span><span class="nf">jlSystemEQ</span><span class="p">(</span><span class="kc">_</span><span class="w"> </span><span class="n">systemEQ</span><span class="p">:</span><span class="w"> </span><span class="n">JL_SystemEQ</span><span class="p">,</span><span class="w"> </span><span class="n">didChangeArray</span><span class="w"> </span><span class="n">eqArray</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="nb">Any</span><span class="p">])</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="bp">print</span><span class="p">(</span><span class="s">&quot;EQ 参数变化：</span><span class="si">\(</span><span class="n">eqArray</span><span class="si">)</span><span class="s">&quot;</span><span class="p">)</span>
+<span class="w">        </span><span class="k">if</span><span class="w"> </span><span class="kd">let</span><span class="w"> </span><span class="nv">values</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="n">eqArray</span><span class="w"> </span><span class="k">as</span><span class="p">?</span><span class="w"> </span><span class="p">[</span><span class="bp">NSNumber</span><span class="p">]</span><span class="w"> </span><span class="p">{</span>
+<span class="w">            </span><span class="n">updateEQSliders</span><span class="p">(</span><span class="n">values</span><span class="p">:</span><span class="w"> </span><span class="n">values</span><span class="p">)</span>
+<span class="w">        </span><span class="p">}</span>
+<span class="w">    </span><span class="p">}</span>
+
+<span class="w">    </span><span class="kd">func</span><span class="w"> </span><span class="nf">jlSystemEQ</span><span class="p">(</span><span class="kc">_</span><span class="w"> </span><span class="n">systemEQ</span><span class="p">:</span><span class="w"> </span><span class="n">JL_SystemEQ</span><span class="p">,</span><span class="w"> </span><span class="n">didChangeFrequencyArray</span><span class="w"> </span><span class="n">freqArray</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="nb">Any</span><span class="p">])</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="bp">print</span><span class="p">(</span><span class="s">&quot;EQ 频率变化：</span><span class="si">\(</span><span class="n">freqArray</span><span class="si">)</span><span class="s">&quot;</span><span class="p">)</span>
+<span class="w">        </span><span class="k">if</span><span class="w"> </span><span class="kd">let</span><span class="w"> </span><span class="nv">freqs</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="n">freqArray</span><span class="w"> </span><span class="k">as</span><span class="p">?</span><span class="w"> </span><span class="p">[</span><span class="bp">NSNumber</span><span class="p">]</span><span class="w"> </span><span class="p">{</span>
+<span class="w">            </span><span class="n">updateEQFrequencies</span><span class="p">(</span><span class="n">frequencies</span><span class="p">:</span><span class="w"> </span><span class="n">freqs</span><span class="p">)</span>
+<span class="w">        </span><span class="p">}</span>
+<span class="w">    </span><span class="p">}</span>
+
+<span class="w">    </span><span class="kd">func</span><span class="w"> </span><span class="nf">jlSystemEQDidUpdate</span><span class="p">(</span><span class="kc">_</span><span class="w"> </span><span class="n">systemEQ</span><span class="p">:</span><span class="w"> </span><span class="n">JL_SystemEQ</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="c1">// 综合更新回调，任何变更都会触发</span>
+<span class="w">        </span><span class="bp">print</span><span class="p">(</span><span class="s">&quot;EQ 数据已更新&quot;</span><span class="p">)</span>
+<span class="w">    </span><span class="p">}</span>
+
+<span class="w">    </span><span class="c1">// MARK: - 更新 UI 方法</span>
+<span class="w">    </span><span class="kd">private</span><span class="w"> </span><span class="kd">func</span><span class="w"> </span><span class="nf">updateEQModeUI</span><span class="p">(</span><span class="n">mode</span><span class="p">:</span><span class="w"> </span><span class="n">JL_EQMode</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="n">DispatchQueue</span><span class="p">.</span><span class="n">main</span><span class="p">.</span><span class="k">async</span><span class="w"> </span><span class="p">{</span>
+<span class="w">            </span><span class="c1">// 根据模式更新界面显示</span>
+<span class="w">        </span><span class="p">}</span>
+<span class="w">    </span><span class="p">}</span>
+
+<span class="w">    </span><span class="kd">private</span><span class="w"> </span><span class="kd">func</span><span class="w"> </span><span class="nf">updateEQSliders</span><span class="p">(</span><span class="n">values</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="bp">NSNumber</span><span class="p">])</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="n">DispatchQueue</span><span class="p">.</span><span class="n">main</span><span class="p">.</span><span class="k">async</span><span class="w"> </span><span class="p">{</span>
+<span class="w">            </span><span class="k">for</span><span class="w"> </span><span class="p">(</span><span class="n">index</span><span class="p">,</span><span class="w"> </span><span class="n">value</span><span class="p">)</span><span class="w"> </span><span class="k">in</span><span class="w"> </span><span class="n">values</span><span class="p">.</span><span class="n">enumerated</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
+<span class="w">                </span><span class="k">guard</span><span class="w"> </span><span class="n">index</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="kc">self</span><span class="p">.</span><span class="n">sliders</span><span class="p">.</span><span class="bp">count</span><span class="w"> </span><span class="k">else</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">break</span><span class="w"> </span><span class="p">}</span>
+<span class="w">                </span><span class="kc">self</span><span class="p">.</span><span class="n">sliders</span><span class="p">[</span><span class="n">index</span><span class="p">].</span><span class="n">value</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="n">value</span><span class="p">.</span><span class="n">floatValue</span>
+<span class="w">                </span><span class="kc">self</span><span class="p">.</span><span class="n">eqLabels</span><span class="p">[</span><span class="n">index</span><span class="p">].</span><span class="n">text</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="nb">String</span><span class="p">(</span><span class="n">format</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;%.0f&quot;</span><span class="p">,</span><span class="w"> </span><span class="n">value</span><span class="p">.</span><span class="n">floatValue</span><span class="p">)</span>
+<span class="w">            </span><span class="p">}</span>
+<span class="w">        </span><span class="p">}</span>
+<span class="w">    </span><span class="p">}</span>
+
+<span class="w">    </span><span class="kd">private</span><span class="w"> </span><span class="kd">func</span><span class="w"> </span><span class="nf">updateEQFrequencies</span><span class="p">(</span><span class="n">frequencies</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="bp">NSNumber</span><span class="p">])</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="n">DispatchQueue</span><span class="p">.</span><span class="n">main</span><span class="p">.</span><span class="k">async</span><span class="w"> </span><span class="p">{</span>
+<span class="w">            </span><span class="k">for</span><span class="w"> </span><span class="p">(</span><span class="n">index</span><span class="p">,</span><span class="w"> </span><span class="n">freq</span><span class="p">)</span><span class="w"> </span><span class="k">in</span><span class="w"> </span><span class="n">frequencies</span><span class="p">.</span><span class="n">enumerated</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
+<span class="w">                </span><span class="k">guard</span><span class="w"> </span><span class="n">index</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="kc">self</span><span class="p">.</span><span class="n">freqLabels</span><span class="p">.</span><span class="bp">count</span><span class="w"> </span><span class="k">else</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">break</span><span class="w"> </span><span class="p">}</span>
+<span class="w">                </span><span class="kc">self</span><span class="p">.</span><span class="n">freqLabels</span><span class="p">[</span><span class="n">index</span><span class="p">].</span><span class="n">text</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="s">&quot;</span><span class="si">\(</span><span class="n">freq</span><span class="si">)</span><span class="s">&quot;</span>
+<span class="w">            </span><span class="p">}</span>
+<span class="w">        </span><span class="p">}</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="p">}</span>
+</pre></div>
+</div>
+<p><strong>Objective-C 示例：</strong></p>
+<div class="highlight-objc notranslate"><div class="highlight"><pre><span></span><span class="k">@interface</span> <span class="nc">EQViewController</span><span class="w"> </span><span class="p">()</span><span class="w"> </span><span class="o">&lt;</span><span class="n">JL_SystemEQDelegate</span><span class="o">&gt;</span>
+<span class="k">@property</span><span class="w"> </span><span class="p">(</span><span class="k">nonatomic</span><span class="p">,</span><span class="w"> </span><span class="k">strong</span><span class="p">)</span><span class="w"> </span><span class="n">JL_SystemEQ</span><span class="w"> </span><span class="o">*</span><span class="n">systemEQ</span><span class="p">;</span>
+<span class="k">@end</span>
+
+<span class="k">@implementation</span> <span class="nc">EQViewController</span>
+
+<span class="p">-</span> <span class="p">(</span><span class="kt">void</span><span class="p">)</span><span class="nf">viewDidLoad</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="p">[</span><span class="nb">super</span><span class="w"> </span><span class="n">viewDidLoad</span><span class="p">];</span>
+<span class="w">    </span><span class="p">[</span><span class="nb">self</span><span class="w"> </span><span class="n">setupEQDelegate</span><span class="p">];</span>
+<span class="p">}</span>
+
+<span class="p">-</span> <span class="p">(</span><span class="kt">void</span><span class="p">)</span><span class="nf">setupEQDelegate</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="n">JL_RunSDK</span><span class="w"> </span><span class="o">*</span><span class="n">bleSDK</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">[</span><span class="n">JL_RunSDK</span><span class="w"> </span><span class="n">sharedMe</span><span class="p">];</span>
+<span class="w">    </span><span class="nb">self</span><span class="p">.</span><span class="n">systemEQ</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">bleSDK</span><span class="p">.</span><span class="n">mBleEntityM</span><span class="p">.</span><span class="n">mCmdManager</span><span class="p">.</span><span class="n">mSystemEQ</span><span class="p">;</span>
+<span class="w">    </span><span class="nb">self</span><span class="p">.</span><span class="n">systemEQ</span><span class="p">.</span><span class="n">delegate</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nb">self</span><span class="p">;</span>
+<span class="p">}</span>
+
+<span class="cp">#pragma mark - JL_SystemEQDelegate</span>
+
+<span class="p">-</span> <span class="p">(</span><span class="kt">void</span><span class="p">)</span><span class="nf">jlSystemEQ:</span><span class="p">(</span><span class="n">JL_SystemEQ</span><span class="w"> </span><span class="o">*</span><span class="p">)</span><span class="nv">systemEQ</span><span class="w"> </span><span class="nf">didChangeMode:</span><span class="p">(</span><span class="n">JL_EQMode</span><span class="p">)</span><span class="nv">mode</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="n">NSLog</span><span class="p">(</span><span class="s">@&quot;EQ 模式变化：%d&quot;</span><span class="p">,</span><span class="w"> </span><span class="n">mode</span><span class="p">);</span>
+<span class="w">    </span><span class="n">dispatch_async</span><span class="p">(</span><span class="n">dispatch_get_main_queue</span><span class="p">(),</span><span class="w"> </span><span class="o">^</span><span class="p">{</span>
+<span class="w">        </span><span class="p">[</span><span class="nb">self</span><span class="w"> </span><span class="n">updateEQModeUI</span><span class="o">:</span><span class="n">mode</span><span class="p">];</span>
+<span class="w">    </span><span class="p">});</span>
+<span class="p">}</span>
+
+<span class="p">-</span> <span class="p">(</span><span class="kt">void</span><span class="p">)</span><span class="nf">jlSystemEQ:</span><span class="p">(</span><span class="n">JL_SystemEQ</span><span class="w"> </span><span class="o">*</span><span class="p">)</span><span class="nv">systemEQ</span><span class="w"> </span><span class="nf">didChangeArray:</span><span class="p">(</span><span class="bp">NSArray</span><span class="w"> </span><span class="o">*</span><span class="p">)</span><span class="nv">eqArray</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="n">NSLog</span><span class="p">(</span><span class="s">@&quot;EQ 参数变化：%@&quot;</span><span class="p">,</span><span class="w"> </span><span class="n">eqArray</span><span class="p">);</span>
+<span class="w">    </span><span class="n">dispatch_async</span><span class="p">(</span><span class="n">dispatch_get_main_queue</span><span class="p">(),</span><span class="w"> </span><span class="o">^</span><span class="p">{</span>
+<span class="w">        </span><span class="p">[</span><span class="nb">self</span><span class="w"> </span><span class="n">updateEQSliders</span><span class="o">:</span><span class="n">eqArray</span><span class="p">];</span>
+<span class="w">    </span><span class="p">});</span>
+<span class="p">}</span>
+
+<span class="p">-</span> <span class="p">(</span><span class="kt">void</span><span class="p">)</span><span class="nf">jlSystemEQ:</span><span class="p">(</span><span class="n">JL_SystemEQ</span><span class="w"> </span><span class="o">*</span><span class="p">)</span><span class="nv">systemEQ</span><span class="w"> </span><span class="nf">didChangeFrequencyArray:</span><span class="p">(</span><span class="bp">NSArray</span><span class="w"> </span><span class="o">*</span><span class="p">)</span><span class="nv">freqArray</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="n">NSLog</span><span class="p">(</span><span class="s">@&quot;EQ 频率变化：%@&quot;</span><span class="p">,</span><span class="w"> </span><span class="n">freqArray</span><span class="p">);</span>
+<span class="w">    </span><span class="n">dispatch_async</span><span class="p">(</span><span class="n">dispatch_get_main_queue</span><span class="p">(),</span><span class="w"> </span><span class="o">^</span><span class="p">{</span>
+<span class="w">        </span><span class="p">[</span><span class="nb">self</span><span class="w"> </span><span class="n">updateEQFrequencies</span><span class="o">:</span><span class="n">freqArray</span><span class="p">];</span>
+<span class="w">    </span><span class="p">});</span>
+<span class="p">}</span>
+
+<span class="p">-</span> <span class="p">(</span><span class="kt">void</span><span class="p">)</span><span class="nf">jlSystemEQDidUpdate:</span><span class="p">(</span><span class="n">JL_SystemEQ</span><span class="w"> </span><span class="o">*</span><span class="p">)</span><span class="nv">systemEQ</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="n">NSLog</span><span class="p">(</span><span class="s">@&quot;EQ 数据已更新&quot;</span><span class="p">);</span>
+<span class="p">}</span>
+
+<span class="k">@end</span>
+</pre></div>
+</div>
+</section>
+<section id="id10">
+<h3>Delegate 回调说明<a class="headerlink" href="#id10" title="链接到此标题。"></a></h3>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>回调方法</p></th>
+<th class="head"><p>说明</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">jlSystemEQ:didChangeMode:</span></code></p></td>
+<td><p>EQ 模式变更（如切换到 ROCK、CUSTOM 等）</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">jlSystemEQ:didChangeArray:</span></code></p></td>
+<td><p>EQ 参数值数组变更</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">jlSystemEQ:didChangeType:</span></code></p></td>
+<td><p>EQ 段数类型变更</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">jlSystemEQ:didChangeFrequencyArray:</span></code></p></td>
+<td><p>EQ 频率数组变更</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">jlSystemEQ:didChangeDefaultArray:</span></code></p></td>
+<td><p>EQ 预设值数组变更</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">jlSystemEQDidUpdate:</span></code></p></td>
+<td><p>综合回调，任何以上变更都会额外触发</p></td>
+</tr>
+</tbody>
+</table>
+<blockquote>
+<div><p><strong>注意：</strong> 推荐使用 Delegate 方式监听 EQ 变化，避免手动管理 KVO 的添加/移除。如需兼容旧版本，KVO 方式仍可使用，详见下方。</p>
+</div></blockquote>
+</section>
+<section id="kvo">
+<h3>备选方式：KVO 监听（兼容旧版本）<a class="headerlink" href="#kvo" title="链接到此标题。"></a></h3>
+<div class="highlight-swift notranslate"><div class="highlight"><pre><span></span><span class="kd">class</span><span class="w"> </span><span class="nc">EQViewController</span><span class="p">:</span><span class="w"> </span><span class="bp">UIViewController</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="kd">private</span><span class="w"> </span><span class="kd">var</span><span class="w"> </span><span class="nv">systemEQ</span><span class="p">:</span><span class="w"> </span><span class="n">JL_SystemEQ</span><span class="p">?</span>
+<span class="w">    </span><span class="kd">private</span><span class="w"> </span><span class="kd">var</span><span class="w"> </span><span class="nv">sliders</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="bp">UISlider</span><span class="p">]</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="p">[]</span>
+<span class="w">    </span><span class="kd">private</span><span class="w"> </span><span class="kd">var</span><span class="w"> </span><span class="nv">eqLabels</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="bp">UILabel</span><span class="p">]</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="p">[]</span>
+<span class="w">    </span><span class="kd">private</span><span class="w"> </span><span class="kd">var</span><span class="w"> </span><span class="nv">freqLabels</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="bp">UILabel</span><span class="p">]</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="p">[]</span>
+<span class="w">    </span>
+<span class="w">    </span><span class="kr">override</span><span class="w"> </span><span class="kd">func</span><span class="w"> </span><span class="nf">viewDidLoad</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="kc">super</span><span class="p">.</span><span class="n">viewDidLoad</span><span class="p">()</span>
+<span class="w">        </span><span class="n">setupEQObserver</span><span class="p">()</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="w">    </span>
+<span class="w">    </span><span class="c1">// MARK: - 设置 EQ 监听</span>
+<span class="w">    </span><span class="kd">private</span><span class="w"> </span><span class="kd">func</span><span class="w"> </span><span class="nf">setupEQObserver</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="k">guard</span><span class="w"> </span><span class="kd">let</span><span class="w"> </span><span class="nv">entity</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="n">JL_RunSDK</span><span class="p">.</span><span class="n">sharedMe</span><span class="p">().</span><span class="n">mBleEntityM</span><span class="w"> </span><span class="k">else</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">return</span><span class="w"> </span><span class="p">}</span>
+<span class="w">        </span><span class="n">systemEQ</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="n">entity</span><span class="p">.</span><span class="n">mCmdManager</span><span class="p">.</span><span class="n">mSystemEQ</span>
+<span class="w">        </span>
+<span class="w">        </span><span class="c1">// 使用系统 KVO 监听属性变化</span>
+<span class="w">        </span><span class="n">systemEQ</span><span class="p">?.</span><span class="n">addObserver</span><span class="p">(</span><span class="kc">self</span><span class="p">,</span><span class="w"> </span><span class="n">forKeyPath</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;eqMode&quot;</span><span class="p">,</span><span class="w"> </span><span class="n">options</span><span class="p">:</span><span class="w"> </span><span class="p">.</span><span class="n">new</span><span class="p">,</span><span class="w"> </span><span class="n">context</span><span class="p">:</span><span class="w"> </span><span class="kc">nil</span><span class="p">)</span>
+<span class="w">        </span><span class="n">systemEQ</span><span class="p">?.</span><span class="n">addObserver</span><span class="p">(</span><span class="kc">self</span><span class="p">,</span><span class="w"> </span><span class="n">forKeyPath</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;eqArray&quot;</span><span class="p">,</span><span class="w"> </span><span class="n">options</span><span class="p">:</span><span class="w"> </span><span class="p">.</span><span class="n">new</span><span class="p">,</span><span class="w"> </span><span class="n">context</span><span class="p">:</span><span class="w"> </span><span class="kc">nil</span><span class="p">)</span>
+<span class="w">        </span><span class="n">systemEQ</span><span class="p">?.</span><span class="n">addObserver</span><span class="p">(</span><span class="kc">self</span><span class="p">,</span><span class="w"> </span><span class="n">forKeyPath</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;eqFrequencyArray&quot;</span><span class="p">,</span><span class="w"> </span><span class="n">options</span><span class="p">:</span><span class="w"> </span><span class="p">.</span><span class="n">new</span><span class="p">,</span><span class="w"> </span><span class="n">context</span><span class="p">:</span><span class="w"> </span><span class="kc">nil</span><span class="p">)</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="w">    </span>
+<span class="w">    </span><span class="c1">// MARK: - KVO 回调方法</span>
+<span class="w">    </span><span class="kr">override</span><span class="w"> </span><span class="kd">func</span><span class="w"> </span><span class="nf">observeValue</span><span class="p">(</span><span class="n">forKeyPath</span><span class="w"> </span><span class="n">keyPath</span><span class="p">:</span><span class="w"> </span><span class="nb">String</span><span class="p">?,</span><span class="w"> </span><span class="n">of</span><span class="w"> </span><span class="n">object</span><span class="p">:</span><span class="w"> </span><span class="nb">Any</span><span class="p">?,</span><span class="w"> </span><span class="n">change</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="n">NSKeyValueChangeKey</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="nb">Any</span><span class="p">]?,</span><span class="w"> </span><span class="n">context</span><span class="p">:</span><span class="w"> </span><span class="n">UnsafeMutableRawPointer</span><span class="p">?)</span><span class="w"> </span><span class="p">{</span>
+
+<span class="w">        </span><span class="k">if</span><span class="w"> </span><span class="n">keyPath</span><span class="w"> </span><span class="p">==</span><span class="w"> </span><span class="s">&quot;eqMode&quot;</span><span class="w"> </span><span class="p">{</span>
+<span class="w">            </span><span class="k">if</span><span class="w"> </span><span class="kd">let</span><span class="w"> </span><span class="nv">newModeValue</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="n">change</span><span class="p">?[.</span><span class="n">newKey</span><span class="p">]</span><span class="w"> </span><span class="k">as</span><span class="p">?</span><span class="w"> </span><span class="nb">UInt8</span><span class="w"> </span><span class="p">{</span>
+<span class="w">                </span><span class="bp">print</span><span class="p">(</span><span class="s">&quot;EQ 模式变化：</span><span class="si">\(</span><span class="n">newModeValue</span><span class="si">)</span><span class="s">&quot;</span><span class="p">)</span>
+<span class="w">                </span><span class="n">updateEQModeUI</span><span class="p">(</span><span class="n">mode</span><span class="p">:</span><span class="w"> </span><span class="n">JL_EQMode</span><span class="p">(</span><span class="n">rawValue</span><span class="p">:</span><span class="w"> </span><span class="n">newModeValue</span><span class="p">)</span><span class="w"> </span><span class="p">??</span><span class="w"> </span><span class="p">.</span><span class="n">NORMAL</span><span class="p">)</span>
+<span class="w">            </span><span class="p">}</span>
+<span class="w">        </span><span class="p">}</span>
+<span class="w">        </span><span class="k">else</span><span class="w"> </span><span class="k">if</span><span class="w"> </span><span class="n">keyPath</span><span class="w"> </span><span class="p">==</span><span class="w"> </span><span class="s">&quot;eqArray&quot;</span><span class="w"> </span><span class="p">{</span>
+<span class="w">            </span><span class="k">if</span><span class="w"> </span><span class="kd">let</span><span class="w"> </span><span class="nv">newEQArray</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="n">change</span><span class="p">?[.</span><span class="n">newKey</span><span class="p">]</span><span class="w"> </span><span class="k">as</span><span class="p">?</span><span class="w"> </span><span class="p">[</span><span class="bp">NSNumber</span><span class="p">]</span><span class="w"> </span><span class="p">{</span>
+<span class="w">                </span><span class="bp">print</span><span class="p">(</span><span class="s">&quot;EQ 参数变化：</span><span class="si">\(</span><span class="n">newEQArray</span><span class="si">)</span><span class="s">&quot;</span><span class="p">)</span>
+<span class="w">                </span><span class="n">updateEQSliders</span><span class="p">(</span><span class="n">values</span><span class="p">:</span><span class="w"> </span><span class="n">newEQArray</span><span class="p">)</span>
+<span class="w">            </span><span class="p">}</span>
+<span class="w">        </span><span class="p">}</span>
+<span class="w">        </span><span class="k">else</span><span class="w"> </span><span class="k">if</span><span class="w"> </span><span class="n">keyPath</span><span class="w"> </span><span class="p">==</span><span class="w"> </span><span class="s">&quot;eqFrequencyArray&quot;</span><span class="w"> </span><span class="p">{</span>
+<span class="w">            </span><span class="k">if</span><span class="w"> </span><span class="kd">let</span><span class="w"> </span><span class="nv">newFreqArray</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="n">change</span><span class="p">?[.</span><span class="n">newKey</span><span class="p">]</span><span class="w"> </span><span class="k">as</span><span class="p">?</span><span class="w"> </span><span class="p">[</span><span class="bp">NSNumber</span><span class="p">]</span><span class="w"> </span><span class="p">{</span>
+<span class="w">                </span><span class="bp">print</span><span class="p">(</span><span class="s">&quot;EQ 频率变化：</span><span class="si">\(</span><span class="n">newFreqArray</span><span class="si">)</span><span class="s">&quot;</span><span class="p">)</span>
+<span class="w">                </span><span class="n">updateEQFrequencies</span><span class="p">(</span><span class="n">frequencies</span><span class="p">:</span><span class="w"> </span><span class="n">newFreqArray</span><span class="p">)</span>
+<span class="w">            </span><span class="p">}</span>
+<span class="w">        </span><span class="p">}</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="w">    </span>
+<span class="w">    </span><span class="c1">// MARK: - 更新 UI 方法</span>
+<span class="w">    </span><span class="kd">private</span><span class="w"> </span><span class="kd">func</span><span class="w"> </span><span class="nf">updateEQModeUI</span><span class="p">(</span><span class="n">mode</span><span class="p">:</span><span class="w"> </span><span class="n">JL_EQMode</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="n">DispatchQueue</span><span class="p">.</span><span class="n">main</span><span class="p">.</span><span class="k">async</span><span class="w"> </span><span class="p">{</span>
+<span class="w">            </span><span class="c1">// 根据模式更新界面显示</span>
+<span class="w">            </span><span class="c1">// 更新模式按钮选中状态</span>
+<span class="w">            </span><span class="c1">// 更新 EQ 名称显示</span>
+<span class="w">        </span><span class="p">}</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="w">    </span>
+<span class="w">    </span><span class="kd">private</span><span class="w"> </span><span class="kd">func</span><span class="w"> </span><span class="nf">updateEQSliders</span><span class="p">(</span><span class="n">values</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="bp">NSNumber</span><span class="p">])</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="n">DispatchQueue</span><span class="p">.</span><span class="n">main</span><span class="p">.</span><span class="k">async</span><span class="w"> </span><span class="p">{</span>
+<span class="w">            </span><span class="c1">// 更新 Slider 值</span>
+<span class="w">            </span><span class="k">for</span><span class="w"> </span><span class="p">(</span><span class="n">index</span><span class="p">,</span><span class="w"> </span><span class="n">value</span><span class="p">)</span><span class="w"> </span><span class="k">in</span><span class="w"> </span><span class="n">values</span><span class="p">.</span><span class="n">enumerated</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
+<span class="w">                </span><span class="k">guard</span><span class="w"> </span><span class="n">index</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="kc">self</span><span class="p">.</span><span class="n">sliders</span><span class="p">.</span><span class="bp">count</span><span class="w"> </span><span class="k">else</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">break</span><span class="w"> </span><span class="p">}</span>
+<span class="w">                </span><span class="kc">self</span><span class="p">.</span><span class="n">sliders</span><span class="p">[</span><span class="n">index</span><span class="p">].</span><span class="n">value</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="n">value</span><span class="p">.</span><span class="n">floatValue</span>
+<span class="w">                </span><span class="kc">self</span><span class="p">.</span><span class="n">eqLabels</span><span class="p">[</span><span class="n">index</span><span class="p">].</span><span class="n">text</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="nb">String</span><span class="p">(</span><span class="n">format</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;%.0f&quot;</span><span class="p">,</span><span class="w"> </span><span class="n">value</span><span class="p">.</span><span class="n">floatValue</span><span class="p">)</span>
+<span class="w">            </span><span class="p">}</span>
+<span class="w">        </span><span class="p">}</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="w">    </span>
+<span class="w">    </span><span class="kd">private</span><span class="w"> </span><span class="kd">func</span><span class="w"> </span><span class="nf">updateEQFrequencies</span><span class="p">(</span><span class="n">frequencies</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="bp">NSNumber</span><span class="p">])</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="n">DispatchQueue</span><span class="p">.</span><span class="n">main</span><span class="p">.</span><span class="k">async</span><span class="w"> </span><span class="p">{</span>
+<span class="w">            </span><span class="c1">// 更新频率标签</span>
+<span class="w">            </span><span class="k">for</span><span class="w"> </span><span class="p">(</span><span class="n">index</span><span class="p">,</span><span class="w"> </span><span class="n">freq</span><span class="p">)</span><span class="w"> </span><span class="k">in</span><span class="w"> </span><span class="n">frequencies</span><span class="p">.</span><span class="n">enumerated</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
+<span class="w">                </span><span class="k">guard</span><span class="w"> </span><span class="n">index</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="kc">self</span><span class="p">.</span><span class="n">freqLabels</span><span class="p">.</span><span class="bp">count</span><span class="w"> </span><span class="k">else</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">break</span><span class="w"> </span><span class="p">}</span>
+<span class="w">                </span><span class="kc">self</span><span class="p">.</span><span class="n">freqLabels</span><span class="p">[</span><span class="n">index</span><span class="p">].</span><span class="n">text</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="s">&quot;</span><span class="si">\(</span><span class="n">freq</span><span class="si">)</span><span class="s">&quot;</span>
+<span class="w">            </span><span class="p">}</span>
+<span class="w">        </span><span class="p">}</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="w">    </span>
+<span class="w">    </span><span class="kd">deinit</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="c1">// 移除监听</span>
+<span class="w">        </span><span class="n">systemEQ</span><span class="p">?.</span><span class="n">removeObserver</span><span class="p">(</span><span class="kc">self</span><span class="p">,</span><span class="w"> </span><span class="n">forKeyPath</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;eqMode&quot;</span><span class="p">)</span>
+<span class="w">        </span><span class="n">systemEQ</span><span class="p">?.</span><span class="n">removeObserver</span><span class="p">(</span><span class="kc">self</span><span class="p">,</span><span class="w"> </span><span class="n">forKeyPath</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;eqArray&quot;</span><span class="p">)</span>
+<span class="w">        </span><span class="n">systemEQ</span><span class="p">?.</span><span class="n">removeObserver</span><span class="p">(</span><span class="kc">self</span><span class="p">,</span><span class="w"> </span><span class="n">forKeyPath</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;eqFrequencyArray&quot;</span><span class="p">)</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="p">}</span>
+</pre></div>
+</div>
+</section>
+<section id="id11">
+<h3>可监听的属性（KVO 方式）<a class="headerlink" href="#id11" title="链接到此标题。"></a></h3>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>属性名</p></th>
+<th class="head"><p>类型</p></th>
+<th class="head"><p>说明</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">eqMode</span></code></p></td>
+<td><p>JL_EQMode</p></td>
+<td><p>当前 EQ 模式变化</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">eqArray</span></code></p></td>
+<td><p>NSArray</p></td>
+<td><p>EQ 参数值数组变化</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">eqFrequencyArray</span></code></p></td>
+<td><p>NSArray</p></td>
+<td><p>EQ 频率数组变化</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">eqType</span></code></p></td>
+<td><p>JL_EQType</p></td>
+<td><p>EQ 段数类型变化</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">eqCustomArray</span></code></p></td>
+<td><p>NSArray</p></td>
+<td><p>自定义 EQ 数组变化</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">eqDefaultArray</span></code></p></td>
+<td><p>NSArray</p></td>
+<td><p>EQ 预设值数组变化</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="id12">
+<h3>变化检测逻辑<a class="headerlink" href="#id12" title="链接到此标题。"></a></h3>
+<p>为了避免不必要的 UI 刷新，可以在更新前对比数据：</p>
+<div class="highlight-swift notranslate"><div class="highlight"><pre><span></span><span class="kd">private</span><span class="w"> </span><span class="kd">var</span><span class="w"> </span><span class="nv">currentEQMode</span><span class="p">:</span><span class="w"> </span><span class="n">JL_EQMode</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="p">.</span><span class="n">NORMAL</span>
+<span class="kd">private</span><span class="w"> </span><span class="kd">var</span><span class="w"> </span><span class="nv">currentEQValues</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="nb">Float</span><span class="p">]</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="p">[]</span>
+
+<span class="kd">private</span><span class="w"> </span><span class="kd">func</span><span class="w"> </span><span class="nf">updateEQUIIfNeeded</span><span class="p">(</span><span class="n">with</span><span class="w"> </span><span class="n">systemEQ</span><span class="p">:</span><span class="w"> </span><span class="n">JL_SystemEQ</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="c1">// 检测模式是否变化</span>
+<span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="n">systemEQ</span><span class="p">.</span><span class="n">eqMode</span><span class="w"> </span><span class="o">!=</span><span class="w"> </span><span class="n">currentEQMode</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="n">currentEQMode</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="n">systemEQ</span><span class="p">.</span><span class="n">eqMode</span>
+<span class="w">        </span><span class="n">updateEQModeUI</span><span class="p">(</span><span class="n">mode</span><span class="p">:</span><span class="w"> </span><span class="n">systemEQ</span><span class="p">.</span><span class="n">eqMode</span><span class="p">)</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="w">    </span>
+<span class="w">    </span><span class="c1">// 检测 EQ 值是否变化</span>
+<span class="w">    </span><span class="kd">let</span><span class="w"> </span><span class="nv">newValues</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="n">systemEQ</span><span class="p">.</span><span class="n">eqArray</span><span class="p">.</span><span class="n">compactMap</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nb">Float</span><span class="p">(</span><span class="n">truncating</span><span class="p">:</span><span class="w"> </span><span class="nv">$0</span><span class="w"> </span><span class="k">as</span><span class="p">!</span><span class="w"> </span><span class="bp">NSNumber</span><span class="p">)</span><span class="w"> </span><span class="p">}</span>
+<span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="n">newValues</span><span class="w"> </span><span class="o">!=</span><span class="w"> </span><span class="n">currentEQValues</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="n">currentEQValues</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="n">newValues</span>
+<span class="w">        </span><span class="n">updateEQSliders</span><span class="p">(</span><span class="n">values</span><span class="p">:</span><span class="w"> </span><span class="n">newValues</span><span class="p">)</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="p">}</span>
+</pre></div>
+</div>
+</section>
+</section>
+<section id="id13">
+<h2>2.4.7 混响/限幅设置（可选）<a class="headerlink" href="#id13" title="链接到此标题。"></a></h2>
+<p>部分设备支持混响和限幅器功能，需要先判断设备是否支持。</p>
+<section id="id14">
+<h3>判断设备支持情况<a class="headerlink" href="#id14" title="链接到此标题。"></a></h3>
+<div class="highlight-objc notranslate"><div class="highlight"><pre><span></span><span class="n">JLModel_Device</span><span class="w"> </span><span class="o">*</span><span class="n">model</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">[</span><span class="n">bleSDK</span><span class="p">.</span><span class="n">mBleEntityM</span><span class="p">.</span><span class="n">mCmdManager</span><span class="w"> </span><span class="n">outputDeviceModel</span><span class="p">];</span>
+<span class="kt">int</span><span class="w"> </span><span class="n">type</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">-1</span><span class="p">;</span><span class="w"> </span><span class="c1">// 0:支持混响和限幅器 1：只支持混响 2：只支持限幅器</span>
+
+<span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">model</span><span class="p">.</span><span class="n">reverberationTypes</span><span class="p">.</span><span class="n">count</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="mi">2</span><span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span>
+<span class="w">    </span><span class="p">[</span><span class="n">model</span><span class="p">.</span><span class="n">reverberationTypes</span><span class="w"> </span><span class="n">containsObject</span><span class="o">:</span><span class="l">@(</span><span class="n">JL_ReverberationAndDynamicType</span><span class="l">)</span><span class="p">]</span><span class="w"> </span><span class="o">&amp;&amp;</span>
+<span class="w">    </span><span class="p">[</span><span class="n">model</span><span class="p">.</span><span class="n">reverberationTypes</span><span class="w"> </span><span class="n">containsObject</span><span class="o">:</span><span class="l">@(</span><span class="mi">1</span><span class="l">)</span><span class="p">])</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="n">type</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span><span class="w"> </span><span class="c1">// 支持混响和限幅器</span>
+<span class="p">}</span>
+
+<span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">model</span><span class="p">.</span><span class="n">reverberationTypes</span><span class="p">.</span><span class="n">count</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="mi">1</span><span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span>
+<span class="w">    </span><span class="p">[</span><span class="n">model</span><span class="p">.</span><span class="n">reverberationTypes</span><span class="w"> </span><span class="n">containsObject</span><span class="o">:</span><span class="l">@(</span><span class="n">JL_OnlyReverberationType</span><span class="l">)</span><span class="p">])</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="n">type</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1</span><span class="p">;</span><span class="w"> </span><span class="c1">// 只支持混响</span>
+<span class="p">}</span>
+
+<span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">model</span><span class="p">.</span><span class="n">reverberationTypes</span><span class="p">.</span><span class="n">count</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="mi">1</span><span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span>
+<span class="w">    </span><span class="p">[</span><span class="n">model</span><span class="p">.</span><span class="n">reverberationTypes</span><span class="w"> </span><span class="n">containsObject</span><span class="o">:</span><span class="l">@(</span><span class="n">JL_OnlyDynamicLimiterType</span><span class="l">)</span><span class="p">])</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="n">type</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">2</span><span class="p">;</span><span class="w"> </span><span class="c1">// 只支持限幅器</span>
+<span class="p">}</span>
+</pre></div>
+</div>
+</section>
+<section id="id15">
+<h3>设置混响值<a class="headerlink" href="#id15" title="链接到此标题。"></a></h3>
+<div class="highlight-objc notranslate"><div class="highlight"><pre><span></span><span class="c1">/// 设置混响值</span>
+<span class="c1">/// @param depthValue 深度 0-100</span>
+<span class="c1">/// @param intensityValue 强度 0-100</span>
+<span class="c1">/// @param dynamicLimiterValue 动态限幅值 -60 - 0</span>
+<span class="c1">/// @param reverOn 是否开启</span>
+<span class="c1">/// @param type 混响类型</span>
+<span class="p">-(</span><span class="kt">void</span><span class="p">)</span><span class="nf">cmdSetReverberation:</span><span class="p">(</span><span class="kt">int</span><span class="p">)</span><span class="nv">depthValue</span>
+<span class="w">            </span><span class="nl">IntensityValue</span><span class="p">:(</span><span class="kt">int</span><span class="p">)</span><span class="nv">intensityValue</span>
+<span class="w">       </span><span class="nl">DynamicLimiterValue</span><span class="p">:(</span><span class="kt">int</span><span class="p">)</span><span class="nv">dynamicLimiterValue</span>
+<span class="w">        </span><span class="nl">SwtichReverState</span><span class="p">:(</span><span class="kt">int</span><span class="p">)</span><span class="nv">reverOn</span>
+<span class="w">                 </span><span class="nl">FunType</span><span class="p">:(</span><span class="n">JL_ReverberationFunType</span><span class="p">)</span><span class="nv">type</span><span class="p">;</span>
+</pre></div>
+</div>
+</section>
+<section id="id16">
+<h3>混响设置示例<a class="headerlink" href="#id16" title="链接到此标题。"></a></h3>
+<div class="highlight-objc notranslate"><div class="highlight"><pre><span></span><span class="n">JL_RunSDK</span><span class="w"> </span><span class="o">*</span><span class="n">bleSDK</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">[</span><span class="n">JL_RunSDK</span><span class="w"> </span><span class="n">sharedMe</span><span class="p">];</span>
+<span class="kt">int</span><span class="w"> </span><span class="n">depthValue</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">50</span><span class="p">;</span><span class="w">              </span><span class="c1">// 范围 0-100</span>
+<span class="kt">int</span><span class="w"> </span><span class="n">intensityValue</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">70</span><span class="p">;</span><span class="w">          </span><span class="c1">// 范围 0-100</span>
+<span class="kt">int</span><span class="w"> </span><span class="n">dynamicLimiterValue</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">-30</span><span class="p">;</span><span class="w">    </span><span class="c1">// 范围 -60 到 0</span>
+<span class="kt">bool</span><span class="w"> </span><span class="n">switchState</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nb">NO</span><span class="p">;</span><span class="w">            </span><span class="c1">// 混响开关</span>
+<span class="kt">int</span><span class="w"> </span><span class="n">type</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">JL_OnlyReverberationType</span><span class="p">;</span>
+
+<span class="p">[</span><span class="n">bleSDK</span><span class="p">.</span><span class="n">mBleEntityM</span><span class="p">.</span><span class="n">mCmdManager</span><span class="p">.</span><span class="n">mChargingBinManager</span><span class="w"> </span>
+<span class="w">    </span><span class="nl">cmdSetReverberation</span><span class="p">:</span><span class="n">depthValue</span>
+<span class="w">           </span><span class="nl">IntensityValue</span><span class="p">:</span><span class="n">intensityValue</span>
+<span class="w">      </span><span class="nl">DynamicLimiterValue</span><span class="p">:</span><span class="n">dynamicLimiterValue</span>
+<span class="w">         </span><span class="nl">SwtichReverState</span><span class="p">:</span><span class="n">switchState</span>
+<span class="w">                  </span><span class="nl">FunType</span><span class="p">:</span><span class="n">type</span><span class="p">];</span>
+</pre></div>
+</div>
+</section>
+</section>
+<section id="id17">
+<h2>2.4.8 注意事项<a class="headerlink" href="#id17" title="链接到此标题。"></a></h2>
+<ol class="arabic simple">
+<li><p><strong>EQ 参数范围</strong>：自定义 EQ 参数值通常在 -8 到 8 之间</p></li>
+<li><p><strong>CUSTOM 模式</strong>：只有在 CUSTOM 模式下才能调节单个 EQ 参数</p></li>
+<li><p><strong>预设模式</strong>：切换到预设模式（如 ROCK、POP 等）时，设备会自动应用对应的 EQ 参数</p></li>
+<li><p><strong>动态数量</strong>：不同设备的 EQ 段数可能不同（常见有 7 段、10 段等），应根据实际返回的数据动态显示</p></li>
+<li><p><strong>线程安全</strong>：UI 更新需要在主线程执行</p></li>
+<li><p><strong>监听变化</strong>：使用 KVO 方式监听 <code class="docutils literal notranslate"><span class="pre">JL_SystemEQ</span></code> 的属性变化，记得在 <code class="docutils literal notranslate"><span class="pre">dealloc</span></code> 或 <code class="docutils literal notranslate"><span class="pre">deinit</span></code> 中移除监听</p></li>
+</ol>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="页脚">
+        <a href="cmd_device_media_controller.html" class="btn btn-neutral float-left" title="2.3 设备音乐控制" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> 上一页</a>
+        <a href="cmd_device_alarm.html" class="btn btn-neutral float-right" title="2.5 闹钟功能" accesskey="n" rel="next">下一页 <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; 版权所有 2026, 珠海市杰理科技股份有限公司。
+      <span class="lastupdated">最后更新于 12月 28, 2026.
+      </span></p>
+  </div>
+
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

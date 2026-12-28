@@ -1,0 +1,1408 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="zh-CN" data-content_root="../">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>3. 资源处理框架 (JLBmpConvertKit) &mdash; 杰理之家开发文档(iOS) 1.16.0 文档</title>
+      <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="../_static/css/theme.css?v=9edc463e" />
+      <link rel="stylesheet" type="text/css" href="../_static/graphviz.css?v=4ae1632d" />
+      <link rel="stylesheet" type="text/css" href="https://doc.zh-jieli.com/Apps/static/css/custom.css" />
+
+  
+      <script src="../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../_static/documentation_options.js?v=ba97674d"></script>
+      <script src="../_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
+      <script src="../_static/translations.js?v=540d3cec"></script>
+      <script src="https://doc.zh-jieli.com/Apps/static/js/custom.js"></script>
+    <script src="../_static/js/theme.js"></script>
+    <link rel="index" title="索引" href="../genindex.html" />
+    <link rel="search" title="搜索" href="../search.html" />
+    <link rel="next" title="4. 图片处理与视频编码工具库 (JLVideoTool)" href="JLVideoTool.html" />
+    <link rel="prev" title="1. SDK开发包介绍" href="index.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../index.html">
+            
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../search.html" method="get">
+    <input type="text" name="q" placeholder="搜索文档" aria-label="搜索文档" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="导航菜单">
+              <p class="caption" role="heading"><span class="caption-text">开发框架</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../Framework/framework.html">SDK架构</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">开发说明</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../Development/import_desc.html">1. 接入流程</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Development/function/index.html">2.功能模块开发说明</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Development/function/cmd_system_device_info.html">2.1. 设备信息与系统信息</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Development/function/cmd_device_volume.html">2.2. 音量控制功能</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Development/function/cmd_device_media_controller.html">2.3 设备音乐控制</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Development/function/cmd_device_eq.html">2.4 均衡器调试功能</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Development/function/cmd_device_alarm.html">2.5 闹钟功能</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Development/function/cmd_device_linein.html">2.6 外接设备控制功能（LineIn）</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Development/function/cmd_device_fm.html">2.7 FM 控制功能</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Development/function/cmd_device_light.html">2.8 灯光控制功能</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Development/function/cmd_device_id3.html">2.9 ID3 信息控制功能</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Development/function/cmd_device_tws.html">2.10 TWS 耳机功能</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Development/function/cmd_device_soundcard.html">2.11 声卡功能配置</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Development/function/cmd_device_find.html">2.12 查找设备功能</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Development/function/cmd_device_custom.html">2.13 用户自定义命令功能</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Development/function/cmd_device_ota.html">2.14 OTA 升级功能</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Development/function/cmd_device_tips_voice.html">2.15 设备提示音替换</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Development/function/cmd_device_screen.html">2.16 彩屏充电仓功能</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Development/function/cmd_device_spdif.html">2.17 SPDIF/PC 模式</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Development/function/cmd_device_pc_server.html">2.18 PC 从机模式</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Development/function/cmd_device_record.html">2.19 设备录音传输</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Development/function/cmd_device_file_transport.html">2.20 普通文件传输</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Development/function/cmd_device_dial_transport.html">2.21  表盘文件（资源文件）传输</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Development/function/cmd_device_popup.html">2.22 弹窗逻辑接口使用</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Development/function/cmd_device_pid_vid.html">2.23 PID/VID 设备产品图与配置接口</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Development/browse_desc.html">3. 目录浏览</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Development/translation_desc.html">4. 翻译传输功能使用</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Development/auracast_desc.html">5. Auracast 设备广播与发射设置交互</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Development/gatt_over_edr_desc.html">6. GATT Over Edr 连接</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Development/JLStreamTransfer.html">7. 流媒体传输</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Development/av_control_desc.html">8. 音视频控制（拍照 / 录像 / 录音）</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">工程介绍</span></p>
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="index.html">1. SDK开发包介绍</a></li>
+<li class="toctree-l1"><a class="reference internal" href="index.html#id1">2. 功能实现参考</a></li>
+<li class="toctree-l1 current"><a class="current reference internal" href="#">3. 资源处理框架 (JLBmpConvertKit)</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="#id1">3.1 概述</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#id2">3.2 环境要求</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#id3">3.3 集成方式</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#id4">1. 添加框架</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#id5">2. 添加依赖</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#id6">3. 导入头文件</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="#id7">3.4 核心概念</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#id8">芯片类型与格式选择</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#id9">格式选择规则</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#id10">像素格式</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#id11">打包格式</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#n">压缩策略（仅 380N）</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#id12">调色板格式（仅 380N）</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="#id13">3.5 参数约束与兼容性（重要）</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#id14">参数有效性矩阵</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#id15">各类型固定参数说明</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#id16">参数校验与自动修正</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="#id17">3.6 使用步骤</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#id18">3.6.1 创建转换选项</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#n-beta">3.6.2 380N 高级配置(<span class="xref std std-ref">🌟BETA🌟</span>)</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#id19">3.6.3 执行转换</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#id20">3.6.4 后台线程转换（推荐）</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="#id21">3.7 使用示例</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#id22">3.7.1 场景一：表盘图片转换（707N）</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#id23">3.7.2 场景二：380N 高级转换(<span class="xref std std-ref">🌟BETA🌟</span>)</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#n-alpha-beta">3.7.3 场景三：380N 灰阶/Alpha 专用格式(<span class="xref std std-ref">🌟BETA🌟</span>)</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#id24">3.7.4 场景四：图标资源批量转换</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#gif-bin">3.7.5 场景五：GIF 动画转 BIN</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#id25">3.7.6 场景六：图片缩放后转换</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#png">3.7.7 场景七：PNG 透明通道处理</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="#swift">3.8 Swift 完整示例</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#api">3.9 API 参考</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#jlbmpconverttype">3.9.1 转换类型枚举 (JLBmpConvertType)</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#jlbmpconvertoption">3.9.2 JLBmpConvertOption 属性</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#id26">3.9.3 JLBmpConvertOption 方法</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#jlbmpconvert">3.9.4 JLBmpConvert 类方法</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#jlgifbin">3.9.5 JLGifBin 类方法</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#gif">3.9.6 GIF 压缩等级</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#jlimageconvertresult">3.9.7 JLImageConvertResult 属性</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="#id27">3.10 注意事项</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="JLVideoTool.html">4. 图片处理与视频编码工具库 (JLVideoTool)</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">其他</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../Other/debug.html">测试调试</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Other/faq.html">常见问题（FAQ）</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Other/AccessorySetupKit.html">AccessorySetupKit 接入指南(<span class="xref std std-ref">🌟BETA🌟</span>)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Other/version.html">发布记录</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Other/openSourceCommunity.html">开源社区</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="移动版导航菜单" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../index.html">杰理之家开发文档(iOS)</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="页面导航">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../index.html" class="icon icon-home" aria-label="Home"></a></li>
+      <li class="breadcrumb-item active">3. 资源处理框架 (JLBmpConvertKit)</li>
+      <li class="wy-breadcrumbs-aside">
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section class="tex2jax_ignore mathjax_ignore" id="jlbmpconvertkit">
+<h1>3. 资源处理框架 (JLBmpConvertKit)<a class="headerlink" href="#jlbmpconvertkit" title="链接到此标题。"></a></h1>
+<section id="id1">
+<h2>3.1 概述<a class="headerlink" href="#id1" title="链接到此标题。"></a></h2>
+<p><code class="docutils literal notranslate"><span class="pre">JLBmpConvertKit</span></code> 是杰理蓝牙 SDK 中的<strong>资源处理框架</strong>，主要用于将常见的图片格式（PNG、GIF、JPG）转换为设备可识别的二进制格式。该框架支持多种芯片平台，提供灵活的转换选项，适用于表盘、字体、图标等资源文件的预处理。</p>
+<p><strong>主要功能：</strong></p>
+<ul class="simple">
+<li><p><strong>图片格式转换</strong>：PNG/GIF/JPG 转设备专用二进制格式</p></li>
+<li><p><strong>多芯片支持</strong>：支持 695N、701N、707N、380N 等系列芯片</p></li>
+<li><p><strong>多种格式</strong>：RGB、ARGB、JPEG 等格式可选</p></li>
+<li><p><strong>打包选项</strong>：支持打包和不打包两种封装方式</p></li>
+<li><p><strong>380N 高级特性</strong>：支持完整的像素格式（16种）、压缩策略（4种）、调色板格式（5种）和打包方式（3种）</p></li>
+<li><p><strong>参数校验机制</strong>：提供参数校验与自动修正，防止无效参数组合导致资源生成错误</p></li>
+<li><p><strong>GIF 处理</strong>：GIF 动画转 BIN 格式</p></li>
+<li><p><strong>PNG 处理</strong>：基于 libpng 1.6.54，自动处理 Apple CgBI 格式</p></li>
+</ul>
+<p><strong>涉及的核心库：</strong></p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">JLBmpConvertKit.xcframework</span></code>: 图片转换核心库</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">JLGifBin</span></code>: GIF 转 BIN 专用库</p></li>
+</ul>
+</section>
+<hr class="docutils" />
+<section id="id2">
+<h2>3.2 环境要求<a class="headerlink" href="#id2" title="链接到此标题。"></a></h2>
+<ul class="simple">
+<li><p>iOS 15.0+</p></li>
+<li><p>macOS 12.0+（发布脚本产出 macOS slice 时）</p></li>
+<li><p>Xcode 15.0+</p></li>
+<li><p>支持 ARC</p></li>
+</ul>
+<p><strong>依赖库：</strong></p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">JLLogHelper.xcframework</span></code>: 日志打印管理</p></li>
+</ul>
+</section>
+<hr class="docutils" />
+<section id="id3">
+<h2>3.3 集成方式<a class="headerlink" href="#id3" title="链接到此标题。"></a></h2>
+<section id="id4">
+<h3>1. 添加框架<a class="headerlink" href="#id4" title="链接到此标题。"></a></h3>
+<p>将 <code class="docutils literal notranslate"><span class="pre">JLBmpConvertKit.framework</span></code> 动态库添加到项目中。</p>
+</section>
+<section id="id5">
+<h3>2. 添加依赖<a class="headerlink" href="#id5" title="链接到此标题。"></a></h3>
+<p>添加依赖库 <code class="docutils literal notranslate"><span class="pre">JLLogHelper.framework</span></code>。</p>
+</section>
+<section id="id6">
+<h3>3. 导入头文件<a class="headerlink" href="#id6" title="链接到此标题。"></a></h3>
+<div class="highlight-objc notranslate"><div class="highlight"><pre><span></span><span class="cp">#import &lt;JLBmpConvertKit/JLBmpConvert.h&gt;</span>
+</pre></div>
+</div>
+</section>
+</section>
+<hr class="docutils" />
+<section id="id7">
+<h2>3.4 核心概念<a class="headerlink" href="#id7" title="链接到此标题。"></a></h2>
+<section id="id8">
+<h3>芯片类型与格式选择<a class="headerlink" href="#id8" title="链接到此标题。"></a></h3>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>芯片类型</p></th>
+<th class="head"><p>支持格式</p></th>
+<th class="head"><p>特点</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>695N</p></td>
+<td><p>RGB</p></td>
+<td><p>基础格式，不带透明通道</p></td>
+</tr>
+<tr class="row-odd"><td><p>701N</p></td>
+<td><p>RGB、ARGB、JPEG</p></td>
+<td><p>支持透明通道和 JPEG 压缩</p></td>
+</tr>
+<tr class="row-even"><td><p>707N</p></td>
+<td><p>RGB、ARGB</p></td>
+<td><p>支持多种像素格式（888/565/Auto）和打包方式（JLUI/LVGL/None）</p></td>
+</tr>
+<tr class="row-odd"><td><p>380N</p></td>
+<td><p>BMP/JPEG/PNG</p></td>
+<td><p>基于 IMGKit 引擎，支持完整的像素格式（16种）、压缩策略（4种）、调色板格式（5种）和打包方式（3种）</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="id9">
+<h3>格式选择规则<a class="headerlink" href="#id9" title="链接到此标题。"></a></h3>
+<p><strong>选择流程：</strong></p>
+<ol class="arabic simple">
+<li><p><strong>根据芯片类型选择</strong> → 确定基础类型（695N/701N/707N/380N）</p></li>
+<li><p><strong>根据是否打包选择</strong> → 打包/不打包</p></li>
+<li><p><strong>根据资源格式选择</strong> → RGB/ARGB/JPEG</p></li>
+</ol>
+<p><strong>示例：</strong></p>
+<p>JL701N 芯片 + 打包格式 + 带透明 PNG → <code class="docutils literal notranslate"><span class="pre">JLBmpConvertType701N_ARBG</span></code></p>
+</section>
+<section id="id10">
+<h3>像素格式<a class="headerlink" href="#id10" title="链接到此标题。"></a></h3>
+<blockquote>
+<div><p><strong>重要约束</strong>：707N 系列仅支持 <code class="docutils literal notranslate"><span class="pre">888</span></code>/<code class="docutils literal notranslate"><span class="pre">565</span></code>/<code class="docutils literal notranslate"><span class="pre">Auto</span></code> 三种格式，380N 支持全部 16 种格式。其他芯片类型设置此参数无效。</p>
+</div></blockquote>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>格式</p></th>
+<th class="head"><p>说明</p></th>
+<th class="head"><p>芯片支持</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">JLBmpPixelformat_888</span></code></p></td>
+<td><p>ARGB8888 / RGB888，高质量</p></td>
+<td><p>707N/380N</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">JLBmpPixelformat_565</span></code></p></td>
+<td><p>ARGB8565 / RGB565，较小体积</p></td>
+<td><p>707N/380N</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">JLBmpPixelformat_Auto</span></code></p></td>
+<td><p>自动选择最优格式</p></td>
+<td><p>707N/380N</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">JLBmpPixelformat_ARGB4444</span></code></p></td>
+<td><p>ARGB4444 格式</p></td>
+<td><p>仅380N</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">JLBmpPixelformat_ARGB1555</span></code></p></td>
+<td><p>ARGB1555 格式</p></td>
+<td><p>仅380N</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">JLBmpPixelformat_AL88</span></code></p></td>
+<td><p>Alpha+Luminance 8+8</p></td>
+<td><p>仅380N</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">JLBmpPixelformat_AL44</span></code></p></td>
+<td><p>Alpha+Luminance 4+4</p></td>
+<td><p>仅380N</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">JLBmpPixelformat_AL22</span></code></p></td>
+<td><p>Alpha+Luminance 2+2</p></td>
+<td><p>仅380N</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">JLBmpPixelformat_L8</span></code></p></td>
+<td><p>Luminance 8位灰阶</p></td>
+<td><p>仅380N</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">JLBmpPixelformat_L4</span></code></p></td>
+<td><p>Luminance 4位灰阶</p></td>
+<td><p>仅380N</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">JLBmpPixelformat_L2</span></code></p></td>
+<td><p>Luminance 2位灰阶</p></td>
+<td><p>仅380N</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">JLBmpPixelformat_L1</span></code></p></td>
+<td><p>Luminance 1位二值</p></td>
+<td><p>仅380N</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">JLBmpPixelformat_A8</span></code></p></td>
+<td><p>Alpha 8位</p></td>
+<td><p>仅380N</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">JLBmpPixelformat_A4</span></code></p></td>
+<td><p>Alpha 4位</p></td>
+<td><p>仅380N</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">JLBmpPixelformat_A2</span></code></p></td>
+<td><p>Alpha 2位</p></td>
+<td><p>仅380N</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">JLBmpPixelformat_A1</span></code></p></td>
+<td><p>Alpha 1位掩码</p></td>
+<td><p>仅380N</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="id11">
+<h3>打包格式<a class="headerlink" href="#id11" title="链接到此标题。"></a></h3>
+<blockquote>
+<div><p><strong>重要约束</strong>：707N/380N 支持 None/JLUI/LVGL 三种格式。NO_PACK 类型强制为 None，设置无效。695N/701N 类型有固定打包格式，设置此参数无效。</p>
+</div></blockquote>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>格式</p></th>
+<th class="head"><p>说明</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">JLBmpPacketFormatNone</span></code></p></td>
+<td><p>不打包</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">JLBmpPacketFormatJLUI</span></code></p></td>
+<td><p>杰理 UI 格式（默认）</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">JLBmpPacketFormatLVGL</span></code></p></td>
+<td><p>LVGL 框架格式</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="n">
+<h3>压缩策略（仅 380N）<a class="headerlink" href="#n" title="链接到此标题。"></a></h3>
+<blockquote>
+<div><p><strong>重要约束</strong>：仅 380N 支持自定义压缩策略。其他芯片类型设置此参数无效，固定使用内部算法。</p>
+</div></blockquote>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>策略</p></th>
+<th class="head"><p>说明</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">JLBmpCompressStrategyNone</span></code></p></td>
+<td><p>不压缩，原样输出</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">JLBmpCompressStrategyBestPerformance</span></code></p></td>
+<td><p>性能优先（压缩速度快）</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">JLBmpCompressStrategyBestSpaceSize</span></code></p></td>
+<td><p>空间优先（压缩率最高）</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">JLBmpCompressStrategyBestQuality</span></code></p></td>
+<td><p>质量优先（图像质量最好）</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="id12">
+<h3>调色板格式（仅 380N）<a class="headerlink" href="#id12" title="链接到此标题。"></a></h3>
+<blockquote>
+<div><p><strong>重要约束</strong>：仅 380N 支持自定义调色板格式。其他芯片类型设置此参数无效。</p>
+</div></blockquote>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>格式</p></th>
+<th class="head"><p>说明</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">JLBmpPaletteFormatARGB8888</span></code></p></td>
+<td><p>ARGB8888 调色板</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">JLBmpPaletteFormatARGB8565</span></code></p></td>
+<td><p>ARGB8565 调色板</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">JLBmpPaletteFormatRGB888</span></code></p></td>
+<td><p>RGB888 调色板</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">JLBmpPaletteFormatRGB565</span></code></p></td>
+<td><p>RGB565 调色板</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">JLBmpPaletteFormatAuto</span></code></p></td>
+<td><p>自动选择（默认）</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+</section>
+<hr class="docutils" />
+<section id="id13">
+<h2>3.5 参数约束与兼容性（重要）<a class="headerlink" href="#id13" title="链接到此标题。"></a></h2>
+<blockquote>
+<div><p><strong>务必阅读</strong>：不同 <code class="docutils literal notranslate"><span class="pre">JLBmpConvertType</span></code> 对参数的支持范围有严格限制。设置不兼容的参数不会报错，但会被自动忽略或修正，可能导致生成的资源不符合预期。建议在设置参数前调用 <code class="docutils literal notranslate"><span class="pre">validateParameters</span></code> 检查，或调用 <code class="docutils literal notranslate"><span class="pre">autoCorrectParameters</span></code> 自动修正。</p>
+</div></blockquote>
+<section id="id14">
+<h3>参数有效性矩阵<a class="headerlink" href="#id14" title="链接到此标题。"></a></h3>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>参数</p></th>
+<th class="head text-center"><p>695N</p></th>
+<th class="head text-center"><p>701N_RBG</p></th>
+<th class="head text-center"><p>701N_ARBG</p></th>
+<th class="head text-center"><p>701N_NO_PACK</p></th>
+<th class="head text-center"><p>701N_JPEG</p></th>
+<th class="head text-center"><p>707N_RBG</p></th>
+<th class="head text-center"><p>707N_ARGB</p></th>
+<th class="head text-center"><p>707N_NO_PACK</p></th>
+<th class="head text-center"><p>380N</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><strong>pixelformat</strong></p></td>
+<td class="text-center"><p>-</p></td>
+<td class="text-center"><p>-</p></td>
+<td class="text-center"><p>-</p></td>
+<td class="text-center"><p>-</p></td>
+<td class="text-center"><p>-</p></td>
+<td class="text-center"><p>888/565/Auto</p></td>
+<td class="text-center"><p>888/565/Auto</p></td>
+<td class="text-center"><p>888/565/Auto</p></td>
+<td class="text-center"><p>全部16种</p></td>
+</tr>
+<tr class="row-odd"><td><p><strong>packetFormat</strong></p></td>
+<td class="text-center"><p>-</p></td>
+<td class="text-center"><p>-</p></td>
+<td class="text-center"><p>-</p></td>
+<td class="text-center"><p>-</p></td>
+<td class="text-center"><p>-</p></td>
+<td class="text-center"><p>JLUI/LVGL/None</p></td>
+<td class="text-center"><p>JLUI/LVGL/None</p></td>
+<td class="text-center"><p>强制None</p></td>
+<td class="text-center"><p>JLUI/LVGL/None</p></td>
+</tr>
+<tr class="row-even"><td><p><strong>compressStrategy</strong></p></td>
+<td class="text-center"><p>-</p></td>
+<td class="text-center"><p>-</p></td>
+<td class="text-center"><p>-</p></td>
+<td class="text-center"><p>-</p></td>
+<td class="text-center"><p>-</p></td>
+<td class="text-center"><p>-</p></td>
+<td class="text-center"><p>-</p></td>
+<td class="text-center"><p>-</p></td>
+<td class="text-center"><p>全部4种</p></td>
+</tr>
+<tr class="row-odd"><td><p><strong>paletteFormat</strong></p></td>
+<td class="text-center"><p>-</p></td>
+<td class="text-center"><p>-</p></td>
+<td class="text-center"><p>-</p></td>
+<td class="text-center"><p>-</p></td>
+<td class="text-center"><p>-</p></td>
+<td class="text-center"><p>-</p></td>
+<td class="text-center"><p>-</p></td>
+<td class="text-center"><p>-</p></td>
+<td class="text-center"><p>全部5种</p></td>
+</tr>
+<tr class="row-even"><td><p><strong>convertToBGRA</strong></p></td>
+<td class="text-center"><p>YES</p></td>
+<td class="text-center"><p>YES</p></td>
+<td class="text-center"><p>YES</p></td>
+<td class="text-center"><p>YES</p></td>
+<td class="text-center"><p>YES</p></td>
+<td class="text-center"><p>YES</p></td>
+<td class="text-center"><p>YES</p></td>
+<td class="text-center"><p>YES</p></td>
+<td class="text-center"><p>YES</p></td>
+</tr>
+</tbody>
+</table>
+<blockquote>
+<div><p><code class="docutils literal notranslate"><span class="pre">-</span></code> 表示该参数在此类型下设置无效，会被自动修正为固定值。</p>
+</div></blockquote>
+</section>
+<section id="id15">
+<h3>各类型固定参数说明<a class="headerlink" href="#id15" title="链接到此标题。"></a></h3>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head text-left"><p>JLBmpConvertType</p></th>
+<th class="head text-left"><p>pixelformat</p></th>
+<th class="head text-left"><p>packetFormat</p></th>
+<th class="head text-left"><p>compressStrategy</p></th>
+<th class="head text-left"><p>paletteFormat</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td class="text-left"><p>695N_RBG</p></td>
+<td class="text-left"><p>强制 RGB565</p></td>
+<td class="text-left"><p>强制 JLUI</p></td>
+<td class="text-left"><p>强制 None</p></td>
+<td class="text-left"><p>强制 Auto</p></td>
+</tr>
+<tr class="row-odd"><td class="text-left"><p>701N_RBG</p></td>
+<td class="text-left"><p>强制 RGB565</p></td>
+<td class="text-left"><p>强制 JLUI</p></td>
+<td class="text-left"><p>强制 None</p></td>
+<td class="text-left"><p>强制 Auto</p></td>
+</tr>
+<tr class="row-even"><td class="text-left"><p>701N_ARBG</p></td>
+<td class="text-left"><p>强制 ARGB8565</p></td>
+<td class="text-left"><p>强制 JLUI</p></td>
+<td class="text-left"><p>强制 None</p></td>
+<td class="text-left"><p>强制 Auto</p></td>
+</tr>
+<tr class="row-odd"><td class="text-left"><p>701N_RBG_NO_PACK</p></td>
+<td class="text-left"><p>强制 RGB565</p></td>
+<td class="text-left"><p>强制 None</p></td>
+<td class="text-left"><p>强制 None</p></td>
+<td class="text-left"><p>强制 Auto</p></td>
+</tr>
+<tr class="row-even"><td class="text-left"><p>701N_ARGB_NO_PACK</p></td>
+<td class="text-left"><p>强制 ARGB8565</p></td>
+<td class="text-left"><p>强制 None</p></td>
+<td class="text-left"><p>强制 None</p></td>
+<td class="text-left"><p>强制 Auto</p></td>
+</tr>
+<tr class="row-odd"><td class="text-left"><p>701N_JPEG</p></td>
+<td class="text-left"><p>强制 Auto</p></td>
+<td class="text-left"><p>强制 None</p></td>
+<td class="text-left"><p>强制 None</p></td>
+<td class="text-left"><p>强制 Auto</p></td>
+</tr>
+<tr class="row-even"><td class="text-left"><p>707N_RBG</p></td>
+<td class="text-left"><p>用户可选(888/565/Auto)</p></td>
+<td class="text-left"><p>用户可选</p></td>
+<td class="text-left"><p>强制 None</p></td>
+<td class="text-left"><p>强制 Auto</p></td>
+</tr>
+<tr class="row-odd"><td class="text-left"><p>707N_ARGB</p></td>
+<td class="text-left"><p>用户可选(888/565/Auto)</p></td>
+<td class="text-left"><p>用户可选</p></td>
+<td class="text-left"><p>强制 None</p></td>
+<td class="text-left"><p>强制 Auto</p></td>
+</tr>
+<tr class="row-even"><td class="text-left"><p>707N_ARGB_NO_PACK</p></td>
+<td class="text-left"><p>用户可选(888/565/Auto)</p></td>
+<td class="text-left"><p>强制 None</p></td>
+<td class="text-left"><p>强制 None</p></td>
+<td class="text-left"><p>强制 Auto</p></td>
+</tr>
+<tr class="row-odd"><td class="text-left"><p>707N_RBG_NO_PACK</p></td>
+<td class="text-left"><p>用户可选(888/565/Auto)</p></td>
+<td class="text-left"><p>强制 None</p></td>
+<td class="text-left"><p>强制 None</p></td>
+<td class="text-left"><p>强制 Auto</p></td>
+</tr>
+<tr class="row-even"><td class="text-left"><p>380N_IMAGE</p></td>
+<td class="text-left"><p>用户可选(全部16种)</p></td>
+<td class="text-left"><p>用户可选</p></td>
+<td class="text-left"><p>用户可选</p></td>
+<td class="text-left"><p>用户可选</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="id16">
+<h3>参数校验与自动修正<a class="headerlink" href="#id16" title="链接到此标题。"></a></h3>
+<p>SDK 提供三种机制防止无效参数组合：</p>
+<ol class="arabic simple">
+<li><p><strong><code class="docutils literal notranslate"><span class="pre">validateParameters</span></code></strong>：检查当前参数设置，返回警告列表，不修改任何值。适合在调试阶段使用。</p></li>
+</ol>
+<div class="highlight-objc notranslate"><div class="highlight"><pre><span></span><span class="n">JLBmpConvertOption</span><span class="w"> </span><span class="o">*</span><span class="n">opt</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">[[</span><span class="n">JLBmpConvertOption</span><span class="w"> </span><span class="n">alloc</span><span class="p">]</span><span class="w"> </span><span class="n">init</span><span class="p">];</span>
+<span class="n">opt</span><span class="p">.</span><span class="n">convertType</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">JLBmpConvertType695N_RBG</span><span class="p">;</span>
+<span class="n">opt</span><span class="p">.</span><span class="n">pixelformat</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">JLBmpPixelformat_ARGB4444</span><span class="p">;</span><span class="w"> </span><span class="c1">// 695N 不支持此格式</span>
+
+<span class="bp">NSArray</span><span class="o">&lt;</span><span class="bp">NSString</span><span class="w"> </span><span class="o">*&gt;</span><span class="w"> </span><span class="o">*</span><span class="n">warnings</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">[</span><span class="n">opt</span><span class="w"> </span><span class="n">validateParameters</span><span class="p">];</span>
+<span class="c1">// warnings: [&quot;695N 不支持自定义像素格式，强制使用 RGB565&quot;, ...]</span>
+</pre></div>
+</div>
+<ol class="arabic simple" start="2">
+<li><p><strong><code class="docutils literal notranslate"><span class="pre">autoCorrectParameters</span></code></strong>：自动将不兼容参数修正为有效值。适合在转换前调用，确保参数安全。</p></li>
+</ol>
+<div class="highlight-objc notranslate"><div class="highlight"><pre><span></span><span class="n">JLBmpConvertOption</span><span class="w"> </span><span class="o">*</span><span class="n">opt</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">[[</span><span class="n">JLBmpConvertOption</span><span class="w"> </span><span class="n">alloc</span><span class="p">]</span><span class="w"> </span><span class="n">init</span><span class="p">];</span>
+<span class="n">opt</span><span class="p">.</span><span class="n">convertType</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">JLBmpConvertType695N_RBG</span><span class="p">;</span>
+<span class="n">opt</span><span class="p">.</span><span class="n">pixelformat</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">JLBmpPixelformat_ARGB4444</span><span class="p">;</span><span class="w"> </span><span class="c1">// 会被自动修正为 RGB565</span>
+<span class="n">opt</span><span class="p">.</span><span class="n">compressStrategy</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">JLBmpCompressStrategyBestQuality</span><span class="p">;</span><span class="w"> </span><span class="c1">// 会被修正为 None</span>
+
+<span class="p">[</span><span class="n">opt</span><span class="w"> </span><span class="n">autoCorrectParameters</span><span class="p">];</span>
+<span class="c1">// 现在 opt.pixelformat == JLBmpPixelformat_565</span>
+<span class="c1">// 现在 opt.compressStrategy == JLBmpCompressStrategyNone</span>
+</pre></div>
+</div>
+<ol class="arabic simple" start="3">
+<li><p><strong><code class="docutils literal notranslate"><span class="pre">effectiveConfigurationDescription</span></code></strong>：获取当前配置的实际生效参数描述，便于日志记录和调试。</p></li>
+</ol>
+<div class="highlight-objc notranslate"><div class="highlight"><pre><span></span><span class="n">JLBmpConvertOption</span><span class="w"> </span><span class="o">*</span><span class="n">opt</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">[[</span><span class="n">JLBmpConvertOption</span><span class="w"> </span><span class="n">alloc</span><span class="p">]</span><span class="w"> </span><span class="n">init</span><span class="p">];</span>
+<span class="n">opt</span><span class="p">.</span><span class="n">convertType</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">JLBmpConvertType380N_IMAGE</span><span class="p">;</span>
+<span class="n">opt</span><span class="p">.</span><span class="n">pixelformat</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">JLBmpPixelformat_565</span><span class="p">;</span>
+<span class="n">opt</span><span class="p">.</span><span class="n">compressStrategy</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">JLBmpCompressStrategyBestSpaceSize</span><span class="p">;</span>
+
+<span class="bp">NSString</span><span class="w"> </span><span class="o">*</span><span class="n">desc</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">[</span><span class="n">opt</span><span class="w"> </span><span class="n">effectiveConfigurationDescription</span><span class="p">];</span>
+<span class="n">NSLog</span><span class="p">(</span><span class="s">@&quot;%@&quot;</span><span class="p">,</span><span class="w"> </span><span class="n">desc</span><span class="p">);</span>
+<span class="c1">// 输出:</span>
+<span class="c1">// 转换类型: 380N_IMAGE</span>
+<span class="c1">// 像素格式: 565 (RGB565/ARGB8565)</span>
+<span class="c1">// 打包格式: JLUI</span>
+<span class="c1">// 压缩策略: BestSpaceSize</span>
+<span class="c1">// 调色板格式: Auto</span>
+<span class="c1">// BGRA转换: 是</span>
+</pre></div>
+</div>
+</section>
+</section>
+<hr class="docutils" />
+<section id="id17">
+<h2>3.6 使用步骤<a class="headerlink" href="#id17" title="链接到此标题。"></a></h2>
+<section id="id18">
+<h3>3.6.1 创建转换选项<a class="headerlink" href="#id18" title="链接到此标题。"></a></h3>
+<div class="highlight-objc notranslate"><div class="highlight"><pre><span></span><span class="n">JLBmpConvertOption</span><span class="w"> </span><span class="o">*</span><span class="n">opt</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">[[</span><span class="n">JLBmpConvertOption</span><span class="w"> </span><span class="n">alloc</span><span class="p">]</span><span class="w"> </span><span class="n">init</span><span class="p">];</span>
+<span class="n">opt</span><span class="p">.</span><span class="n">convertType</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">JLBmpConvertType707N_ARGB</span><span class="p">;</span><span class="w">     </span><span class="c1">// 707N 带透明</span>
+<span class="n">opt</span><span class="p">.</span><span class="n">pixelformat</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">JLBmpPixelformat_Auto</span><span class="p">;</span><span class="w">          </span><span class="c1">// 自动选择像素格式</span>
+<span class="n">opt</span><span class="p">.</span><span class="n">convertToBGRA</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nb">YES</span><span class="p">;</span><span class="w">                          </span><span class="c1">// 转换为 BGRA（JL UI 框架需要）</span>
+<span class="n">opt</span><span class="p">.</span><span class="n">packetFormat</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">JLBmpPacketFormatLVGL</span><span class="p">;</span><span class="w">         </span><span class="c1">// LVGL 打包格式</span>
+</pre></div>
+</div>
+</section>
+<section id="n-beta">
+<h3>3.6.2 380N 高级配置(<a class="reference internal" href="index.html#beta-warning"><span class="std std-ref">🌟BETA🌟</span></a>)<a class="headerlink" href="#n-beta" title="链接到此标题。"></a></h3>
+<div class="highlight-objc notranslate"><div class="highlight"><pre><span></span><span class="n">JLBmpConvertOption</span><span class="w"> </span><span class="o">*</span><span class="n">opt</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">[[</span><span class="n">JLBmpConvertOption</span><span class="w"> </span><span class="n">alloc</span><span class="p">]</span><span class="w"> </span><span class="n">init</span><span class="p">];</span>
+<span class="n">opt</span><span class="p">.</span><span class="n">convertType</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">JLBmpConvertType380N_IMAGE</span><span class="p">;</span>
+<span class="n">opt</span><span class="p">.</span><span class="n">pixelformat</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">JLBmpPixelformat_565</span><span class="p">;</span><span class="w">           </span><span class="c1">// RGB565 格式</span>
+<span class="n">opt</span><span class="p">.</span><span class="n">compressStrategy</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">JLBmpCompressStrategyBestSpaceSize</span><span class="p">;</span><span class="w"> </span><span class="c1">// 空间优先压缩</span>
+<span class="n">opt</span><span class="p">.</span><span class="n">packetFormat</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">JLBmpPacketFormatLVGL</span><span class="p">;</span><span class="w">         </span><span class="c1">// LVGL 打包</span>
+
+<span class="c1">// 建议在转换前校验参数</span>
+<span class="bp">NSArray</span><span class="w"> </span><span class="o">*</span><span class="n">warnings</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">[</span><span class="n">opt</span><span class="w"> </span><span class="n">validateParameters</span><span class="p">];</span>
+<span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">warnings</span><span class="p">.</span><span class="n">count</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="mi">0</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="n">NSLog</span><span class="p">(</span><span class="s">@&quot;参数警告: %@&quot;</span><span class="p">,</span><span class="w"> </span><span class="n">warnings</span><span class="p">);</span>
+<span class="w">    </span><span class="p">[</span><span class="n">opt</span><span class="w"> </span><span class="n">autoCorrectParameters</span><span class="p">];</span><span class="w"> </span><span class="c1">// 自动修正</span>
+<span class="p">}</span>
+</pre></div>
+</div>
+</section>
+<section id="id19">
+<h3>3.6.3 执行转换<a class="headerlink" href="#id19" title="链接到此标题。"></a></h3>
+<div class="highlight-objc notranslate"><div class="highlight"><pre><span></span><span class="c1">// 方式一：文件路径转换</span>
+<span class="bp">NSString</span><span class="w"> </span><span class="o">*</span><span class="n">inputPath</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">[[</span><span class="bp">NSBundle</span><span class="w"> </span><span class="n">mainBundle</span><span class="p">]</span><span class="w"> </span><span class="n">pathForResource</span><span class="o">:</span><span class="s">@&quot;icon&quot;</span><span class="w"> </span><span class="n">ofType</span><span class="o">:</span><span class="s">@&quot;png&quot;</span><span class="p">];</span>
+<span class="bp">NSString</span><span class="w"> </span><span class="o">*</span><span class="n">outputPath</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">[</span><span class="n">NSTemporaryDirectory</span><span class="p">()</span><span class="w"> </span><span class="n">stringByAppendingPathComponent</span><span class="o">:</span><span class="s">@&quot;icon.bin&quot;</span><span class="p">];</span>
+
+<span class="n">JLImageConvertResult</span><span class="w"> </span><span class="o">*</span><span class="n">result</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">[</span><span class="n">JLBmpConvert</span><span class="w"> </span><span class="n">convert</span><span class="o">:</span><span class="n">opt</span>
+<span class="w">                                          </span><span class="nl">inFilePath</span><span class="p">:</span><span class="n">inputPath</span>
+<span class="w">                                         </span><span class="nl">outFilePath</span><span class="p">:</span><span class="n">outputPath</span><span class="p">];</span>
+
+<span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">result</span><span class="p">.</span><span class="n">result</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="mi">0</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="n">NSLog</span><span class="p">(</span><span class="s">@&quot;转换成功，输出文件: %@&quot;</span><span class="p">,</span><span class="w"> </span><span class="n">outputPath</span><span class="p">);</span>
+<span class="p">}</span><span class="w"> </span><span class="k">else</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="n">NSLog</span><span class="p">(</span><span class="s">@&quot;转换失败: %@&quot;</span><span class="p">,</span><span class="w"> </span><span class="n">result</span><span class="p">.</span><span class="n">error</span><span class="p">.</span><span class="n">localizedDescription</span><span class="p">);</span>
+<span class="p">}</span>
+</pre></div>
+</div>
+</section>
+<section id="id20">
+<h3>3.6.4 后台线程转换（推荐）<a class="headerlink" href="#id20" title="链接到此标题。"></a></h3>
+<div class="highlight-objc notranslate"><div class="highlight"><pre><span></span><span class="n">dispatch_async</span><span class="p">(</span><span class="n">dispatch_get_global_queue</span><span class="p">(</span><span class="n">DISPATCH_QUEUE_PRIORITY_DEFAULT</span><span class="p">,</span><span class="w"> </span><span class="mi">0</span><span class="p">),</span><span class="w"> </span><span class="o">^</span><span class="p">{</span>
+<span class="w">    </span><span class="n">JLImageConvertResult</span><span class="w"> </span><span class="o">*</span><span class="n">result</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">[</span><span class="n">JLBmpConvert</span><span class="w"> </span><span class="n">convert</span><span class="o">:</span><span class="n">opt</span>
+<span class="w">                                              </span><span class="nl">inFilePath</span><span class="p">:</span><span class="n">inputPath</span>
+<span class="w">                                             </span><span class="nl">outFilePath</span><span class="p">:</span><span class="n">outputPath</span><span class="p">];</span>
+<span class="w">    </span>
+<span class="w">    </span><span class="n">dispatch_async</span><span class="p">(</span><span class="n">dispatch_get_main_queue</span><span class="p">(),</span><span class="w"> </span><span class="o">^</span><span class="p">{</span>
+<span class="w">        </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">result</span><span class="p">.</span><span class="n">result</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="mi">0</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">            </span><span class="n">NSLog</span><span class="p">(</span><span class="s">@&quot;转换成功&quot;</span><span class="p">);</span>
+<span class="w">        </span><span class="p">}</span><span class="w"> </span><span class="k">else</span><span class="w"> </span><span class="p">{</span>
+<span class="w">            </span><span class="n">NSLog</span><span class="p">(</span><span class="s">@&quot;转换失败: %@&quot;</span><span class="p">,</span><span class="w"> </span><span class="n">result</span><span class="p">.</span><span class="n">error</span><span class="p">.</span><span class="n">localizedDescription</span><span class="p">);</span>
+<span class="w">        </span><span class="p">}</span>
+<span class="w">    </span><span class="p">});</span>
+<span class="p">});</span>
+</pre></div>
+</div>
+</section>
+</section>
+<hr class="docutils" />
+<section id="id21">
+<h2>3.7 使用示例<a class="headerlink" href="#id21" title="链接到此标题。"></a></h2>
+<section id="id22">
+<h3>3.7.1 场景一：表盘图片转换（707N）<a class="headerlink" href="#id22" title="链接到此标题。"></a></h3>
+<div class="highlight-objc notranslate"><div class="highlight"><pre><span></span><span class="c1">// 准备表盘背景图片</span>
+<span class="bp">UIImage</span><span class="w"> </span><span class="o">*</span><span class="n">dialImage</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">[</span><span class="bp">UIImage</span><span class="w"> </span><span class="n">imageNamed</span><span class="o">:</span><span class="s">@&quot;dial_bg.png&quot;</span><span class="p">];</span>
+<span class="bp">NSData</span><span class="w"> </span><span class="o">*</span><span class="n">imageData</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">UIImagePNGRepresentation</span><span class="p">(</span><span class="n">dialImage</span><span class="p">);</span>
+
+<span class="c1">// 配置转换选项（707N 芯片，带透明，LVGL 格式）</span>
+<span class="n">JLBmpConvertOption</span><span class="w"> </span><span class="o">*</span><span class="n">opt</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">[[</span><span class="n">JLBmpConvertOption</span><span class="w"> </span><span class="n">alloc</span><span class="p">]</span><span class="w"> </span><span class="n">init</span><span class="p">];</span>
+<span class="n">opt</span><span class="p">.</span><span class="n">convertType</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">JLBmpConvertType707N_ARGB</span><span class="p">;</span>
+<span class="n">opt</span><span class="p">.</span><span class="n">pixelformat</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">JLBmpPixelformat_Auto</span><span class="p">;</span>
+<span class="n">opt</span><span class="p">.</span><span class="n">packetFormat</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">JLBmpPacketFormatLVGL</span><span class="p">;</span>
+<span class="n">opt</span><span class="p">.</span><span class="n">convertToBGRA</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nb">YES</span><span class="p">;</span>
+
+<span class="c1">// 执行转换</span>
+<span class="n">dispatch_async</span><span class="p">(</span><span class="n">dispatch_get_global_queue</span><span class="p">(</span><span class="n">DISPATCH_QUEUE_PRIORITY_DEFAULT</span><span class="p">,</span><span class="w"> </span><span class="mi">0</span><span class="p">),</span><span class="w"> </span><span class="o">^</span><span class="p">{</span>
+<span class="w">    </span><span class="n">JLImageConvertResult</span><span class="w"> </span><span class="o">*</span><span class="n">result</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">[</span><span class="n">JLBmpConvert</span><span class="w"> </span><span class="n">convert</span><span class="o">:</span><span class="n">opt</span><span class="w"> </span><span class="n">ImageData</span><span class="o">:</span><span class="n">imageData</span><span class="p">];</span>
+<span class="w">    </span>
+<span class="w">    </span><span class="n">dispatch_async</span><span class="p">(</span><span class="n">dispatch_get_main_queue</span><span class="p">(),</span><span class="w"> </span><span class="o">^</span><span class="p">{</span>
+<span class="w">        </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">result</span><span class="p">.</span><span class="n">result</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="mi">0</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">            </span><span class="c1">// 转换成功，获取二进制数据</span>
+<span class="w">            </span><span class="bp">NSData</span><span class="w"> </span><span class="o">*</span><span class="n">binData</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">result</span><span class="p">.</span><span class="n">outFileData</span><span class="p">;</span>
+<span class="w">            </span><span class="n">NSLog</span><span class="p">(</span><span class="s">@&quot;表盘图片转换成功，大小: %lu bytes&quot;</span><span class="p">,</span><span class="w"> </span><span class="p">(</span><span class="kt">unsigned</span><span class="w"> </span><span class="kt">long</span><span class="p">)</span><span class="n">binData</span><span class="p">.</span><span class="n">length</span><span class="p">);</span>
+<span class="w">            </span>
+<span class="w">            </span><span class="c1">// 保存到文件或传输到设备</span>
+<span class="w">            </span><span class="p">[</span><span class="nb">self</span><span class="w"> </span><span class="n">saveDialImageData</span><span class="o">:</span><span class="n">binData</span><span class="p">];</span>
+<span class="w">        </span><span class="p">}</span><span class="w"> </span><span class="k">else</span><span class="w"> </span><span class="p">{</span>
+<span class="w">            </span><span class="n">NSLog</span><span class="p">(</span><span class="s">@&quot;转换失败: %@&quot;</span><span class="p">,</span><span class="w"> </span><span class="n">result</span><span class="p">.</span><span class="n">error</span><span class="p">.</span><span class="n">localizedDescription</span><span class="p">);</span>
+<span class="w">        </span><span class="p">}</span>
+<span class="w">    </span><span class="p">});</span>
+<span class="p">});</span>
+</pre></div>
+</div>
+</section>
+<section id="id23">
+<h3>3.7.2 场景二：380N 高级转换(<a class="reference internal" href="index.html#beta-warning"><span class="std std-ref">🌟BETA🌟</span></a>)<a class="headerlink" href="#id23" title="链接到此标题。"></a></h3>
+<p>380N 类型基于 IMGKit 引擎，支持完整的像素格式、压缩策略、调色板格式和打包方式：</p>
+<div class="highlight-objc notranslate"><div class="highlight"><pre><span></span><span class="bp">UIImage</span><span class="w"> </span><span class="o">*</span><span class="n">inputImage</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">[</span><span class="bp">UIImage</span><span class="w"> </span><span class="n">imageNamed</span><span class="o">:</span><span class="s">@&quot;icon.png&quot;</span><span class="p">];</span>
+<span class="bp">NSData</span><span class="w"> </span><span class="o">*</span><span class="n">imageData</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">UIImagePNGRepresentation</span><span class="p">(</span><span class="n">inputImage</span><span class="p">);</span>
+
+<span class="n">JLBmpConvertOption</span><span class="w"> </span><span class="o">*</span><span class="n">opt</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">[[</span><span class="n">JLBmpConvertOption</span><span class="w"> </span><span class="n">alloc</span><span class="p">]</span><span class="w"> </span><span class="n">init</span><span class="p">];</span>
+<span class="n">opt</span><span class="p">.</span><span class="n">convertType</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">JLBmpConvertType380N_IMAGE</span><span class="p">;</span>
+<span class="n">opt</span><span class="p">.</span><span class="n">pixelformat</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">JLBmpPixelformat_565</span><span class="p">;</span><span class="w">           </span><span class="c1">// RGB565 格式</span>
+<span class="n">opt</span><span class="p">.</span><span class="n">compressStrategy</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">JLBmpCompressStrategyBestSpaceSize</span><span class="p">;</span><span class="w"> </span><span class="c1">// 空间优先压缩</span>
+<span class="n">opt</span><span class="p">.</span><span class="n">packetFormat</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">JLBmpPacketFormatLVGL</span><span class="p">;</span><span class="w">         </span><span class="c1">// LVGL 打包</span>
+
+<span class="c1">// 建议在转换前校验参数</span>
+<span class="bp">NSArray</span><span class="w"> </span><span class="o">*</span><span class="n">warnings</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">[</span><span class="n">opt</span><span class="w"> </span><span class="n">validateParameters</span><span class="p">];</span>
+<span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">warnings</span><span class="p">.</span><span class="n">count</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="mi">0</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="n">NSLog</span><span class="p">(</span><span class="s">@&quot;参数警告: %@&quot;</span><span class="p">,</span><span class="w"> </span><span class="n">warnings</span><span class="p">);</span>
+<span class="w">    </span><span class="p">[</span><span class="n">opt</span><span class="w"> </span><span class="n">autoCorrectParameters</span><span class="p">];</span><span class="w"> </span><span class="c1">// 自动修正</span>
+<span class="p">}</span>
+
+<span class="n">JLImageConvertResult</span><span class="w"> </span><span class="o">*</span><span class="n">result</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">[</span><span class="n">JLBmpConvert</span><span class="w"> </span><span class="n">convert</span><span class="o">:</span><span class="n">opt</span><span class="w"> </span><span class="n">ImageData</span><span class="o">:</span><span class="n">imageData</span><span class="p">];</span>
+<span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">result</span><span class="p">.</span><span class="n">result</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="mi">0</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="n">NSLog</span><span class="p">(</span><span class="s">@&quot;380N 转换成功，数据长度: %lu&quot;</span><span class="p">,</span><span class="w"> </span><span class="p">(</span><span class="kt">unsigned</span><span class="w"> </span><span class="kt">long</span><span class="p">)</span><span class="n">result</span><span class="p">.</span><span class="n">outFileData</span><span class="p">.</span><span class="n">length</span><span class="p">);</span>
+<span class="p">}</span>
+</pre></div>
+</div>
+</section>
+<section id="n-alpha-beta">
+<h3>3.7.3 场景三：380N 灰阶/Alpha 专用格式(<a class="reference internal" href="index.html#beta-warning"><span class="std std-ref">🌟BETA🌟</span></a>)<a class="headerlink" href="#n-alpha-beta" title="链接到此标题。"></a></h3>
+<div class="highlight-objc notranslate"><div class="highlight"><pre><span></span><span class="c1">// 灰阶图标</span>
+<span class="n">JLBmpConvertOption</span><span class="w"> </span><span class="o">*</span><span class="n">opt</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">[[</span><span class="n">JLBmpConvertOption</span><span class="w"> </span><span class="n">alloc</span><span class="p">]</span><span class="w"> </span><span class="n">init</span><span class="p">];</span>
+<span class="n">opt</span><span class="p">.</span><span class="n">convertType</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">JLBmpConvertType380N_IMAGE</span><span class="p">;</span>
+<span class="n">opt</span><span class="p">.</span><span class="n">pixelformat</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">JLBmpPixelformat_L8</span><span class="p">;</span><span class="w">                </span><span class="c1">// 8位灰阶</span>
+<span class="n">opt</span><span class="p">.</span><span class="n">compressStrategy</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">JLBmpCompressStrategyBestPerformance</span><span class="p">;</span>
+<span class="n">opt</span><span class="p">.</span><span class="n">packetFormat</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">JLBmpPacketFormatJLUI</span><span class="p">;</span>
+
+<span class="c1">// Alpha 掩码</span>
+<span class="n">JLBmpConvertOption</span><span class="w"> </span><span class="o">*</span><span class="n">opt2</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">[[</span><span class="n">JLBmpConvertOption</span><span class="w"> </span><span class="n">alloc</span><span class="p">]</span><span class="w"> </span><span class="n">init</span><span class="p">];</span>
+<span class="n">opt2</span><span class="p">.</span><span class="n">convertType</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">JLBmpConvertType380N_IMAGE</span><span class="p">;</span>
+<span class="n">opt2</span><span class="p">.</span><span class="n">pixelformat</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">JLBmpPixelformat_A1</span><span class="p">;</span><span class="w">               </span><span class="c1">// 1位 Alpha 掩码</span>
+<span class="n">opt2</span><span class="p">.</span><span class="n">compressStrategy</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">JLBmpCompressStrategyNone</span><span class="p">;</span>
+<span class="n">opt2</span><span class="p">.</span><span class="n">packetFormat</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">JLBmpPacketFormatNone</span><span class="p">;</span>
+</pre></div>
+</div>
+</section>
+<section id="id24">
+<h3>3.7.4 场景四：图标资源批量转换<a class="headerlink" href="#id24" title="链接到此标题。"></a></h3>
+<div class="highlight-objc notranslate"><div class="highlight"><pre><span></span><span class="c1">// 批量转换图标资源</span>
+<span class="bp">NSArray</span><span class="w"> </span><span class="o">*</span><span class="n">iconNames</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="l">@[</span><span class="s">@&quot;icon_home.png&quot;</span><span class="p">,</span><span class="w"> </span><span class="s">@&quot;icon_settings.png&quot;</span><span class="p">,</span><span class="w"> </span><span class="s">@&quot;icon_music.png&quot;</span><span class="l">]</span><span class="p">;</span>
+<span class="bp">NSMutableArray</span><span class="w"> </span><span class="o">*</span><span class="n">convertedDataArray</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">[</span><span class="bp">NSMutableArray</span><span class="w"> </span><span class="n">array</span><span class="p">];</span>
+
+<span class="n">JLBmpConvertOption</span><span class="w"> </span><span class="o">*</span><span class="n">opt</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">[[</span><span class="n">JLBmpConvertOption</span><span class="w"> </span><span class="n">alloc</span><span class="p">]</span><span class="w"> </span><span class="n">init</span><span class="p">];</span>
+<span class="n">opt</span><span class="p">.</span><span class="n">convertType</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">JLBmpConvertType701N_RBG</span><span class="p">;</span><span class="w">  </span><span class="c1">// 701N 不带透明</span>
+<span class="n">opt</span><span class="p">.</span><span class="n">convertToBGRA</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nb">NO</span><span class="p">;</span><span class="w">  </span><span class="c1">// 不需要 BGRA</span>
+
+<span class="n">dispatch_async</span><span class="p">(</span><span class="n">dispatch_get_global_queue</span><span class="p">(</span><span class="n">DISPATCH_QUEUE_PRIORITY_DEFAULT</span><span class="p">,</span><span class="w"> </span><span class="mi">0</span><span class="p">),</span><span class="w"> </span><span class="o">^</span><span class="p">{</span>
+<span class="w">    </span><span class="k">for</span><span class="w"> </span><span class="p">(</span><span class="bp">NSString</span><span class="w"> </span><span class="o">*</span><span class="n">iconName</span><span class="w"> </span><span class="k">in</span><span class="w"> </span><span class="n">iconNames</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="bp">NSString</span><span class="w"> </span><span class="o">*</span><span class="n">inputPath</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">[[</span><span class="bp">NSBundle</span><span class="w"> </span><span class="n">mainBundle</span><span class="p">]</span><span class="w"> </span><span class="n">pathForResource</span><span class="o">:</span><span class="n">iconName</span><span class="w"> </span><span class="n">ofType</span><span class="o">:</span><span class="nb">nil</span><span class="p">];</span>
+<span class="w">        </span><span class="n">JLImageConvertResult</span><span class="w"> </span><span class="o">*</span><span class="n">result</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">[</span><span class="n">JLBmpConvert</span><span class="w"> </span><span class="n">convert</span><span class="o">:</span><span class="n">opt</span>
+<span class="w">                                                  </span><span class="nl">inFilePath</span><span class="p">:</span><span class="n">inputPath</span>
+<span class="w">                                                 </span><span class="nl">outFilePath</span><span class="p">:</span><span class="nb">nil</span><span class="p">];</span><span class="w">  </span><span class="c1">// 不输出到文件</span>
+<span class="w">        </span>
+<span class="w">        </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">result</span><span class="p">.</span><span class="n">result</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="mi">0</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">            </span><span class="p">[</span><span class="n">convertedDataArray</span><span class="w"> </span><span class="n">addObject</span><span class="o">:</span><span class="n">result</span><span class="p">.</span><span class="n">outFileData</span><span class="p">];</span>
+<span class="w">        </span><span class="p">}</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="w">    </span>
+<span class="w">    </span><span class="n">dispatch_async</span><span class="p">(</span><span class="n">dispatch_get_main_queue</span><span class="p">(),</span><span class="w"> </span><span class="o">^</span><span class="p">{</span>
+<span class="w">        </span><span class="n">NSLog</span><span class="p">(</span><span class="s">@&quot;批量转换完成，成功: %lu 个&quot;</span><span class="p">,</span><span class="w"> </span><span class="p">(</span><span class="kt">unsigned</span><span class="w"> </span><span class="kt">long</span><span class="p">)</span><span class="n">convertedDataArray</span><span class="p">.</span><span class="n">count</span><span class="p">);</span>
+<span class="w">        </span><span class="c1">// 打包并传输到设备</span>
+<span class="w">        </span><span class="p">[</span><span class="nb">self</span><span class="w"> </span><span class="n">packageAndTransferIcons</span><span class="o">:</span><span class="n">convertedDataArray</span><span class="p">];</span>
+<span class="w">    </span><span class="p">});</span>
+<span class="p">});</span>
+</pre></div>
+</div>
+</section>
+<section id="gif-bin">
+<h3>3.7.5 场景五：GIF 动画转 BIN<a class="headerlink" href="#gif-bin" title="链接到此标题。"></a></h3>
+<div class="highlight-objc notranslate"><div class="highlight"><pre><span></span><span class="cp">#import &lt;JLBmpConvertKit/JLGifBin.h&gt;</span>
+
+<span class="c1">// 读取 GIF 文件</span>
+<span class="bp">NSString</span><span class="w"> </span><span class="o">*</span><span class="n">gifPath</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">[[</span><span class="bp">NSBundle</span><span class="w"> </span><span class="n">mainBundle</span><span class="p">]</span><span class="w"> </span><span class="n">pathForResource</span><span class="o">:</span><span class="s">@&quot;animation&quot;</span><span class="w"> </span><span class="n">ofType</span><span class="o">:</span><span class="s">@&quot;gif&quot;</span><span class="p">];</span>
+<span class="bp">NSData</span><span class="w"> </span><span class="o">*</span><span class="n">gifData</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">[</span><span class="bp">NSData</span><span class="w"> </span><span class="n">dataWithContentsOfFile</span><span class="o">:</span><span class="n">gifPath</span><span class="p">];</span>
+
+<span class="c1">// 转换为 BIN 格式（701N 芯片，中码率，JLUI 打包）</span>
+<span class="p">[</span><span class="n">JLGifBin</span><span class="w"> </span><span class="n">makeDataToBin</span><span class="o">:</span><span class="n">gifData</span>
+<span class="w">                  </span><span class="nl">Level</span><span class="p">:</span><span class="mi">2</span><span class="w">  </span><span class="c1">// 中码率</span>
+<span class="w">               </span><span class="nl">ChipType</span><span class="p">:</span><span class="n">JLGIFBinChipJL_701N</span>
+<span class="w">            </span><span class="nl">PackageType</span><span class="p">:</span><span class="n">JLGIFBinPackageTypeJLUI</span>
+<span class="w">                 </span><span class="nl">Result</span><span class="p">:</span><span class="o">^</span><span class="p">(</span><span class="kt">int</span><span class="w"> </span><span class="n">code</span><span class="p">,</span><span class="w"> </span><span class="bp">NSData</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">_Nullable</span><span class="w"> </span><span class="n">binData</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">code</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="mi">0</span><span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="n">binData</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="n">NSLog</span><span class="p">(</span><span class="s">@&quot;GIF 转换成功，大小: %lu bytes&quot;</span><span class="p">,</span><span class="w"> </span><span class="p">(</span><span class="kt">unsigned</span><span class="w"> </span><span class="kt">long</span><span class="p">)</span><span class="n">binData</span><span class="p">.</span><span class="n">length</span><span class="p">);</span>
+<span class="w">        </span>
+<span class="w">        </span><span class="c1">// 保存转换后的 BIN 文件</span>
+<span class="w">        </span><span class="bp">NSString</span><span class="w"> </span><span class="o">*</span><span class="n">outputPath</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">[</span><span class="n">NSTemporaryDirectory</span><span class="p">()</span><span class="w"> </span><span class="n">stringByAppendingPathComponent</span><span class="o">:</span><span class="s">@&quot;animation.bin&quot;</span><span class="p">];</span>
+<span class="w">        </span><span class="p">[</span><span class="n">binData</span><span class="w"> </span><span class="n">writeToFile</span><span class="o">:</span><span class="n">outputPath</span><span class="w"> </span><span class="n">atomically</span><span class="o">:</span><span class="nb">YES</span><span class="p">];</span>
+<span class="w">    </span><span class="p">}</span><span class="w"> </span><span class="k">else</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="n">NSLog</span><span class="p">(</span><span class="s">@&quot;GIF 转换失败，错误码: %d&quot;</span><span class="p">,</span><span class="w"> </span><span class="n">code</span><span class="p">);</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="p">}];</span>
+</pre></div>
+</div>
+</section>
+<section id="id25">
+<h3>3.7.6 场景六：图片缩放后转换<a class="headerlink" href="#id25" title="链接到此标题。"></a></h3>
+<div class="highlight-objc notranslate"><div class="highlight"><pre><span></span><span class="c1">// 加载原始图片</span>
+<span class="bp">UIImage</span><span class="w"> </span><span class="o">*</span><span class="n">originalImage</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">[</span><span class="bp">UIImage</span><span class="w"> </span><span class="n">imageNamed</span><span class="o">:</span><span class="s">@&quot;large_photo.jpg&quot;</span><span class="p">];</span>
+
+<span class="c1">// 缩放到指定尺寸（如表盘屏幕尺寸）</span>
+<span class="n">CGSize</span><span class="w"> </span><span class="n">targetSize</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">CGSizeMake</span><span class="p">(</span><span class="mi">240</span><span class="p">,</span><span class="w"> </span><span class="mi">240</span><span class="p">);</span>
+<span class="bp">NSData</span><span class="w"> </span><span class="o">*</span><span class="n">resizedData</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">[</span><span class="n">JLBmpConvert</span><span class="w"> </span><span class="n">resizeImage</span><span class="o">:</span><span class="n">originalImage</span><span class="w"> </span><span class="n">andResizeTo</span><span class="o">:</span><span class="n">targetSize</span><span class="p">];</span>
+
+<span class="c1">// 转换缩放后的图片</span>
+<span class="n">JLBmpConvertOption</span><span class="w"> </span><span class="o">*</span><span class="n">opt</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">[[</span><span class="n">JLBmpConvertOption</span><span class="w"> </span><span class="n">alloc</span><span class="p">]</span><span class="w"> </span><span class="n">init</span><span class="p">];</span>
+<span class="n">opt</span><span class="p">.</span><span class="n">convertType</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">JLBmpConvertType707N_ARGB</span><span class="p">;</span>
+<span class="n">opt</span><span class="p">.</span><span class="n">pixelformat</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">JLBmpPixelformat_565</span><span class="p">;</span><span class="w">  </span><span class="c1">// 使用 565 格式减小体积</span>
+
+<span class="n">JLImageConvertResult</span><span class="w"> </span><span class="o">*</span><span class="n">result</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">[</span><span class="n">JLBmpConvert</span><span class="w"> </span><span class="n">convert</span><span class="o">:</span><span class="n">opt</span><span class="w"> </span><span class="n">ImageData</span><span class="o">:</span><span class="n">resizedData</span><span class="p">];</span>
+<span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">result</span><span class="p">.</span><span class="n">result</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="mi">0</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="n">NSLog</span><span class="p">(</span><span class="s">@&quot;缩放并转换成功&quot;</span><span class="p">);</span>
+<span class="p">}</span>
+</pre></div>
+</div>
+</section>
+<section id="png">
+<h3>3.7.7 场景七：PNG 透明通道处理<a class="headerlink" href="#png" title="链接到此标题。"></a></h3>
+<div class="highlight-objc notranslate"><div class="highlight"><pre><span></span><span class="c1">// 检查 PNG 格式</span>
+<span class="bp">NSData</span><span class="w"> </span><span class="o">*</span><span class="n">imageData</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">...;</span><span class="w">  </span><span class="c1">// 从网络或相册获取</span>
+<span class="kt">BOOL</span><span class="w"> </span><span class="n">isPNG</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">[</span><span class="n">JLBmpConvert</span><span class="w"> </span><span class="n">isPNGData</span><span class="o">:</span><span class="n">imageData</span><span class="p">];</span>
+
+<span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">isPNG</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="c1">// 获取 PNG 尺寸</span>
+<span class="w">    </span><span class="kt">int</span><span class="w"> </span><span class="n">width</span><span class="p">,</span><span class="w"> </span><span class="n">height</span><span class="p">;</span>
+<span class="w">    </span><span class="kt">BOOL</span><span class="w"> </span><span class="n">gotSize</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">[</span><span class="n">JLBmpConvert</span><span class="w"> </span><span class="n">getPNGDimensions</span><span class="o">:</span><span class="n">imageData</span><span class="w"> </span><span class="n">width</span><span class="o">:&amp;</span><span class="n">width</span><span class="w"> </span><span class="n">height</span><span class="o">:&amp;</span><span class="n">height</span><span class="p">];</span>
+<span class="w">    </span>
+<span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">gotSize</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="n">NSLog</span><span class="p">(</span><span class="s">@&quot;PNG 尺寸: %dx%d&quot;</span><span class="p">,</span><span class="w"> </span><span class="n">width</span><span class="p">,</span><span class="w"> </span><span class="n">height</span><span class="p">);</span>
+<span class="w">        </span>
+<span class="w">        </span><span class="c1">// 解码为 BGRA</span>
+<span class="w">        </span><span class="bp">NSData</span><span class="w"> </span><span class="o">*</span><span class="n">bgraData</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">[</span><span class="n">JLBmpConvert</span><span class="w"> </span><span class="n">convertPNGDataToBGRABytes</span><span class="o">:</span><span class="n">imageData</span><span class="p">];</span>
+<span class="w">        </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">bgraData</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">            </span><span class="c1">// 处理 BGRA 数据</span>
+<span class="w">            </span><span class="n">NSLog</span><span class="p">(</span><span class="s">@&quot;BGRA 数据大小: %lu&quot;</span><span class="p">,</span><span class="w"> </span><span class="p">(</span><span class="kt">unsigned</span><span class="w"> </span><span class="kt">long</span><span class="p">)</span><span class="n">bgraData</span><span class="p">.</span><span class="n">length</span><span class="p">);</span>
+<span class="w">        </span><span class="p">}</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="p">}</span>
+</pre></div>
+</div>
+</section>
+</section>
+<hr class="docutils" />
+<section id="swift">
+<h2>3.8 Swift 完整示例<a class="headerlink" href="#swift" title="链接到此标题。"></a></h2>
+<div class="highlight-swift notranslate"><div class="highlight"><pre><span></span><span class="kd">import</span><span class="w"> </span><span class="nc">UIKit</span>
+<span class="kd">import</span><span class="w"> </span><span class="nc">JLBmpConvertKit</span>
+<span class="kd">import</span><span class="w"> </span><span class="nc">JLLogHelper</span>
+
+<span class="kd">class</span><span class="w"> </span><span class="nc">ResourceConverter</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span>
+<span class="w">    </span><span class="c1">// MARK: - 转换表盘图片</span>
+<span class="w">    </span><span class="kd">func</span><span class="w"> </span><span class="nf">convertDialImage</span><span class="p">(</span><span class="kc">_</span><span class="w"> </span><span class="n">image</span><span class="p">:</span><span class="w"> </span><span class="bp">UIImage</span><span class="p">,</span><span class="w"> </span><span class="n">chipType</span><span class="p">:</span><span class="w"> </span><span class="n">JLBmpConvertType</span><span class="p">)</span><span class="w"> </span><span class="p">-&gt;</span><span class="w"> </span><span class="n">Data</span><span class="p">?</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="k">guard</span><span class="w"> </span><span class="kd">let</span><span class="w"> </span><span class="nv">imageData</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="n">image</span><span class="p">.</span><span class="n">pngData</span><span class="p">()</span><span class="w"> </span><span class="k">else</span><span class="w"> </span><span class="p">{</span>
+<span class="w">            </span><span class="n">JLLogManager</span><span class="p">.</span><span class="n">logLevel</span><span class="p">(.</span><span class="n">ERROR</span><span class="p">,</span><span class="w"> </span><span class="n">content</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;获取图片数据失败&quot;</span><span class="p">)</span>
+<span class="w">            </span><span class="k">return</span><span class="w"> </span><span class="kc">nil</span>
+<span class="w">        </span><span class="p">}</span>
+<span class="w">        </span>
+<span class="w">        </span><span class="kd">let</span><span class="w"> </span><span class="nv">option</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="n">JLBmpConvertOption</span><span class="p">()</span>
+<span class="w">        </span><span class="n">option</span><span class="p">.</span><span class="n">convertType</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="n">chipType</span>
+<span class="w">        </span><span class="n">option</span><span class="p">.</span><span class="n">pixelformat</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="p">.</span><span class="n">auto</span>
+<span class="w">        </span><span class="n">option</span><span class="p">.</span><span class="n">convertToBGRA</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="kc">true</span>
+<span class="w">        </span><span class="n">option</span><span class="p">.</span><span class="n">packetFormat</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="p">.</span><span class="n">lvgl</span>
+<span class="w">        </span>
+<span class="w">        </span><span class="kd">let</span><span class="w"> </span><span class="nv">result</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="n">JLBmpConvert</span><span class="p">.</span><span class="n">convert</span><span class="p">(</span><span class="n">option</span><span class="p">,</span><span class="w"> </span><span class="n">imageData</span><span class="p">:</span><span class="w"> </span><span class="n">imageData</span><span class="p">)</span>
+<span class="w">        </span>
+<span class="w">        </span><span class="k">if</span><span class="w"> </span><span class="n">result</span><span class="p">.</span><span class="n">result</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="mi">0</span><span class="w"> </span><span class="p">{</span>
+<span class="w">            </span><span class="n">JLLogManager</span><span class="p">.</span><span class="n">logLevel</span><span class="p">(.</span><span class="n">INFO</span><span class="p">,</span><span class="w"> </span><span class="n">content</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;转换成功，大小: </span><span class="si">\(</span><span class="n">result</span><span class="p">.</span><span class="n">outFileData</span><span class="p">?.</span><span class="bp">count</span><span class="w"> </span><span class="p">??</span><span class="w"> </span><span class="mi">0</span><span class="si">)</span><span class="s"> bytes&quot;</span><span class="p">)</span>
+<span class="w">            </span><span class="k">return</span><span class="w"> </span><span class="n">result</span><span class="p">.</span><span class="n">outFileData</span>
+<span class="w">        </span><span class="p">}</span><span class="w"> </span><span class="k">else</span><span class="w"> </span><span class="p">{</span>
+<span class="w">            </span><span class="n">JLLogManager</span><span class="p">.</span><span class="n">logLevel</span><span class="p">(.</span><span class="n">ERROR</span><span class="p">,</span><span class="w"> </span><span class="n">content</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;转换失败: </span><span class="si">\(</span><span class="n">result</span><span class="p">.</span><span class="n">error</span><span class="p">?.</span><span class="n">localizedDescription</span><span class="w"> </span><span class="p">??</span><span class="w"> </span><span class="s">&quot;未知错误&quot;</span><span class="si">)</span><span class="s">&quot;</span><span class="p">)</span>
+<span class="w">            </span><span class="k">return</span><span class="w"> </span><span class="kc">nil</span>
+<span class="w">        </span><span class="p">}</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="w">    </span>
+<span class="w">    </span><span class="c1">// MARK: - 380N 高级转换</span>
+<span class="w">    </span><span class="kd">func</span><span class="w"> </span><span class="nf">convertFor380N</span><span class="p">(</span><span class="kc">_</span><span class="w"> </span><span class="n">image</span><span class="p">:</span><span class="w"> </span><span class="bp">UIImage</span><span class="p">)</span><span class="w"> </span><span class="p">-&gt;</span><span class="w"> </span><span class="n">Data</span><span class="p">?</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="k">guard</span><span class="w"> </span><span class="kd">let</span><span class="w"> </span><span class="nv">imageData</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="n">image</span><span class="p">.</span><span class="n">pngData</span><span class="p">()</span><span class="w"> </span><span class="k">else</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">return</span><span class="w"> </span><span class="kc">nil</span><span class="w"> </span><span class="p">}</span>
+<span class="w">        </span>
+<span class="w">        </span><span class="kd">let</span><span class="w"> </span><span class="nv">option</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="n">JLBmpConvertOption</span><span class="p">()</span>
+<span class="w">        </span><span class="n">option</span><span class="p">.</span><span class="n">convertType</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="p">.</span><span class="n">type380N_IMAGE</span>
+<span class="w">        </span><span class="n">option</span><span class="p">.</span><span class="n">pixelformat</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="p">.</span><span class="n">format565</span>
+<span class="w">        </span><span class="n">option</span><span class="p">.</span><span class="n">compressStrategy</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="p">.</span><span class="n">bestSpaceSize</span>
+<span class="w">        </span><span class="n">option</span><span class="p">.</span><span class="n">packetFormat</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="p">.</span><span class="n">lvgl</span>
+<span class="w">        </span>
+<span class="w">        </span><span class="c1">// 参数校验</span>
+<span class="w">        </span><span class="kd">let</span><span class="w"> </span><span class="nv">warnings</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="n">option</span><span class="p">.</span><span class="n">validateParameters</span><span class="p">()</span>
+<span class="w">        </span><span class="k">if</span><span class="w"> </span><span class="n">warnings</span><span class="p">.</span><span class="bp">count</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="mi">0</span><span class="w"> </span><span class="p">{</span>
+<span class="w">            </span><span class="n">JLLogManager</span><span class="p">.</span><span class="n">logLevel</span><span class="p">(.</span><span class="n">WARN</span><span class="p">,</span><span class="w"> </span><span class="n">content</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;参数警告: </span><span class="si">\(</span><span class="n">warnings</span><span class="si">)</span><span class="s">&quot;</span><span class="p">)</span>
+<span class="w">            </span><span class="n">option</span><span class="p">.</span><span class="n">autoCorrectParameters</span><span class="p">()</span>
+<span class="w">        </span><span class="p">}</span>
+<span class="w">        </span>
+<span class="w">        </span><span class="kd">let</span><span class="w"> </span><span class="nv">result</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="n">JLBmpConvert</span><span class="p">.</span><span class="n">convert</span><span class="p">(</span><span class="n">option</span><span class="p">,</span><span class="w"> </span><span class="n">imageData</span><span class="p">:</span><span class="w"> </span><span class="n">imageData</span><span class="p">)</span>
+<span class="w">        </span><span class="k">return</span><span class="w"> </span><span class="n">result</span><span class="p">.</span><span class="n">outFileData</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="w">    </span>
+<span class="w">    </span><span class="c1">// MARK: - 380N 灰阶转换</span>
+<span class="w">    </span><span class="kd">func</span><span class="w"> </span><span class="nf">convertGrayscaleFor380N</span><span class="p">(</span><span class="kc">_</span><span class="w"> </span><span class="n">image</span><span class="p">:</span><span class="w"> </span><span class="bp">UIImage</span><span class="p">)</span><span class="w"> </span><span class="p">-&gt;</span><span class="w"> </span><span class="n">Data</span><span class="p">?</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="k">guard</span><span class="w"> </span><span class="kd">let</span><span class="w"> </span><span class="nv">imageData</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="n">image</span><span class="p">.</span><span class="n">pngData</span><span class="p">()</span><span class="w"> </span><span class="k">else</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">return</span><span class="w"> </span><span class="kc">nil</span><span class="w"> </span><span class="p">}</span>
+<span class="w">        </span>
+<span class="w">        </span><span class="kd">let</span><span class="w"> </span><span class="nv">option</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="n">JLBmpConvertOption</span><span class="p">()</span>
+<span class="w">        </span><span class="n">option</span><span class="p">.</span><span class="n">convertType</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="p">.</span><span class="n">type380N_IMAGE</span>
+<span class="w">        </span><span class="n">option</span><span class="p">.</span><span class="n">pixelformat</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="p">.</span><span class="n">L8</span><span class="w">  </span><span class="c1">// 8位灰阶</span>
+<span class="w">        </span><span class="n">option</span><span class="p">.</span><span class="n">compressStrategy</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="p">.</span><span class="n">bestPerformance</span>
+<span class="w">        </span><span class="n">option</span><span class="p">.</span><span class="n">packetFormat</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="p">.</span><span class="n">jlui</span>
+<span class="w">        </span>
+<span class="w">        </span><span class="kd">let</span><span class="w"> </span><span class="nv">result</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="n">JLBmpConvert</span><span class="p">.</span><span class="n">convert</span><span class="p">(</span><span class="n">option</span><span class="p">,</span><span class="w"> </span><span class="n">imageData</span><span class="p">:</span><span class="w"> </span><span class="n">imageData</span><span class="p">)</span>
+<span class="w">        </span><span class="k">return</span><span class="w"> </span><span class="n">result</span><span class="p">.</span><span class="n">outFileData</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="w">    </span>
+<span class="w">    </span><span class="c1">// MARK: - 批量转换图标</span>
+<span class="w">    </span><span class="kd">func</span><span class="w"> </span><span class="nf">batchConvertIcons</span><span class="p">(</span><span class="n">iconNames</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="nb">String</span><span class="p">],</span><span class="w"> </span><span class="n">completion</span><span class="p">:</span><span class="w"> </span><span class="p">@</span><span class="n">escaping</span><span class="w"> </span><span class="p">([</span><span class="n">Data</span><span class="p">])</span><span class="w"> </span><span class="p">-&gt;</span><span class="w"> </span><span class="nb">Void</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="n">DispatchQueue</span><span class="p">.</span><span class="n">global</span><span class="p">(</span><span class="n">qos</span><span class="p">:</span><span class="w"> </span><span class="p">.</span><span class="n">userInitiated</span><span class="p">).</span><span class="k">async</span><span class="w"> </span><span class="p">{</span>
+<span class="w">            </span><span class="kd">let</span><span class="w"> </span><span class="nv">option</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="n">JLBmpConvertOption</span><span class="p">()</span>
+<span class="w">            </span><span class="n">option</span><span class="p">.</span><span class="n">convertType</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="p">.</span><span class="n">type701N_RBG</span>
+<span class="w">            </span><span class="n">option</span><span class="p">.</span><span class="n">convertToBGRA</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="kc">false</span>
+<span class="w">            </span>
+<span class="w">            </span><span class="kd">var</span><span class="w"> </span><span class="nv">results</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="n">Data</span><span class="p">]</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="p">[]</span>
+<span class="w">            </span>
+<span class="w">            </span><span class="k">for</span><span class="w"> </span><span class="n">name</span><span class="w"> </span><span class="k">in</span><span class="w"> </span><span class="n">iconNames</span><span class="w"> </span><span class="p">{</span>
+<span class="w">                </span><span class="k">if</span><span class="w"> </span><span class="kd">let</span><span class="w"> </span><span class="nv">path</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="n">Bundle</span><span class="p">.</span><span class="n">main</span><span class="p">.</span><span class="n">path</span><span class="p">(</span><span class="n">forResource</span><span class="p">:</span><span class="w"> </span><span class="n">name</span><span class="p">,</span><span class="w"> </span><span class="n">ofType</span><span class="p">:</span><span class="w"> </span><span class="kc">nil</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">                    </span><span class="kd">let</span><span class="w"> </span><span class="nv">result</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="n">JLBmpConvert</span><span class="p">.</span><span class="n">convert</span><span class="p">(</span><span class="n">option</span><span class="p">,</span><span class="w"> </span><span class="n">inFilePath</span><span class="p">:</span><span class="w"> </span><span class="n">path</span><span class="p">,</span><span class="w"> </span><span class="n">outFilePath</span><span class="p">:</span><span class="w"> </span><span class="kc">nil</span><span class="p">)</span>
+<span class="w">                    </span><span class="k">if</span><span class="w"> </span><span class="n">result</span><span class="p">.</span><span class="n">result</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span><span class="w"> </span><span class="kd">let</span><span class="w"> </span><span class="nv">data</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="n">result</span><span class="p">.</span><span class="n">outFileData</span><span class="w"> </span><span class="p">{</span>
+<span class="w">                        </span><span class="n">results</span><span class="p">.</span><span class="n">append</span><span class="p">(</span><span class="n">data</span><span class="p">)</span>
+<span class="w">                    </span><span class="p">}</span>
+<span class="w">                </span><span class="p">}</span>
+<span class="w">            </span><span class="p">}</span>
+<span class="w">            </span>
+<span class="w">            </span><span class="n">DispatchQueue</span><span class="p">.</span><span class="n">main</span><span class="p">.</span><span class="k">async</span><span class="w"> </span><span class="p">{</span>
+<span class="w">                </span><span class="n">completion</span><span class="p">(</span><span class="n">results</span><span class="p">)</span>
+<span class="w">            </span><span class="p">}</span>
+<span class="w">        </span><span class="p">}</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="w">    </span>
+<span class="w">    </span><span class="c1">// MARK: - 转换 GIF 动画</span>
+<span class="w">    </span><span class="kd">func</span><span class="w"> </span><span class="nf">convertGIFToBin</span><span class="p">(</span><span class="n">gifData</span><span class="p">:</span><span class="w"> </span><span class="n">Data</span><span class="p">,</span><span class="w"> </span><span class="n">chipType</span><span class="p">:</span><span class="w"> </span><span class="n">JLGIFBinChipType</span><span class="p">,</span><span class="w"> </span><span class="n">level</span><span class="p">:</span><span class="w"> </span><span class="nb">Int</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="n">JLGifBin</span><span class="p">.</span><span class="n">makeData</span><span class="p">(</span><span class="n">toBin</span><span class="p">:</span><span class="w"> </span><span class="n">gifData</span><span class="p">,</span><span class="w"> </span><span class="n">level</span><span class="p">:</span><span class="w"> </span><span class="nb">Int32</span><span class="p">(</span><span class="n">level</span><span class="p">),</span><span class="w"> </span><span class="n">chipType</span><span class="p">:</span><span class="w"> </span><span class="n">chipType</span><span class="p">,</span><span class="w"> </span><span class="n">packageType</span><span class="p">:</span><span class="w"> </span><span class="p">.</span><span class="n">jlui</span><span class="p">)</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">code</span><span class="p">,</span><span class="w"> </span><span class="n">binData</span><span class="w"> </span><span class="k">in</span>
+<span class="w">            </span><span class="k">if</span><span class="w"> </span><span class="n">code</span><span class="w"> </span><span class="p">==</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span><span class="w"> </span><span class="kd">let</span><span class="w"> </span><span class="nv">data</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="n">binData</span><span class="w"> </span><span class="p">{</span>
+<span class="w">                </span><span class="n">JLLogManager</span><span class="p">.</span><span class="n">logLevel</span><span class="p">(.</span><span class="n">INFO</span><span class="p">,</span><span class="w"> </span><span class="n">content</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;GIF 转换成功，大小: </span><span class="si">\(</span><span class="n">data</span><span class="p">.</span><span class="bp">count</span><span class="si">)</span><span class="s"> bytes&quot;</span><span class="p">)</span>
+<span class="w">                </span><span class="c1">// 处理转换后的数据</span>
+<span class="w">            </span><span class="p">}</span><span class="w"> </span><span class="k">else</span><span class="w"> </span><span class="p">{</span>
+<span class="w">                </span><span class="n">JLLogManager</span><span class="p">.</span><span class="n">logLevel</span><span class="p">(.</span><span class="n">ERROR</span><span class="p">,</span><span class="w"> </span><span class="n">content</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;GIF 转换失败，错误码: </span><span class="si">\(</span><span class="n">code</span><span class="si">)</span><span class="s">&quot;</span><span class="p">)</span>
+<span class="w">            </span><span class="p">}</span>
+<span class="w">        </span><span class="p">}</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="w">    </span>
+<span class="w">    </span><span class="c1">// MARK: - 图片缩放</span>
+<span class="w">    </span><span class="kd">func</span><span class="w"> </span><span class="nf">resizeAndConvert</span><span class="p">(</span><span class="n">image</span><span class="p">:</span><span class="w"> </span><span class="bp">UIImage</span><span class="p">,</span><span class="w"> </span><span class="n">targetSize</span><span class="p">:</span><span class="w"> </span><span class="n">CGSize</span><span class="p">,</span><span class="w"> </span><span class="n">chipType</span><span class="p">:</span><span class="w"> </span><span class="n">JLBmpConvertType</span><span class="p">)</span><span class="w"> </span><span class="p">-&gt;</span><span class="w"> </span><span class="n">Data</span><span class="p">?</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="k">guard</span><span class="w"> </span><span class="kd">let</span><span class="w"> </span><span class="nv">resizedData</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="n">JLBmpConvert</span><span class="p">.</span><span class="n">resizeImage</span><span class="p">(</span><span class="n">image</span><span class="p">,</span><span class="w"> </span><span class="n">andResizeTo</span><span class="p">:</span><span class="w"> </span><span class="n">targetSize</span><span class="p">)</span><span class="w"> </span><span class="k">else</span><span class="w"> </span><span class="p">{</span>
+<span class="w">            </span><span class="k">return</span><span class="w"> </span><span class="kc">nil</span>
+<span class="w">        </span><span class="p">}</span>
+<span class="w">        </span>
+<span class="w">        </span><span class="kd">let</span><span class="w"> </span><span class="nv">option</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="n">JLBmpConvertOption</span><span class="p">()</span>
+<span class="w">        </span><span class="n">option</span><span class="p">.</span><span class="n">convertType</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="n">chipType</span>
+<span class="w">        </span><span class="n">option</span><span class="p">.</span><span class="n">pixelformat</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="p">.</span><span class="n">format565</span><span class="w">  </span><span class="c1">// 使用 565 减小体积</span>
+<span class="w">        </span>
+<span class="w">        </span><span class="kd">let</span><span class="w"> </span><span class="nv">result</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="n">JLBmpConvert</span><span class="p">.</span><span class="n">convert</span><span class="p">(</span><span class="n">option</span><span class="p">,</span><span class="w"> </span><span class="n">imageData</span><span class="p">:</span><span class="w"> </span><span class="n">resizedData</span><span class="p">)</span>
+<span class="w">        </span><span class="k">return</span><span class="w"> </span><span class="n">result</span><span class="p">.</span><span class="n">outFileData</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="p">}</span>
+
+<span class="c1">// MARK: - 使用示例</span>
+<span class="kd">class</span><span class="w"> </span><span class="nc">DialViewController</span><span class="p">:</span><span class="w"> </span><span class="bp">UIViewController</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span>
+<span class="w">    </span><span class="kd">private</span><span class="w"> </span><span class="kd">let</span><span class="w"> </span><span class="nv">converter</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="n">ResourceConverter</span><span class="p">()</span>
+<span class="w">    </span>
+<span class="w">    </span><span class="kd">func</span><span class="w"> </span><span class="nf">prepareDialBackground</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="k">guard</span><span class="w"> </span><span class="kd">let</span><span class="w"> </span><span class="nv">image</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="bp">UIImage</span><span class="p">(</span><span class="n">named</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;custom_dial_bg&quot;</span><span class="p">)</span><span class="w"> </span><span class="k">else</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">return</span><span class="w"> </span><span class="p">}</span>
+<span class="w">        </span>
+<span class="w">        </span><span class="c1">// 在后台线程转换</span>
+<span class="w">        </span><span class="n">DispatchQueue</span><span class="p">.</span><span class="n">global</span><span class="p">(</span><span class="n">qos</span><span class="p">:</span><span class="w"> </span><span class="p">.</span><span class="n">userInitiated</span><span class="p">).</span><span class="k">async</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="p">[</span><span class="kr">weak</span><span class="w"> </span><span class="kc">self</span><span class="p">]</span><span class="w"> </span><span class="k">in</span>
+<span class="w">            </span><span class="k">if</span><span class="w"> </span><span class="kd">let</span><span class="w"> </span><span class="nv">binData</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="kc">self</span><span class="p">?.</span><span class="n">converter</span><span class="p">.</span><span class="n">convertDialImage</span><span class="p">(</span><span class="n">image</span><span class="p">,</span><span class="w"> </span><span class="n">chipType</span><span class="p">:</span><span class="w"> </span><span class="p">.</span><span class="n">type707N_ARGB</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">                </span><span class="n">DispatchQueue</span><span class="p">.</span><span class="n">main</span><span class="p">.</span><span class="k">async</span><span class="w"> </span><span class="p">{</span>
+<span class="w">                    </span><span class="c1">// 转换完成，传输到设备</span>
+<span class="w">                    </span><span class="kc">self</span><span class="p">?.</span><span class="n">transferDialData</span><span class="p">(</span><span class="n">binData</span><span class="p">)</span>
+<span class="w">                </span><span class="p">}</span>
+<span class="w">            </span><span class="p">}</span>
+<span class="w">        </span><span class="p">}</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="w">    </span>
+<span class="w">    </span><span class="kd">func</span><span class="w"> </span><span class="nf">prepare380NResource</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="k">guard</span><span class="w"> </span><span class="kd">let</span><span class="w"> </span><span class="nv">image</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="bp">UIImage</span><span class="p">(</span><span class="n">named</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;resource_icon&quot;</span><span class="p">)</span><span class="w"> </span><span class="k">else</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">return</span><span class="w"> </span><span class="p">}</span>
+<span class="w">        </span>
+<span class="w">        </span><span class="n">DispatchQueue</span><span class="p">.</span><span class="n">global</span><span class="p">(</span><span class="n">qos</span><span class="p">:</span><span class="w"> </span><span class="p">.</span><span class="n">userInitiated</span><span class="p">).</span><span class="k">async</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="p">[</span><span class="kr">weak</span><span class="w"> </span><span class="kc">self</span><span class="p">]</span><span class="w"> </span><span class="k">in</span>
+<span class="w">            </span><span class="k">if</span><span class="w"> </span><span class="kd">let</span><span class="w"> </span><span class="nv">binData</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="kc">self</span><span class="p">?.</span><span class="n">converter</span><span class="p">.</span><span class="n">convertFor380N</span><span class="p">(</span><span class="n">image</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">                </span><span class="n">DispatchQueue</span><span class="p">.</span><span class="n">main</span><span class="p">.</span><span class="k">async</span><span class="w"> </span><span class="p">{</span>
+<span class="w">                    </span><span class="kc">self</span><span class="p">?.</span><span class="n">transferDialData</span><span class="p">(</span><span class="n">binData</span><span class="p">)</span>
+<span class="w">                </span><span class="p">}</span>
+<span class="w">            </span><span class="p">}</span>
+<span class="w">        </span><span class="p">}</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="w">    </span>
+<span class="w">    </span><span class="kd">private</span><span class="w"> </span><span class="kd">func</span><span class="w"> </span><span class="nf">transferDialData</span><span class="p">(</span><span class="kc">_</span><span class="w"> </span><span class="n">data</span><span class="p">:</span><span class="w"> </span><span class="n">Data</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="c1">// 使用 DialManager 传输到设备</span>
+<span class="w">        </span><span class="c1">// ...</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="p">}</span>
+</pre></div>
+</div>
+</section>
+<hr class="docutils" />
+<section id="api">
+<h2>3.9 API 参考<a class="headerlink" href="#api" title="链接到此标题。"></a></h2>
+<section id="jlbmpconverttype">
+<h3>3.9.1 转换类型枚举 (JLBmpConvertType)<a class="headerlink" href="#jlbmpconverttype" title="链接到此标题。"></a></h3>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>枚举值</p></th>
+<th class="head"><p>芯片</p></th>
+<th class="head"><p>格式</p></th>
+<th class="head"><p>打包</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">JLBmpConvertType695N_RBG</span></code></p></td>
+<td><p>695N</p></td>
+<td><p>RGB</p></td>
+<td><p>打包</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">JLBmpConvertType701N_RBG</span></code></p></td>
+<td><p>701N</p></td>
+<td><p>RGB</p></td>
+<td><p>打包</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">JLBmpConvertType701N_ARBG</span></code></p></td>
+<td><p>701N</p></td>
+<td><p>ARGB</p></td>
+<td><p>打包</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">JLBmpConvertType701N_JPEG</span></code></p></td>
+<td><p>701N</p></td>
+<td><p>JPEG</p></td>
+<td><p>打包</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">JLBmpConvertType701N_RBG_NO_PACK</span></code></p></td>
+<td><p>701N</p></td>
+<td><p>RGB</p></td>
+<td><p>不打包</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">JLBmpConvertType701N_ARGB_NO_PACK</span></code></p></td>
+<td><p>701N</p></td>
+<td><p>ARGB</p></td>
+<td><p>不打包</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">JLBmpConvertType707N_RBG</span></code></p></td>
+<td><p>707N</p></td>
+<td><p>RGB</p></td>
+<td><p>打包</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">JLBmpConvertType707N_ARGB</span></code></p></td>
+<td><p>707N</p></td>
+<td><p>ARGB</p></td>
+<td><p>打包</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">JLBmpConvertType707N_ARGB_NO_PACK</span></code></p></td>
+<td><p>707N</p></td>
+<td><p>ARGB</p></td>
+<td><p>不打包</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">JLBmpConvertType707N_RBG_NO_PACK</span></code></p></td>
+<td><p>707N</p></td>
+<td><p>RGB</p></td>
+<td><p>不打包</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">JLBmpConvertType380N_IMAGE</span></code></p></td>
+<td><p>380N</p></td>
+<td><p>BMP/JPEG/PNG</p></td>
+<td><p>可选</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="jlbmpconvertoption">
+<h3>3.9.2 JLBmpConvertOption 属性<a class="headerlink" href="#jlbmpconvertoption" title="链接到此标题。"></a></h3>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>属性</p></th>
+<th class="head"><p>类型</p></th>
+<th class="head"><p>说明</p></th>
+<th class="head"><p>默认值</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">convertType</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">JLBmpConvertType</span></code></p></td>
+<td><p>转换类型（必填）</p></td>
+<td><p>-</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">pixelformat</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">JLBmpPixelformat</span></code></p></td>
+<td><p>像素格式（707N/380N）</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">Auto</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">convertToBGRA</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">BOOL</span></code></p></td>
+<td><p>是否转 BGRA（JL UI 需要）</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">YES</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">packetFormat</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">JLBmpPacketFormat</span></code></p></td>
+<td><p>打包格式（707N/380N）</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">JLUI</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">compressStrategy</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">JLBmpCompressStrategy</span></code></p></td>
+<td><p>压缩策略（仅380N）</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">BestQuality</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">paletteFormat</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">JLBmpPaletteFormat</span></code></p></td>
+<td><p>调色板格式（仅380N）</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">Auto</span></code></p></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="id26">
+<h3>3.9.3 JLBmpConvertOption 方法<a class="headerlink" href="#id26" title="链接到此标题。"></a></h3>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>方法</p></th>
+<th class="head"><p>说明</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">validateParameters</span></code></p></td>
+<td><p>检查参数有效性，返回警告列表</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">autoCorrectParameters</span></code></p></td>
+<td><p>自动修正不兼容参数</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">effectiveConfigurationDescription</span></code></p></td>
+<td><p>获取实际生效参数描述</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="jlbmpconvert">
+<h3>3.9.4 JLBmpConvert 类方法<a class="headerlink" href="#jlbmpconvert" title="链接到此标题。"></a></h3>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>方法</p></th>
+<th class="head"><p>说明</p></th>
+<th class="head"><p>平台</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">convert:inFilePath:outFilePath:</span></code></p></td>
+<td><p>文件路径转换</p></td>
+<td><p>iOS/macOS</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">convert:ImageData:</span></code></p></td>
+<td><p>NSData 转换</p></td>
+<td><p>iOS</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">convert:Image:</span></code></p></td>
+<td><p>NSImage 转换</p></td>
+<td><p>macOS</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">convertImageToBGRABytes:</span></code></p></td>
+<td><p>提取 BGRA 字节</p></td>
+<td><p>iOS</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">convertImageToRGBABytes:</span></code></p></td>
+<td><p>提取 RGBA 字节</p></td>
+<td><p>iOS</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">resizeImage:andResizeTo:</span></code></p></td>
+<td><p>图片缩放</p></td>
+<td><p>iOS</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">isPNGData:</span></code></p></td>
+<td><p>检查 PNG 格式</p></td>
+<td><p>通用</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">getPNGDimensions:width:height:</span></code></p></td>
+<td><p>获取 PNG 尺寸</p></td>
+<td><p>通用</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">convertPNGDataToBGRABytes:</span></code></p></td>
+<td><p>PNG 转 BGRA</p></td>
+<td><p>通用</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="jlgifbin">
+<h3>3.9.5 JLGifBin 类方法<a class="headerlink" href="#jlgifbin" title="链接到此标题。"></a></h3>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>方法</p></th>
+<th class="head"><p>说明</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">sdkVersion</span></code></p></td>
+<td><p>获取 SDK 版本</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">makeDataToBin:Level:ChipType:PackageType:Result:</span></code></p></td>
+<td><p>GIF 转 BIN（推荐）</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="gif">
+<h3>3.9.6 GIF 压缩等级<a class="headerlink" href="#gif" title="链接到此标题。"></a></h3>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>等级</p></th>
+<th class="head"><p>说明</p></th>
+<th class="head"><p>芯片支持</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>1</p></td>
+<td><p>低码率</p></td>
+<td><p>所有芯片</p></td>
+</tr>
+<tr class="row-odd"><td><p>2</p></td>
+<td><p>中码率</p></td>
+<td><p>仅 701N</p></td>
+</tr>
+<tr class="row-even"><td><p>3</p></td>
+<td><p>高码率</p></td>
+<td><p>仅 701N</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="jlimageconvertresult">
+<h3>3.9.7 JLImageConvertResult 属性<a class="headerlink" href="#jlimageconvertresult" title="链接到此标题。"></a></h3>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>属性</p></th>
+<th class="head"><p>类型</p></th>
+<th class="head"><p>说明</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">result</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">int</span></code></p></td>
+<td><p>转换结果（&gt;0 成功）</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">outFileData</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">NSData</span> <span class="pre">*</span></code></p></td>
+<td><p>转换后的数据</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">error</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">NSError</span> <span class="pre">*</span></code></p></td>
+<td><p>错误信息</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+</section>
+<hr class="docutils" />
+<section id="id27">
+<h2>3.10 注意事项<a class="headerlink" href="#id27" title="链接到此标题。"></a></h2>
+<ol class="arabic simple">
+<li><p><strong>线程安全</strong>：转换操作可能耗时较长，建议在后台线程执行，避免阻塞主线程。</p></li>
+<li><p><strong>内存管理</strong>：大图片转换会消耗较多内存，建议限制输入图片尺寸。</p></li>
+<li><p><strong>格式选择</strong>：</p>
+<ul class="simple">
+<li><p>带透明通道的图片使用 ARGB 类型</p></li>
+<li><p>不需要透明通道可使用 RGB 类型减小体积</p></li>
+<li><p>照片类图片可考虑 JPEG 类型（701N 支持）</p></li>
+<li><p>380N 支持灰阶和 Alpha 专用格式，适合图标和掩码资源</p></li>
+</ul>
+</li>
+<li><p><strong>CgBI 格式</strong>：</p>
+<ul class="simple">
+<li><p>Apple 使用自定义 CgBI chunk 存储预乘 Alpha 的 BGRA 数据</p></li>
+<li><p>SDK 会自动处理 CgBI 格式，无需额外操作</p></li>
+<li><p>如需避免 CgBI，可在 Xcode Build Settings 中关闭 PNG 压缩</p></li>
+</ul>
+</li>
+<li><p><strong>GIF 限制</strong>：</p>
+<ul class="simple">
+<li><p>707N 芯片仅支持低码率（level=1）</p></li>
+<li><p>大 GIF 文件建议在后台线程处理</p></li>
+</ul>
+</li>
+<li><p><strong>打包格式</strong>：</p>
+<ul class="simple">
+<li><p>使用 JL UI 框架时选择 <code class="docutils literal notranslate"><span class="pre">JLUI</span></code> 格式</p></li>
+<li><p>使用 LVGL 框架时选择 <code class="docutils literal notranslate"><span class="pre">LVGL</span></code> 格式</p></li>
+<li><p>不确定时保持默认 <code class="docutils literal notranslate"><span class="pre">JLUI</span></code></p></li>
+</ul>
+</li>
+<li><p><strong>BGRA 转换</strong>：</p>
+<ul class="simple">
+<li><p>使用 JL UI 框架时需要 <code class="docutils literal notranslate"><span class="pre">convertToBGRA</span> <span class="pre">=</span> <span class="pre">YES</span></code></p></li>
+<li><p>使用第三方框架时根据固件端要求设置</p></li>
+</ul>
+</li>
+<li><p><strong>废弃接口</strong>：</p>
+<ul class="simple">
+<li><p>异步 <code class="docutils literal notranslate"><span class="pre">covert:completion:</span></code> 接口已废弃</p></li>
+<li><p>请使用同步 <code class="docutils literal notranslate"><span class="pre">convert:</span></code> 方法并在后台线程调用</p></li>
+</ul>
+</li>
+<li><p><strong>参数校验</strong>：</p>
+<ul class="simple">
+<li><p>建议在转换前调用 <code class="docutils literal notranslate"><span class="pre">validateParameters</span></code> 或 <code class="docutils literal notranslate"><span class="pre">autoCorrectParameters</span></code></p></li>
+<li><p>使用 <code class="docutils literal notranslate"><span class="pre">effectiveConfigurationDescription</span></code> 记录实际生效配置</p></li>
+</ul>
+</li>
+<li><p><strong>相关文档</strong>：</p></li>
+</ol>
+<ul class="simple">
+<li><p>资源文件传输请参考 <a class="reference internal" href="../Development/function/cmd_device_dial_transport.html"><span class="std std-doc">表盘文件（资源文件）传输</span></a></p></li>
+<li><p>普通文件传输请参考 <a class="reference internal" href="../Development/function/cmd_device_file_transport.html"><span class="std std-doc">普通文件传输</span></a></p></li>
+</ul>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="页脚">
+        <a href="index.html" class="btn btn-neutral float-left" title="1. SDK开发包介绍" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> 上一页</a>
+        <a href="JLVideoTool.html" class="btn btn-neutral float-right" title="4. 图片处理与视频编码工具库 (JLVideoTool)" accesskey="n" rel="next">下一页 <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; 版权所有 2026, 珠海市杰理科技股份有限公司。
+      <span class="lastupdated">最后更新于 12月 28, 2026.
+      </span></p>
+  </div>
+
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

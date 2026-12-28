@@ -1,0 +1,2250 @@
+# 4. 翻译传输功能使用
+
+## 4.1. 概述
+
+翻译传输功能是一个基于蓝牙通信的音频翻译解决方案,采用分层架构设计。核心组件包括:
+
+- JLTranslationManager:翻译传输管理器,负责整体功能协调和对外接口
+- JLTranslateSet:翻译设置协议层,处理与设备的通信协议
+- 内部队列管理:音频数据的缓存、分包和传输处理
+- 录音模式管理:设备端录音功能的内部控制
+
+主要功能特性:
+
+- 支持8种翻译模式(空闲、仅录音、录音翻译、通话翻译、音频翻译、面对面翻译(手机+耳机)、通话录音、面对面翻译(左耳+右耳))
+- 支持多种音频来源(文件、设备麦克风、手机麦克风、eSCO、A2DP)
+- 完整的状态监控和错误处理机制
+- 设备能力检测和配置管理
+- 音频数据的实时处理和传输
+- 面对面翻译(左耳+右耳)模式下支持 TWS 主从分离、双路独立录音和 BLE 从机连接管理
+
+
+### 4.1.1. 初始化
+
+在 `TranslateViewController` 中初始化 `JLTranslationManager`:
+
+```objc
+// 这里的 BleManager.shared.currentCmdMgr 是当前连接的设备的命令管理器,确保在设备连接后初始化
+JLBleManager *manager = [BleManager shared].currentCmdMgr;
+if (manager) {
+    self.translateHelper = [[JLTranslationManager alloc] initWithDelegate:self manager:manager];
+}
+```
+
+#### 4.1.1.1 设备能力位来源
+
+翻译能力统一从设备配置模型读取，不同产品形态对应不同模型与属性：
+
+| 产品形态 | 配置模型 | 能力位属性 |
+|----------|----------|-----------|
+| TWS 耳机 | `JLDeviceConfigTws` | `isSupportTranslate` |
+| 智能眼镜 | `JLDeviceConfigAIGlasses` | `translationFunc.supported` |
+| 音箱 | `JLDeviceConfigSoundBox` | `isSupportTranslate` |
+
+翻译相关扩展能力（各模型按需提供）：
+
+| 属性 | 说明 |
+|------|------|
+| `isUseA2DP` | 是否使用 A2DP 播报译文 |
+| `isSupportOpusStereo` | 是否支持通话翻译 OPUS 立体声 |
+| `isAudioVideoTranslatePlayedByApp` / `isSendAudioForTranslate` | 音视频翻译译文是否由 APP 播报 |
+
+> **注意**：不同产品形态对「音视频翻译译文由谁播报」的表达方式不同，
+> TWS 使用 `isSendAudioForTranslate`（是否下发报文音频），音箱使用 `isAudioVideoTranslatePlayedByApp`（是否由 APP 播报）。
+> 业务侧必须按产品形态读取对应属性，不要跨模型套用。
+
+> **统一能力模型**：除上述便捷属性外，`JLDeviceConfigBasic.ltvModel` 提供统一的功能对照表解析结果，
+> 可按 `translationFunc`、`audioFunc`、`fileManagerFunc` 等节点读取能力；设备未上报对应功能时节点为 `nil`。
+> 便捷属性与统一模型同时存在时，以统一模型为准。
+
+初始化时会先获取设备配置；设备未声明支持翻译、或配置获取失败时，初始化失败并回调错误。业务侧做入口显隐时应读取已缓存配置并先用 `deviceHasConfigWithUUID:type:` 判断配置是否真实到达，避免把兜底空对象当成能力位。
+
+### 4.1.2. 配置发送队列单包数据最大值 
+
+`JLTranslationManager` 提供 `maxMtu` 属性用于设置发送队列的单包数据最大值,优化音频传输性能:
+
+```objc
+// 设置单包数据最大值为 250 字节
+self.translateHelper.maxMtu = 250;
+```
+
+**参数说明:**
+
+- **默认值**: 200 字节(OPUS 5 帧) / 210 字节(JLA_V2 5 帧)
+- **取值范围**: 20 - 248 字节
+- **生效范围**: 设置后对所有发送队列生效(包括主机和面对面翻译(左耳+右耳)从机)
+- **注意事项**:
+
+  - `maxMtu` 是**单包音频数据(payload)**的上限,队列会按编码帧自动对齐切包,实际单包长度会向下取整到帧的整数倍(如设 250 → 实发 240)
+  - 超过 SDK 支持的最大 payload 时,SDK 会自动按协议约定处理剩余长度,业务侧无需干预
+  - 建议保持 200;如需加大,先与固件侧确认设备对超长单包的支持,并实测无静音/断续
+  - 过大的值可能导致蓝牙传输不稳定,过小的值会增加传输延迟
+
+### 4.1.3. 设置翻译模式 
+
+在 UI 按钮点击事件中配置翻译模式:
+
+```objc
+JLTranslateSetMode *mode = [[JLTranslateSetMode alloc] init];
+mode.modeType = JLTranslateSetModeTypeRecordTranslate;
+mode.channel = 1;
+mode.sampleRate = 16000;
+mode.dataType = JL_SpeakDataTypeOPUS;
+[self.translateHelper trStartTranslateMode:mode];
+```
+
+> 通话翻译立体声模式使用 `JLTranslateSetModeTypeCallTranslateStereo`,并需设置 `channel = 2`、
+> `dataType = JL_SpeakDataTypeOPUS`,声道方向与完整流程见 4.2.5 通话翻译立体声模式。
+
+### 4.1.4. 退出翻译模式
+
+调用 `trExitMode` 退出当前模式:
+
+```objc
+[self.translateHelper trExitMode];
+```
+
+### 4.1.5. 接收翻译音频数据
+
+通过代理方法接收设备返回的音频数据:
+
+```objc
+- (void)onReceiveAudioData:(NSString *)uuid audioData:(JLTranslateAudio *)data {
+    // 数据处理逻辑
+    [self.opusDecoder opusDecoderInputData:data.data];
+}
+```
+
+### 4.1.6. 销毁对象
+
+在页面关闭时销毁对象并释放资源:
+
+```objc
+[self.translateHelper trDestory];
+[self.opusDecoder opusOnRelease];
+```
+
+---
+
+## 4.1.7 BLE 发送流控与缓存额度
+
+> 本节对应 V1.15.0 起的队列流控改动。**业务侧通常无需改动**:SDK 内部已按设备上报的缓存额度自动限流;
+> 只有在自建队列、或需要复写缓存回调时,才需要关注本节接口。
+
+### 4.1.7.1 额度来源:设备主动推送优先
+
+翻译音频下发依赖设备端缓存空间。额度有两个来源,**设备主动推送的缓存通知是权威值**:
+
+| 来源 | 触发时机 | 说明 |
+|------|----------|------|
+| 设备主动推送 | 设备播完一段音频后上报当前剩余可接收量 | 直接作为本地可用额度,**优先级最高** |
+| 缓存查询应答 | App 调用 `cmdCheckCache:SourceType:Result:` | 异步应答,只是**请求时刻的快照** |
+
+`JLTranslatQueue` 对应的三个入口:
+
+```objc
+// 通用续发(兼容旧用法)
+- (void)continueSend:(JLTranslateAudioSourceType)sourceType cacheSize:(uint32_t)cacheSize;
+
+// 设备主动推送的缓存余量(权威值)
+- (void)continueSendByDeviceNotify:(JLTranslateAudioSourceType)sourceType cacheSize:(uint32_t)cacheSize;
+
+// 缓存查询应答(请求时刻的快照)
+- (void)continueSendByQueryResponse:(JLTranslateAudioSourceType)sourceType cacheSize:(uint32_t)cacheSize;
+```
+
+> **为什么查询应答要单独处理**:查询是异步的,应答抵达前队列可能已经又发出一批数据。若直接把应答里的
+> `cacheSize` 当作可用额度,会把**已消费的空间再次授予**,造成超发丢包。SDK 在使用查询应答时会先扣减
+> 「查询发出后已发送的字节数」。自建缓存逻辑时务必按同样的方式处理。
+
+另外,**应答必须与发起的查询一一配对**:设备回复的是「应答生成时刻的剩余量快照」,若查询应答被拖慢,
+旧查询的迟到应答可能在新查询发出之后才抵达。若把两份快照都当成可用额度,会把同一份设备空闲空间
+重复授予,表现为译文音突然变快、随后整段丢失。自建缓存逻辑时建议为每次查询分配唯一标识,
+只采纳与当前在途查询匹配的应答,过期或重复应答应丢弃。
+
+### 4.1.7.2 出队流控:等 BLE 发送窗口就绪
+
+`JLTranslatQueueDelegate` 新增可选方法,用于在出队前询问 BLE 发送窗口是否就绪:
+
+```objc
+@optional
+/// 出队流控:查询 BLE 发送窗口是否就绪
+/// 返回 NO 时队列在出队前按 50ms 间隔轮询,直到返回 YES 才继续发送;
+/// 未实现时视为始终允许发送(保持原行为)
+- (BOOL)translatQueueCanSendNow:(JLTranslatQueue *)queue;
+```
+
+**行为说明:**
+
+- 返回 `YES`:立即发送;
+- 返回 `NO`:队列按 **50ms** 间隔轮询,期间不丢帧、不涨延迟,BLE 窗口恢复后自动继续;
+- **未实现**:视为始终允许发送,与旧版本行为一致,因此老代码升级后无需改动。
+
+**适用场景:** 同声/面对面翻译等「持续小包高频下发」的场景。当 BLE 链路被系统或设备侧命令挤占时,
+避免队列盲目出队造成发送失败丢包。
+
+**SDK 内置队列的默认策略:** `JLTranslationManager` 自带的翻译队列默认**不按写窗口门控**,
+下发节拍只由设备缓存额度决定,窗口不可写时仅记录告警。可通过 `strictBleWindow` 属性恢复严格门控:
+
+```objc
+// YES: 窗口不可写时按 50ms 轮询等待窗口恢复;NO(默认): 仅告警,额度驱动
+translationManager.strictBleWindow = YES;
+```
+
+> 极个别系统/机型组合上写窗口标志可能长时间不恢复,严格模式下音频下发会相应等待。
+> 建议先在目标机型上验证写窗口回调与属性更新正常,再开启严格模式。
+
+### 4.1.7.3 主从双链路缓存隔离
+
+面对面翻译(TWS 主从分离)时,手机同时保持主机、从机两条 BLE 连接,**两条链路的缓存空间各自独立**。
+若回调里只按 `sourceType` 区分,两条链路填入相同 `sourceType` 时会把额度错记到另一条链路的队列上。
+
+`JLTranslateSetDelegate` 提供了带来源管理器的重载(推荐在双链路场景实现):
+
+```objc
+@optional
+-(void)translateNoteCacheInfo:(JLTranslateAudioSourceType)sourceType
+                    cacheSize:(uint32_t)cacheSize
+                  fromManager:(JL_ManagerM *)manager;
+```
+
+- 实现该重载:SDK 按 `manager` 精确分流到对应链路的队列;
+- **未实现**:回退到不带 `manager` 的 `translateNoteCacheInfo:cacheSize:`,行为与旧版本一致。
+
+### 4.1.7.4 从机命令管理与自动回连状态
+
+`JLTranslationManager` 的两个只读属性(详见 4.2.8):
+
+| 属性 | 说明 |
+|------|------|
+| `slaveManager` | 同声翻译从机命令管理器;仅在进入同声翻译模式且从机就绪后有效,可用于向另一只耳机下发音量/EQ/ANC 等命令 |
+| `isSlaveReconnecting` | 从机是否正在自动回连;用于区分 `slaveDidDisconnect` 是「临时断开、SDK 正在回连」还是「彻底断开」 |
+
+`JLTranslateCentralManager` 对应地暴露 `isReconnectingSlave`(只读),语义与 `isSlaveReconnecting` 一致;
+自动重连在每个同声翻译会话内**只执行一次**,重新进入模式(`resetConfiguration`)后配额重置。
+
+## 4.2. 高级使用场景
+
+### 4.2.1. 录音模式翻译
+
+类似录音笔,使用的是耳机的麦克风,录音模式适用于需要在设备端进行录音并翻译的场景。以下是一个简单的实现示例:
+
+```text
++-------------+                       +--------------+
+|    App      |                       |   Device     |
++-------------+                       +--------------+
+      |                                    |
+      |  1. query device capability        |
+      |     (record / srate / codec)       |
+      ------------------------------------->
+      |                                    |
+      |  return capability (supported)     |
+      <-------------------------------------
+      |                                    |
+      |  2. config record params           |
+      |     (OPUS / 16kHz / 1ch)           |
+      ------------------------------------->
+      |                                    |
+      |  config result (ok / fail)         |
+      <-------------------------------------
+      |                                    |
+      +--- if config OK -------------------+
+      |                                    |
+      |  3. start record mode              |
+      ------------------------------------->
+      |  start success                     |
+      <-------------------------------------
+      |                                    |
+      |  uplink ctrl / heartbeat           |
+      ------------------------------------->
+      |  downlink audio (realtime frame)   |
+      <-------------------------------------
+      |                                    |
+      +--- else config FAIL ---------------+
+      |  error code + error message        |
+      <-------------------------------------
+      |                                    |
+      |  4. exit record mode               |
+      ------------------------------------->
+      |  release resources done            |
+      <-------------------------------------
+      |                                    |
+```
+
+实现代码参考:
+
+```objc
+// 配置录音模式
+JLTranslateSetMode *recordMode = [[JLTranslateSetMode alloc] init];
+recordMode.modeType = JLTranslateSetModeTypeOnlyRecord;
+recordMode.channel = 1;
+recordMode.sampleRate = 16000;
+recordMode.dataType = JL_SpeakDataTypeOPUS;
+
+/// 配置 Opus 解码器
+JLOpusFormat *ops = [JLOpusFormat defaultFormats];
+ops.hasDataHeader = NO;
+self.opusDecoder = [[JLOpusDecoder alloc] initWithDecoder:ops delegate:self];
+        
+// 启动录音模式
+[translationManager trStartTranslateMode:recordMode Block:^(JLTranslateSetResultType status, NSError *err) {
+    if (status == JLTranslateSetResultTypeSuccess) {
+        NSLog(@"录音模式启动成功");
+    }
+}];
+
+
+//MARK: - JLTranslationManagerDelegate
+
+/// 初始化成功
+/// @param uuid 设备UUID
+-(void)onInitSuccess:(NSString *)uuid {
+    NSLog(@"初始化成功");
+}
+
+/// 模式改变
+/// @param uuid 设备UUID
+/// @param mode 翻译模式
+-(void)onModeChange:(NSString *)uuid Mode:(JLTranslateSetMode *)mode {
+    if (mode.modeType == JLTranslateSetModeTypeOnlyRecord) {
+        NSLog(@"已切换到录音模式");
+    }
+}
+
+/// 音频数据
+/// @param uuid 设备UUID
+/// @param data 音频数据
+-(void)onReceiveAudioData:(NSString *)uuid AudioData:(JLTranslateAudio *)data {
+    // 数据处理逻辑
+    // 这里只针对 opus 做了解码,其他数据类型需要根据实际情况处理
+    if (data.audioType == JL_SpeakDataTypeOPUS) {
+        [self.opusDecoder opusDecoderInputData:data.data];
+    }
+}
+
+/// 错误
+/// @param uuid 设备UUID
+/// @param err 错误
+-(void)onError:(NSString *)uuid Error:(NSError *) err {
+    NSLog(@"错误:%@", err.localizedDescription);
+}
+
+//MARK:- opus delegate 
+
+/// Opus 数据解码
+/// - Parameters:
+///   - decoder: 解码器
+///   - data: pcm 数据
+///   - error: 错误信息
+-(void)opusDecoder:(JLOpusDecoder *)decoder Data:(NSData* _Nullable)data error:(NSError* _Nullable)error {
+    if (error) {
+        NSLog(@"Opus 解码错误:%@", error.localizedDescription);
+        return;
+    }
+    
+    // 处理解码后的 PCM 数据
+    // 这里可以将 PCM 数据播放出来,或者进行其他处理
+    // 例如:将 PCM 数据写入音频文件
+    [self writePCMDataToFile:data];
+}
+```
+
+### 4.2.2. 现场听译
+
+场景如现场讲座,将演讲人说的语言,实时翻译成佩戴者能听懂的语言,麦克风和听筒使用的都是耳机的。
+场景如现场聆听,将设备端播放的音频,实时翻译成佩戴者能听懂的语言,麦克风和听筒使用的都是耳机的。
+
+```text
++-------------+                       +--------------+
+|    App      |                       |   Device     |
++-------------+                       +--------------+
+      |                                    |
+      |  1. query device capability        |
+      |     (listen / srate / codec)       |
+      ------------------------------------->
+      |  return capability (supported)     |
+      <-------------------------------------
+      |                                    |
+      |  2. config live-interpreter        |
+      |     (OPUS / 16kHz / 1ch)           |
+      ------------------------------------->
+      |  config result (ok / fail)         |
+      <-------------------------------------
+      |                                    |
+      +--- if config OK -------------------+
+      |                                    |
+      |  3. start live interpreter mode    |
+      ------------------------------------->
+      |  start success                     |
+      <-------------------------------------
+      |                                    |
+      |  uplink ctrl (keep alive)          |
+      ------------------------------------->
+      |  downlink audio                    |
+      |  (A2DP / eSCO / device mic)        |
+      <-------------------------------------
+      |                                    |
+      |  (App internal pipeline)           |
+      |  decode -> recognize -> translate  |
+      |         -> TTS synthesis           |
+      |   +--------------------------+     |
+      |   |  local translate chain   |     |
+      |   +--------------------------+     |
+      |                                    |
+      |  uplink translated audio (OPUS)    |
+      ------------------------------------->
+      |                    (device plays   |
+      |                    translated audio)|
+      <-------------------------------------
+      |                                    |
+      +--- else config FAIL ---------------+
+      |  error code + error message        |
+      <-------------------------------------
+      |                                    |
+      |  4. exit live interpreter mode     |
+      ------------------------------------->
+      |  release resources done            |
+      <-------------------------------------
+      |                                    |
+```
+
+参考的实现代码:
+
+```objc
+// 配置录音模式
+JLTranslateSetMode *recordMode = [[JLTranslateSetMode alloc] init];
+recordMode.modeType = JLTranslateSetModeTypeRecordTranslate;
+recordMode.channel = 1;
+recordMode.sampleRate = 16000;
+recordMode.dataType = JL_SpeakDataTypeOPUS;
+
+/// 配置 Opus 解码器
+JLOpusFormat *ops = [JLOpusFormat defaultFormats];
+ops.hasDataHeader = NO;
+self.opusDecoder = [[JLOpusDecoder alloc] initWithDecoder:ops delegate:self];
+        
+// 启动录音模式
+[translationManager trStartTranslateMode:recordMode Block:^(JLTranslateSetResultType status, NSError *err) {
+    if (status == JLTranslateSetResultTypeSuccess) {
+        NSLog(@"录音模式启动成功");
+    }
+}];
+
+
+//MARK: - JLTranslationManagerDelegate
+
+/// 初始化成功
+/// @param uuid 设备UUID
+-(void)onInitSuccess:(NSString *)uuid {
+    NSLog(@"初始化成功");
+}
+
+/// 模式改变
+/// @param uuid 设备UUID
+/// @param mode 翻译模式
+-(void)onModeChange:(NSString *)uuid Mode:(JLTranslateSetMode *)mode {
+    if (mode.modeType == JLTranslateSetModeTypeRecordTranslate) {
+        NSLog(@"已切换到录音翻译模式");
+    }
+}
+
+/// 音频数据
+/// @param uuid 设备UUID
+/// @param data 音频数据
+-(void)onReceiveAudioData:(NSString *)uuid AudioData:(JLTranslateAudio *)data {
+    // 数据处理逻辑
+    // 这里只针对 opus 做了解码,其他数据类型需要根据实际情况处理
+    if (data.audioType == JL_SpeakDataTypeOPUS) {
+        [self.opusDecoder opusDecoderInputData:data.data];
+    }
+}
+
+/// 错误
+/// @param uuid 设备UUID
+/// @param err 错误
+-(void)onError:(NSString *)uuid Error:(NSError *) err {
+    NSLog(@"错误:%@", err.localizedDescription);
+}
+
+//MARK:- opus delegate 
+
+/// Opus 数据解码
+/// - Parameters:
+///   - decoder: 解码器
+///   - data: pcm 数据
+///   - error: 错误信息
+-(void)opusDecoder:(JLOpusDecoder *)decoder Data:(NSData* _Nullable)data error:(NSError* _Nullable)error {
+    if (error) {
+        NSLog(@"Opus 解码错误:%@", error.localizedDescription);
+        return;
+    }
+    
+    // 处理解码后的 PCM 数据
+    // 这里可以将 PCM 数据进行语音识别
+    //实现语音识别需要另外实现,这里不做赘述
+    [BaiduSpeechRecognitionManager toString:data];
+
+}
+
+//翻译数据处理结果
+-(void)onTranslateResult:(NSString *)result {
+    NSLog(@"翻译结果:%@", result);
+    // 为了能让耳机播放内容,这里需要将当前识别到的语音文字,转成 TTS 语音数据,发送给设备进行播放
+    //实现 TTS 语音合成需要另外实现,这里不做赘述
+    [BaiduSpeechSynthesisManager toSpeech:result];
+}
+
+//语音TTS 生成结果
+-(void)onSynthesisResult:(NSData *)data {
+    // 处理翻译后的音频数据,这里一般的数据都是 pcm 内容,所以我们还要在此处,将 pcm 的数据转回 opus 编码
+    //实现 opus 编码需要另外实现,可以参考本文后面的 Opus 编码部分内容
+    [self.opusEncoder opusEncoderInputData:data];
+}
+
+//MARK:- opus delegate 
+
+/// PCM 数据编码
+/// - Parameters:
+///   - encoder: 解码器
+///   - data: opus 数据
+///   - error: 错误信息
+-(void)opusEncoder:(JLOpusEncoder *)encoder Data:(NSData* _Nullable)data error:(NSError* _Nullable)error {
+    if (error) {
+        NSLog(@"Opus 编码错误:%@", error.localizedDescription);
+        return;
+    }
+    
+    // 处理编码后的 Opus 数据
+    // 这里可以将 Opus 数据发送给设备进行播放
+    JLTranslateAudio *audioData = [JLTranslateAudio new];
+    audioData.sourceType = JLTranslateAudioTypeDeviceMic;
+    audioData.audioType =JL_SpeakDataTypeOPUS;
+    [translationManager trWriteAudio:audioData TranslateData:data];
+
+}
+```
+
+### 4.2.3. 面对面翻译（手机+耳机）
+
+面对面翻译(手机+耳机)模式支持单路切换翻译,适用于跨语言交流场景:
+
+```objc
+// 配置面对面翻译（手机+耳机）模式
+JLTranslateSetMode *faceToFaceMode = [[JLTranslateSetMode alloc] init];
+faceToFaceMode.modeType = JLTranslateSetModeTypeFaceToFaceTranslate;
+faceToFaceMode.dataType = JL_SpeakDataTypeOPUS;
+faceToFaceMode.channel = 1;
+faceToFaceMode.sampleRate = 16000;
+
+[translationManager trStartTranslateMode:faceToFaceMode Block:^(JLTranslateSetResultType status, NSError *err) {
+    if (status == JLTranslateSetResultTypeSuccess) {
+        NSLog(@"面对面翻译（手机+耳机）模式启动成功");
+    }
+}];
+
+//开启手机端录音
+//
+//采取手机采麦的方式,获取到 PCM 数据后,将数据识别成文字显示在 UI 上,再通过 tts 语音合成,将文字合成语音,然后再转换成 Opus 下发给设备播放(需要参考 opus 编码部分内容)
+//此处仅展示下发 Opus 数据给设备部分内容
+-(void)sendDataToDevice:(NSData *)data {
+  // 将翻译后的音频数据写回设备需要创建一个JLTranslateAudio 声明 sourceType 以及 audioType 的类型
+    // 方法一:标准写回方法(推荐)
+  JLTranslateAudio *audioData = [JLTranslateAudio new];
+  audioData.sourceType = JLTranslateAudioTypePhoneMic;
+  audioData.audioType =JL_SpeakDataTypeOPUS;
+    [translationManager trWriteAudio:audioData TranslateData:data];
+}
+
+        
+//监听 translationManager 的回调
+/// 音频数据
+/// @param uuid 设备UUID
+/// @param data 音频数据
+-(void)onReceiveAudioData:(NSString *)uuid AudioData:(JLTranslateAudio *)data {
+    // 数据处理逻辑
+    // 当面对面模式时,此数据一般是来自于设备端发送过来的 opus 数据,可以直接传给 opus 解析器进行解析。
+    
+    // 1. 解码音频数据
+    NSData *decodedAudio = [self decodeOPUSData:data.data];
+    
+    // 2. 进行语音识别和翻译
+    [self performSpeechRecognitionAndTranslation:decodedAudio completion:^(NSString *translatedText, NSData *translatedAudioData) {
+        if (translatedAudioData) {
+            //这里可以选择让扬声器发声播放设备端采麦过来的数据
+        }
+    }];
+}
+
+// 语音识别和翻译处理
+// 开发者需要根据自行接入的识别和翻译厂商的 API 文档,实现语音转文字、文字翻译和文字转语音的功能。
+// 注意:文字转语音服务只能生成PCM格式音频,需要通过本地方法压缩为OPUS/JLA_V2格式。
+- (void)performSpeechRecognitionAndTranslation:(NSData *)audioData completion:(void(^)(NSString *text, NSData *audioData))completion {
+  //参考 opus 解码的内容
+   //TODO: 自行实现
+}
+```
+
+### 4.2.4. 通话翻译集成
+
+通话翻译模式可以在通话过程中提供实时翻译服务:
+
+场景说明:与外国人打电话,佩戴者说自己的母语,外国人听到的是他们的母语,外国人说他们的母语,佩戴者听
+到的是佩戴者的母语;
+佩戴者,左耳能收听到原声,右耳听到译文。
+
+交互逻辑参考以下:
+
+```text
++-------------+                       +--------------+
+|    App      |                       |   Device     |
++-------------+                       +--------------+
+      |                                    |
+      |  1. trStartTranslateMode(          |
+      |     CallTranslate, JLA_V2,         |
+      |     ch=1 / 16k)                    |
+      ------------------------------------->
+      |  start success                     |
+      <-------------------------------------
+      |                                    |
+      |  2. establish call audio channel   |
+      |     (ESCO)                         |
+      ------------------------------------->
+      |                                    |
+      +--- parallel branches (concurrent) -+
+      |  [UP] onReceiveAudioData(          |
+      |       ESCOUp, OPUS/JLA_V2)         |
+      <-------------------------------------
+      |  [UP] decode -> recognize ->       |
+      |       translate -> synth           |
+      |  [UP] trWriteAudio(translated)     |
+      |       -> to peer                   |
+      ------------------------------------->
+      |  [DOWN] onReceiveAudioData(        |
+      |        ESCODown, OPUS/JLA_V2)      |
+      <-------------------------------------
+      |  [DOWN] decode -> recognize ->     |
+      |        translate -> synth          |
+      |  [DOWN] trWriteAudio(translated)   |
+      |        -> to self                  |
+      ------------------------------------->
+      +--- end branches -------------------+
+      |                                    |
+      |  3. trExitTranslateMode()          |
+      |     exit mode                      |
+      ------------------------------------->
+      |  release resources done            |
+      <-------------------------------------
+      |                                    |
+```
+
+参考实现代码:
+
+```objc
+JLTranslateSetMode *faceToFaceMode = [[JLTranslateSetMode alloc] init];
+faceToFaceMode.modeType = JLTranslateSetModeTypeCallTranslate;
+faceToFaceMode.dataType = JL_SpeakDataTypeJLA_V2;
+faceToFaceMode.channel = 1;
+faceToFaceMode.sampleRate = 16000;
+
+[translationManager trStartTranslateMode:faceToFaceMode Block:^(JLTranslateSetResultType status, NSError *err) {
+    if (status == JLTranslateSetResultTypeSuccess) {
+        NSLog(@"通话翻译模式启动成功");
+    }
+}];
+
+//监听 translationManager 的回调
+/// 音频数据
+/// @param uuid 设备UUID
+/// @param data 音频数据
+-(void)onReceiveAudioData:(NSString *)uuid AudioData:(JLTranslateAudio *)data {
+    // 数据处理逻辑
+    // 当通话翻译模式时,此数据是通话过程中的音频数据,可以进行后续处理,如语音转文字。
+    //这里要区分上行和下行数据
+    
+    // 通话时,己方的语音内容
+    if (data.sourceType == JLTranslateAudioTypeESCOUp) {
+        // 己方语音:解码 -> 识别 -> 翻译 -> 合成 -> 写回给对方
+        [self processCallAudio:data isUplink:YES completion:^(NSData *translatedAudio) {
+            if (translatedAudio) {
+                // 标准写回方法,确保音频质量
+                [translationManager trWriteAudio:data TranslateData:translatedAudio];
+                NSLog(@"己方语音翻译完成,已发送给对方");
+            }
+        }];
+    }
+    
+    // 通话时,对方的语音内容
+    if (data.sourceType == JLTranslateAudioTypeESCODown) {
+        // 对方语音:解码 -> 识别 -> 翻译 -> 合成 -> 写回给己方
+        [self processCallAudio:data isUplink:NO completion:^(NSData *translatedAudio) {
+            if (translatedAudio) {
+                // 标准写回方法,确保音频质量
+                [translationManager trWriteAudio:data TranslateData:translatedAudio];
+                NSLog(@"对方语音翻译完成,已发送给己方");
+            }
+        }];
+    }
+}
+
+// 通话音频处理
+- (void)processCallAudio:(JLTranslateAudio *)audioData isUplink:(BOOL)isUplink completion:(void(^)(NSData *translatedAudio))completion {
+    // 1. 解码JLA_V2格式音频
+       // 参考下述的 JLAV2编解码描述实现
+    // 2.注意翻译的语言种类
+    //TODO: 识别翻译合成完成之类的任务
+}
+
+
+// 监听通话状态
+- (void)isOnCalling:(BOOL)isCalling UUID:(NSString *)uuid {
+    // 通话状态变化时,根据 isCalling 来判断是否启动通话翻译模式
+}
+```
+
+> 若设备支持 `isSupportOpusStereo`(通话翻译 OPUS 立体声),设备会改为上传一路立体声 ESCOMax 数据,
+> 无需再分别处理 ESCOUp/ESCODown。此时按 4.2.5 通话翻译立体声模式接入。
+
+### 4.2.5. 通话翻译立体声模式
+
+场景说明:与 4.2.4 相同,但设备不再分别推送上行/下行两路单声道数据,而是把通话双方的声音
+混合编码成一路 **立体声 OPUS** 数据上传。App 解码后按声道拆分,分别走两套识别/翻译链路。
+
+> ⚠️ **声道约定（必须遵守）**
+>
+> - **左声道 = 上行数据 = 佩戴者(己方)语音**
+> - **右声道 = 下行数据 = 电话对方语音**
+>
+> 左右声道接反会导致:
+> 语音识别语言方向错误、字幕左右两侧内容互换、译文按错误的 `sourceType` 回写(对方听到自己的话/自己听到自己的话)。
+
+交互逻辑参考以下:
+
+```text
++-------------+                       +--------------+
+|    App      |                       |   Device     |
++-------------+                       +--------------+
+      |                                    |
+      |  1. trStartTranslateMode(          |
+      |     CallTranslateStereo, OPUS,     |
+      |     ch=2 / 16k)                    |
+      ------------------------------------->
+      |  start success                     |
+      <-------------------------------------
+      |                                    |
+      |  2. establish call audio channel   |
+      |     (ESCO)                         |
+      ------------------------------------->
+      |                                    |
+      |  onReceiveAudioData(               |
+      |    ESCOMax, OPUS stereo)           |
+      <-------------------------------------
+      |                                    |
+      |  decode stereo -> split L / R      |
+      |                                    |
+      +--- left channel (uplink) ----------+
+      |  recognize -> translate            |
+      |  trWriteAudio(sourceType=ESCOUp)   |
+      |  -> device -> HFP -> remote peer   |
+      ------------------------------------->
+      |                                    |
+      +--- right channel (downlink) -------+
+      |  recognize -> translate            |
+      |  trWriteAudio(sourceType=ESCODown) |
+      |  -> device plays to local user     |
+      ------------------------------------->
+      |                                    |
+      |  3. trExitTranslateMode()          |
+      ------------------------------------->
+      |  release resources done            |
+      <-------------------------------------
+      |                                    |
+```
+
+参考实现代码:
+
+```objc
+// 1. 设置通话翻译立体声模式
+JLTranslateSetMode *stereoMode = [[JLTranslateSetMode alloc] init];
+stereoMode.modeType = JLTranslateSetModeTypeCallTranslateStereo;
+stereoMode.dataType = JL_SpeakDataTypeOPUS;
+stereoMode.channel = 2;
+stereoMode.sampleRate = 16000;
+
+[translationManager trStartTranslateMode:stereoMode Block:^(JLTranslateSetResultType status, NSError *err) {
+    if (status == JLTranslateSetResultTypeSuccess) {
+        NSLog(@"通话翻译立体声模式启动成功");
+    }
+}];
+
+// 2. 配置立体声 OPUS 解码器
+JLOpusFormat *stereoFormat = [JLOpusFormat defaultFormats];
+stereoFormat.hasDataHeader = NO;
+stereoFormat.channels = 2;
+stereoFormat.sampleRate = 16000;
+// dataSize 必须与设备实际单帧长度一致（立体声帧长为单声道帧长的两倍）
+stereoFormat.dataSize = stereoFrameBytes;
+[opusDecoder resetOpusFramet:stereoFormat];
+
+// 3. 接收 ESCOMax 立体声数据,送入解码器
+-(void)onReceiveAudioData:(NSString *)uuid AudioData:(JLTranslateAudio *)data {
+    if (data.sourceType != JLTranslateAudioTypeESCOMax) {
+        return;
+    }
+    [opusDecoder opusDecoderInputData:data.data];
+}
+
+// 4. 立体声解码回调: 左=上行(己方), 右=下行(对方)
+-(void)opusDecoderStereo:(JLOpusDecoder *)decoder Left:(NSData *)left Right:(NSData *)right error:(NSError *)error {
+    if (error != nil) {
+        NSLog(@"立体声解码失败: %@", error.localizedDescription);
+        return;
+    }
+    // 左声道: 己方语言 -> 对方语言
+    if (left.length > 0) {
+        [self translateUplinkPcm:left];
+    }
+    // 右声道: 对方语言 -> 己方语言
+    if (right.length > 0) {
+        [self translateDownlinkPcm:right];
+    }
+}
+
+// 5. 译文回写: sourceType 必须显式标记方向
+// trWriteAudio: 按 audio.sourceType 选择发送队列,不能继续沿用 ESCOMax
+- (void)writeBackUplinkTranslation:(NSData *)opusData {
+    JLTranslateAudio *audio = [[JLTranslateAudio alloc] init];
+    audio.sourceType = JLTranslateAudioTypeESCOUp;   // 左声道译文
+    audio.audioType = JL_SpeakDataTypeOPUS;
+    [translationManager trWriteAudio:audio TranslateData:opusData];
+}
+
+- (void)writeBackDownlinkTranslation:(NSData *)opusData {
+    JLTranslateAudio *audio = [[JLTranslateAudio alloc] init];
+    audio.sourceType = JLTranslateAudioTypeESCODown; // 右声道译文
+    audio.audioType = JL_SpeakDataTypeOPUS;
+    [translationManager trWriteAudio:audio TranslateData:opusData];
+}
+```
+
+**注意事项:**
+
+- 立体声模式下设备上报的 `sourceType` 固定为 `JLTranslateAudioTypeESCOMax`,不能据此区分方向,方向只由声道决定。
+- 左右两个声道必须使用**独立的识别/翻译会话**,并分别配置语言方向;共用一个会话会导致语言模型错配。
+- 回写译文时 `audio.sourceType` 必须与声道方向一致: 左声道译文用 `ESCOUp`,右声道译文用 `ESCODown`。设备依据该字段决定走 HFP 推给对方,还是本地播放给己方。
+- 解码器声道数与单帧长度必须与设备实际发送格式一致(采样率、声道数、每帧字节数);参数不一致会解码失败或产生噪声。
+- 可通过设备配置模型的 `isSupportOpusStereo` 能力位判断是否支持该模式。
+
+### 4.2.6. 音视频翻译
+
+场景说明:看手机上的视频,手机悬浮窗上显示字幕。
+
+交互逻辑参考以下:
+
+```text
++-------------+                       +--------------+
+|    App      |                       |   Device     |
++-------------+                       +--------------+
+      |                                    |
+      |  1. trStartTranslateMode(          |
+      |     AudioTranslate, OPUS,          |
+      |     ch=1 / 16k)                    |
+      ------------------------------------->
+      |                                    |
+      +--- if start OK --------------------+
+      |                                    |
+      |  play video (with audio)           |
+      |  +-----------+                     |
+      |  | App local |                     |
+      |  +-----------+                     |
+      |                                    |
+      |  2. send audio via A2DP            |
+      ------------------------------------->
+      |  onReceiveAudioData(Record, OPUS)  |
+      <-------------------------------------
+      |                                    |
+      |  decode -> recognize -> translate  |
+      |         -> synth                   |
+      |                                    |
+      |  trWriteAudio(translatedAudio)     |
+      |  -> send translation               |
+      ------------------------------------->
+      |                                    |
+      |  show subtitle (floating window)   |
+      |  +-----------+                     |
+      |  | App local |                     |
+      |  +-----------+                     |
+      |                                    |
+      +--- else start FAIL ---------------+
+      |  show error / retry                |
+      +--- endif --------------------------+
+      |                                    |
+      |  3. trExitTranslateMode()          |
+      |     exit mode                      |
+      ------------------------------------->
+      |  release resources done            |
+      <-------------------------------------
+      |                                    |
+```
+
+参考实现代码如下:
+
+```objc
+// 配置录音翻译模式
+JLTranslateSetMode *recordMode = [[JLTranslateSetMode alloc] init];
+recordMode.modeType = JLTranslateSetModeTypeAudioTranslate;
+recordMode.dataType = JL_SpeakDataTypeOPUS;
+recordMode.channel = 1;
+recordMode.sampleRate = 16000;
+
+// 启动音频翻译模式
+[translationManager trStartTranslateMode:recordMode Block:^(JLTranslateSetResultType status, NSError *err) {
+    if (status == JLTranslateSetResultTypeSuccess) {
+        NSLog(@"录音翻译模式启动成功");
+        // 开始录音
+        [self startRecording];
+    } else {
+        NSLog(@"录音翻译模式启动失败: %@", err.localizedDescription);
+    }
+}];
+
+// 配置录音模式
+JLTranslateSetMode *recordMode = [[JLTranslateSetMode alloc] init];
+recordMode.modeType = JLTranslateSetModeTypeRecordTranslate;
+recordMode.channel = 1;
+recordMode.sampleRate = 16000;
+recordMode.dataType = JL_SpeakDataTypeOPUS;
+
+/// 配置 Opus 解码器
+JLOpusFormat *ops = [JLOpusFormat defaultFormats];
+ops.hasDataHeader = NO;
+self.opusDecoder = [[JLOpusDecoder alloc] initWithDecoder:ops delegate:self];
+        
+// 启动录音模式
+[translationManager trStartTranslateMode:recordMode Block:^(JLTranslateSetResultType status, NSError *err) {
+    if (status == JLTranslateSetResultTypeSuccess) {
+        NSLog(@"录音模式启动成功");
+    }
+}];
+
+
+//MARK: - JLTranslationManagerDelegate
+
+/// 初始化成功
+/// @param uuid 设备UUID
+-(void)onInitSuccess:(NSString *)uuid {
+    NSLog(@"初始化成功");
+}
+
+/// 模式改变
+/// @param uuid 设备UUID
+/// @param mode 翻译模式
+-(void)onModeChange:(NSString *)uuid Mode:(JLTranslateSetMode *)mode {
+    if (mode.modeType == JLTranslateSetModeTypeAudioTranslate) {
+        NSLog(@"已切换到音频翻译模式");
+        //TODO: 开发者或可以在此处启动视频播放,避免丢失部分音频数据内容
+        
+    }
+}
+
+/// 音频数据
+/// @param uuid 设备UUID
+/// @param data 音频数据
+-(void)onReceiveAudioData:(NSString *)uuid AudioData:(JLTranslateAudio *)data {
+    // 数据处理逻辑
+    // 这里只针对 opus 做了解码,其他数据类型需要根据实际情况处理
+    if (data.audioType == JL_SpeakDataTypeOPUS) {
+        [self.opusDecoder opusDecoderInputData:data.data];
+    }
+}
+
+/// 错误
+/// @param uuid 设备UUID
+/// @param err 错误
+-(void)onError:(NSString *)uuid Error:(NSError *) err {
+    NSLog(@"错误:%@", err.localizedDescription);
+}
+
+//MARK:- opus delegate 
+
+/// Opus 数据解码
+/// - Parameters:
+///   - decoder: 解码器
+///   - data: pcm 数据
+///   - error: 错误信息
+-(void)opusDecoder:(JLOpusDecoder *)decoder Data:(NSData* _Nullable)data error:(NSError* _Nullable)error {
+    if (error) {
+        NSLog(@"Opus 解码错误:%@", error.localizedDescription);
+        return;
+    }
+    
+    // 处理解码后的 PCM 数据
+    // 这里可以将 PCM 数据进行语音识别
+    //实现语音识别需要另外实现,这里不做赘述
+    [BaiduSpeechRecognitionManager toString:data];
+
+}
+
+//翻译数据处理结果
+-(void)onTranslateResult:(NSString *)result {
+    NSLog(@"翻译结果:%@", result);
+    //此处可以显示的内容回调到上层显示
+}
+```
+
+---
+
+### 4.2.7. 通话录音模式({ref}`🌟BETA🌟<beta_warning>`)
+
+通话录音模式适用于在通话过程中进行录音的场景,支持对通话双方的声音进行录制和后续处理。
+
+场景说明:在通话过程中,需要录制通话内容用于后续的文字转写、存档或分析。
+
+交互逻辑参考以下:
+
+```text
++-------------+                       +--------------+
+|    App      |                       |   Device     |
++-------------+                       +--------------+
+      |                                    |
+      |  1. trStartTranslateMode(          |
+      |     CallRecord, OPUS/JLA_V2,       |
+      |     ch=1/2, 16k)                   |
+      ------------------------------------->
+      |  start success                     |
+      <-------------------------------------
+      |                                    |
+      |  2. establish call audio channel   |
+      |     (ESCO)                         |
+      ------------------------------------->
+      |                                    |
+      +--- parallel branches (concurrent) -+
+      |  [UP] onReceiveAudioData(          |
+      |       ESCOUp, OPUS/JLA_V2)         |
+      <-------------------------------------
+      |  [UP] decode -> store / recognize  |
+      |                                    |
+      |  [DOWN] onReceiveAudioData(        |
+      |        ESCODown, OPUS/JLA_V2)      |
+      <-------------------------------------
+      |  [DOWN] decode -> store / recognize|
+      +--- end branches -------------------+
+      |                                    |
+      |  3. trExitTranslateMode()          |
+      |     exit record mode               |
+      ------------------------------------->
+      |  release resources done            |
+      <-------------------------------------
+      |                                    |
+```
+
+参考实现代码:
+
+```objc
+// 配置通话录音模式
+JLTranslateSetMode *callRecordMode = [[JLTranslateSetMode alloc] init];
+callRecordMode.modeType = JLTranslateSetModeTypeCallRecord;
+callRecordMode.dataType = JL_SpeakDataTypeOPUS;  // 或 JL_SpeakDataTypeJLA_V2
+callRecordMode.channel = 1;  // 单声道录制;双声道时约定: 左=上行(己方), 右=下行(对方)
+callRecordMode.sampleRate = 16000;
+
+[translationManager trStartTranslateMode:callRecordMode Block:^(JLTranslateSetResultType status, NSError *err) {
+    if (status == JLTranslateSetResultTypeSuccess) {
+        NSLog(@"通话录音模式启动成功");
+    }
+}];
+
+//监听 translationManager 的回调
+/// 音频数据
+/// @param uuid 设备UUID
+/// @param data 音频数据
+-(void)onReceiveAudioData:(NSString *)uuid AudioData:(JLTranslateAudio *)data {
+    // 数据处理逻辑
+    // 通话录音模式时,根据 sourceType 区分上行和下行音频
+
+    // 己方语音(上行)
+    if (data.sourceType == JLTranslateAudioTypeESCOUp) {
+        // 处理己方语音数据
+        [self processCallRecordAudio:data isUplink:YES];
+    }
+
+    // 对方语音(下行)
+    if (data.sourceType == JLTranslateAudioTypeESCODown) {
+        // 处理对方语音数据
+        [self processCallRecordAudio:data isUplink:NO];
+    }
+}
+
+// 通话录音音频处理
+- (void)processCallRecordAudio:(JLTranslateAudio *)audioData isUplink:(BOOL)isUplink {
+    // 1. 解码音频数据(OPUS/JLA_V2 转 PCM)
+    // 2. 存储到文件或进行实时语音识别
+    // 3. 根据需要区分上行/下行音频
+    NSString *source = isUplink ? @"己方" : @"对方";
+    NSLog(@"%@ 音频数据: %lu bytes", source, (unsigned long)audioData.data.length);
+}
+
+// 监听通话状态
+- (void)isOnCalling:(BOOL)isCalling UUID:(NSString *)uuid {
+    // 通话状态变化时,根据 isCalling 来判断是否启动/停止通话录音模式
+    if (!isCalling && [translationManager trIsWorking]) {
+        // 通话结束,退出录音模式
+        [translationManager trExitMode:nil];
+    }
+}
+```
+
+**注意事项:**
+
+- 通话录音模式需要在通话建立后才能正常使用
+- 根据设备能力选择单声道或双声道录制
+- 双声道录制时,左声道为上行(己方语音),右声道为下行(对方语音)
+- **ESCOMax 立体声流**:部分设备在通话录音时会固定上报 `JLTranslateAudioTypeESCOMax`,不能再用 `sourceType` 区分方向;此时音频为立体声 Opus,需按设备实际发送格式配置解码器的声道数与单帧长度(立体声帧长为单声道帧长的两倍),并按左声道→上行、右声道→下行分别保存。若仍按单声道默认帧长切包解码,会出现大量 `opus decode error:-4`,表现为上行文件无声、下行文件声音异常。
+- 录音数据格式支持 OPUS 和 JLA_V2,根据设备支持情况选择
+
+**测试示例(SDKTestHelper):**
+
+在 `SDKTestHelper` 测试工程中,已集成通话录音模式的测试功能:
+
+**1. 界面配置(TranslateViewController.swift)**
+
+在翻译模式选择下拉框中,新增"通话录音模式"选项:
+
+```swift
+let items = [
+    R.localStr.idle(),
+    R.localStr.recordingTranslation(),
+    R.localStr.recordingOnly(),
+    R.localStr.callTranslation(),
+    R.localStr.audioTranslation(),
+    R.localStr.faceToFaceTranslation(),
+    "通话立体声翻译",
+    "通话录音模式"  // 新增
+]
+```
+
+选择"通话录音模式"后,默认使用 OPUS 编码格式。
+
+**2. 业务逻辑处理(TranslateVM.swift)**
+
+```swift
+// 处理模式变更
+func handleModeChange(_ mode: JLTranslateSetMode) {
+    switch mode.modeType {
+    // ... 其他模式处理
+    case .callRecord:
+        configCallRecordTranslate()
+    // ...
+    }
+}
+
+// 配置通话录音模式
+private func configCallRecordTranslate() {
+    prepareCallRecordDecoder()
+    JLLogManager.logLevel(.DEBUG, content: "Translate Log 进入通话录音模式")
+}
+
+// 处理通话录音音频数据
+private func handleCallRecordAudioData(_ data: JLTranslateAudio) {
+    let sourceType = data.sourceType
+    let sourceName = sourceType == .typeESCOUp ? "己方(上行)" : (sourceType == .typeESCODown ? "对方(下行)" : "未知")
+
+    JLLogManager.logLevel(.DEBUG, content: "Translate Log 通话录音数据 - 来源: \(sourceName), 类型: \(data.audioType), 长度: \(data.data.count)")
+
+    // 解码音频数据
+    decodeAudioData(data)
+
+    // TODO: 添加保存到文件或实时语音识别的逻辑
+}
+```
+
+**3. 测试步骤**
+
+1. 连接支持通话录音模式的设备
+2. 进入"Translate"测试页面
+3. 在"翻译模式"下拉框中选择"通话录音模式"
+4. 建立通话(蓝牙通话或手机通话)
+5. 点击"设置模式"按钮启动录音
+6. 通话过程中,可以在日志中查看上行/下行音频数据
+7. 通话结束后,点击"退出翻译模式"停止录音
+
+**4. 扩展开发建议**
+
+开发者可以基于测试示例进行以下扩展:
+
+```swift
+// 1. 保存录音数据到文件
+private func saveCallRecordToFile(_ pcmData: Data, isUplink: Bool) {
+    let fileName = isUplink ? "uplink_\(Date().timeIntervalSince1970).pcm" : "downlink_\(Date().timeIntervalSince1970).pcm"
+    let filePath = NSTemporaryDirectory() + fileName
+    do {
+        try pcmData.write(to: URL(fileURLWithPath: filePath))
+        print("录音已保存: \(filePath)")
+    } catch {
+        print("保存失败: \(error)")
+    }
+}
+
+// 2. 实时语音识别
+private func startRealTimeRecognition() {
+    // 接入语音识别服务(如百度、讯飞、字节等)
+    // 将解码后的PCM数据实时送入识别引擎
+}
+
+// 3. 录音波形显示
+private func updateWaveformView(_ pcmData: Data) {
+    // 解析PCM数据并更新波形显示视图
+}
+```
+
+---
+
+### 4.2.8. 面对面翻译(左耳+右耳)模式({ref}`🌟BETA🌟<beta_warning>`)
+
+面对面翻译(左耳+右耳)模式适用于两人各佩戴一只耳机、实时互译的场景(如跨国会议、旅行对话)。MASTER 耳机采集 A 语言,SLAVE 耳机采集 B 语言,手机端分别识别、翻译后,将译文下发给对侧耳机播放。
+
+**核心特点:**
+
+- 需要 TWS 主从分离:MASTER 和 SLAVE 作为独立设备工作
+- 两路独立录音:主机和从机各自通过 BLE 连接接收音频数据
+- 主从音频隔离回调:主机音频走 `JLTranslationManagerDelegate`,从机音频走 `JLTranslationManagerSimultaneousDelegate`
+- 组件按需创建、退出即释放,不常驻内存
+- 退出流程依赖设备 TWS 状态通知:SDK 发送退出命令后,等待设备自行恢复 TWS 连接并推送状态通知,再进行最终清理
+
+**进入面对面翻译(左耳+右耳)模式:**
+
+```swift
+// 1. 检查设备是否支持面对面翻译(左耳+右耳)
+guard translationManager.trIsSupportSimultaneousMode() else {
+    print("设备不支持面对面翻译(左耳+右耳)模式")
+    return
+}
+
+// 2. 设置面对面翻译(左耳+右耳)代理
+translationManager.simultaneousDelegate = self
+
+// 3. 进入面对面翻译(左耳+右耳)模式
+translationManager.trEnterSimultaneousMode { success, error in
+    if success {
+        print("进入面对面翻译(左耳+右耳)模式成功")
+        // 开始处理两路音频数据
+    } else {
+        print("进入失败: \(error?.localizedDescription ?? "未知错误")")
+    }
+}
+```
+
+**音频数据处理:**
+
+主机音频通过 `JLTranslationManagerDelegate` 回调,从机音频通过 `JLTranslationManagerSimultaneousDelegate` 回调:
+
+```swift
+// MARK: - JLTranslationManagerDelegate(主机音频)
+
+func onReceiveAudioData(_ uuid: String, audioData data: JLTranslateAudio) {
+    // 面对面翻译(左耳+右耳)模式下,主机音频走专用处理流程
+    if simultaneousState == .working {
+        handleMasterSimultaneousAudio(data)
+        return
+    }
+    // 其他翻译模式的音频处理...
+}
+
+// MARK: - JLTranslationManagerSimultaneousDelegate(从机音频)
+
+func translationManager(_ manager: JLTranslationManager, didReceiveSlaveAudio audio: JLTranslateAudio) {
+    // 处理从机音频数据
+    handleSlaveSimultaneousAudio(audio)
+}
+```
+
+**音频处理流水线:**
+
+典型的音频处理流水线:解码 → 保存WAV → ASR(语音识别) → 翻译 → TTS(语音合成) → 编码 → 输出
+
+```swift
+/// 处理主机音频 → 送入主机流水线处理器
+func handleMasterSimultaneousAudio(_ data: JLTranslateAudio) {
+    // 流水线:解码 → 保存WAV → ASR → 翻译 → TTS → 编码 → 输出(发给从机)
+    masterProcessor?.processEncodedAudio(data.data)
+}
+
+/// 处理从机音频 → 送入从机流水线处理器
+func handleSlaveSimultaneousAudio(_ data: JLTranslateAudio) {
+    // 流水线:解码 → 保存WAV → ASR → 翻译 → TTS → 编码 → 输出(发给主机)
+    slaveProcessor?.processEncodedAudio(data.data)
+}
+```
+
+**翻译结果下发:**
+
+翻译完成后,将编码音频下发给对侧设备:
+
+```swift
+/// 主机翻译结果 → 下发给从机
+func callBackMasterTranslatedDataToSlave(data: Data) {
+    guard !isMute, !data.isEmpty else { return }
+    let audioData = JLTranslateAudio()
+    audioData.audioType = currentMode.dataType
+    audioData.sourceType = .typeDeviceMic
+    // 下发给从机
+    translationManager.trWriteAudio(toSlave: audioData, translate: data)
+}
+
+/// 从机翻译结果 → 下发给主机
+func callBackSlaveTranslatedDataToMaster(data: Data) {
+    guard !isMute, !data.isEmpty else { return }
+    let audioData = JLTranslateAudio()
+    audioData.audioType = currentMode.dataType
+    audioData.sourceType = .typePhoneMic
+    // 下发给主机
+    translationManager.trWrite(audioData, translate: data)
+}
+```
+
+**退出面对面翻译(左耳+右耳)模式:**
+
+```swift
+func exitSimultaneousMode() {
+    // 1. 清除代理引用
+    translationManager.simultaneousDelegate = nil
+    
+    // 2. 调用退出方法
+    translationManager.trExitSimultaneousMode {
+        // 3. 清理本地资源
+        self.masterProcessor?.destroy()
+        self.masterProcessor = nil
+        self.slaveProcessor?.destroy()
+        self.slaveProcessor = nil
+        
+        print("退出面对面翻译(左耳+右耳)模式完成")
+    }
+}
+```
+
+**注意**:退出流程会等待设备自行恢复 TWS 连接,收到 TWS 状态通知后再断开从机 BLE 并清理资源。
+
+**关键注意事项:**
+
+1. **生命周期管理**:面对面翻译(左耳+右耳)相关组件(`JLTranslateCentralManager`、`JLTranslateTWSEngine` 等)仅在进入模式时创建,退出模式后立即释放。不要在外部持有这些内部组件的引用。
+2. **maxMtu 设置**:进入模式前可通过 `translationManager.maxMtu = 200` 设置分包大小,设置后会同步到所有已创建的队列。
+3. **设备认证**:若从机不需要设备认证,在进入模式前设置 `translationManager.simultaneousPairKey = nil`(或设置对应密钥)。默认开启认证。
+4. **音频路由**:面对面翻译(左耳+右耳)模式下,`trWriteAudio:TranslateData:` 默认将音频下发给主机,`trWriteAudioToSlave:TranslateData:` 专门下发给从机。SDK 内部使用两个独立输出队列,上层按业务意图调用即可。
+5. **暂停与恢复**:支持 `trPauseSimultaneousMode:` 和 `trResumeSimultaneousMode:` 临时暂停/恢复两路录音,适用于来电打断等场景。
+6. **退出流程**:调用 `trExitSimultaneousMode:` 后,SDK 会:
+   - 发送退出命令给主机和从机
+   - 等待设备自行恢复 TWS 连接
+   - 收到主机的 TWS 状态通知(已连接)后,再断开从机 BLE 并清理资源
+   - 若超时未收到通知,则强制清理
+   - `completion` 在设备 TWS 恢复完成(状态回到空闲)或恢复超时兜底后才回调;回调前设备仍处于分离/恢复阶段,请勿下发其他翻译模式命令
+   - 退出完成后 SDK 会同步复位本地模式与工作状态,可直接下发下一个翻译模式(无需重新创建管理器)
+   - 若 SDK 状态已是空闲、但设备仍上报处于同声模式(例如 App 重启后),SDK 会补发一次 idle + 退出 TWS 分离,帮助设备恢复正常 TWS
+7. **进入状态约束**:SDK 处于进入中、退出中或 TWS 恢复中时,再次调用 `trEnterSimultaneousMode:` 会立即返回失败(附可读原因),不会重复下发分离命令。请等待 `trExitSimultaneousMode:` 完成、或收到 TWS 恢复完成回调后再进入。
+8. **超时与失败回调**:扫描从机超时、进入分离被设备拒绝、从机连接失败等场景,SDK 都会回调 `trEnterSimultaneousMode:` 的 completion(`success = NO`),并主动清理设备侧分离状态与本地资源,不需要上层再额外调用退出。
+9. **异常断开处理**:从机 BLE 在退出流程中断开是正常现象,SDK 会自动忽略不再上报 `slaveDidDisconnect:error:`;非退出状态下的异常断开会自动重连 1 次。
+
+**交互时序:**
+
+```text
++-------------+     +--------------+     +--------------+
+|    App      |     |  MASTER ear  |     |  SLAVE ear   |
++-------------+     +--------------+     +--------------+
+      |                  |                     |
+      |  1. trIsSupportSimultaneousMode        |
+      |  (check support)                       |
+      +----+                                  |
+      |    |                                  |
+      |  2. trEnterSimultaneousMode --------->
+      |                  |<----------- slave role info
+      |  3. BLE scan + connect + pair --------> (slave)
+      |                  |                     |<--- didReadySlave
+      |                  |<-- slave ready      |
+      |  4. set simultaneous mode ------------> (master)
+      |  5. set simultaneous mode ----------------------> (slave)
+      |                  |<-- enter ok         |
+      |                  |                     |
+      |                   <-- slave enter ok --
+      |  6. start master recording ----------->
+      |  7. start slave recording --------------------->
+      |  completion(YES) => enter success      |
+      |                  |                     |
+      +--- parallel (master mic + slave mic) -+
+      |   [MASTER] onReceiveAudioData(DeviceMic)
+      |<-------------------------------       |
+      |   [MASTER] recognize A -> translate B |
+      |            -> TTS/OPUS encode         |
+      |   [MASTER] trWriteAudioToSlave(trans) ------------->
+      |                  |                     |
+      |   [SLAVE] didReceiveSlaveAudio(OPUS)   |
+      |<----------------------------------------------------
+      |   [SLAVE] recognize B -> translate A   |
+      |            -> TTS/OPUS encode          |
+      |   [SLAVE] trWriteAudio(trans) --------> (to master)
+      +--- end branches ----------------------+
+      |  trExitSimultaneousMode --------------> (master)
+      |  trExitSimultaneousMode --------------------------> (slave)
+      |                  |                     |
+      |  (device restores TWS by itself)       |
+      |                  |<-- TWS status (connected)
+      |  completion() => exit done             |
+      |                  |                     |
+```
+
+**实现代码参考(Objective-C):**
+
+```objc
+@interface ViewController () <JLTranslationManagerDelegate, JLTranslationManagerSimultaneousDelegate>
+@property (nonatomic, strong) JLTranslationManager *translationManager;
+@property (nonatomic, strong) JLOpusDecoder *opusDecoder;
+@property (nonatomic, strong) JLOpusEncoder *opusEncoder;
+@end
+
+// 1. 初始化并设置代理
+- (void)setupTranslationManager {
+    JL_ManagerM *manager = [BleManager shared].currentCmdMgr;
+    self.translationManager = [[JLTranslationManager alloc] initWithDelegate:self manager:manager];
+    self.translationManager.simultaneousDelegate = self;
+    self.translationManager.maxMtu = 200;
+}
+
+// 2. 进入面对面翻译(左耳+右耳)模式
+- (void)enterSimultaneousMode {
+    if (![self.translationManager trIsSupportSimultaneousMode]) {
+        NSLog(@"当前设备不支持面对面翻译(左耳+右耳)模式");
+        return;
+    }
+    [self.translationManager trEnterSimultaneousMode:^(BOOL success, NSError * _Nullable error) {
+        if (success) {
+            NSLog(@"面对面翻译(左耳+右耳)模式进入成功");
+        } else {
+            NSLog(@"进入失败: %@", error.localizedDescription);
+        }
+    }];
+}
+
+// 3. 接收主机音频
+- (void)onReceiveAudioData:(NSString *)uuid AudioData:(JLTranslateAudio *)data {
+    if (data.audioType == JL_SpeakDataTypeOPUS) {
+        // 解码 → 识别 A 语言 → 翻译成 B 语言 → TTS 合成 → OPUS 编码
+        [self.opusDecoder opusDecoderInputData:data.data];
+        // ... 翻译链路完成后,将译文写给从机
+    }
+}
+
+// 4. 接收从机音频
+- (void)translationManager:(JLTranslationManager *)manager didReceiveSlaveAudio:(JLTranslateAudio *)audio {
+    if (audio.audioType == JL_SpeakDataTypeOPUS) {
+        // 解码 → 识别 B 语言 → 翻译成 A 语言 → TTS 合成 → OPUS 编码
+        [self.opusDecoder opusDecoderInputData:audio.data];
+        // ... 翻译链路完成后,将译文写给主机
+    }
+}
+
+// 5. 下发翻译结果
+// 面对面翻译(左耳+右耳)模式下,SDK 内部使用两个独立的输出队列:
+// - `trWriteAudio:TranslateData:` 默认下发给主机(兼容原有接口语义)
+// - `trWriteAudioToSlave:TranslateData:` 专门下发给从机
+// 上层只需根据业务意图调用对应方法,无需依赖 sourceType 推断目标设备。
+- (void)sendTranslatedAudioToSlave:(NSData *)opusData {
+    // 主机录的 A 语言 -> 翻译成 B 语言 -> 发给从机播放
+    JLTranslateAudio *audioData = [[JLTranslateAudio alloc] init];
+    audioData.audioType = JL_SpeakDataTypeOPUS;
+    [self.translationManager trWriteAudioToSlave:audioData TranslateData:opusData];
+}
+
+- (void)sendTranslatedAudioToMaster:(NSData *)opusData {
+    // 从机录的 B 语言 -> 翻译成 A 语言 -> 发给主机播放
+    JLTranslateAudio *audioData = [[JLTranslateAudio alloc] init];
+    audioData.audioType = JL_SpeakDataTypeOPUS;
+    [self.translationManager trWriteAudio:audioData TranslateData:opusData];
+}
+
+// 6. 退出面对面翻译(左耳+右耳)模式
+- (void)exitSimultaneousMode {
+    [self.translationManager trExitSimultaneousMode:^{
+        NSLog(@"面对面翻译(左耳+右耳)模式已退出");
+    }];
+}
+
+// 7. 状态监听
+- (void)translationManager:(JLTranslationManager *)manager simultaneousStateChanged:(NSInteger)state {
+    NSLog(@"面对面翻译(左耳+右耳)状态变更: %ld", (long)state);
+}
+
+- (void)translationManager:(JLTranslationManager *)manager slaveDidReady:(JLTranslateDeviceInfo *)slave {
+    NSLog(@"从机已就绪: %@", slave.uuid);
+}
+
+- (void)translationManager:(JLTranslationManager *)manager slaveDidDisconnect:(JLTranslateDeviceInfo *)slave error:(NSError *)error {
+    NSLog(@"从机断开: %@, error: %@", slave.uuid, error);
+}
+```
+
+#### 7. 控制从机设备(音量等)
+
+同声翻译模式下主、从耳机是两条独立的 BLE 连接。`manager` 属性始终指向主机;如需控制另一只耳机,使用 `slaveManager`:
+
+```objc
+// 从机就绪后可用;未进入同声翻译模式或从机未连接时返回 nil
+JL_ManagerM *slaveManager = self.translationManager.slaveManager;
+if (slaveManager) {
+    [slaveManager.mSystemVolume cmdSetSystemVolume:30 Result:^(JL_CMDStatus status, uint8_t sn, NSData * _Nullable data) {
+        // 处理设置结果
+    }];
+}
+```
+
+**注意:**
+
+- `slaveManager` 仅在进入同声翻译模式且从机就绪后返回有效对象,进入/退出过程中返回 `nil`
+- 该对象由 SDK 内部持有,请勿长期缓存,每次控制时重新获取
+- 从机的其他控制(EQ、ANC、查找耳机等)同样通过 `slaveManager` 上对应的 manager 下发
+
+#### 8. 从机异常断开与回连
+
+从机被关机、放回充电仓或超出范围时,SDK 会先回调 `slaveDidDisconnect`,再尝试自动回连一次。
+
+**回连次数:** 每个同声翻译会话内从机自动重连只执行一次。若回连成功后从机再次断开,SDK 不再重连,直接回调 `simultaneousStateChanged(Idle)`。需要再次自动回连,请重新进入同声翻译模式。
+
+**错误信息保证:** 底层未给出断开原因时,SDK 会补一个可读错误(「从机连接已断开」),因此 `error` 参数不会为空。
+
+**区分「临时断开」与「彻底断开」:** 通过 `isSlaveReconnecting` 判断。
+
+```objc
+- (void)translationManager:(JLTranslationManager *)manager
+       slaveDidDisconnect:(JLTranslateDeviceInfo *)slave
+                   error:(NSError *)error {
+    if (manager.isSlaveReconnecting) {
+        // SDK 正在回连,回连成功会再次回调 slaveDidReady
+        [self showToast:@"从机断开,正在尝试回连"];
+    } else {
+        // 不会再有回连动作,随后 simultaneousStateChanged 会收敛到 Idle
+        [self showToast:@"从机已断开"];
+    }
+}
+```
+
+**状态流转:**
+
+- 异常断开且 SDK 回连中:回调 `slaveDidDisconnect`(error 非空),`isSlaveReconnecting = YES`;回连成功回调 `slaveDidReady`,失败或超时回调 `simultaneousDidFail` 并把状态收敛到 Idle
+- 异常断开但不回连:回调 `slaveDidDisconnect`(error 非空),`isSlaveReconnecting = NO`,随后 `simultaneousStateChanged` 收敛到 Idle
+- App 主动 `disconnectSlave:`:同样回调 `slaveDidDisconnect`(error 非空),不回连,状态收敛到 Idle
+- 退出同声翻译流程中断开:不回调 `slaveDidDisconnect`,由退出流程自行处理
+
+**注意:**
+
+- 断开后 `slaveManager` 立即返回 `nil`,不要再向从机下发命令
+- 回连成功后 `slaveDidReady` 会再次回调,此时按需恢复从机侧业务
+- 从机彻底丢失时 SDK 会把 `simultaneousStateChanged` 收敛到 `Idle`,上层应同步清理本地 UI 与流水线
+- 从机彻底丢失(不回连)时,SDK 会先向仍在线的**主机**补发「退出翻译模式 + 退出 TWS 分离」,再收敛到 `Idle`,保证主机不会停留在同声模式或分离态
+
+#### 9. 主机断开兜底
+
+同声翻译期间主机(MASTER)是 App 的主 BLE 连接。主机被关机、放回充电仓或超出范围后,App 已无法向主机下发命令,但从机(SLAVE)可能仍保持独立的 BLE 连接:
+
+- SDK 监听 `kJL_BLE_M_ENTITY_DISCONNECTED`,命中当前主机 UUID 时自动执行兜底:
+  1. 立即清理同声翻译组件并把状态收敛到 `Idle`;
+  2. 尽力向仍在线的从机补发「退出翻译模式 + 退出 TWS 分离」,随后断开从机 BLE;
+  3. 回调未完成的进入/退出 completion,避免上层悬挂。
+- 使用自定义 BLE 连接、收不到该通知时,请在主机断开时主动调用 `trHandleMasterDisconnected`(重复调用安全)。
+- 无论主机还是从机哪一侧彻底断开,上层都应把 `simultaneousStateChanged(Idle)` 视为会话结束,清理本地翻译流水线、录音与 UI 状态;重新进入需重新调用 `trEnterSimultaneousMode:`。
+
+---
+
+## 4.3. 编解码器详细使用指南
+
+### 4.3.1. OPUS编解码器
+
+OPUS编解码器基于 `JLAudioUnitKit` 框架,提供高质量的音频压缩和解压缩功能。主要特点:
+
+- 高音质:适用于面对面翻译(手机+耳机)和录音翻译场景
+- 标准格式:基于开源OPUS标准,兼容性好
+- 灵活配置:支持多种采样率和声道配置
+
+#### JLOpusFormat - 音频格式配置类
+
+```objc
+@interface JLOpusFormat : NSObject
+
+/// 采样率(默认16000Hz)
+@property (nonatomic, assign) int sampleRate;
+
+/// 单/双声道(默认1)
+@property (nonatomic, assign) int channels;
+
+/// 帧长度(默认20ms)
+@property (nonatomic, assign) int frameDuration;
+
+/// 比特率
+@property (nonatomic, assign) int bitRate;
+
+/// 数据帧大小(只读)
+@property (nonatomic, assign, readonly) int frameSize;
+
+/// 数据大小
+@property (nonatomic, assign) int dataSize;
+
+/// 是否包含数据头部(默认YES)
+@property (nonatomic, assign) BOOL hasDataHeader;
+
+/// 获取默认配置
++ (JLOpusFormat*)defaultFormats;
+
+@end
+```
+
+#### JLOpusEncoder - OPUS编码器
+
+```objc
+@interface JLOpusEncoder : NSObject
+
+/// 音频格式配置
+@property (nonatomic, strong) JLOpusFormat *opusFormat;
+
+/// 代理回调
+@property (nonatomic, weak) id<JLOpusEncoderDelegate> delegate;
+
+/// 初始化编码器
+- (instancetype)initFormat:(JLOpusFormat *)format delegate:(id<JLOpusEncoderDelegate>)delegate;
+
+/// 编码PCM数据
+- (void)opusEncodeData:(NSData *)data;
+
+/// 编码PCM文件
+- (void)opusEncodeFile:(NSString *)pcmPath outPut:(NSString *)outPut Resoult:(JLOpusEncoderConvertBlock)result;
+
+/// 释放资源
+- (void)opusOnRelease;
+
+@end
+```
+
+#### JLOpusDecoder - OPUS解码器
+
+```objc
+@interface JLOpusDecoder : NSObject
+
+/// 音频格式配置
+@property (nonatomic, strong) JLOpusFormat *opusFormat;
+
+/// 代理回调
+@property (nonatomic, weak) id<JLOpusDecoderDelegate> delegate;
+
+/// 初始化解码器
+- (instancetype)initDecoder:(JLOpusFormat *)format delegate:(id<JLOpusDecoderDelegate>)delegate;
+
+/// 重置解码格式
+- (void)resetOpusFramet:(JLOpusFormat *)format;
+
+/// 解码OPUS数据
+- (void)opusDecoderInputData:(NSData *)data;
+
+/// 解码OPUS文件
+- (void)opusDecodeFile:(NSString *)input outPut:(NSString *)outPut Resoult:(JLOpusDecoderConvertBlock)result;
+
+/// 释放资源
+- (void)opusOnRelease;
+
+@end
+```
+
+### 4.3.2. JLAV2编解码器
+
+JLAV2是杰理专用的音频压缩格式,基于 `JLAV2Lib` 框架。主要特点:
+
+- 低延迟:专为实时通信优化,适用于通话翻译
+- 高压缩比:在保证音质的前提下实现更高的压缩比
+- 专用格式:针对杰理设备优化的音频格式
+
+#### JLAV2CodeInfo - 编解码配置类
+
+```objc
+@interface JLAV2CodeInfo : NSObject
+
+/// 采样率
+@property (nonatomic, assign) uint32_t sampleRate;
+
+/// 码率
+@property (nonatomic, assign) uint32_t bitRate;
+
+/// 帧长索引
+@property (nonatomic, assign) JLAV2CodeInfoFrameIdx frameIdx;
+
+/// 声道数
+@property (nonatomic, assign) uint16_t channels;
+
+/// 是否支持24位
+@property (nonatomic, assign) BOOL isSupportBit24;
+
+/// 获取默认配置
++ (JLAV2CodeInfo *)defaultInfo;
+
+@end
+```
+
+#### JLAV2Codec - 主编解码器类
+
+```objc
+@interface JLAV2Codec : NSObject
+
+/// 初始化流式编解码器
+- (instancetype)initWithDelegate:(id<JLAV2CodecDelegate>)delegate;
+
+/// 文件编码(异步)
++ (void)encodeFile:(NSString *)inFilePath 
+       outFilePath:(NSString *)outFilePath 
+            Option:(JLAV2CodeInfo *)option  
+            Result:(JLAV2CodecBlock)result;
+
+/// 文件解码(异步)
++ (void)decodeFile:(NSString *)inFilePath 
+       outFilePath:(NSString *)outFilePath 
+            Option:(JLAV2CodeInfo *)option 
+       ApplyConfig:(JLAV2CodecConfig *)config 
+            Result:(JLAV2CodecBlock)result;
+
+// 编码器方法
+- (BOOL)createEncode:(JLAV2CodeInfo *)info;
+- (BOOL)isEncoding;
+- (void)encodeData:(NSData *)pcmData;
+- (void)destoryEncode;
+
+// 解码器方法
+- (BOOL)createDecode:(JLAV2CodeInfo *)info;
+- (BOOL)isDecoding;
+- (void)decodeData:(NSData *)encodeData;
+- (BOOL)applyDecoderConfig:(JLAV2CodecConfig *)config;
+- (void)destoryDecode;
+
+@end
+```
+
+## 4.4. 编解码器选择和配置建议
+
+### 4.4.1 格式选择指南
+
+| 场景 | 推荐格式 | 原因 |
+|------|----------|------|
+| 面对面翻译(手机+耳机) | OPUS | 音质好,兼容性强 |
+| 录音翻译 | OPUS | 适合长时间录音,压缩比适中 |
+| 通话翻译 | JLAV2 | 低延迟,专为实时通信优化 |
+
+## 4.5. 错误处理和调试
+
+### 4.5.1 错误处理策略
+
+```objc
+- (void)onError:(NSString *)uuid Error:(NSError *)err {
+    switch (err.code) {
+        case JLTranslateSetResultTypeParamErr:
+            // 参数错误,检查模式配置
+            [self reconfigureTranslationMode];
+            break;
+        case JLTranslateSetResultTypeBusy:
+            // 系统繁忙,延迟重试
+            dispatch_after(dispatch_time(DISPATCH_TIME_NOW, 2 * NSEC_PER_SEC), dispatch_get_main_queue(), ^{
+                [self retryTranslationOperation];
+            });
+            break;
+        case JLTranslateSetResultTypeCall:
+            // 通话中,等待通话结束
+            [self waitForCallEnd];
+            break;
+        default:
+            NSLog(@"翻译错误:%@", err.localizedDescription);
+            break;
+    }
+}
+```
+
+### 4.5.2 性能优化
+
+```objc
+// 配置合适的MTU和超时时间
+translationManager.cmdMaxTimeOut = 15.0; // 根据网络情况调整
+
+// 选择合适的录音策略
+if ([translationManager trIsSupportTranslate]) {
+    // 优先使用设备端录音,减少数据传输
+    translationManager.recordtype = JLTranslateRecordByDevice;
+} else {
+    // 回退到手机端录音
+    translationManager.recordtype = JLTranslateRecordByPhone;
+}
+```
+
+### 4.5.3 资源管理
+
+```objc
+// 页面销毁时正确清理资源
+- (void)dealloc {
+    [translationManager trExitMode:nil];
+    [translationManager trDestory];
+    translationManager = nil;
+}
+
+// 应用进入后台时暂停翻译
+- (void)applicationDidEnterBackground {
+    if ([translationManager trIsWorking]) {
+        [translationManager trExitMode:nil];
+        shouldResumeTranslation = YES;
+    }
+}
+
+// 应用回到前台时恢复翻译
+- (void)applicationWillEnterForeground {
+    if (shouldResumeTranslation) {
+        [self resumeTranslationMode];
+        shouldResumeTranslation = NO;
+    }
+}
+```
+
+### 4.5.4 注意事项
+
+#### 4.5.4.1 生命周期管理
+
+- 代理回调生效范围:如果销毁 `JLTranslationManager` 对象,回调将失效
+- 对象销毁:必须调用 `trDestory` 方法正确释放资源
+- 模式切换:切换模式前应先退出当前模式
+
+#### 4.5.4.2 音频数据要求
+
+- 音频格式:音频数据的格式需要与设备协议匹配,支持 `OPUS` 和 `JLA_V2` 编码
+  - OPUS格式:适用于面对面翻译(手机+耳机)和录音翻译,音质较好
+  - JLA_V2格式:适用于通话翻译,专为实时通信优化,延迟更低
+- PCM压缩:文字转语音服务只能生成PCM数据,需要通过本地方法压缩为目标格式
+- 采样率:推荐使用16000Hz采样率,确保最佳翻译效果
+- 声道数:默认单声道,双声道需要特殊配置
+- 位深度:推荐使用16位深度,与压缩算法兼容性最佳
+
+#### 4.5.4.3 线程安全
+
+- 蓝牙通信:与蓝牙设备通信时,确保线程同步,避免竞争条件
+- 回调处理:代理回调可能在非主线程执行,UI更新需要切换到主线程
+- 队列操作:音频队列操作是线程安全的,但建议在同一线程中操作
+
+#### 4.5.4.4 设备兼容性
+
+- 功能检测:使用前必须检查设备是否支持翻译功能
+- 版本兼容:不同设备版本可能支持的功能有差异
+- 通话状态:通话中无法启动某些翻译模式
+
+#### 4.5.4.5 UI交互建议
+
+- 状态指示:根据模式和状态更新UI,例如启用或禁用按钮
+- 进度显示:长时间翻译操作应显示进度指示
+- 错误提示:为用户提供友好的错误提示信息
+
+--------------
+
+### 4.5.5. 类说明 附录
+
+#### JLTranslateDeviceInfo
+
+`JLTranslateDeviceInfo` 是面对面翻译(左耳+右耳)设备信息类,封装了主/从机的设备属性。
+
+**属性:**
+
+- `role`:设备角色(Unknown=0, Master=1, Slave=2)
+- `location`:物理位置(Unknown=0, Left=1, Right=2)
+- `bleAddress`:BLE 地址(6 bytes)
+- `classicAddress`:经典蓝牙地址(6 bytes)
+- `bleAddressString`:BLE 地址字符串
+- `connectWay`:连接方式(0: BLE, 1: SPP, 3: Gatt Over BR/EDR)
+- `uuid`:设备 UUID(连接后生成)
+- `name`:设备名称
+- `peripheral`:CBPeripheral 对象(连接后设置)
+- `rssi`:信号强度
+- `isConnected`:是否已连接(只读)
+
+**方法:**
+
+- `+deviceWithAdvertisement:rssi:`:从广播数据初始化设备信息
+- `+slaveDeviceWithTwsData:`:从 TWS 状态数据解析从机信息
+
+#### JLTranslateTimeoutPolicy
+
+`JLTranslateTimeoutPolicy` 是面对面翻译(左耳+右耳)超时策略配置类。
+
+**属性:**
+
+- `connectionTimeout`:连接超时时间(默认10秒)
+- `authenticationTimeout`:认证超时时间(默认5秒)
+- `commandResponseTimeout`:命令响应超时时间(默认5秒)
+- `scanSlaveTimeout`:扫描从机超时时间(默认30秒)
+- `recoverTWSTimeout`:TWS 恢复超时时间(默认10秒)
+- `retryCount`:重试次数(默认3次)
+- `retryInterval`:重试间隔(默认1秒)
+
+**方法:**
+
+- `+defaultPolicy`:获取默认策略
+- `-timeoutForType:`:根据类型获取超时时间
+
+#### JLTranslationManager
+
+`JLTranslationManager` 是核心管理类,负责整个翻译功能的协调和管理。它采用代理模式与外部交互,内部集成了多个子组件来处理不同的功能模块。
+
+##### 属性
+
+- `delegate`:翻译回调代理,用于接收翻译和状态信息
+- `simultaneousDelegate`:面对面翻译(左耳+右耳)专属代理,用于接收从机音频和状态事件
+- `cmdMaxTimeOut`:命令最大超时时间(默认10秒)
+- `uuid`:设备的蓝牙UUID(只读)
+- `translateMode`:当前翻译模式(只读)
+- `recordtype`:录音策略,默认是手机端录音
+- `isCalling`:是否在通话中
+- `manager`:设备管理对象(只读)
+- `slaveManager`:同声翻译从机命令管理器(只读);仅在进入同声翻译模式且从机就绪后有效,可用于控制另一只耳机
+- `maxMtu`:单包音频数据(payload)上限(默认 200,OPUS 5 帧 / JLA_V2 210),按编码帧对齐切包,设置后对所有队列生效
+- `strictBleWindow`:严格 BLE 写窗口模式(默认 NO);YES 时窗口不可写则队列按 50ms 轮询等待,NO 时仅告警、由设备缓存额度驱动下发
+- `simultaneousPairKey`:从机设备认证密钥(16字节),nil 表示关闭认证
+- `simultaneousTimeoutPolicy`:面对面翻译(左耳+右耳)超时策略配置,进入模式前设置
+
+##### 方法
+
+###### 1. 初始化
+
+```objc
+- (instancetype)initWithDelegate:(id<JLTranslationManagerDelegate>)delegate 
+                         Manager:(JL_ManagerM *)manager 
+                          Result:(void(^)(BOOL success, NSError *_Nullable err))result;
+```
+
+###### 2. 功能检测接口
+
+- 检查是否支持翻译功能:`- (BOOL)trIsSupportTranslate;`
+- 检查是否通过A2DP播放:`- (BOOL)trIsPlayWithA2dp;`
+- 检查是否正在工作:`- (BOOL)trIsWorking;`
+- 是否支持面对面翻译(左耳+右耳):`- (BOOL)trIsSupportSimultaneousMode;`
+
+###### 3. 模式管理接口
+
+- 获取当前翻译模式:`- (void)trGetCurrentTranslationMode:(JLTranslationManagerGetBlock)block;`
+- 启动翻译模式:`- (void)trStartTranslateMode:(JLTranslateSetMode *)mode Block:(JLTranslationManagerSetBlock)block;`
+- 退出翻译模式:`- (void)trExitMode:(JLTranslationManagerSetBlock)block;`
+
+###### 4. 音频处理接口
+
+- 写入翻译音频:`- (void)trWriteAudio:(JLTranslateAudio *)audio TranslateData:(NSData *)audioData;`
+- 写入翻译音频V2:`- (void)trWriteAudioV2:(JLTranslateAudio *)audio TranslateData:(NSData *)audioData;`
+- 面对面翻译(左耳+右耳)写入从机音频:`- (void)trWriteAudioToSlave:(JLTranslateAudio *)audio TranslateData:(NSData *)audioData;`
+- 发送中继信号:`- (void)trSendIsRelay;`
+
+###### 5. 面对面翻译(左耳+右耳)模式接口
+
+- 进入面对面翻译(左耳+右耳)模式:`- (void)trEnterSimultaneousMode:(void (^ _Nullable)(BOOL success, NSError *_Nullable error))completion;`
+- 退出面对面翻译(左耳+右耳)模式:`- (void)trExitSimultaneousMode:(void (^ _Nullable)(void))completion;`
+- 主机断开兜底:`- (void)trHandleMasterDisconnected;`
+- 暂停面对面翻译(左耳+右耳):`- (void)trPauseSimultaneousMode:(void (^ _Nullable)(BOOL success, NSError *_Nullable error))completion;`
+- 恢复面对面翻译(左耳+右耳):`- (void)trResumeSimultaneousMode:(void (^ _Nullable)(BOOL success, NSError *_Nullable error))completion;`
+
+###### 6. 生命周期管理
+
+- 销毁对象:`- (void)trDestory;`
+
+#### JLTranslateSet
+
+`JLTranslateSet` 是翻译设置协议层,继承自 `ECOneToMorePtl`,负责与设备端的通信协议处理。
+
+##### 属性
+
+- `cmdMaxTime`:命令最大执行时间
+
+##### 核心方法
+
+###### 1. 模式管理
+
+```objc
+// 获取翻译模式
+- (void)cmdGetModeInfo:(JL_ManagerM *)manager Result:(JLTranslateGetModeInfoBlock)result;
+
+// 设置翻译模式
+- (void)cmdSetMode:(JLTranslateSetMode *)mode Manager:(JL_ManagerM *)manager Result:(JLTranslateSetModeBlock)result;
+
+// 通知翻译模式
+- (void)cmdNoteMode:(JLTranslateSetMode *)mode Manager:(JL_ManagerM *)manager;
+```
+
+###### 2. 缓存管理
+
+```objc
+// 获取设备可用缓存
+- (void)cmdCheckCache:(JL_ManagerM *)manager SourceType:(JLTranslateAudioSourceType)type Result:(JLTranslateGetCacheInfoBlock)result;
+```
+
+###### 3. 音频传输
+
+```objc
+// 推送翻译音频
+- (void)cmdPushAudioMode:(JLTranslateAudio *)audio Manager:(JL_ManagerM *)manager;
+```
+
+###### 4. TWS 分离模式
+
+```objc
+// 请求进入 TWS 分离模式
+- (void)cmdEnterTWSSplitMode:(JL_ManagerM *)manager Result:(JLTranslateTWSSplitBlock)result;
+
+// 请求退出 TWS 分离模式
+- (void)cmdExitTWSSplitMode:(JL_ManagerM *)manager Result:(JLTranslateTWSSplitBlock)result;
+
+// 获取 TWS 状态
+- (void)cmdGetTWSState:(JL_ManagerM *)manager Result:(JLTranslateTWSStateBlock)result;
+```
+
+###### 5. 代理回调(JLTranslateSetDelegate)
+
+```objc
+// 翻译模式通知
+- (void)translateNotifyMode:(JLTranslateSetMode *)mode;
+
+// 翻译音频通知
+- (void)translateReceiveAudioMode:(JLTranslateAudio *)mode;
+
+// 翻译缓存
+- (void)translateNoteCacheInfo:(JLTranslateAudioSourceType)sourceType cacheSize:(uint32_t)cacheSize;
+
+// TWS 状态通知
+- (void)translateNotifyTWSState:(BOOL)isConnected roleInfoData:(NSData *)roleInfoData;
+
+// 可选：翻译缓存（携带来源链路管理器，推荐在 TWS 主从双链路场景实现）
+- (void)translateNoteCacheInfo:(JLTranslateAudioSourceType)sourceType
+                     cacheSize:(uint32_t)cacheSize
+                   fromManager:(JL_ManagerM *)manager;
+```
+
+> **双链路注意**:面对面翻译(TWS 主从分离)时,手机同时保持主机、从机两条 BLE 连接,
+> 两条链路的缓存空间各自独立。若只按 `sourceType` 区分,两条链路填入相同 `sourceType`
+> 时会把额度错记到另一条链路的队列上。实现带 `manager` 的重载即可按链路精确分流;
+> 未实现时 SDK 回退到不带 `manager` 的版本。
+
+#### JLTranslateSetMode
+
+`JLTranslateSetMode` 是翻译模式配置类,定义了翻译工作的各种参数。
+
+##### 翻译模式枚举(JLTranslateSetModeType)
+
+- `JLTranslateSetModeTypeIdle = 0x00`:空闲模式
+- `JLTranslateSetModeTypeOnlyRecord = 0x01`:仅录音模式
+- `JLTranslateSetModeTypeRecordTranslate = 0x02`:录音翻译模式
+- `JLTranslateSetModeTypeCallTranslate = 0x03`:通话翻译模式
+- `JLTranslateSetModeTypeAudioTranslate = 0x04`:音频翻译模式
+- `JLTranslateSetModeTypeFaceToFaceTranslate = 0x05`:面对面翻译(手机+耳机)模式
+- `JLTranslateSetModeTypeCallTranslateStereo = 0x06`:通话翻译立体声模式
+- `JLTranslateSetModeTypeCallRecord = 0x07`:通话录音模式
+- `JLTranslateSetModeTypeSimultaneous = 0x08`:面对面翻译(左耳+右耳)模式
+
+##### 属性
+
+- `modeType`:翻译模式类型(默认为空闲模式)
+- `dataType`:音频数据类型(默认为OPUS)
+- `channel`:声道数(默认为1)
+- `sampleRate`:采样率(默认为16000)
+
+##### 方法
+
+- `+ (JLTranslateSetMode *)beObjc:(NSData *)data;`:从数据创建模式对象
+- `- (NSData *)toData;`:将模式对象转换为数据
+
+#### JLTranslateAudio
+
+`JLTranslateAudio` 是音频数据封装类,实现了 `NSCopying` 协议。
+
+##### 属性
+
+- `sourceType`:音频来源类型
+- `audioType`:音频数据类型
+- `count`:包计数,倒序,0为结束包
+- `crc`:音频数据的CRC校验
+- `len`:数据长度
+- `data`:音频数据
+
+#### JLTranslationManagerDelegate
+
+`JLTranslationManagerDelegate` 是翻译管理器的回调协议,定义了翻译过程中的各种状态和数据回调。
+
+##### 必需方法
+
+```objc
+// 初始化成功回调
+- (void)onInitSuccess:(NSString *)uuid;
+
+// 模式变化回调
+- (void)onModeChange:(NSString *)uuid Mode:(JLTranslateSetMode *)mode;
+
+// 接收音频数据回调
+- (void)onReceiveAudioData:(NSString *)uuid AudioData:(JLTranslateAudio *)data;
+
+// 错误回调
+- (void)onError:(NSString *)uuid Error:(NSError *)err;
+```
+
+##### 可选方法
+
+```objc
+// 通话状态回调
+- (void)isOnCalling:(BOOL)isCalling UUID:(NSString *)uuid;
+
+// 音频队列发送完成回调
+- (void)onSendAudioQueueOver:(NSString *)uuid;
+```
+
+#### JLTranslationManagerSimultaneousDelegate
+
+面对面翻译(左耳+右耳)模式专属代理,用于接收从机音频、状态变更和异常事件。
+
+```objc
+@protocol JLTranslationManagerSimultaneousDelegate <NSObject>
+
+@optional
+/// 面对面翻译(左耳+右耳)状态变更
+/// @param manager 翻译管理器
+/// @param state 当前状态
+///   - 0: Idle(空闲)
+///   - 1: Entering(进入中)
+///   - 2: Entered(已进入)
+///   - 3: Exiting(退出中)
+///   - 4: Recovering(TWS 恢复中)
+- (void)translationManager:(JLTranslationManager *)manager simultaneousStateChanged:(NSInteger)state;
+
+/// 从机设备已就绪(连接 + 配对 + 获取设备信息完成)
+/// @param manager 翻译管理器
+/// @param slave 从机设备信息
+- (void)translationManager:(JLTranslationManager *)manager slaveDidReady:(JLTranslateDeviceInfo *)slave;
+
+/// 从机设备断开
+/// @param manager 翻译管理器
+/// @param slave 从机设备信息
+/// @param error 断开原因(正常断开时为 nil,退出流程中的断开不会触发此回调)
+- (void)translationManager:(JLTranslationManager *)manager slaveDidDisconnect:(JLTranslateDeviceInfo *)slave error:(nullable NSError *)error;
+
+/// 面对面翻译(左耳+右耳)发生错误
+/// @param manager 翻译管理器
+/// @param error 错误信息
+- (void)translationManager:(JLTranslationManager *)manager simultaneousDidFail:(NSError *)error;
+
+/// 收到从机音频数据(面对面翻译(左耳+右耳)模式下)
+/// @param manager 翻译管理器
+/// @param audio 从机音频数据
+- (void)translationManager:(JLTranslationManager *)manager didReceiveSlaveAudio:(JLTranslateAudio *)audio;
+
+@end
+```
+
+**代理实现示例(Swift):**
+
+```swift
+// MARK: - JLTranslationManagerSimultaneousDelegate
+
+extension TranslateVM: JLTranslationManagerSimultaneousDelegate {
+
+    /// 状态变更回调
+    func translationManager(_ manager: JLTranslationManager, simultaneousStateChanged state: Int) {
+        print("面对面翻译(左耳+右耳)状态变更: \(state)")
+        // 0=Idle, 1=Entering, 2=Entered, 3=Exiting, 4=Recovering
+    }
+
+    /// 从机就绪回调
+    func translationManager(_ manager: JLTranslationManager, slaveDidReady slave: JLTranslateDeviceInfo) {
+        print("从机已就绪: \(slave.uuid ?? "")")
+        // 可以在此初始化从机音频处理器
+    }
+
+    /// 从机断开回调(退出流程中的断开不会触发)
+    func translationManager(_ manager: JLTranslationManager, slaveDidDisconnect slave: JLTranslateDeviceInfo, error: Error?) {
+        let msg = "从机断开: \(error?.localizedDescription ?? "未知错误")"
+        print(msg)
+        // 非退出流程的异常断开,需要提示用户
+    }
+
+    /// 收到从机音频数据
+    func translationManager(_ manager: JLTranslationManager, didReceiveSlaveAudio audio: JLTranslateAudio) {
+        print("收到从机音频: sourceType=\(audio.sourceType.rawValue), 长度=\(audio.data.count)")
+        // 送入从机音频处理流水线
+        handleSlaveSimultaneousAudio(audio)
+    }
+
+    /// 面对面翻译(左耳+右耳)错误回调
+    func translationManager(_ manager: JLTranslationManager, simultaneousDidFail error: Error) {
+        print("面对面翻译(左耳+右耳)错误: \(error.localizedDescription)")
+        // 退出面对面翻译(左耳+右耳)模式
+        exitSimultaneousMode {}
+    }
+}
+```
+
+#### 错误处理和状态码
+
+##### JLTranslateSetResultType 翻译设置结果类型
+
+- `JLTranslateSetResultTypeSuccess = 0x00`:操作成功
+- `JLTranslateSetResultTypeSameMode = 0x01`:模式相同,无需切换
+- `JLTranslateSetResultTypeParamErr = 0x02`:参数错误
+- `JLTranslateSetResultTypeCall = 0x03`:设备正在通话中
+- `JLTranslateSetResultTypeAudioPlaying = 0x04`:音频正在播放中
+- `JLTranslateSetResultTypeBusy = 0x05`:系统繁忙
+- `JLTranslateSetResultTypeFail = 0x06`:操作失败
+
+
+##### JLTranslateRecordType 录音策略类型
+
+- `JLTranslateRecordByPhone = 0x00`:手机端录音
+- `JLTranslateRecordByDevice = 0x01`:设备端录音
+
+#### 下发队列监控(只读)
+
+`JLTranslationManager (QueueStats)` 用于观察翻译音频下发队列的积压与设备缓存额度,可辅助排查「译文慢 / 丢 / 卡」问题。该能力只读,不改变任何发送时序。
+
+##### JLTranslateQueueKind 队列类型
+
+- `JLTranslateQueueKindCache = 0`:缓存额度队列(V1),按设备剩余缓存发送
+- `JLTranslateQueueKindRealTime`:实时队列(V2),按播放时长节拍发送
+
+##### JLTranslateQueueLinkRole 链路角色
+
+- `JLTranslateQueueLinkRoleMaster = 0`:主机 / 主链路
+- `JLTranslateQueueLinkRoleSlave`:从机 / 从链路(同声翻译)
+- `JLTranslateQueueLinkRoleRealTime`:实时队列(V2)
+
+##### trQueueStatsSnapshot
+
+返回当前所有下发队列的快照,每个 `JLTranslateQueueStats` 描述一条队列:
+
+| 属性 | 说明 |
+|------|------|
+| `kind` | 缓存队列或实时队列 |
+| `linkRole` | 主机链路 / 从机链路 / 实时队列 |
+| `sourceType` | 音频来源类型;实时队列按该字段分组,通话翻译会得到上行、下行两条 |
+| `pendingBytes` / `pendingPackets` | 队列内待发字节数 / 待发分包数 |
+| `creditBytes` | 设备剩余缓存额度 |
+| `queryInFlight` | 额度查询是否在途 |
+| `lastQueryRequestAt` / `lastQueryResponseAt` / `lastCreditNotifyAt` | 最近请求、应答、设备推送时刻 |
+| `queryTimeoutCount` | 查询超时累计次数 |
+| `waitingForBleWindow` / `lastWindowWaitDuration` | 是否在等待发送窗口及最近一次等待时长 |
+| `lastSendAt` | 最近一包出队时刻 |
+
+- 时间字段为 `CFAbsoluteTime`,`0` 表示暂无记录。
+- 可安全地按 1 Hz 轮询;内部仅短暂加锁读取。
+- 只有实际参与下发的队列才会出现在快照中,未开始翻译时返回空数组。
+
+##### trQueryCacheForSourceType:completion:
+
+查询指定来源类型在设备端的剩余缓存额度,仅用于监控展示,不参与发送流控。
+
+- 同一来源已有查询在途时会复用该请求。
+- 2 秒内未收到有效应答按超时回调,`success` 为 `NO`,`cacheSize` 为最近一次已知额度(无记录为 `0`)。
+- 超时或失败不影响音频发送;迟到的应答仍会刷新额度。
+
+```objc
+NSArray<JLTranslateQueueStats *> *stats = [manager trQueueStatsSnapshot];
+for (JLTranslateQueueStats *item in stats) {
+    NSLog(@"kind:%ld pending:%u credit:%u",
+          (long)item.kind, item.pendingBytes, item.creditBytes);
+}
+
+[manager trQueryCacheForSourceType:JLTranslateAudioTypeESCOUp
+                        completion:^(BOOL success, uint32_t cacheSize) {
+    NSLog(@"success:%d credit:%u", success, cacheSize);
+}];
+```

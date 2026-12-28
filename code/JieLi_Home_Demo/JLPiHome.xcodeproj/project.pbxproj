@@ -7,7 +7,13 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
-		1CA29E346DB90AF376A91819 /* JLLogHelper.xcframework in Frameworks */ = {isa = PBXBuildFile; fileRef = 675878AEBCED40DACDC03B8D /* JLLogHelper.xcframework */; settings = {ATTRIBUTES = (Required, ); }; };
+		028965B7837FFAC0FC18FF59 /* TransportView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6466406242C65BABFF3B30B0 /* TransportView.swift */; };
+		03DE5898BF848B2348B0A05F /* DebugBasicViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = D6E96012A8B86A305E567D08 /* DebugBasicViewController.swift */; };
+		0ABD68CB46F71664080CF5D5 /* UpgradeCell.swift in Sources */ = {isa = PBXBuildFile; fileRef = 857CDB35E7E7E356AB2C9C36 /* UpgradeCell.swift */; };
+		0C8CB9ADB8B845F5118FEAE2 /* JLBmpConvertKit.xcframework in Frameworks */ = {isa = PBXBuildFile; fileRef = 95F1CEB28DCE0EFFACCE35C2 /* JLBmpConvertKit.xcframework */; settings = {ATTRIBUTES = (Required, ); }; };
+		0D43ED18C31976375BD5E6CB /* AppAboutVC.swift in Sources */ = {isa = PBXBuildFile; fileRef = EE5C53B71F21E69DF59391BF /* AppAboutVC.swift */; };
+		111950E1592B8FD7B92B7F0D /* JLPackageResKit.xcframework in Embed Frameworks */ = {isa = PBXBuildFile; fileRef = A3B48614D89494F8748E2A00 /* JLPackageResKit.xcframework */; settings = {ATTRIBUTES = (CodeSignOnCopy, ); }; };
+		1A9F9134FD66778089946139 /* JL_BLEKit.xcframework in Frameworks */ = {isa = PBXBuildFile; fileRef = 52DD7F9D07B55AE71DB008F5 /* JL_BLEKit.xcframework */; settings = {ATTRIBUTES = (Required, ); }; };
 		1D036C6E2DEEE92B009C1369 /* ProtectPreviewVC.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1D036C6D2DEEE92B009C1369 /* ProtectPreviewVC.swift */; };
 		1D036C702DEEF0D3009C1369 /* ProtectUpdateVC.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1D036C6F2DEEF0D3009C1369 /* ProtectUpdateVC.swift */; };
 		1D05644D246E326B00CEDF6C /* LocalMusicVC.m in Sources */ = {isa = PBXBuildFile; fileRef = 1D05644B246E326B00CEDF6C /* LocalMusicVC.m */; };
@@ -110,10 +116,6 @@
 		1D57223C2ECF136700E80750 /* LancerAudioFormatCell.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1D57223B2ECF136700E80750 /* LancerAudioFormatCell.swift */; };
 		1D57223F2ECF184800E80750 /* JLAudioFormatModel.m in Sources */ = {isa = PBXBuildFile; fileRef = 1D57223E2ECF184800E80750 /* JLAudioFormatModel.m */; };
 		1D5722412ECF1BA800E80750 /* AlertLoginView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1D5722402ECF1BA800E80750 /* AlertLoginView.swift */; };
-		1D5DA7BA28FD450A00A398EA /* DebugFuncsViewController.m in Sources */ = {isa = PBXBuildFile; fileRef = 1D5DA7B928FD450A00A398EA /* DebugFuncsViewController.m */; };
-		1D5DA7C028FD470700A398EA /* JLShareLogViewController.m in Sources */ = {isa = PBXBuildFile; fileRef = 1D5DA7BD28FD470600A398EA /* JLShareLogViewController.m */; };
-		1D5DA7C128FD470700A398EA /* JLShareDetailViewController.m in Sources */ = {isa = PBXBuildFile; fileRef = 1D5DA7BE28FD470600A398EA /* JLShareDetailViewController.m */; };
-		1D5DA7C428FD484400A398EA /* TipsDeleteView.m in Sources */ = {isa = PBXBuildFile; fileRef = 1D5DA7C228FD484400A398EA /* TipsDeleteView.m */; };
 		1D5E6CB024AEC52100F68B7C /* CoreLocation.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 1D5E6CA924AEC52100F68B7C /* CoreLocation.framework */; };
 		1D5E6CB224AEC52100F68B7C /* libc++.tbd in Frameworks */ = {isa = PBXBuildFile; fileRef = 1D5E6CAB24AEC52100F68B7C /* libc++.tbd */; };
 		1D5E6CB424AEC52200F68B7C /* SystemConfiguration.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 1D5E6CAD24AEC52100F68B7C /* SystemConfiguration.framework */; };
@@ -131,8 +133,6 @@
 		1D6A29102B19C7F500A484CD /* FileLoadView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1D6A290E2B19C7F500A484CD /* FileLoadView.swift */; };
 		1D6A29122B19C82200A484CD /* Colors.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1D6A29112B19C82200A484CD /* Colors.swift */; };
 		1D719AF52850370800853D3F /* ShackHandler.m in Sources */ = {isa = PBXBuildFile; fileRef = 1D719AE92850370800853D3F /* ShackHandler.m */; };
-		1D719AF62850370800853D3F /* AppAboutVC.m in Sources */ = {isa = PBXBuildFile; fileRef = 1D719AEB2850370800853D3F /* AppAboutVC.m */; };
-		1D719AF72850370800853D3F /* AppAboutVC.xib in Resources */ = {isa = PBXBuildFile; fileRef = 1D719AEC2850370800853D3F /* AppAboutVC.xib */; };
 		1D719AF82850370800853D3F /* UserProfileVC.m in Sources */ = {isa = PBXBuildFile; fileRef = 1D719AEE2850370800853D3F /* UserProfileVC.m */; };
 		1D719AF92850370800853D3F /* UserProfileVC.xib in Resources */ = {isa = PBXBuildFile; fileRef = 1D719AEF2850370800853D3F /* UserProfileVC.xib */; };
 		1D719AFA2850370800853D3F /* PrivacyPolicyVC.m in Sources */ = {isa = PBXBuildFile; fileRef = 1D719AF22850370800853D3F /* PrivacyPolicyVC.m */; };
@@ -203,18 +203,8 @@
 		1D82673C2E3A1C710078EF45 /* TraBottomDeleteView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1D82673B2E3A1C710078EF45 /* TraBottomDeleteView.swift */; };
 		1D82D587248B6DB900E5C6AB /* BezierView.m in Sources */ = {isa = PBXBuildFile; fileRef = 1D82D585248B6DB900E5C6AB /* BezierView.m */; };
 		1D82D58A248B6DF600E5C6AB /* EQDefaultCache.m in Sources */ = {isa = PBXBuildFile; fileRef = 1D82D588248B6DF600E5C6AB /* EQDefaultCache.m */; };
-		1D85AFF72473777C006E94A2 /* UpgradeVC.m in Sources */ = {isa = PBXBuildFile; fileRef = 1D85AFF52473777C006E94A2 /* UpgradeVC.m */; };
-		1D85AFF82473777C006E94A2 /* UpgradeVC.xib in Resources */ = {isa = PBXBuildFile; fileRef = 1D85AFF62473777C006E94A2 /* UpgradeVC.xib */; };
-		1D85AFFC24737A64006E94A2 /* UpgradeCell.m in Sources */ = {isa = PBXBuildFile; fileRef = 1D85AFFA24737A64006E94A2 /* UpgradeCell.m */; };
-		1D85AFFD24737A64006E94A2 /* UpgradeCell.xib in Resources */ = {isa = PBXBuildFile; fileRef = 1D85AFFB24737A64006E94A2 /* UpgradeCell.xib */; };
-		1D85B00024738428006E94A2 /* UpgradeTipsView.m in Sources */ = {isa = PBXBuildFile; fileRef = 1D85AFFF24738428006E94A2 /* UpgradeTipsView.m */; };
-		1D85B004247390FD006E94A2 /* TransportView.m in Sources */ = {isa = PBXBuildFile; fileRef = 1D85B003247390FD006E94A2 /* TransportView.m */; };
-		1D85B0062473910B006E94A2 /* TransportView.xib in Resources */ = {isa = PBXBuildFile; fileRef = 1D85B0052473910B006E94A2 /* TransportView.xib */; };
-		1D85B0092473AFA0006E94A2 /* FinishTipsView.m in Sources */ = {isa = PBXBuildFile; fileRef = 1D85B0082473AFA0006E94A2 /* FinishTipsView.m */; };
-		1D85B00B2473AFAE006E94A2 /* FinishTipsView.xib in Resources */ = {isa = PBXBuildFile; fileRef = 1D85B00A2473AFAE006E94A2 /* FinishTipsView.xib */; };
 		1D86EE822D2E584300DA797B /* NSObjectSafe.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 1D86EE802D2E56D700DA797B /* NSObjectSafe.framework */; };
 		1D86EE832D2E584300DA797B /* NSObjectSafe.framework in Embed Frameworks */ = {isa = PBXBuildFile; fileRef = 1D86EE802D2E56D700DA797B /* NSObjectSafe.framework */; settings = {ATTRIBUTES = (CodeSignOnCopy, RemoveHeadersOnCopy, ); }; };
-		1D8CF2082967AC0400CB3C3A /* KvoManager.m in Sources */ = {isa = PBXBuildFile; fileRef = 1D8CF2072967AC0400CB3C3A /* KvoManager.m */; };
 		1D8EE1F72E03BC2F00D2824C /* VIE4.jpg in Resources */ = {isa = PBXBuildFile; fileRef = 1D8EE1F62E03BC2F00D2824C /* VIE4.jpg */; };
 		1D8EE1F82E03BC2F00D2824C /* VIE1.jpg in Resources */ = {isa = PBXBuildFile; fileRef = 1D8EE1F32E03BC2F00D2824C /* VIE1.jpg */; };
 		1D8EE1F92E03BC2F00D2824C /* VIE0.jpg in Resources */ = {isa = PBXBuildFile; fileRef = 1D8EE1F22E03BC2F00D2824C /* VIE0.jpg */; };
@@ -312,7 +302,6 @@
 		1DCA1F8F2875846100F73BDF /* SelectFitterView.m in Sources */ = {isa = PBXBuildFile; fileRef = 1DCA1F8E2875846100F73BDF /* SelectFitterView.m */; };
 		1DCA1FB22876E4D800F73BDF /* DbTest.m in Sources */ = {isa = PBXBuildFile; fileRef = 1DCA1FB12876E4D800F73BDF /* DbTest.m */; };
 		1DCA1FB82876E62400F73BDF /* DFUnits.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 4A13CCBE246BDA1600BEE488 /* DFUnits.framework */; };
-		1DD0F17D2B2052F600B66012 /* ShowSelectAlbumView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1DD0F17C2B2052F600B66012 /* ShowSelectAlbumView.swift */; };
 		1DD40E032910EE8F004C1555 /* CustomerSender.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1D7EDC7B28F8EA8700CC7948 /* CustomerSender.swift */; };
 		1DD4DB2A2DE49C1B00367BC7 /* TimeHeaderView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1DD4DB292DE49C1B00367BC7 /* TimeHeaderView.swift */; };
 		1DD4DB2E2DE5594600367BC7 /* LanguageSelect.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1DD4DB2D2DE5594600367BC7 /* LanguageSelect.swift */; };
@@ -332,14 +321,12 @@
 		1DDE222E2AA7164600BB8EFD /* MultiLinksTbCell.m in Sources */ = {isa = PBXBuildFile; fileRef = 1DDE222D2AA7164600BB8EFD /* MultiLinksTbCell.m */; };
 		1DE30AD428814CA90030D45B /* FitStepOneVC.m in Sources */ = {isa = PBXBuildFile; fileRef = 1DE30AD328814CA90030D45B /* FitStepOneVC.m */; };
 		1DE30AD828814CD30030D45B /* FitStepTwoVC.m in Sources */ = {isa = PBXBuildFile; fileRef = 1DE30AD728814CD30030D45B /* FitStepTwoVC.m */; };
-		1DE45E1F28F3B74500BB7AD2 /* CustomerCmdViewController.m in Sources */ = {isa = PBXBuildFile; fileRef = 1DE45E1E28F3B74500BB7AD2 /* CustomerCmdViewController.m */; };
 		1DE9C4CE287026B90017E40A /* DhaWriteTipsView.m in Sources */ = {isa = PBXBuildFile; fileRef = 1DE9C4CD287026B90017E40A /* DhaWriteTipsView.m */; };
 		1DE9C4E828728B060017E40A /* DhaSqlite.m in Sources */ = {isa = PBXBuildFile; fileRef = 1DE9C4E728728B060017E40A /* DhaSqlite.m */; };
 		1DEA784424CFFCF600C752F0 /* libz.tbd in Frameworks */ = {isa = PBXBuildFile; fileRef = 1DEA783C24CFFCF600C752F0 /* libz.tbd */; };
 		1DEA784524CFFCF600C752F0 /* libbz2.tbd in Frameworks */ = {isa = PBXBuildFile; fileRef = 1DEA784024CFFCF600C752F0 /* libbz2.tbd */; };
-		1DEA785928F2D0EE00B0297C /* DebugBasicViewController.m in Sources */ = {isa = PBXBuildFile; fileRef = 1DEA785828F2D0EE00B0297C /* DebugBasicViewController.m */; };
 		1DEABF7D24E137C7002F3FCD /* Theme.bundle in Resources */ = {isa = PBXBuildFile; fileRef = 1DEABF7C24E137C6002F3FCD /* Theme.bundle */; };
-		1DEC96E92B1F00F000CAF37E /* ColorScreenSetVC.m in Sources */ = {isa = PBXBuildFile; fileRef = 1DEC96E82B1F00F000CAF37E /* ColorScreenSetVC.m */; };
+		1DEC96E92B1F00F000CAF37E /* ColorScreenSetVC.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1DEC96E82B1F00F000CAF37E /* ColorScreenSetVC.swift */; };
 		1DEC96EB2B1F017800CAF37E /* ScreenLightSetView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1DEC96EA2B1F017800CAF37E /* ScreenLightSetView.swift */; };
 		1DEC96ED2B1F083900CAF37E /* ScreenProtectSet.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1DEC96EC2B1F083900CAF37E /* ScreenProtectSet.swift */; };
 		1DEE9670287FC2A0002C919C /* Bugly.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 1DEE966E287FC29F002C919C /* Bugly.framework */; };
@@ -357,16 +344,13 @@
 		1DF02E2E2851E915000D616E /* LanguageViewController.xib in Resources */ = {isa = PBXBuildFile; fileRef = 1DF02E292851E915000D616E /* LanguageViewController.xib */; };
 		1DF02E332851E924000D616E /* ProductInstructionsVC.xib in Resources */ = {isa = PBXBuildFile; fileRef = 1DF02E312851E924000D616E /* ProductInstructionsVC.xib */; };
 		1DF02E342851E924000D616E /* ProductInstructionsVC.m in Sources */ = {isa = PBXBuildFile; fileRef = 1DF02E322851E924000D616E /* ProductInstructionsVC.m */; };
-		1DF76111247B943A00568719 /* UTipsView.m in Sources */ = {isa = PBXBuildFile; fileRef = 1DF76110247B943A00568719 /* UTipsView.m */; };
-		1DF76113247B944600568719 /* UTipsView.xib in Resources */ = {isa = PBXBuildFile; fileRef = 1DF76112247B944600568719 /* UTipsView.xib */; };
+		1DFE25E82F76818300324860 /* DebugSettingVC.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1DFE25E72F76818300324860 /* DebugSettingVC.swift */; };
 		1DFF8EF62E70256100D20A75 /* FaceToFaceRecordVC.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1DFF8EF52E70256100D20A75 /* FaceToFaceRecordVC.swift */; };
 		1DFF8EF82E7025D700D20A75 /* FaceToFaceRecordViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1DFF8EF72E7025D700D20A75 /* FaceToFaceRecordViewModel.swift */; };
-		1E8F8A22FAC9F8582561727E /* JL_AdvParse.xcframework in Frameworks */ = {isa = PBXBuildFile; fileRef = 88524A03D9C381FA5504D87B /* JL_AdvParse.xcframework */; settings = {ATTRIBUTES = (Required, ); }; };
+		1E9C8AD0850455E6B3D81446 /* JLDialUnit.xcframework in Embed Frameworks */ = {isa = PBXBuildFile; fileRef = 2CE63061BFF5F73A7629AFDC /* JLDialUnit.xcframework */; settings = {ATTRIBUTES = (CodeSignOnCopy, ); }; };
+		20C5AC6597E95F236653AD00 /* CSTokenManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = C9C4FF7959BA012371AE1D03 /* CSTokenManager.swift */; };
 		22240BCE2580BDE5002F741E /* ac695x_soundbox_json.txt in Resources */ = {isa = PBXBuildFile; fileRef = 22240BCC2580BDE4002F741E /* ac695x_soundbox_json.txt */; };
 		22337AD924976ED500078665 /* User_Http.m in Sources */ = {isa = PBXBuildFile; fileRef = 22337AD824976ED500078665 /* User_Http.m */; };
-		2234E04C247665A800CC4F6D /* ReNameView.m in Sources */ = {isa = PBXBuildFile; fileRef = 2234E04A247665A800CC4F6D /* ReNameView.m */; };
-		2234E04D247665A800CC4F6D /* ReNameView.xib in Resources */ = {isa = PBXBuildFile; fileRef = 2234E04B247665A800CC4F6D /* ReNameView.xib */; };
-		2234E051247667CE00CC4F6D /* MofifyNameAlert.m in Sources */ = {isa = PBXBuildFile; fileRef = 2234E04F247667CD00CC4F6D /* MofifyNameAlert.m */; };
 		2234E054247DF7FE00CC4F6D /* ElasticHandler.m in Sources */ = {isa = PBXBuildFile; fileRef = 2234E053247DF7FE00CC4F6D /* ElasticHandler.m */; };
 		2234E058247E4BD100CC4F6D /* NoNetView.m in Sources */ = {isa = PBXBuildFile; fileRef = 2234E057247E4BD100CC4F6D /* NoNetView.m */; };
 		223D773D254124C0009F3527 /* search_fm.gif in Resources */ = {isa = PBXBuildFile; fileRef = 223D773B254124C0009F3527 /* search_fm.gif */; };
@@ -418,13 +402,11 @@
 		22C4F822248650E000064810 /* IACircularSliderTrackLayer.m in Sources */ = {isa = PBXBuildFile; fileRef = 22C4F81F248650E000064810 /* IACircularSliderTrackLayer.m */; };
 		22C4F82C248674B200064810 /* EQCell.m in Sources */ = {isa = PBXBuildFile; fileRef = 22C4F82A248674B200064810 /* EQCell.m */; };
 		22C4F82D248674B200064810 /* EQCell.xib in Resources */ = {isa = PBXBuildFile; fileRef = 22C4F82B248674B200064810 /* EQCell.xib */; };
-		24FFDBB6E7441640670720B4 /* JL_AdvParse.xcframework in Embed Frameworks */ = {isa = PBXBuildFile; fileRef = 88524A03D9C381FA5504D87B /* JL_AdvParse.xcframework */; settings = {ATTRIBUTES = (CodeSignOnCopy, ); }; };
-		254BB9D0E1D1486CAA356970 /* JL_BLEKit.xcframework in Embed Frameworks */ = {isa = PBXBuildFile; fileRef = 3B7AB5C03D8F4D810231FA53 /* JL_BLEKit.xcframework */; settings = {ATTRIBUTES = (CodeSignOnCopy, ); }; };
-		2A0BF92CC2780592CDC33B95 /* JLDialUnit.xcframework in Embed Frameworks */ = {isa = PBXBuildFile; fileRef = D3BC3BD8E339BFE3B2AF8F59 /* JLDialUnit.xcframework */; settings = {ATTRIBUTES = (CodeSignOnCopy, ); }; };
-		34B3EF30F265A86DF8F22F5D /* JL_OTALib.xcframework in Frameworks */ = {isa = PBXBuildFile; fileRef = D45C4E0D233CF44C9E9B5A4F /* JL_OTALib.xcframework */; settings = {ATTRIBUTES = (Required, ); }; };
-		36B74D24BA045F0DF4142F58 /* JLDialUnit.xcframework in Embed Frameworks */ = {isa = PBXBuildFile; fileRef = D3BC3BD8E339BFE3B2AF8F59 /* JLDialUnit.xcframework */; settings = {ATTRIBUTES = (CodeSignOnCopy, ); }; };
-		3B4A9EF324D11AAB2848ADC7 /* JLPackageResKit.xcframework in Embed Frameworks */ = {isa = PBXBuildFile; fileRef = FA7FB6FB73FE7DB1F8E0242B /* JLPackageResKit.xcframework */; settings = {ATTRIBUTES = (CodeSignOnCopy, ); }; };
-		43E1B3E1FCE93BEABB9FA742 /* JL_OTALib.xcframework in Frameworks */ = {isa = PBXBuildFile; fileRef = D45C4E0D233CF44C9E9B5A4F /* JL_OTALib.xcframework */; settings = {ATTRIBUTES = (Required, ); }; };
+		2FE077C2511C156E7029E0CE /* JLLogHelper.xcframework in Embed Frameworks */ = {isa = PBXBuildFile; fileRef = AE7887AC3A129609425FA8BD /* JLLogHelper.xcframework */; settings = {ATTRIBUTES = (CodeSignOnCopy, ); }; };
+		39193BA58F63E3434C9D3DBB /* UpgradeTipsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = DB940E1A5987444B4BCBBCDE /* UpgradeTipsView.swift */; };
+		3FCF31FED08B6600824925F9 /* JL_BLEKit.xcframework in Frameworks */ = {isa = PBXBuildFile; fileRef = 52DD7F9D07B55AE71DB008F5 /* JL_BLEKit.xcframework */; settings = {ATTRIBUTES = (Required, ); }; };
+		40FE44D895FB91F7F84849B7 /* OTATipsStyle.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5076DC12EDD1E205CA55B111 /* OTATipsStyle.swift */; };
+		49B78FA3022626523D9DC9D4 /* JLPackageResKit.xcframework in Frameworks */ = {isa = PBXBuildFile; fileRef = A3B48614D89494F8748E2A00 /* JLPackageResKit.xcframework */; settings = {ATTRIBUTES = (Required, ); }; };
 		4A04354424C7E5F900872D54 /* ac696x_soundbox_json.txt in Resources */ = {isa = PBXBuildFile; fileRef = 4A04354324C7E5F900872D54 /* ac696x_soundbox_json.txt */; };
 		4A04357B24C82EF400872D54 /* RSColorFunctions.m in Sources */ = {isa = PBXBuildFile; fileRef = 4A04354D24C82EF400872D54 /* RSColorFunctions.m */; };
 		4A04357C24C82EF400872D54 /* RSGenerateOperation.m in Sources */ = {isa = PBXBuildFile; fileRef = 4A04354E24C82EF400872D54 /* RSGenerateOperation.m */; };
@@ -520,26 +502,33 @@
 		4ACC3F96246F8F9F009CD850 /* FMPickView.m in Sources */ = {isa = PBXBuildFile; fileRef = 4ACC3F92246F8F9F009CD850 /* FMPickView.m */; };
 		4ACC3F99246FE67F009CD850 /* DeviceChangeModel.m in Sources */ = {isa = PBXBuildFile; fileRef = 4ACC3F98246FE67F009CD850 /* DeviceChangeModel.m */; };
 		4AE208562473E7400060473A /* WebKit.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 4AE208552473E73F0060473A /* WebKit.framework */; };
-		4F6439E2C3FB880C3753D79E /* JLPackageResKit.xcframework in Frameworks */ = {isa = PBXBuildFile; fileRef = FA7FB6FB73FE7DB1F8E0242B /* JLPackageResKit.xcframework */; settings = {ATTRIBUTES = (Required, ); }; };
-		620B205563DA6D5B626F4277 /* JLBmpConvertKit.xcframework in Frameworks */ = {isa = PBXBuildFile; fileRef = 1047445FBF848FE60CC551DE /* JLBmpConvertKit.xcframework */; settings = {ATTRIBUTES = (Required, ); }; };
-		6255C9FFDED780988BE2434D /* JL_HashPair.xcframework in Frameworks */ = {isa = PBXBuildFile; fileRef = A2A448CD3FF323CD497EF551 /* JL_HashPair.xcframework */; settings = {ATTRIBUTES = (Required, ); }; };
-		6A11E370937480711392F725 /* JLBmpConvertKit.xcframework in Embed Frameworks */ = {isa = PBXBuildFile; fileRef = 1047445FBF848FE60CC551DE /* JLBmpConvertKit.xcframework */; settings = {ATTRIBUTES = (CodeSignOnCopy, ); }; };
-		6A67832370FCF8DF393EB36B /* JL_AdvParse.xcframework in Embed Frameworks */ = {isa = PBXBuildFile; fileRef = 88524A03D9C381FA5504D87B /* JL_AdvParse.xcframework */; settings = {ATTRIBUTES = (CodeSignOnCopy, ); }; };
-		702590DF86D2F35B714B7238 /* JLLogHelper.xcframework in Frameworks */ = {isa = PBXBuildFile; fileRef = 675878AEBCED40DACDC03B8D /* JLLogHelper.xcframework */; settings = {ATTRIBUTES = (Required, ); }; };
-		729C06451DA7CC3EC147C5E1 /* JL_HashPair.xcframework in Embed Frameworks */ = {isa = PBXBuildFile; fileRef = A2A448CD3FF323CD497EF551 /* JL_HashPair.xcframework */; settings = {ATTRIBUTES = (CodeSignOnCopy, ); }; };
-		7B49D9BED6107F822DE282BE /* JLBmpConvertKit.xcframework in Embed Frameworks */ = {isa = PBXBuildFile; fileRef = 1047445FBF848FE60CC551DE /* JLBmpConvertKit.xcframework */; settings = {ATTRIBUTES = (CodeSignOnCopy, ); }; };
-		7EEDE2483B67A79673941D08 /* JL_BLEKit.xcframework in Frameworks */ = {isa = PBXBuildFile; fileRef = 3B7AB5C03D8F4D810231FA53 /* JL_BLEKit.xcframework */; settings = {ATTRIBUTES = (Required, ); }; };
-		854D73D32DC0ACE8C8B5F6F3 /* JL_OTALib.xcframework in Embed Frameworks */ = {isa = PBXBuildFile; fileRef = D45C4E0D233CF44C9E9B5A4F /* JL_OTALib.xcframework */; settings = {ATTRIBUTES = (CodeSignOnCopy, ); }; };
-		8A7AAF6FE8EF47584ED6D31C /* JLBmpConvertKit.xcframework in Frameworks */ = {isa = PBXBuildFile; fileRef = 1047445FBF848FE60CC551DE /* JLBmpConvertKit.xcframework */; settings = {ATTRIBUTES = (Required, ); }; };
-		968EF348E811654BBF259D2B /* JL_BLEKit.xcframework in Embed Frameworks */ = {isa = PBXBuildFile; fileRef = 3B7AB5C03D8F4D810231FA53 /* JL_BLEKit.xcframework */; settings = {ATTRIBUTES = (CodeSignOnCopy, ); }; };
-		A09CDF9D2EC0BA78A131DE91 /* JLDialUnit.xcframework in Frameworks */ = {isa = PBXBuildFile; fileRef = D3BC3BD8E339BFE3B2AF8F59 /* JLDialUnit.xcframework */; settings = {ATTRIBUTES = (Required, ); }; };
-		A29F1F971F3FB6E567D21347 /* JLDialUnit.xcframework in Frameworks */ = {isa = PBXBuildFile; fileRef = D3BC3BD8E339BFE3B2AF8F59 /* JLDialUnit.xcframework */; settings = {ATTRIBUTES = (Required, ); }; };
-		A5BD1990BE6C2B8FFEB089AD /* JLLogHelper.xcframework in Embed Frameworks */ = {isa = PBXBuildFile; fileRef = 675878AEBCED40DACDC03B8D /* JLLogHelper.xcframework */; settings = {ATTRIBUTES = (CodeSignOnCopy, ); }; };
-		A9251430C419CBD2959BE616 /* JLPackageResKit.xcframework in Frameworks */ = {isa = PBXBuildFile; fileRef = FA7FB6FB73FE7DB1F8E0242B /* JLPackageResKit.xcframework */; settings = {ATTRIBUTES = (Required, ); }; };
+		4BF26FBB716D77C66E8B3222 /* JLPackageResKit.xcframework in Frameworks */ = {isa = PBXBuildFile; fileRef = A3B48614D89494F8748E2A00 /* JLPackageResKit.xcframework */; settings = {ATTRIBUTES = (Required, ); }; };
+		514DB222A89ED7C0E83084B6 /* JL_OTALib.xcframework in Frameworks */ = {isa = PBXBuildFile; fileRef = 4DE977F50A5F7ED8022C8C3F /* JL_OTALib.xcframework */; settings = {ATTRIBUTES = (Required, ); }; };
+		5544A4A4E1A53A68C5F6D380 /* JL_AdvParse.xcframework in Frameworks */ = {isa = PBXBuildFile; fileRef = 481A6C82BEC623A8E8F96564 /* JL_AdvParse.xcframework */; settings = {ATTRIBUTES = (Required, ); }; };
+		56AF432D598536574BFCA3D9 /* TipsDeleteView.swift in Sources */ = {isa = PBXBuildFile; fileRef = DEAE3DE5ED576A529689B30B /* TipsDeleteView.swift */; };
+		61F43B5C63758D2C903B943B /* UpgradeVC.swift in Sources */ = {isa = PBXBuildFile; fileRef = AAA18C566E0015C9232274FE /* UpgradeVC.swift */; };
+		63C42F418CE6A6E9CA329438 /* JL_OTALib.xcframework in Embed Frameworks */ = {isa = PBXBuildFile; fileRef = 4DE977F50A5F7ED8022C8C3F /* JL_OTALib.xcframework */; settings = {ATTRIBUTES = (CodeSignOnCopy, ); }; };
+		718056BD9B205C67BE97E464 /* JLShareLogViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = A86FF00B51AADC004BEBC5E1 /* JLShareLogViewController.swift */; };
+		7617336537B0B7F04634EC22 /* JL_OTALib.xcframework in Embed Frameworks */ = {isa = PBXBuildFile; fileRef = 4DE977F50A5F7ED8022C8C3F /* JL_OTALib.xcframework */; settings = {ATTRIBUTES = (CodeSignOnCopy, ); }; };
+		7703965354DC1B159B587927 /* JLLogHelper.xcframework in Frameworks */ = {isa = PBXBuildFile; fileRef = AE7887AC3A129609425FA8BD /* JLLogHelper.xcframework */; settings = {ATTRIBUTES = (Required, ); }; };
+		7B242238395F3C68B42ADFBE /* JLBmpConvertKit.xcframework in Embed Frameworks */ = {isa = PBXBuildFile; fileRef = 95F1CEB28DCE0EFFACCE35C2 /* JLBmpConvertKit.xcframework */; settings = {ATTRIBUTES = (CodeSignOnCopy, ); }; };
+		7DA9D0515F9A505A00DCA039 /* JLLogHelper.xcframework in Embed Frameworks */ = {isa = PBXBuildFile; fileRef = AE7887AC3A129609425FA8BD /* JLLogHelper.xcframework */; settings = {ATTRIBUTES = (CodeSignOnCopy, ); }; };
+		8E134F8F6610F3242A6FE8FD /* CSResourceService.swift in Sources */ = {isa = PBXBuildFile; fileRef = 88DAA81BD423046D6A36E018 /* CSResourceService.swift */; };
+		9051885897E5424D4EBBB54C /* JL_HashPair.xcframework in Embed Frameworks */ = {isa = PBXBuildFile; fileRef = 99B5B52E7F916B5AEEA27DC8 /* JL_HashPair.xcframework */; settings = {ATTRIBUTES = (CodeSignOnCopy, ); }; };
+		956784819CACC46A51E6C065 /* JL_AdvParse.xcframework in Embed Frameworks */ = {isa = PBXBuildFile; fileRef = 481A6C82BEC623A8E8F96564 /* JL_AdvParse.xcframework */; settings = {ATTRIBUTES = (CodeSignOnCopy, ); }; };
+		967B2760F3DE3865C81B96A7 /* KvoManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5D3E819E7373DC5DAAE08F95 /* KvoManager.swift */; };
+		992C006B5ECA4F643A80F8B2 /* JL_OTALib.xcframework in Frameworks */ = {isa = PBXBuildFile; fileRef = 4DE977F50A5F7ED8022C8C3F /* JL_OTALib.xcframework */; settings = {ATTRIBUTES = (Required, ); }; };
+		A31C25A14DED81749FD95C99 /* JLPackageResKit.xcframework in Embed Frameworks */ = {isa = PBXBuildFile; fileRef = A3B48614D89494F8748E2A00 /* JLPackageResKit.xcframework */; settings = {ATTRIBUTES = (CodeSignOnCopy, ); }; };
+		A8D0A29804DCF1072DA757DF /* JL_HashPair.xcframework in Frameworks */ = {isa = PBXBuildFile; fileRef = 99B5B52E7F916B5AEEA27DC8 /* JL_HashPair.xcframework */; settings = {ATTRIBUTES = (Required, ); }; };
+		A9C184BD48440CA8AB251B23 /* FinishTipsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6072A6B41350CB267E6A24EF /* FinishTipsView.swift */; };
+		AA1B2C3D2ED0000100ABCDEF /* RenameAlertView.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA1B2C3D2ED0000200ABCDEF /* RenameAlertView.swift */; };
+		AA1B2C3D2ED0000300ABCDEF /* ModifyNameAlertView.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA1B2C3D2ED0000400ABCDEF /* ModifyNameAlertView.swift */; };
 		AAE0SC0100000001 /* SceneDelegate.m in Sources */ = {isa = PBXBuildFile; fileRef = AAE0SC0000000001 /* SceneDelegate.m */; };
-		AF4D1F08A80DE1928A260ABE /* JL_OTALib.xcframework in Embed Frameworks */ = {isa = PBXBuildFile; fileRef = D45C4E0D233CF44C9E9B5A4F /* JL_OTALib.xcframework */; settings = {ATTRIBUTES = (CodeSignOnCopy, ); }; };
+		AD24321FBE7C5728575E01E1 /* JL_BLEKit.xcframework in Embed Frameworks */ = {isa = PBXBuildFile; fileRef = 52DD7F9D07B55AE71DB008F5 /* JL_BLEKit.xcframework */; settings = {ATTRIBUTES = (CodeSignOnCopy, ); }; };
+		B1BD1ABAD4B59F5D7A8EAFAE /* JLBmpConvertKit.xcframework in Frameworks */ = {isa = PBXBuildFile; fileRef = 95F1CEB28DCE0EFFACCE35C2 /* JLBmpConvertKit.xcframework */; settings = {ATTRIBUTES = (Required, ); }; };
+		B3123F270F7514C41392E909 /* DebugFuncsViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = FDE11F955960914E735B2FB1 /* DebugFuncsViewController.swift */; };
 		B4226966D2D168D39BFB8E90 /* libPods-JLPiHome.a in Frameworks */ = {isa = PBXBuildFile; fileRef = 251ABE10663DEC8664992D49 /* libPods-JLPiHome.a */; };
-		B8ADFBE85FE2990251CD330A /* JL_AdvParse.xcframework in Frameworks */ = {isa = PBXBuildFile; fileRef = 88524A03D9C381FA5504D87B /* JL_AdvParse.xcframework */; settings = {ATTRIBUTES = (Required, ); }; };
+		BD76485D08961385C00EB9BC /* JLDialUnit.xcframework in Frameworks */ = {isa = PBXBuildFile; fileRef = 2CE63061BFF5F73A7629AFDC /* JLDialUnit.xcframework */; settings = {ATTRIBUTES = (Required, ); }; };
 		BE4E455C29E640B8002262CA /* manifest_soundbox_json.txt in Resources */ = {isa = PBXBuildFile; fileRef = BE4E455B29E640B8002262CA /* manifest_soundbox_json.txt */; };
 		BE4E455E29E6411F002262CA /* manifest_headset_json.txt in Resources */ = {isa = PBXBuildFile; fileRef = BE4E455D29E6411F002262CA /* manifest_headset_json.txt */; };
 		C2698B82260C662C007F42E4 /* DenoiseVC.m in Sources */ = {isa = PBXBuildFile; fileRef = C2698B80260C662C007F42E4 /* DenoiseVC.m */; };
@@ -548,11 +537,22 @@
 		C2698BA0260C747A007F42E4 /* TongTouPlate.m in Sources */ = {isa = PBXBuildFile; fileRef = C2698B9E260C747A007F42E4 /* TongTouPlate.m */; };
 		C276D17C260D7C6C005F08FD /* ANCModeView.m in Sources */ = {isa = PBXBuildFile; fileRef = C276D17B260D7C6C005F08FD /* ANCModeView.m */; };
 		C2D15F072D2E9C31001E3D51 /* SwiftUI.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = C2D15EFE2D2E9C30001E3D51 /* SwiftUI.framework */; settings = {ATTRIBUTES = (Weak, ); }; };
-		CE02342DD4EFD6ABE735730A /* JL_HashPair.xcframework in Embed Frameworks */ = {isa = PBXBuildFile; fileRef = A2A448CD3FF323CD497EF551 /* JL_HashPair.xcframework */; settings = {ATTRIBUTES = (CodeSignOnCopy, ); }; };
-		E949DA0D933197BA81E3A2AC /* JLPackageResKit.xcframework in Embed Frameworks */ = {isa = PBXBuildFile; fileRef = FA7FB6FB73FE7DB1F8E0242B /* JLPackageResKit.xcframework */; settings = {ATTRIBUTES = (CodeSignOnCopy, ); }; };
-		F376A4B13C85D95F190DC073 /* JL_HashPair.xcframework in Frameworks */ = {isa = PBXBuildFile; fileRef = A2A448CD3FF323CD497EF551 /* JL_HashPair.xcframework */; settings = {ATTRIBUTES = (Required, ); }; };
-		F3BAE35F17B65A50943988C4 /* JL_BLEKit.xcframework in Frameworks */ = {isa = PBXBuildFile; fileRef = 3B7AB5C03D8F4D810231FA53 /* JL_BLEKit.xcframework */; settings = {ATTRIBUTES = (Required, ); }; };
-		F94F4BBB25676F8F06A2E60F /* JLLogHelper.xcframework in Embed Frameworks */ = {isa = PBXBuildFile; fileRef = 675878AEBCED40DACDC03B8D /* JLLogHelper.xcframework */; settings = {ATTRIBUTES = (CodeSignOnCopy, ); }; };
+		C8E73DDD3B2D1DD62A614F1B /* JLDialUnit.xcframework in Frameworks */ = {isa = PBXBuildFile; fileRef = 2CE63061BFF5F73A7629AFDC /* JLDialUnit.xcframework */; settings = {ATTRIBUTES = (Required, ); }; };
+		CE4D98782072903A3D949CB1 /* JL_BLEKit.xcframework in Embed Frameworks */ = {isa = PBXBuildFile; fileRef = 52DD7F9D07B55AE71DB008F5 /* JL_BLEKit.xcframework */; settings = {ATTRIBUTES = (CodeSignOnCopy, ); }; };
+		D1C55C54E748F930D511DAA5 /* CSNetworkModels.swift in Sources */ = {isa = PBXBuildFile; fileRef = BD07AED81D02EDC1445F9C6C /* CSNetworkModels.swift */; };
+		D3B68E5607BD7B0995353ACA /* CustomerCmdViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = F39A3E769480E20159F3B070 /* CustomerCmdViewController.swift */; };
+		D6A38F30CB9DE46A608E1842 /* JL_HashPair.xcframework in Frameworks */ = {isa = PBXBuildFile; fileRef = 99B5B52E7F916B5AEEA27DC8 /* JL_HashPair.xcframework */; settings = {ATTRIBUTES = (Required, ); }; };
+		DED281F629516B6ABC6E23AF /* UTipsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 816B5E47D4217432E3668B46 /* UTipsView.swift */; };
+		E19FD5FA661A7C5463BCBFBB /* CSNetworkManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = C2D498C50A0A5DB4EADA5839 /* CSNetworkManager.swift */; };
+		EB4FE4CF3D9B73FE5AF65934 /* JLShareDetailViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8480AB5519F1FDDCB0129BB6 /* JLShareDetailViewController.swift */; };
+		F013990F50A85CBE7FDA0D28 /* JL_AdvParse.xcframework in Embed Frameworks */ = {isa = PBXBuildFile; fileRef = 481A6C82BEC623A8E8F96564 /* JL_AdvParse.xcframework */; settings = {ATTRIBUTES = (CodeSignOnCopy, ); }; };
+		F1EBB2D778ADD385E14A34B2 /* JL_HashPair.xcframework in Embed Frameworks */ = {isa = PBXBuildFile; fileRef = 99B5B52E7F916B5AEEA27DC8 /* JL_HashPair.xcframework */; settings = {ATTRIBUTES = (CodeSignOnCopy, ); }; };
+		F28150039E9C81A5B40C3068 /* CSResourceViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2BA57E0580EC0AB3A9C73746 /* CSResourceViewModel.swift */; };
+		F44623B3B1D6D048C9B2155F /* JLDialUnit.xcframework in Embed Frameworks */ = {isa = PBXBuildFile; fileRef = 2CE63061BFF5F73A7629AFDC /* JLDialUnit.xcframework */; settings = {ATTRIBUTES = (CodeSignOnCopy, ); }; };
+		F4EAD4C6EC12599F4D0C43A9 /* CSApiConst.swift in Sources */ = {isa = PBXBuildFile; fileRef = DF7BEFBB1C51D0286AE10CF8 /* CSApiConst.swift */; };
+		F5288316658E1862245A0A5D /* JLLogHelper.xcframework in Frameworks */ = {isa = PBXBuildFile; fileRef = AE7887AC3A129609425FA8BD /* JLLogHelper.xcframework */; settings = {ATTRIBUTES = (Required, ); }; };
+		F91EFB1A02DF61E0884AE1CE /* JL_AdvParse.xcframework in Frameworks */ = {isa = PBXBuildFile; fileRef = 481A6C82BEC623A8E8F96564 /* JL_AdvParse.xcframework */; settings = {ATTRIBUTES = (Required, ); }; };
+		FB3B33BC335702754F4B77D1 /* JLBmpConvertKit.xcframework in Embed Frameworks */ = {isa = PBXBuildFile; fileRef = 95F1CEB28DCE0EFFACCE35C2 /* JLBmpConvertKit.xcframework */; settings = {ATTRIBUTES = (CodeSignOnCopy, ); }; };
 /* End PBXBuildFile section */
 
 /* Begin PBXCopyFilesBuildPhase section */
@@ -567,32 +567,32 @@
 				1D9DD63F24F8E01E004B07BF /* IJKMediaFrameworkWithSSL.framework in Embed Frameworks */,
 				1D8EE3992E155A6500D2824C /* JLAV2Lib.framework in Embed Frameworks */,
 				1D46B3CF286EFCE700A8DC8A /* TYCoreText.framework in Embed Frameworks */,
-				2A0BF92CC2780592CDC33B95 /* JLDialUnit.xcframework in Embed Frameworks */,
-				6A11E370937480711392F725 /* JLBmpConvertKit.xcframework in Embed Frameworks */,
-				254BB9D0E1D1486CAA356970 /* JL_BLEKit.xcframework in Embed Frameworks */,
-				AF4D1F08A80DE1928A260ABE /* JL_OTALib.xcframework in Embed Frameworks */,
-				F94F4BBB25676F8F06A2E60F /* JLLogHelper.xcframework in Embed Frameworks */,
-				3B4A9EF324D11AAB2848ADC7 /* JLPackageResKit.xcframework in Embed Frameworks */,
-				729C06451DA7CC3EC147C5E1 /* JL_HashPair.xcframework in Embed Frameworks */,
-				6A67832370FCF8DF393EB36B /* JL_AdvParse.xcframework in Embed Frameworks */,
+				7B242238395F3C68B42ADFBE /* JLBmpConvertKit.xcframework in Embed Frameworks */,
+				F44623B3B1D6D048C9B2155F /* JLDialUnit.xcframework in Embed Frameworks */,
+				7DA9D0515F9A505A00DCA039 /* JLLogHelper.xcframework in Embed Frameworks */,
+				111950E1592B8FD7B92B7F0D /* JLPackageResKit.xcframework in Embed Frameworks */,
+				956784819CACC46A51E6C065 /* JL_AdvParse.xcframework in Embed Frameworks */,
+				AD24321FBE7C5728575E01E1 /* JL_BLEKit.xcframework in Embed Frameworks */,
+				9051885897E5424D4EBBB54C /* JL_HashPair.xcframework in Embed Frameworks */,
+				63C42F418CE6A6E9CA329438 /* JL_OTALib.xcframework in Embed Frameworks */,
 			);
 			name = "Embed Frameworks";
 			runOnlyForDeploymentPostprocessing = 0;
 		};
-		2F71DA452FD5017018C03EBF /* Embed Frameworks */ = {
+		3D2502DE42E18F865AB6ECD5 /* Embed Frameworks */ = {
 			isa = PBXCopyFilesBuildPhase;
 			buildActionMask = 2147483647;
 			dstPath = "";
 			dstSubfolderSpec = 10;
 			files = (
-				36B74D24BA045F0DF4142F58 /* JLDialUnit.xcframework in Embed Frameworks */,
-				7B49D9BED6107F822DE282BE /* JLBmpConvertKit.xcframework in Embed Frameworks */,
-				968EF348E811654BBF259D2B /* JL_BLEKit.xcframework in Embed Frameworks */,
-				854D73D32DC0ACE8C8B5F6F3 /* JL_OTALib.xcframework in Embed Frameworks */,
-				A5BD1990BE6C2B8FFEB089AD /* JLLogHelper.xcframework in Embed Frameworks */,
-				E949DA0D933197BA81E3A2AC /* JLPackageResKit.xcframework in Embed Frameworks */,
-				CE02342DD4EFD6ABE735730A /* JL_HashPair.xcframework in Embed Frameworks */,
-				24FFDBB6E7441640670720B4 /* JL_AdvParse.xcframework in Embed Frameworks */,
+				FB3B33BC335702754F4B77D1 /* JLBmpConvertKit.xcframework in Embed Frameworks */,
+				1E9C8AD0850455E6B3D81446 /* JLDialUnit.xcframework in Embed Frameworks */,
+				2FE077C2511C156E7029E0CE /* JLLogHelper.xcframework in Embed Frameworks */,
+				A31C25A14DED81749FD95C99 /* JLPackageResKit.xcframework in Embed Frameworks */,
+				F013990F50A85CBE7FDA0D28 /* JL_AdvParse.xcframework in Embed Frameworks */,
+				CE4D98782072903A3D949CB1 /* JL_BLEKit.xcframework in Embed Frameworks */,
+				F1EBB2D778ADD385E14A34B2 /* JL_HashPair.xcframework in Embed Frameworks */,
+				7617336537B0B7F04634EC22 /* JL_OTALib.xcframework in Embed Frameworks */,
 			);
 			name = "Embed Frameworks";
 			runOnlyForDeploymentPostprocessing = 0;
@@ -600,7 +600,6 @@
 /* End PBXCopyFilesBuildPhase section */
 
 /* Begin PBXFileReference section */
-		1047445FBF848FE60CC551DE /* JLBmpConvertKit.xcframework */ = {isa = PBXFileReference; includeInIndex = 1; name = JLBmpConvertKit.xcframework; path = Frameworks/JLBmpConvertKit.xcframework; sourceTree = "<group>"; };
 		1D036C6D2DEEE92B009C1369 /* ProtectPreviewVC.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ProtectPreviewVC.swift; sourceTree = "<group>"; };
 		1D036C6F2DEEF0D3009C1369 /* ProtectUpdateVC.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ProtectUpdateVC.swift; sourceTree = "<group>"; };
 		1D05644A246E326B00CEDF6C /* LocalMusicVC.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = LocalMusicVC.h; sourceTree = "<group>"; };
@@ -696,7 +695,7 @@
 		1D50E1352E9F3CF90026B607 /* HealthDataChartView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HealthDataChartView.swift; sourceTree = "<group>"; };
 		1D50E13C2E9F9C840026B607 /* HealthDataCountView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HealthDataCountView.swift; sourceTree = "<group>"; };
 		1D50E1462E9FCB840026B607 /* HeartRateHistoryCell.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HeartRateHistoryCell.swift; sourceTree = "<group>"; };
-		1D50E1492EA078C10026B607 /* SpO2HistoryCell.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = SpO2HistoryCell.swift; path = NewJieliZhiNeng/MediasViewController/HealthDataVC/Views/SpO2HistoryCell.swift; sourceTree = SOURCE_ROOT; };
+		1D50E1492EA078C10026B607 /* SpO2HistoryCell.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = SpO2HistoryCell.swift; path = JLPiHome/MediasViewController/HealthDataVC/Views/SpO2HistoryCell.swift; sourceTree = SOURCE_ROOT; };
 		1D50E14B2EA078E50026B607 /* SpO2ViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SpO2ViewController.swift; sourceTree = "<group>"; };
 		1D50E1502EA082620026B607 /* HealthStepsVC.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HealthStepsVC.swift; sourceTree = "<group>"; };
 		1D50E1522EA08BAD0026B607 /* heart.gif */ = {isa = PBXFileReference; lastKnownFileType = image.gif; path = heart.gif; sourceTree = "<group>"; };
@@ -726,14 +725,6 @@
 		1D57223D2ECF184800E80750 /* JLAudioFormatModel.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = JLAudioFormatModel.h; sourceTree = "<group>"; };
 		1D57223E2ECF184800E80750 /* JLAudioFormatModel.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = JLAudioFormatModel.m; sourceTree = "<group>"; };
 		1D5722402ECF1BA800E80750 /* AlertLoginView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AlertLoginView.swift; sourceTree = "<group>"; };
-		1D5DA7B828FD450A00A398EA /* DebugFuncsViewController.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = DebugFuncsViewController.h; sourceTree = "<group>"; };
-		1D5DA7B928FD450A00A398EA /* DebugFuncsViewController.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = DebugFuncsViewController.m; sourceTree = "<group>"; };
-		1D5DA7BC28FD470600A398EA /* JLShareDetailViewController.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = JLShareDetailViewController.h; sourceTree = "<group>"; };
-		1D5DA7BD28FD470600A398EA /* JLShareLogViewController.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = JLShareLogViewController.m; sourceTree = "<group>"; };
-		1D5DA7BE28FD470600A398EA /* JLShareDetailViewController.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = JLShareDetailViewController.m; sourceTree = "<group>"; };
-		1D5DA7BF28FD470600A398EA /* JLShareLogViewController.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = JLShareLogViewController.h; sourceTree = "<group>"; };
-		1D5DA7C228FD484400A398EA /* TipsDeleteView.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = TipsDeleteView.m; sourceTree = "<group>"; };
-		1D5DA7C328FD484400A398EA /* TipsDeleteView.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = TipsDeleteView.h; sourceTree = "<group>"; };
 		1D5E6CA924AEC52100F68B7C /* CoreLocation.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = CoreLocation.framework; path = System/Library/Frameworks/CoreLocation.framework; sourceTree = SDKROOT; };
 		1D5E6CAA24AEC52100F68B7C /* AMapFoundationKit.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; path = AMapFoundationKit.framework; sourceTree = "<group>"; };
 		1D5E6CAB24AEC52100F68B7C /* libc++.tbd */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = "sourcecode.text-based-dylib-definition"; name = "libc++.tbd"; path = "usr/lib/libc++.tbd"; sourceTree = SDKROOT; };
@@ -754,11 +745,8 @@
 		1D6A290D2B19C7F500A484CD /* BasicView.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = BasicView.swift; sourceTree = "<group>"; };
 		1D6A290E2B19C7F500A484CD /* FileLoadView.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = FileLoadView.swift; sourceTree = "<group>"; };
 		1D6A29112B19C82200A484CD /* Colors.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = Colors.swift; sourceTree = "<group>"; };
-		1D719AE72850370800853D3F /* AppAboutVC.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = AppAboutVC.h; sourceTree = "<group>"; };
 		1D719AE92850370800853D3F /* ShackHandler.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = ShackHandler.m; sourceTree = "<group>"; };
 		1D719AEA2850370800853D3F /* ShackHandler.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = ShackHandler.h; sourceTree = "<group>"; };
-		1D719AEB2850370800853D3F /* AppAboutVC.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = AppAboutVC.m; sourceTree = "<group>"; };
-		1D719AEC2850370800853D3F /* AppAboutVC.xib */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = file.xib; path = AppAboutVC.xib; sourceTree = "<group>"; };
 		1D719AEE2850370800853D3F /* UserProfileVC.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = UserProfileVC.m; sourceTree = "<group>"; };
 		1D719AEF2850370800853D3F /* UserProfileVC.xib */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = file.xib; path = UserProfileVC.xib; sourceTree = "<group>"; };
 		1D719AF02850370800853D3F /* UserProfileVC.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = UserProfileVC.h; sourceTree = "<group>"; };
@@ -853,23 +841,7 @@
 		1D82D586248B6DB900E5C6AB /* BezierView.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = BezierView.h; sourceTree = "<group>"; };
 		1D82D588248B6DF600E5C6AB /* EQDefaultCache.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = EQDefaultCache.m; sourceTree = "<group>"; };
 		1D82D589248B6DF600E5C6AB /* EQDefaultCache.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = EQDefaultCache.h; sourceTree = "<group>"; };
-		1D85AFF42473777C006E94A2 /* UpgradeVC.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = UpgradeVC.h; sourceTree = "<group>"; };
-		1D85AFF52473777C006E94A2 /* UpgradeVC.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = UpgradeVC.m; sourceTree = "<group>"; };
-		1D85AFF62473777C006E94A2 /* UpgradeVC.xib */ = {isa = PBXFileReference; lastKnownFileType = file.xib; path = UpgradeVC.xib; sourceTree = "<group>"; };
-		1D85AFF924737A64006E94A2 /* UpgradeCell.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = UpgradeCell.h; sourceTree = "<group>"; };
-		1D85AFFA24737A64006E94A2 /* UpgradeCell.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = UpgradeCell.m; sourceTree = "<group>"; };
-		1D85AFFB24737A64006E94A2 /* UpgradeCell.xib */ = {isa = PBXFileReference; lastKnownFileType = file.xib; path = UpgradeCell.xib; sourceTree = "<group>"; };
-		1D85AFFE24738428006E94A2 /* UpgradeTipsView.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = UpgradeTipsView.h; sourceTree = "<group>"; };
-		1D85AFFF24738428006E94A2 /* UpgradeTipsView.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = UpgradeTipsView.m; sourceTree = "<group>"; };
-		1D85B002247390FD006E94A2 /* TransportView.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = TransportView.h; sourceTree = "<group>"; };
-		1D85B003247390FD006E94A2 /* TransportView.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = TransportView.m; sourceTree = "<group>"; };
-		1D85B0052473910B006E94A2 /* TransportView.xib */ = {isa = PBXFileReference; lastKnownFileType = file.xib; path = TransportView.xib; sourceTree = "<group>"; };
-		1D85B0072473AFA0006E94A2 /* FinishTipsView.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = FinishTipsView.h; sourceTree = "<group>"; };
-		1D85B0082473AFA0006E94A2 /* FinishTipsView.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = FinishTipsView.m; sourceTree = "<group>"; };
-		1D85B00A2473AFAE006E94A2 /* FinishTipsView.xib */ = {isa = PBXFileReference; lastKnownFileType = file.xib; path = FinishTipsView.xib; sourceTree = "<group>"; };
 		1D86EE802D2E56D700DA797B /* NSObjectSafe.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; path = NSObjectSafe.framework; sourceTree = "<group>"; };
-		1D8CF2062967AC0400CB3C3A /* KvoManager.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = KvoManager.h; sourceTree = "<group>"; };
-		1D8CF2072967AC0400CB3C3A /* KvoManager.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = KvoManager.m; sourceTree = "<group>"; };
 		1D8EE1F22E03BC2F00D2824C /* VIE0.jpg */ = {isa = PBXFileReference; lastKnownFileType = image.jpeg; path = VIE0.jpg; sourceTree = "<group>"; };
 		1D8EE1F32E03BC2F00D2824C /* VIE1.jpg */ = {isa = PBXFileReference; lastKnownFileType = image.jpeg; path = VIE1.jpg; sourceTree = "<group>"; };
 		1D8EE1F42E03BC2F00D2824C /* VIE2.jpg */ = {isa = PBXFileReference; lastKnownFileType = image.jpeg; path = VIE2.jpg; sourceTree = "<group>"; };
@@ -992,7 +964,6 @@
 		1DCA1F8E2875846100F73BDF /* SelectFitterView.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = SelectFitterView.m; sourceTree = "<group>"; };
 		1DCA1FAF2876E4D800F73BDF /* DbTest.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = DbTest.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
 		1DCA1FB12876E4D800F73BDF /* DbTest.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = DbTest.m; sourceTree = "<group>"; };
-		1DD0F17C2B2052F600B66012 /* ShowSelectAlbumView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ShowSelectAlbumView.swift; sourceTree = "<group>"; };
 		1DD4DB292DE49C1B00367BC7 /* TimeHeaderView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TimeHeaderView.swift; sourceTree = "<group>"; };
 		1DD4DB2D2DE5594600367BC7 /* LanguageSelect.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LanguageSelect.swift; sourceTree = "<group>"; };
 		1DD4DB312DE5643600367BC7 /* SyncTranslationVC.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SyncTranslationVC.swift; sourceTree = "<group>"; };
@@ -1017,8 +988,6 @@
 		1DE30AD328814CA90030D45B /* FitStepOneVC.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = FitStepOneVC.m; sourceTree = "<group>"; };
 		1DE30AD628814CD30030D45B /* FitStepTwoVC.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = FitStepTwoVC.h; sourceTree = "<group>"; };
 		1DE30AD728814CD30030D45B /* FitStepTwoVC.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = FitStepTwoVC.m; sourceTree = "<group>"; };
-		1DE45E1D28F3B74500BB7AD2 /* CustomerCmdViewController.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = CustomerCmdViewController.h; sourceTree = "<group>"; };
-		1DE45E1E28F3B74500BB7AD2 /* CustomerCmdViewController.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = CustomerCmdViewController.m; sourceTree = "<group>"; };
 		1DE9C4CC287026B90017E40A /* DhaWriteTipsView.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = DhaWriteTipsView.h; sourceTree = "<group>"; };
 		1DE9C4CD287026B90017E40A /* DhaWriteTipsView.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = DhaWriteTipsView.m; sourceTree = "<group>"; };
 		1DE9C4E628728B060017E40A /* DhaSqlite.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = DhaSqlite.h; sourceTree = "<group>"; };
@@ -1036,11 +1005,8 @@
 		1DEA784124CFFCF600C752F0 /* CoreGraphics.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = CoreGraphics.framework; path = System/Library/Frameworks/CoreGraphics.framework; sourceTree = SDKROOT; };
 		1DEA784224CFFCF600C752F0 /* VideoToolbox.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = VideoToolbox.framework; path = System/Library/Frameworks/VideoToolbox.framework; sourceTree = SDKROOT; };
 		1DEA784324CFFCF600C752F0 /* AVFoundation.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = AVFoundation.framework; path = System/Library/Frameworks/AVFoundation.framework; sourceTree = SDKROOT; };
-		1DEA785728F2D0EE00B0297C /* DebugBasicViewController.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = DebugBasicViewController.h; sourceTree = "<group>"; };
-		1DEA785828F2D0EE00B0297C /* DebugBasicViewController.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = DebugBasicViewController.m; sourceTree = "<group>"; };
 		1DEABF7C24E137C6002F3FCD /* Theme.bundle */ = {isa = PBXFileReference; lastKnownFileType = "wrapper.plug-in"; path = Theme.bundle; sourceTree = "<group>"; };
-		1DEC96E72B1F00F000CAF37E /* ColorScreenSetVC.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = ColorScreenSetVC.h; sourceTree = "<group>"; };
-		1DEC96E82B1F00F000CAF37E /* ColorScreenSetVC.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = ColorScreenSetVC.m; sourceTree = "<group>"; };
+		1DEC96E82B1F00F000CAF37E /* ColorScreenSetVC.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ColorScreenSetVC.swift; sourceTree = "<group>"; };
 		1DEC96EA2B1F017800CAF37E /* ScreenLightSetView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ScreenLightSetView.swift; sourceTree = "<group>"; };
 		1DEC96EC2B1F083900CAF37E /* ScreenProtectSet.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ScreenProtectSet.swift; sourceTree = "<group>"; };
 		1DEE966E287FC29F002C919C /* Bugly.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = Bugly.framework; path = Pods/Bugly/Bugly.framework; sourceTree = "<group>"; };
@@ -1068,19 +1034,12 @@
 		1DF02E302851E924000D616E /* ProductInstructionsVC.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = ProductInstructionsVC.h; sourceTree = "<group>"; };
 		1DF02E312851E924000D616E /* ProductInstructionsVC.xib */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = file.xib; path = ProductInstructionsVC.xib; sourceTree = "<group>"; };
 		1DF02E322851E924000D616E /* ProductInstructionsVC.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = ProductInstructionsVC.m; sourceTree = "<group>"; };
-		1DF7610F247B943A00568719 /* UTipsView.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = UTipsView.h; sourceTree = "<group>"; };
-		1DF76110247B943A00568719 /* UTipsView.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = UTipsView.m; sourceTree = "<group>"; };
-		1DF76112247B944600568719 /* UTipsView.xib */ = {isa = PBXFileReference; lastKnownFileType = file.xib; path = UTipsView.xib; sourceTree = "<group>"; };
+		1DFE25E72F76818300324860 /* DebugSettingVC.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DebugSettingVC.swift; sourceTree = "<group>"; };
 		1DFF8EF52E70256100D20A75 /* FaceToFaceRecordVC.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FaceToFaceRecordVC.swift; sourceTree = "<group>"; };
 		1DFF8EF72E7025D700D20A75 /* FaceToFaceRecordViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FaceToFaceRecordViewModel.swift; sourceTree = "<group>"; };
 		22240BCC2580BDE4002F741E /* ac695x_soundbox_json.txt */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text; path = ac695x_soundbox_json.txt; sourceTree = "<group>"; };
 		22337AD724976ED500078665 /* User_Http.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = User_Http.h; sourceTree = "<group>"; };
 		22337AD824976ED500078665 /* User_Http.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = User_Http.m; sourceTree = "<group>"; };
-		2234E049247665A800CC4F6D /* ReNameView.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = ReNameView.h; sourceTree = "<group>"; };
-		2234E04A247665A800CC4F6D /* ReNameView.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = ReNameView.m; sourceTree = "<group>"; };
-		2234E04B247665A800CC4F6D /* ReNameView.xib */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = file.xib; path = ReNameView.xib; sourceTree = "<group>"; };
-		2234E04F247667CD00CC4F6D /* MofifyNameAlert.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = MofifyNameAlert.m; sourceTree = "<group>"; };
-		2234E050247667CD00CC4F6D /* MofifyNameAlert.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = MofifyNameAlert.h; sourceTree = "<group>"; };
 		2234E052247DF7FE00CC4F6D /* ElasticHandler.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = ElasticHandler.h; sourceTree = "<group>"; };
 		2234E053247DF7FE00CC4F6D /* ElasticHandler.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = ElasticHandler.m; sourceTree = "<group>"; };
 		2234E056247E4BD100CC4F6D /* NoNetView.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = NoNetView.h; sourceTree = "<group>"; };
@@ -1158,7 +1117,9 @@
 		22C4F82A248674B200064810 /* EQCell.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = EQCell.m; sourceTree = "<group>"; };
 		22C4F82B248674B200064810 /* EQCell.xib */ = {isa = PBXFileReference; lastKnownFileType = file.xib; path = EQCell.xib; sourceTree = "<group>"; };
 		251ABE10663DEC8664992D49 /* libPods-JLPiHome.a */ = {isa = PBXFileReference; explicitFileType = archive.ar; includeInIndex = 0; path = "libPods-JLPiHome.a"; sourceTree = BUILT_PRODUCTS_DIR; };
-		3B7AB5C03D8F4D810231FA53 /* JL_BLEKit.xcframework */ = {isa = PBXFileReference; includeInIndex = 1; name = JL_BLEKit.xcframework; path = Frameworks/JL_BLEKit.xcframework; sourceTree = "<group>"; };
+		2BA57E0580EC0AB3A9C73746 /* CSResourceViewModel.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = CSResourceViewModel.swift; sourceTree = "<group>"; };
+		2CE63061BFF5F73A7629AFDC /* JLDialUnit.xcframework */ = {isa = PBXFileReference; includeInIndex = 1; name = JLDialUnit.xcframework; path = Frameworks/JLDialUnit.xcframework; sourceTree = "<group>"; };
+		481A6C82BEC623A8E8F96564 /* JL_AdvParse.xcframework */ = {isa = PBXFileReference; includeInIndex = 1; name = JL_AdvParse.xcframework; path = Frameworks/JL_AdvParse.xcframework; sourceTree = "<group>"; };
 		4A04354324C7E5F900872D54 /* ac696x_soundbox_json.txt */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text; path = ac696x_soundbox_json.txt; sourceTree = "<group>"; };
 		4A04354B24C82EF400872D54 /* FlashCell.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = FlashCell.h; sourceTree = "<group>"; };
 		4A04354D24C82EF400872D54 /* RSColorFunctions.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = RSColorFunctions.m; sourceTree = "<group>"; };
@@ -1216,7 +1177,7 @@
 		4A13CCA8246BD3A600BEE488 /* Base */ = {isa = PBXFileReference; lastKnownFileType = file.storyboard; name = Base; path = Base.lproj/LaunchScreen.storyboard; sourceTree = "<group>"; };
 		4A13CCAA246BD3A600BEE488 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
 		4A13CCAB246BD3A600BEE488 /* main.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = main.m; sourceTree = "<group>"; };
-		4A13CCBE246BDA1600BEE488 /* DFUnits.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = DFUnits.framework; path = NewJieliZhiNeng/DFUnits.framework; sourceTree = "<group>"; };
+		4A13CCBE246BDA1600BEE488 /* DFUnits.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = DFUnits.framework; path = JLPiHome/DFUnits.framework; sourceTree = "<group>"; };
 		4A13CCC7246BDB4800BEE488 /* en */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = en; path = en.lproj/Localizable.strings; sourceTree = "<group>"; };
 		4A13CCC9246BDB7200BEE488 /* zh-Hans */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = "zh-Hans"; path = "zh-Hans.lproj/Localizable.strings"; sourceTree = "<group>"; };
 		4A13CCCA246BDBEB00BEE488 /* JL_RunSDK.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = JL_RunSDK.m; sourceTree = "<group>"; };
@@ -1322,12 +1283,28 @@
 		4ACC3F98246FE67F009CD850 /* DeviceChangeModel.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = DeviceChangeModel.m; sourceTree = "<group>"; };
 		4AE208552473E73F0060473A /* WebKit.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = WebKit.framework; path = System/Library/Frameworks/WebKit.framework; sourceTree = SDKROOT; };
 		4AE82B5524E0F2D30076E86E /* JieLiAppHeader.pch */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = JieLiAppHeader.pch; sourceTree = "<group>"; };
-		675878AEBCED40DACDC03B8D /* JLLogHelper.xcframework */ = {isa = PBXFileReference; includeInIndex = 1; name = JLLogHelper.xcframework; path = Frameworks/JLLogHelper.xcframework; sourceTree = "<group>"; };
-		88524A03D9C381FA5504D87B /* JL_AdvParse.xcframework */ = {isa = PBXFileReference; includeInIndex = 1; name = JL_AdvParse.xcframework; path = Frameworks/JL_AdvParse.xcframework; sourceTree = "<group>"; };
-		A2A448CD3FF323CD497EF551 /* JL_HashPair.xcframework */ = {isa = PBXFileReference; includeInIndex = 1; name = JL_HashPair.xcframework; path = Frameworks/JL_HashPair.xcframework; sourceTree = "<group>"; };
+		4DE977F50A5F7ED8022C8C3F /* JL_OTALib.xcframework */ = {isa = PBXFileReference; includeInIndex = 1; name = JL_OTALib.xcframework; path = Frameworks/JL_OTALib.xcframework; sourceTree = "<group>"; };
+		5076DC12EDD1E205CA55B111 /* OTATipsStyle.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = OTATipsStyle.swift; sourceTree = "<group>"; };
+		52DD7F9D07B55AE71DB008F5 /* JL_BLEKit.xcframework */ = {isa = PBXFileReference; includeInIndex = 1; name = JL_BLEKit.xcframework; path = Frameworks/JL_BLEKit.xcframework; sourceTree = "<group>"; };
+		5D3E819E7373DC5DAAE08F95 /* KvoManager.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = KvoManager.swift; sourceTree = "<group>"; };
+		6072A6B41350CB267E6A24EF /* FinishTipsView.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = FinishTipsView.swift; sourceTree = "<group>"; };
+		6466406242C65BABFF3B30B0 /* TransportView.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = TransportView.swift; sourceTree = "<group>"; };
+		816B5E47D4217432E3668B46 /* UTipsView.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = UTipsView.swift; sourceTree = "<group>"; };
+		8480AB5519F1FDDCB0129BB6 /* JLShareDetailViewController.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = JLShareDetailViewController.swift; sourceTree = "<group>"; };
+		857CDB35E7E7E356AB2C9C36 /* UpgradeCell.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = UpgradeCell.swift; sourceTree = "<group>"; };
+		88DAA81BD423046D6A36E018 /* CSResourceService.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = CSResourceService.swift; sourceTree = "<group>"; };
+		95F1CEB28DCE0EFFACCE35C2 /* JLBmpConvertKit.xcframework */ = {isa = PBXFileReference; includeInIndex = 1; name = JLBmpConvertKit.xcframework; path = Frameworks/JLBmpConvertKit.xcframework; sourceTree = "<group>"; };
+		99B5B52E7F916B5AEEA27DC8 /* JL_HashPair.xcframework */ = {isa = PBXFileReference; includeInIndex = 1; name = JL_HashPair.xcframework; path = Frameworks/JL_HashPair.xcframework; sourceTree = "<group>"; };
+		A3B48614D89494F8748E2A00 /* JLPackageResKit.xcframework */ = {isa = PBXFileReference; includeInIndex = 1; name = JLPackageResKit.xcframework; path = Frameworks/JLPackageResKit.xcframework; sourceTree = "<group>"; };
 		A57579D6878062330F90C043 /* Pods-JLPiHome.release.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-JLPiHome.release.xcconfig"; path = "Target Support Files/Pods-JLPiHome/Pods-JLPiHome.release.xcconfig"; sourceTree = "<group>"; };
+		A86FF00B51AADC004BEBC5E1 /* JLShareLogViewController.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = JLShareLogViewController.swift; sourceTree = "<group>"; };
+		AA1B2C3D2ED0000200ABCDEF /* RenameAlertView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RenameAlertView.swift; sourceTree = "<group>"; };
+		AA1B2C3D2ED0000400ABCDEF /* ModifyNameAlertView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ModifyNameAlertView.swift; sourceTree = "<group>"; };
+		AAA18C566E0015C9232274FE /* UpgradeVC.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = UpgradeVC.swift; sourceTree = "<group>"; };
 		AAE0SC0000000000 /* SceneDelegate.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = SceneDelegate.h; sourceTree = "<group>"; };
 		AAE0SC0000000001 /* SceneDelegate.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = SceneDelegate.m; sourceTree = "<group>"; };
+		AE7887AC3A129609425FA8BD /* JLLogHelper.xcframework */ = {isa = PBXFileReference; includeInIndex = 1; name = JLLogHelper.xcframework; path = Frameworks/JLLogHelper.xcframework; sourceTree = "<group>"; };
+		BD07AED81D02EDC1445F9C6C /* CSNetworkModels.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = CSNetworkModels.swift; sourceTree = "<group>"; };
 		BE4E455B29E640B8002262CA /* manifest_soundbox_json.txt */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text; path = manifest_soundbox_json.txt; sourceTree = "<group>"; };
 		BE4E455D29E6411F002262CA /* manifest_headset_json.txt */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text; path = manifest_headset_json.txt; sourceTree = "<group>"; };
 		C2698B7F260C662C007F42E4 /* DenoiseVC.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = DenoiseVC.h; sourceTree = "<group>"; };
@@ -1342,10 +1319,16 @@
 		C2812E5B26115BEC009E7642 /* ja */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = ja; path = ja.lproj/InfoPlist.strings; sourceTree = "<group>"; };
 		C2812E5D26115BEC009E7642 /* ja */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = ja; path = ja.lproj/Localizable.strings; sourceTree = "<group>"; };
 		C2D15EFE2D2E9C30001E3D51 /* SwiftUI.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = SwiftUI.framework; path = System/Library/Frameworks/SwiftUI.framework; sourceTree = SDKROOT; };
-		D3BC3BD8E339BFE3B2AF8F59 /* JLDialUnit.xcframework */ = {isa = PBXFileReference; includeInIndex = 1; name = JLDialUnit.xcframework; path = Frameworks/JLDialUnit.xcframework; sourceTree = "<group>"; };
-		D45C4E0D233CF44C9E9B5A4F /* JL_OTALib.xcframework */ = {isa = PBXFileReference; includeInIndex = 1; name = JL_OTALib.xcframework; path = Frameworks/JL_OTALib.xcframework; sourceTree = "<group>"; };
+		C2D498C50A0A5DB4EADA5839 /* CSNetworkManager.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = CSNetworkManager.swift; sourceTree = "<group>"; };
+		C9C4FF7959BA012371AE1D03 /* CSTokenManager.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = CSTokenManager.swift; sourceTree = "<group>"; };
+		D6E96012A8B86A305E567D08 /* DebugBasicViewController.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = DebugBasicViewController.swift; sourceTree = "<group>"; };
+		DB940E1A5987444B4BCBBCDE /* UpgradeTipsView.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = UpgradeTipsView.swift; sourceTree = "<group>"; };
+		DEAE3DE5ED576A529689B30B /* TipsDeleteView.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = TipsDeleteView.swift; sourceTree = "<group>"; };
+		DF7BEFBB1C51D0286AE10CF8 /* CSApiConst.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = CSApiConst.swift; sourceTree = "<group>"; };
+		EE5C53B71F21E69DF59391BF /* AppAboutVC.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = AppAboutVC.swift; sourceTree = "<group>"; };
 		F2BFA04B12A233CBE5971581 /* Pods-JLPiHome.debug.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-JLPiHome.debug.xcconfig"; path = "Target Support Files/Pods-JLPiHome/Pods-JLPiHome.debug.xcconfig"; sourceTree = "<group>"; };
-		FA7FB6FB73FE7DB1F8E0242B /* JLPackageResKit.xcframework */ = {isa = PBXFileReference; includeInIndex = 1; name = JLPackageResKit.xcframework; path = Frameworks/JLPackageResKit.xcframework; sourceTree = "<group>"; };
+		F39A3E769480E20159F3B070 /* CustomerCmdViewController.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = CustomerCmdViewController.swift; sourceTree = "<group>"; };
+		FDE11F955960914E735B2FB1 /* DebugFuncsViewController.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = DebugFuncsViewController.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -1354,14 +1337,14 @@
 			buildActionMask = 2147483647;
 			files = (
 				1DCA1FB82876E62400F73BDF /* DFUnits.framework in Frameworks */,
-				A09CDF9D2EC0BA78A131DE91 /* JLDialUnit.xcframework in Frameworks */,
-				620B205563DA6D5B626F4277 /* JLBmpConvertKit.xcframework in Frameworks */,
-				F3BAE35F17B65A50943988C4 /* JL_BLEKit.xcframework in Frameworks */,
-				43E1B3E1FCE93BEABB9FA742 /* JL_OTALib.xcframework in Frameworks */,
-				1CA29E346DB90AF376A91819 /* JLLogHelper.xcframework in Frameworks */,
-				A9251430C419CBD2959BE616 /* JLPackageResKit.xcframework in Frameworks */,
-				6255C9FFDED780988BE2434D /* JL_HashPair.xcframework in Frameworks */,
-				1E8F8A22FAC9F8582561727E /* JL_AdvParse.xcframework in Frameworks */,
+				0C8CB9ADB8B845F5118FEAE2 /* JLBmpConvertKit.xcframework in Frameworks */,
+				C8E73DDD3B2D1DD62A614F1B /* JLDialUnit.xcframework in Frameworks */,
+				F5288316658E1862245A0A5D /* JLLogHelper.xcframework in Frameworks */,
+				49B78FA3022626523D9DC9D4 /* JLPackageResKit.xcframework in Frameworks */,
+				5544A4A4E1A53A68C5F6D380 /* JL_AdvParse.xcframework in Frameworks */,
+				3FCF31FED08B6600824925F9 /* JL_BLEKit.xcframework in Frameworks */,
+				A8D0A29804DCF1072DA757DF /* JL_HashPair.xcframework in Frameworks */,
+				992C006B5ECA4F643A80F8B2 /* JL_OTALib.xcframework in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -1391,14 +1374,14 @@
 				1D5E6CB424AEC52200F68B7C /* SystemConfiguration.framework in Frameworks */,
 				1DEE9670287FC2A0002C919C /* Bugly.framework in Frameworks */,
 				B4226966D2D168D39BFB8E90 /* libPods-JLPiHome.a in Frameworks */,
-				A29F1F971F3FB6E567D21347 /* JLDialUnit.xcframework in Frameworks */,
-				8A7AAF6FE8EF47584ED6D31C /* JLBmpConvertKit.xcframework in Frameworks */,
-				7EEDE2483B67A79673941D08 /* JL_BLEKit.xcframework in Frameworks */,
-				34B3EF30F265A86DF8F22F5D /* JL_OTALib.xcframework in Frameworks */,
-				702590DF86D2F35B714B7238 /* JLLogHelper.xcframework in Frameworks */,
-				4F6439E2C3FB880C3753D79E /* JLPackageResKit.xcframework in Frameworks */,
-				F376A4B13C85D95F190DC073 /* JL_HashPair.xcframework in Frameworks */,
-				B8ADFBE85FE2990251CD330A /* JL_AdvParse.xcframework in Frameworks */,
+				B1BD1ABAD4B59F5D7A8EAFAE /* JLBmpConvertKit.xcframework in Frameworks */,
+				BD76485D08961385C00EB9BC /* JLDialUnit.xcframework in Frameworks */,
+				7703965354DC1B159B587927 /* JLLogHelper.xcframework in Frameworks */,
+				4BF26FBB716D77C66E8B3222 /* JLPackageResKit.xcframework in Frameworks */,
+				F91EFB1A02DF61E0884AE1CE /* JL_AdvParse.xcframework in Frameworks */,
+				1A9F9134FD66778089946139 /* JL_BLEKit.xcframework in Frameworks */,
+				D6A38F30CB9DE46A608E1842 /* JL_HashPair.xcframework in Frameworks */,
+				514DB222A89ED7C0E83084B6 /* JL_OTALib.xcframework in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -1549,6 +1532,7 @@
 			isa = PBXGroup;
 			children = (
 				1D3E01D82D310593002075F3 /* PublicSettingViewModel.swift */,
+				2BA57E0580EC0AB3A9C73746 /* CSResourceViewModel.swift */,
 			);
 			path = ViewModel;
 			sourceTree = "<group>";
@@ -1725,12 +1709,9 @@
 		1D5DA7BB28FD470600A398EA /* ShareLog */ = {
 			isa = PBXGroup;
 			children = (
-				1D5DA7C328FD484400A398EA /* TipsDeleteView.h */,
-				1D5DA7C228FD484400A398EA /* TipsDeleteView.m */,
-				1D5DA7BF28FD470600A398EA /* JLShareLogViewController.h */,
-				1D5DA7BD28FD470600A398EA /* JLShareLogViewController.m */,
-				1D5DA7BC28FD470600A398EA /* JLShareDetailViewController.h */,
-				1D5DA7BE28FD470600A398EA /* JLShareDetailViewController.m */,
+				8480AB5519F1FDDCB0129BB6 /* JLShareDetailViewController.swift */,
+				A86FF00B51AADC004BEBC5E1 /* JLShareLogViewController.swift */,
+				DEAE3DE5ED576A529689B30B /* TipsDeleteView.swift */,
 			);
 			path = ShareLog;
 			sourceTree = "<group>";
@@ -1738,11 +1719,9 @@
 		1D5DA7C528FD495600A398EA /* CustomerCommand */ = {
 			isa = PBXGroup;
 			children = (
-				1DE45E1D28F3B74500BB7AD2 /* CustomerCmdViewController.h */,
-				1DE45E1E28F3B74500BB7AD2 /* CustomerCmdViewController.m */,
 				1D7EDC7B28F8EA8700CC7948 /* CustomerSender.swift */,
-				1D8CF2062967AC0400CB3C3A /* KvoManager.h */,
-				1D8CF2072967AC0400CB3C3A /* KvoManager.m */,
+				F39A3E769480E20159F3B070 /* CustomerCmdViewController.swift */,
+				5D3E819E7373DC5DAAE08F95 /* KvoManager.swift */,
 			);
 			path = CustomerCommand;
 			sourceTree = "<group>";
@@ -1795,13 +1774,11 @@
 		1D719AE62850370800853D3F /* AboutVC */ = {
 			isa = PBXGroup;
 			children = (
-				1D719AE72850370800853D3F /* AppAboutVC.h */,
-				1D719AEB2850370800853D3F /* AppAboutVC.m */,
-				1D719AEC2850370800853D3F /* AppAboutVC.xib */,
 				1DEA784E28F2CEE500B0297C /* DebugView */,
 				1D719AE82850370800853D3F /* ShakeSet */,
 				1D719AED2850370800853D3F /* UserAgreementVC */,
 				1D719AF12850370800853D3F /* PrivacyPolicyVC */,
+				EE5C53B71F21E69DF59391BF /* AppAboutVC.swift */,
 			);
 			path = AboutVC;
 			sourceTree = "<group>";
@@ -2122,13 +2099,9 @@
 		1D85AFF32473764B006E94A2 /* OTAViewController */ = {
 			isa = PBXGroup;
 			children = (
-				1D85AFF42473777C006E94A2 /* UpgradeVC.h */,
-				1D85AFF52473777C006E94A2 /* UpgradeVC.m */,
-				1D85AFF62473777C006E94A2 /* UpgradeVC.xib */,
-				1D85AFF924737A64006E94A2 /* UpgradeCell.h */,
-				1D85AFFA24737A64006E94A2 /* UpgradeCell.m */,
-				1D85AFFB24737A64006E94A2 /* UpgradeCell.xib */,
 				1D85B001247390CD006E94A2 /* OTATipsView */,
+				AAA18C566E0015C9232274FE /* UpgradeVC.swift */,
+				857CDB35E7E7E356AB2C9C36 /* UpgradeCell.swift */,
 			);
 			path = OTAViewController;
 			sourceTree = "<group>";
@@ -2136,17 +2109,11 @@
 		1D85B001247390CD006E94A2 /* OTATipsView */ = {
 			isa = PBXGroup;
 			children = (
-				1D85AFFE24738428006E94A2 /* UpgradeTipsView.h */,
-				1D85AFFF24738428006E94A2 /* UpgradeTipsView.m */,
-				1D85B002247390FD006E94A2 /* TransportView.h */,
-				1D85B003247390FD006E94A2 /* TransportView.m */,
-				1D85B0052473910B006E94A2 /* TransportView.xib */,
-				1D85B0072473AFA0006E94A2 /* FinishTipsView.h */,
-				1D85B0082473AFA0006E94A2 /* FinishTipsView.m */,
-				1D85B00A2473AFAE006E94A2 /* FinishTipsView.xib */,
-				1DF7610F247B943A00568719 /* UTipsView.h */,
-				1DF76110247B943A00568719 /* UTipsView.m */,
-				1DF76112247B944600568719 /* UTipsView.xib */,
+				6072A6B41350CB267E6A24EF /* FinishTipsView.swift */,
+				6466406242C65BABFF3B30B0 /* TransportView.swift */,
+				816B5E47D4217432E3668B46 /* UTipsView.swift */,
+				DB940E1A5987444B4BCBBCDE /* UpgradeTipsView.swift */,
+				5076DC12EDD1E205CA55B111 /* OTATipsStyle.swift */,
 			);
 			path = OTATipsView;
 			sourceTree = "<group>";
@@ -2192,7 +2159,7 @@
 				1D8EE33C2E15303B00D2824C /* DeviceMusic */,
 			);
 			name = DeviceMusicVC;
-			path = NewJieliZhiNeng/DeviceMusicVC;
+			path = JLPiHome/DeviceMusicVC;
 			sourceTree = SOURCE_ROOT;
 		};
 		1D8EE3622E15374100D2824C /* ViewModel */ = {
@@ -2544,7 +2511,6 @@
 		1DD0F1762B20527400B66012 /* ViewsTools */ = {
 			isa = PBXGroup;
 			children = (
-				1DD0F17C2B2052F600B66012 /* ShowSelectAlbumView.swift */,
 			);
 			path = ViewsTools;
 			sourceTree = "<group>";
@@ -2652,10 +2618,9 @@
 				1D5DA7BB28FD470600A398EA /* ShareLog */,
 				1D5DA7C528FD495600A398EA /* CustomerCommand */,
 				1D6A28F92B197D5D00A484CD /* ColorfulBoxDebug */,
-				1DEA785728F2D0EE00B0297C /* DebugBasicViewController.h */,
-				1DEA785828F2D0EE00B0297C /* DebugBasicViewController.m */,
-				1D5DA7B828FD450A00A398EA /* DebugFuncsViewController.h */,
-				1D5DA7B928FD450A00A398EA /* DebugFuncsViewController.m */,
+				1DFE25E72F76818300324860 /* DebugSettingVC.swift */,
+				D6E96012A8B86A305E567D08 /* DebugBasicViewController.swift */,
+				FDE11F955960914E735B2FB1 /* DebugFuncsViewController.swift */,
 			);
 			path = DebugView;
 			sourceTree = "<group>";
@@ -2663,8 +2628,7 @@
 		1DEC96E12B1ED70800CAF37E /* ColorScreenTwsBoxVC */ = {
 			isa = PBXGroup;
 			children = (
-				1DEC96E72B1F00F000CAF37E /* ColorScreenSetVC.h */,
-				1DEC96E82B1F00F000CAF37E /* ColorScreenSetVC.m */,
+				1DEC96E82B1F00F000CAF37E /* ColorScreenSetVC.swift */,
 				1D51A6122D34C004005678D5 /* ScreenBgPaperView.swift */,
 				1DEC96EA2B1F017800CAF37E /* ScreenLightSetView.swift */,
 				1DEC96EC2B1F083900CAF37E /* ScreenProtectSet.swift */,
@@ -2756,6 +2720,11 @@
 				22337AD824976ED500078665 /* User_Http.m */,
 				1DA713812BE10DD700F9E794 /* JLWeatherSync.h */,
 				1DA713822BE10DD700F9E794 /* JLWeatherSync.m */,
+				DF7BEFBB1C51D0286AE10CF8 /* CSApiConst.swift */,
+				BD07AED81D02EDC1445F9C6C /* CSNetworkModels.swift */,
+				C2D498C50A0A5DB4EADA5839 /* CSNetworkManager.swift */,
+				C9C4FF7959BA012371AE1D03 /* CSTokenManager.swift */,
+				88DAA81BD423046D6A36E018 /* CSResourceService.swift */,
 			);
 			path = HttpApi;
 			sourceTree = "<group>";
@@ -2763,9 +2732,7 @@
 		2234E04824765D9B00CC4F6D /* ModifyNameView */ = {
 			isa = PBXGroup;
 			children = (
-				2234E049247665A800CC4F6D /* ReNameView.h */,
-				2234E04A247665A800CC4F6D /* ReNameView.m */,
-				2234E04B247665A800CC4F6D /* ReNameView.xib */,
+				AA1B2C3D2ED0000200ABCDEF /* RenameAlertView.swift */,
 				2234E04E247667B800CC4F6D /* ModifyNameAlertView */,
 			);
 			path = ModifyNameView;
@@ -2774,8 +2741,7 @@
 		2234E04E247667B800CC4F6D /* ModifyNameAlertView */ = {
 			isa = PBXGroup;
 			children = (
-				2234E050247667CD00CC4F6D /* MofifyNameAlert.h */,
-				2234E04F247667CD00CC4F6D /* MofifyNameAlert.m */,
+				AA1B2C3D2ED0000400ABCDEF /* ModifyNameAlertView.swift */,
 			);
 			path = ModifyNameAlertView;
 			sourceTree = "<group>";
@@ -3142,7 +3108,7 @@
 				4A0D4C572488F57100FC2CDA /* RIGHT_DEVICE_IDLE.png */,
 			);
 			name = TWSHeadsetCache;
-			path = ../NewJieliZhiNeng/TWSHeadsetCache;
+			path = ../JLPiHome/TWSHeadsetCache;
 			sourceTree = "<group>";
 		};
 		4A13CC8D246BD3A000BEE488 = {
@@ -3151,7 +3117,7 @@
 				2244799524A07D51008A6B85 /* InfoPlist.strings */,
 				4A13CCC8246BDB4800BEE488 /* Localizable.strings */,
 				4AE82B5524E0F2D30076E86E /* JieLiAppHeader.pch */,
-				4A13CC98246BD3A000BEE488 /* NewJieliZhiNeng */,
+				4A13CC98246BD3A000BEE488 /* JLPiHome */,
 				1DBF9AF328656A780082B2BE /* Sources */,
 				1DCA1FB02876E4D800F73BDF /* DbTest */,
 				4A13CC97246BD3A000BEE488 /* Products */,
@@ -3170,7 +3136,7 @@
 			name = Products;
 			sourceTree = "<group>";
 		};
-		4A13CC98246BD3A000BEE488 /* NewJieliZhiNeng */ = {
+		4A13CC98246BD3A000BEE488 /* JLPiHome */ = {
 			isa = PBXGroup;
 			children = (
 				4A13CC99246BD3A000BEE488 /* AppDelegate.h */,
@@ -3196,7 +3162,7 @@
 				1D7308782C1C3A49003178FE /* ToolsUtils */,
 				4ABD7F29246D25820054CB80 /* UICache */,
 			);
-			path = NewJieliZhiNeng;
+			path = JLPiHome;
 			sourceTree = "<group>";
 		};
 		4A13CCB2246BD45700BEE488 /* Frameworks */ = {
@@ -3236,14 +3202,14 @@
 				1D50E2402EB889440026B607 /* JLAudioUnitKit.xcframework */,
 				1D8EE3842E154DCE00D2824C /* JLAV2Lib.framework */,
 				251ABE10663DEC8664992D49 /* libPods-JLPiHome.a */,
-				D3BC3BD8E339BFE3B2AF8F59 /* JLDialUnit.xcframework */,
-				1047445FBF848FE60CC551DE /* JLBmpConvertKit.xcframework */,
-				3B7AB5C03D8F4D810231FA53 /* JL_BLEKit.xcframework */,
-				D45C4E0D233CF44C9E9B5A4F /* JL_OTALib.xcframework */,
-				675878AEBCED40DACDC03B8D /* JLLogHelper.xcframework */,
-				FA7FB6FB73FE7DB1F8E0242B /* JLPackageResKit.xcframework */,
-				A2A448CD3FF323CD497EF551 /* JL_HashPair.xcframework */,
-				88524A03D9C381FA5504D87B /* JL_AdvParse.xcframework */,
+				95F1CEB28DCE0EFFACCE35C2 /* JLBmpConvertKit.xcframework */,
+				2CE63061BFF5F73A7629AFDC /* JLDialUnit.xcframework */,
+				AE7887AC3A129609425FA8BD /* JLLogHelper.xcframework */,
+				A3B48614D89494F8748E2A00 /* JLPackageResKit.xcframework */,
+				481A6C82BEC623A8E8F96564 /* JL_AdvParse.xcframework */,
+				52DD7F9D07B55AE71DB008F5 /* JL_BLEKit.xcframework */,
+				99B5B52E7F916B5AEEA27DC8 /* JL_HashPair.xcframework */,
+				4DE977F50A5F7ED8022C8C3F /* JL_OTALib.xcframework */,
 			);
 			name = Frameworks;
 			sourceTree = "<group>";
@@ -3565,7 +3531,7 @@
 				1DCA1FAB2876E4D800F73BDF /* Sources */,
 				1DCA1FAC2876E4D800F73BDF /* Frameworks */,
 				1DCA1FAD2876E4D800F73BDF /* Resources */,
-				2F71DA452FD5017018C03EBF /* Embed Frameworks */,
+				3D2502DE42E18F865AB6ECD5 /* Embed Frameworks */,
 			);
 			buildRules = (
 			);
@@ -3594,7 +3560,7 @@
 			dependencies = (
 			);
 			name = JLPiHome;
-			productName = NewJieliZhiNeng;
+			productName = JLPiHome;
 			productReference = 4A13CC96246BD3A000BEE488 /* 杰理之家.app */;
 			productType = "com.apple.product-type.application";
 		};
@@ -3663,7 +3629,6 @@
 				1D719B442850374900853D3F /* RingTimeCell.xib in Resources */,
 				4A9DE79A24B6B30A0036A466 /* ToolViewNetwork.xib in Resources */,
 				4ACC3F8F246F84AE009CD850 /* ToolViewFM.xib in Resources */,
-				2234E04D247665A800CC4F6D /* ReNameView.xib in Resources */,
 				22903EBE256B98BD006CC60C /* icon_others_nol.png in Resources */,
 				22903EC3256B98BD006CC60C /* img_song_01.png in Resources */,
 				22903EBB256B98BD006CC60C /* img_gun.png in Resources */,
@@ -3674,10 +3639,8 @@
 				22903EBA256B98BD006CC60C /* icon_settle_nol.png in Resources */,
 				22903EBC256B98BD006CC60C /* img_despise.png in Resources */,
 				4A0D4C5F2488F57100FC2CDA /* LEFT_DEVICE_CONNECTED.png in Resources */,
-				1DF76113247B944600568719 /* UTipsView.xib in Resources */,
 				1D719B3D2850374900853D3F /* AlarmRingCell.xib in Resources */,
 				1D2E9ADA28A5E58300A20CE3 /* ac693x_headset_json.txt in Resources */,
-				1D85AFF82473777C006E94A2 /* UpgradeVC.xib in Resources */,
 				1D173CA4247266CE009917DE /* Headphonecell.xib in Resources */,
 				4A13CCA9246BD3A600BEE488 /* LaunchScreen.storyboard in Resources */,
 				1D2E9AD628A5E53500A20CE3 /* ac697x_headset_json.txt in Resources */,
@@ -3688,7 +3651,6 @@
 				1DA713672BE0D3DA00F9E794 /* ANI5_LOCK.gif in Resources */,
 				1D719AF92850370800853D3F /* UserProfileVC.xib in Resources */,
 				22903EC4256B98BD006CC60C /* img_song_02.png in Resources */,
-				1D85AFFD24737A64006E94A2 /* UpgradeCell.xib in Resources */,
 				C2698B83260C662C007F42E4 /* DenoiseVC.xib in Resources */,
 				1DBDF142283C7157004E3B0B /* AncModelCell.xib in Resources */,
 				1DB4D1B824C98F8200C6A4E7 /* FindPhoneView.xib in Resources */,
@@ -3736,7 +3698,6 @@
 				1D719B392850374900853D3F /* RTCAlertView.xib in Resources */,
 				4A7648BB247BABDD000A3F26 /* default_main_bg.png in Resources */,
 				22903EBF256B98BD006CC60C /* img_follow.png in Resources */,
-				1D85B0062473910B006E94A2 /* TransportView.xib in Resources */,
 				22903EC7256B98BD006CC60C /* img_kiss.png in Resources */,
 				1DA7136B2BE0D3DA00F9E794 /* ANI3.gif in Resources */,
 				1D8EE3582E15303B00D2824C /* TabCollectionCell.xib in Resources */,
@@ -3779,7 +3740,6 @@
 				22903E65256675D0006CC60C /* FenYeCell.xib in Resources */,
 				1D80AB862E9893260010C438 /* devSpeaking.gif in Resources */,
 				4A0D4C5B2488F57100FC2CDA /* PRODUCT_LOGO.png in Resources */,
-				1D719AF72850370800853D3F /* AppAboutVC.xib in Resources */,
 				4A0D4C592488F57100FC2CDA /* CHARGING_BIN_IDLE.png in Resources */,
 				1DA713692BE0D3DA00F9E794 /* ANI7_LOCK.gif in Resources */,
 				1D50E1542EA08BAD0026B607 /* spo.gif in Resources */,
@@ -3790,7 +3750,6 @@
 				4A73780024EBAD7F00DF03DF /* MapListCell.xib in Resources */,
 				4A0D4C5E2488F57100FC2CDA /* LEFT_DEVICE_IDLE.png in Resources */,
 				1D5E6CB824AEC53C00F68B7C /* AMap.bundle in Resources */,
-				1D85B00B2473AFAE006E94A2 /* FinishTipsView.xib in Resources */,
 				1DF02E2E2851E915000D616E /* LanguageViewController.xib in Resources */,
 				4AB44959255D19CD009E2842 /* KaraokeEQView.xib in Resources */,
 			);
@@ -3904,7 +3863,6 @@
 				1DD4DB682DE5BA6B00367BC7 /* FaceToFaceTraBottomView.swift in Sources */,
 				1D8EE3632E15374100D2824C /* TranslateVM.swift in Sources */,
 				1D8EE3642E15374100D2824C /* TranslateVMEx.swift in Sources */,
-				1D5DA7C028FD470700A398EA /* JLShareLogViewController.m in Sources */,
 				4AB15AF02487C1A300D5A09A /* EQPlotCore_ac800n.mm in Sources */,
 				1D78263D2ECDBF6500B8437A /* LancerViewController.swift in Sources */,
 				1D78263E2ECDBF6500B8437A /* LancerAudioFormatVC.swift in Sources */,
@@ -3922,7 +3880,6 @@
 				22C4F813248641B100064810 /* TransitionAnimation.m in Sources */,
 				1D173CA3247266CE009917DE /* Headphonecell.m in Sources */,
 				1D9A9D042DDEC01800E47DCB /* CallTraBottomView.swift in Sources */,
-				1D8CF2082967AC0400CB3C3A /* KvoManager.m in Sources */,
 				1D8267202E321E270078EF45 /* TranslationFaceToFaceDB.swift in Sources */,
 				1DF02E2C2851E915000D616E /* LanguageTbc.m in Sources */,
 				1D13BEA22B26B43A0036D483 /* HQEditImageCaptureView.m in Sources */,
@@ -3948,14 +3905,12 @@
 				4A7377FE24EBAD6000DF03DF /* MapListCell.m in Sources */,
 				22C4F820248650E000064810 /* IACircleSliderThumbLayer.m in Sources */,
 				4AB448BA255A8D68009E2842 /* KaraokeVC.m in Sources */,
-				1D719AF62850370800853D3F /* AppAboutVC.m in Sources */,
 				22C4F821248650E000064810 /* IACircularSlider.m in Sources */,
 				1D46B3CB286EFB9100A8DC8A /* GainsAvgView.m in Sources */,
 				1DD4DB2E2DE5594600367BC7 /* LanguageSelect.swift in Sources */,
 				1D05645A246E428400CEDF6C /* HeadSetStatusView.m in Sources */,
 				4ABD7F28246D257A0054CB80 /* TopView.m in Sources */,
 				1D6A290C2B19C73D00A484CD /* TransportFileVC.swift in Sources */,
-				1D5DA7C428FD484400A398EA /* TipsDeleteView.m in Sources */,
 				4A04358924C82EF400872D54 /* ANImageBitmapRep.m in Sources */,
 				22903E2E2565394A006CC60C /* QifenCell.m in Sources */,
 				1D46B3D2286FD9D100A8DC8A /* FittingResultVC.m in Sources */,
@@ -3963,7 +3918,7 @@
 				1D6A28C72B16DFF500A484CD /* SwBasicView.swift in Sources */,
 				1DE9C4E828728B060017E40A /* DhaSqlite.m in Sources */,
 				1D8267222E32208C0078EF45 /* FaceToFaceTranslateVM.swift in Sources */,
-				1DEC96E92B1F00F000CAF37E /* ColorScreenSetVC.m in Sources */,
+				1DEC96E92B1F00F000CAF37E /* ColorScreenSetVC.swift in Sources */,
 				1D3FA1742E1F58D600727F5A /* AlertManager.swift in Sources */,
 				1D8267382E37739E0078EF45 /* TranslateDBManager.swift in Sources */,
 				4A9DE79824B6B1770036A466 /* ToolViewNetwork.m in Sources */,
@@ -3986,7 +3941,6 @@
 				4ACC3F96246F8F9F009CD850 /* FMPickView.m in Sources */,
 				1D9368B1246D2820007B7026 /* DeviceInfoTVCell.m in Sources */,
 				4A13CCDD246BDE2500BEE488 /* EQSettingVC.m in Sources */,
-				1DEA785928F2D0EE00B0297C /* DebugBasicViewController.m in Sources */,
 				1D719B342850374900853D3F /* AlarmCVCell.m in Sources */,
 				1DC9300124D53A4900CDDBD2 /* AppStatusManager.m in Sources */,
 				4AB15AEE2487C1A300D5A09A /* EQPlotCore_ac692x.mm in Sources */,
@@ -4008,7 +3962,6 @@
 				1D78265E2ECDC91300B8437A /* DevFuncView.swift in Sources */,
 				226B4616246E3DE6005E1201 /* AppSettingVC.m in Sources */,
 				1D3FA16B2E1E425000727F5A /* DevicesHeaderView.swift in Sources */,
-				1D5DA7BA28FD450A00A398EA /* DebugFuncsViewController.m in Sources */,
 				1D7826602ECDE8AA00B8437A /* AuracastBroadcaseView.swift in Sources */,
 				1D50E13D2E9F9C840026B607 /* HealthDataCountView.swift in Sources */,
 				1D13BEA32B26B43A0036D483 /* HQImageEditViewController.m in Sources */,
@@ -4018,7 +3971,6 @@
 				1D46B3A5286DCC3100A8DC8A /* SegmengCtrlView.m in Sources */,
 				1D8266B32E28D8500078EF45 /* CallTranslateVM.swift in Sources */,
 				1D719B412850374900853D3F /* RingAgainIntervalView.m in Sources */,
-				1DE45E1F28F3B74500BB7AD2 /* CustomerCmdViewController.m in Sources */,
 				1D80ABE22E9CF0900010C438 /* EcChartsView.swift in Sources */,
 				1DBFFA4B2EF93CA300BE8BA4 /* DevInfoFunctionView.swift in Sources */,
 				1D82673C2E3A1C710078EF45 /* TraBottomDeleteView.swift in Sources */,
@@ -4032,11 +3984,10 @@
 				1D82673A2E37788D0078EF45 /* SelectRecordView.swift in Sources */,
 				1DF02E1D2851E8DD000D616E /* NetworkRadioVC.m in Sources */,
 				4AB44957255D19A1009E2842 /* KaraokeEQView.m in Sources */,
-				1D85B004247390FD006E94A2 /* TransportView.m in Sources */,
 				229AFCB224FF343900DA6494 /* EQReverberationVC.m in Sources */,
 				C2698B82260C662C007F42E4 /* DenoiseVC.m in Sources */,
 				1DD4DB332DE5643600367BC7 /* SyncTranslationVC.swift in Sources */,
-				2234E04C247665A800CC4F6D /* ReNameView.m in Sources */,
+				AA1B2C3D2ED0000100ABCDEF /* RenameAlertView.swift in Sources */,
 				1D7826652ECDEB8D00B8437A /* AlertInputPassword.swift in Sources */,
 				1DBDF141283C7157004E3B0B /* AncModelCell.m in Sources */,
 				1D056457246E3E2B00CEDF6C /* DevicesCardView.m in Sources */,
@@ -4100,7 +4051,6 @@
 				1D9368B6246D3B6E007B7026 /* HeadSetControlView.m in Sources */,
 				1DBAAC622DF037B300EFA2FF /* CustomSourcesVC.swift in Sources */,
 				1DD4DB2A2DE49C1B00367BC7 /* TimeHeaderView.swift in Sources */,
-				1D85B00024738428006E94A2 /* UpgradeTipsView.m in Sources */,
 				1D57221C2ECEF10100E80750 /* AlertRenameView.swift in Sources */,
 				22903E64256675D0006CC60C /* FenYeCell.m in Sources */,
 				1D19428D2CBFAA0C00FF9F10 /* ToolViewPCView.swift in Sources */,
@@ -4140,15 +4090,15 @@
 				1DEC96ED2B1F083900CAF37E /* ScreenProtectSet.swift in Sources */,
 				1DE30AD828814CD30030D45B /* FitStepTwoVC.m in Sources */,
 				1D78266D2ECEA48C00B8437A /* AuracastHistoryCell.swift in Sources */,
-				1DF76111247B943A00568719 /* UTipsView.m in Sources */,
 				1D6A290F2B19C7F500A484CD /* BasicView.swift in Sources */,
 				C2698BA0260C747A007F42E4 /* TongTouPlate.m in Sources */,
 				1DBAACE02DFAD46A00EFA2FF /* ReconnectDevice.swift in Sources */,
 				4A04358224C82EF400872D54 /* BitmapCropManipulator.m in Sources */,
-				2234E051247667CE00CC4F6D /* MofifyNameAlert.m in Sources */,
+				AA1B2C3D2ED0000300ABCDEF /* ModifyNameAlertView.swift in Sources */,
 				1D6A29002B197DAF00A484CD /* ColorfulBoxVC.swift in Sources */,
 				1D50E1302E9E49150026B607 /* HeartRateVC.swift in Sources */,
 				1D50E15D2EA0EBC50026B607 /* HealthTwsDataManager.swift in Sources */,
+				1DFE25E82F76818300324860 /* DebugSettingVC.swift in Sources */,
 				4A6DE32C24DBEE8700D7D6FD /* FlashDeviceVC.m in Sources */,
 				4ACC3F7D246E8965009CD850 /* ToolViewMusic.m in Sources */,
 				1D46B36C286D4A4800A8DC8A /* DhaFittingVC.m in Sources */,
@@ -4175,11 +4125,9 @@
 				1DA713802BE10AD800F9E794 /* JLHomeImageTools.m in Sources */,
 				4A04358524C82EF400872D54 /* BitmapContextManipulator.m in Sources */,
 				1DBF9AF1286566A70082B2BE /* SwiftHelper.swift in Sources */,
-				1D85AFF72473777C006E94A2 /* UpgradeVC.m in Sources */,
 				1D7826752ECEB2D400B8437A /* AlertiKnowTips.swift in Sources */,
 				1D57223A2ECF12E200E80750 /* AlertPswModifyTip.swift in Sources */,
 				1D78266F2ECEA7CE00B8437A /* BroadcastInfoDbVM.swift in Sources */,
-				1D85B0092473AFA0006E94A2 /* FinishTipsView.m in Sources */,
 				4A3D38322484D93E00C538DB /* DFSliderView.m in Sources */,
 				1D2574202DCDB0A200C2C18A /* AllLanguageView.swift in Sources */,
 				4ACC3F65246E4567009CD850 /* DeviceChangeView.m in Sources */,
@@ -4198,14 +4146,11 @@
 				1D9A9CE32DDC79E800E47DCB /* TranslateSpeakView.swift in Sources */,
 				1DD4DB3E2DE59F1700367BC7 /* SpectrogramView.swift in Sources */,
 				1D719B3E2850374900853D3F /* AlarmRingCell.m in Sources */,
-				1D85AFFC24737A64006E94A2 /* UpgradeCell.m in Sources */,
 				1DD4DB662DE5B41200367BC7 /* FaceToFaceTranslateVC.swift in Sources */,
 				1D8EE3932E1558D400D2824C /* TimerHelper.swift in Sources */,
 				22C4F7CD2485D9FB00064810 /* EFCircularSlider.m in Sources */,
 				1DAA8C2924D3B16700698550 /* DeviceImgSql.m in Sources */,
-				1DD0F17D2B2052F600B66012 /* ShowSelectAlbumView.swift in Sources */,
 				1D8EE3952E1558EB00D2824C /* JLDateEx.swift in Sources */,
-				1D5DA7C128FD470700A398EA /* JLShareDetailViewController.m in Sources */,
 				1D719B332850374900853D3F /* AlarmSetCell.m in Sources */,
 				1D173CA5247266CE009917DE /* HeadphoneFunVC.m in Sources */,
 				1DB1934E2834920F00304730 /* HeadSetControlView2.m in Sources */,
@@ -4220,6 +4165,27 @@
 				1D50E1572EA08C190026B607 /* HealthTestAlertView.swift in Sources */,
 				1D719B382850374900853D3F /* RTCAlertView.m in Sources */,
 				4A04358B24C82EF400872D54 /* BGRSLoupeLayer.m in Sources */,
+				F4EAD4C6EC12599F4D0C43A9 /* CSApiConst.swift in Sources */,
+				D1C55C54E748F930D511DAA5 /* CSNetworkModels.swift in Sources */,
+				E19FD5FA661A7C5463BCBFBB /* CSNetworkManager.swift in Sources */,
+				20C5AC6597E95F236653AD00 /* CSTokenManager.swift in Sources */,
+				8E134F8F6610F3242A6FE8FD /* CSResourceService.swift in Sources */,
+				F28150039E9C81A5B40C3068 /* CSResourceViewModel.swift in Sources */,
+				03DE5898BF848B2348B0A05F /* DebugBasicViewController.swift in Sources */,
+				B3123F270F7514C41392E909 /* DebugFuncsViewController.swift in Sources */,
+				EB4FE4CF3D9B73FE5AF65934 /* JLShareDetailViewController.swift in Sources */,
+				718056BD9B205C67BE97E464 /* JLShareLogViewController.swift in Sources */,
+				56AF432D598536574BFCA3D9 /* TipsDeleteView.swift in Sources */,
+				D3B68E5607BD7B0995353ACA /* CustomerCmdViewController.swift in Sources */,
+				967B2760F3DE3865C81B96A7 /* KvoManager.swift in Sources */,
+				0D43ED18C31976375BD5E6CB /* AppAboutVC.swift in Sources */,
+				A9C184BD48440CA8AB251B23 /* FinishTipsView.swift in Sources */,
+				028965B7837FFAC0FC18FF59 /* TransportView.swift in Sources */,
+				DED281F629516B6ABC6E23AF /* UTipsView.swift in Sources */,
+				39193BA58F63E3434C9D3DBB /* UpgradeTipsView.swift in Sources */,
+				40FE44D895FB91F7F84849B7 /* OTATipsStyle.swift in Sources */,
+				61F43B5C63758D2C903B943B /* UpgradeVC.swift in Sources */,
+				0ABD68CB46F71664080CF5D5 /* UpgradeCell.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -4271,14 +4237,15 @@
 				BUNDLE_LOADER = "$(TEST_HOST)";
 				CLANG_CXX_LANGUAGE_STANDARD = "gnu++17";
 				CODE_SIGN_STYLE = Automatic;
-				CURRENT_PROJECT_VERSION = 1;
+				CURRENT_PROJECT_VERSION = 28;
 				DEVELOPMENT_TEAM = J8GU9SL7NG;
 				FRAMEWORK_SEARCH_PATHS = (
 					"$(inherited)",
-					"$(PROJECT_DIR)/NewJieliZhiNeng",
+					"$(PROJECT_DIR)/JLPiHome",
+					"$(PROJECT_DIR)/Frameworks",
 				);
 				GENERATE_INFOPLIST_FILE = YES;
-				IPHONEOS_DEPLOYMENT_TARGET = 12.0;
+				IPHONEOS_DEPLOYMENT_TARGET = 15.0;
 				MARKETING_VERSION = 1.0;
 				PRODUCT_BUNDLE_IDENTIFIER = "com.zh-jieli.DbTest";
 				PRODUCT_NAME = "$(TARGET_NAME)";
@@ -4295,14 +4262,15 @@
 				BUNDLE_LOADER = "$(TEST_HOST)";
 				CLANG_CXX_LANGUAGE_STANDARD = "gnu++17";
 				CODE_SIGN_STYLE = Automatic;
-				CURRENT_PROJECT_VERSION = 1;
+				CURRENT_PROJECT_VERSION = 28;
 				DEVELOPMENT_TEAM = J8GU9SL7NG;
 				FRAMEWORK_SEARCH_PATHS = (
 					"$(inherited)",
-					"$(PROJECT_DIR)/NewJieliZhiNeng",
+					"$(PROJECT_DIR)/JLPiHome",
+					"$(PROJECT_DIR)/Frameworks",
 				);
 				GENERATE_INFOPLIST_FILE = YES;
-				IPHONEOS_DEPLOYMENT_TARGET = 12.0;
+				IPHONEOS_DEPLOYMENT_TARGET = 15.0;
 				MARKETING_VERSION = 1.0;
 				PRODUCT_BUNDLE_IDENTIFIER = "com.zh-jieli.DbTest";
 				PRODUCT_NAME = "$(TARGET_NAME)";
@@ -4355,7 +4323,7 @@
 				GCC_NO_COMMON_BLOCKS = YES;
 				GCC_OPTIMIZATION_LEVEL = 0;
 				GCC_PRECOMPILE_PREFIX_HEADER = YES;
-				GCC_PREFIX_HEADER = "$(SRCROOT)/$(NewJieliZhiNeng)/JieLiAppHeader.pch";
+				GCC_PREFIX_HEADER = "$(SRCROOT)/JieLiAppHeader.pch";
 				GCC_PREPROCESSOR_DEFINITIONS = (
 					"DEBUG=1",
 					"$(inherited)",
@@ -4366,7 +4334,7 @@
 				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
 				GCC_WARN_UNUSED_FUNCTION = YES;
 				GCC_WARN_UNUSED_VARIABLE = YES;
-				IPHONEOS_DEPLOYMENT_TARGET = 12.0;
+				IPHONEOS_DEPLOYMENT_TARGET = 15.0;
 				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
 				MTL_FAST_MATH = YES;
 				ONLY_ACTIVE_ARCH = YES;
@@ -4415,14 +4383,14 @@
 				GCC_C_LANGUAGE_STANDARD = gnu11;
 				GCC_NO_COMMON_BLOCKS = YES;
 				GCC_PRECOMPILE_PREFIX_HEADER = YES;
-				GCC_PREFIX_HEADER = "$(SRCROOT)/$(NewJieliZhiNeng)/JieLiAppHeader.pch";
+				GCC_PREFIX_HEADER = "$(SRCROOT)/JieLiAppHeader.pch";
 				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
 				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
 				GCC_WARN_UNDECLARED_SELECTOR = YES;
 				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
 				GCC_WARN_UNUSED_FUNCTION = YES;
 				GCC_WARN_UNUSED_VARIABLE = YES;
-				IPHONEOS_DEPLOYMENT_TARGET = 12.0;
+				IPHONEOS_DEPLOYMENT_TARGET = 15.0;
 				MTL_ENABLE_DEBUG_INFO = NO;
 				MTL_FAST_MATH = YES;
 				SDKROOT = iphoneos;
@@ -4439,38 +4407,39 @@
 				CODE_SIGN_ENTITLEMENTS = "";
 				CODE_SIGN_IDENTITY = "Apple Development";
 				CODE_SIGN_STYLE = Automatic;
-				CURRENT_PROJECT_VERSION = 32;
+				CURRENT_PROJECT_VERSION = 28;
 				DEVELOPMENT_TEAM = J8GU9SL7NG;
 				ENABLE_BITCODE = NO;
 				FRAMEWORK_SEARCH_PATHS = (
 					"\"$(SRCROOT)/\"",
-					"\"$(SRCROOT)/NewJieliZhiNeng\"",
+					"\"$(SRCROOT)/JLPiHome\"",
 					"$(PROJECT_DIR)",
-					"$(PROJECT_DIR)/NewJieliZhiNeng",
+					"$(PROJECT_DIR)/JLPiHome",
 					"$(PROJECT_DIR)/Pods/Bugly",
+					"$(PROJECT_DIR)/Frameworks",
 				);
 				GCC_INCREASE_PRECOMPILED_HEADER_SHARING = NO;
 				GCC_PRECOMPILE_PREFIX_HEADER = YES;
-				GCC_PREFIX_HEADER = "$(SRCROOT)/$(NewJieliZhiNeng)/JieLiAppHeader.pch";
+				GCC_PREFIX_HEADER = "$(SRCROOT)/JieLiAppHeader.pch";
 				GCC_PREPROCESSOR_DEFINITIONS = (
 					"$(inherited)",
 					"COCOAPODS=1",
 				);
-				INFOPLIST_FILE = NewJieliZhiNeng/Info.plist;
-				IPHONEOS_DEPLOYMENT_TARGET = 13.0;
+				INFOPLIST_FILE = JLPiHome/Info.plist;
+				IPHONEOS_DEPLOYMENT_TARGET = 15.0;
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
 					"@executable_path/Frameworks",
 				);
 				MACH_O_TYPE = mh_execute;
-				MARKETING_VERSION = 1.6.0;
+				MARKETING_VERSION = 1.7.0;
 				OTHER_SWIFT_FLAGS = "$(inherited) -D COCOAPODS -Xcc -fmodule-map-file=\"${PODS_CONFIGURATION_BUILD_DIR}/DGCharts/DGCharts.modulemap\" -Xcc -fmodule-map-file=\"${PODS_CONFIGURATION_BUILD_DIR}/MarqueeLabel/MarqueeLabel.modulemap\" -Xcc -fmodule-map-file=\"${PODS_CONFIGURATION_BUILD_DIR}/RxCocoa/RxCocoa.modulemap\" -Xcc -fmodule-map-file=\"${PODS_CONFIGURATION_BUILD_DIR}/RxRelay/RxRelay.modulemap\" -Xcc -fmodule-map-file=\"${PODS_CONFIGURATION_BUILD_DIR}/RxSwift/RxSwift.modulemap\" -Xcc -fmodule-map-file=\"${PODS_CONFIGURATION_BUILD_DIR}/SnapKit/SnapKit.modulemap\" -Xcc -fmodule-map-file=\"${PODS_CONFIGURATION_BUILD_DIR}/Starscream/Starscream.modulemap\" -Xcc -fmodule-map-file=\"${PODS_CONFIGURATION_BUILD_DIR}/SwiftyAttributes/SwiftyAttributes.modulemap\" -Xcc -fmodule-map-file=\"${PODS_CONFIGURATION_BUILD_DIR}/Toast-Swift/Toast_Swift.modulemap\"";
 				PRODUCT_BUNDLE_IDENTIFIER = com.JLApp.NewJieliZhiNeng;
 				PRODUCT_NAME = "杰理之家";
 				PROVISIONING_PROFILE_SPECIFIER = "";
 				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
 				SUPPORTS_MACCATALYST = NO;
-				SWIFT_OBJC_BRIDGING_HEADER = "NewJieliZhiNeng/SwiftHelper/NewJieliZhiNeng-Bridging-Header.h";
+				SWIFT_OBJC_BRIDGING_HEADER = "JLPiHome/SwiftHelper/NewJieliZhiNeng-Bridging-Header.h";
 				SWIFT_OBJC_INTERFACE_HEADER_NAME = "$(SWIFT_MODULE_NAME)-Swift.h";
 				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
 				SWIFT_VERSION = 5.0;
@@ -4488,37 +4457,38 @@
 				CODE_SIGN_ENTITLEMENTS = "";
 				CODE_SIGN_IDENTITY = "Apple Development";
 				CODE_SIGN_STYLE = Automatic;
-				CURRENT_PROJECT_VERSION = 32;
+				CURRENT_PROJECT_VERSION = 28;
 				DEVELOPMENT_TEAM = J8GU9SL7NG;
 				ENABLE_BITCODE = NO;
 				FRAMEWORK_SEARCH_PATHS = (
 					"\"$(SRCROOT)/\"",
-					"\"$(SRCROOT)/NewJieliZhiNeng\"",
+					"\"$(SRCROOT)/JLPiHome\"",
 					"$(PROJECT_DIR)",
-					"$(PROJECT_DIR)/NewJieliZhiNeng",
+					"$(PROJECT_DIR)/JLPiHome",
 					"$(PROJECT_DIR)/Pods/Bugly",
+					"$(PROJECT_DIR)/Frameworks",
 				);
 				GCC_INCREASE_PRECOMPILED_HEADER_SHARING = NO;
 				GCC_PRECOMPILE_PREFIX_HEADER = YES;
-				GCC_PREFIX_HEADER = "$(SRCROOT)/$(NewJieliZhiNeng)/JieLiAppHeader.pch";
+				GCC_PREFIX_HEADER = "$(SRCROOT)/JieLiAppHeader.pch";
 				GCC_PREPROCESSOR_DEFINITIONS = (
 					"$(inherited)",
 					"COCOAPODS=1",
 				);
-				INFOPLIST_FILE = NewJieliZhiNeng/Info.plist;
-				IPHONEOS_DEPLOYMENT_TARGET = 13.0;
+				INFOPLIST_FILE = JLPiHome/Info.plist;
+				IPHONEOS_DEPLOYMENT_TARGET = 15.0;
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
 					"@executable_path/Frameworks",
 				);
 				MACH_O_TYPE = mh_execute;
-				MARKETING_VERSION = 1.6.0;
+				MARKETING_VERSION = 1.7.0;
 				PRODUCT_BUNDLE_IDENTIFIER = com.JLApp.NewJieliZhiNeng;
 				PRODUCT_NAME = "杰理之家";
 				PROVISIONING_PROFILE_SPECIFIER = "";
 				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
 				SUPPORTS_MACCATALYST = NO;
-				SWIFT_OBJC_BRIDGING_HEADER = "NewJieliZhiNeng/SwiftHelper/NewJieliZhiNeng-Bridging-Header.h";
+				SWIFT_OBJC_BRIDGING_HEADER = "JLPiHome/SwiftHelper/NewJieliZhiNeng-Bridging-Header.h";
 				SWIFT_OBJC_INTERFACE_HEADER_NAME = "$(SWIFT_MODULE_NAME)-Swift.h";
 				SWIFT_VERSION = 5.0;
 				TARGETED_DEVICE_FAMILY = 1;

@@ -1,0 +1,2429 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="zh-CN" data-content_root="../../">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>2.1. 设备信息与系统信息 &mdash; 杰理之家开发文档(iOS) 1.16.0 文档</title>
+      <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="../../_static/css/theme.css?v=9edc463e" />
+      <link rel="stylesheet" type="text/css" href="../../_static/graphviz.css?v=4ae1632d" />
+      <link rel="stylesheet" type="text/css" href="https://doc.zh-jieli.com/Apps/static/css/custom.css" />
+
+  
+      <script src="../../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../../_static/documentation_options.js?v=ba97674d"></script>
+      <script src="../../_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="../../_static/sphinx_highlight.js?v=6ffebe34"></script>
+      <script src="../../_static/translations.js?v=540d3cec"></script>
+      <script src="https://doc.zh-jieli.com/Apps/static/js/custom.js"></script>
+    <script src="../../_static/js/theme.js"></script>
+    <link rel="index" title="索引" href="../../genindex.html" />
+    <link rel="search" title="搜索" href="../../search.html" />
+    <link rel="next" title="2.2. 音量控制功能" href="cmd_device_volume.html" />
+    <link rel="prev" title="2.功能模块开发说明" href="index.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../../index.html">
+            
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../../search.html" method="get">
+    <input type="text" name="q" placeholder="搜索文档" aria-label="搜索文档" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="导航菜单">
+              <p class="caption" role="heading"><span class="caption-text">开发框架</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../Framework/framework.html">SDK架构</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">开发说明</span></p>
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="../import_desc.html">1. 接入流程</a></li>
+<li class="toctree-l1"><a class="reference internal" href="index.html">2.功能模块开发说明</a></li>
+<li class="toctree-l1 current"><a class="current reference internal" href="#">2.1. 设备信息与系统信息</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="#id2">2.1.1 概述</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#id3">2.1.2 核心数据模型</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#jlmodel-device">2.1.2.1 系统信息模型 (JLModel_Device)</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#id4">基础信息</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#sdk-jl-sdktype">SDK类型枚举 (JL_SDKType)</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#jl-functioncode">功能模式枚举 (JL_FunctionCode)</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#jl-deviceplatform">平台类型枚举 (JL_DevicePlatform)</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#id5">功能支持标志枚举</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#id6">设备状态信息</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#mtu">MTU信息</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#id7">功能支持标志</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#id9">授权与配置信息</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#tws">TWS相关信息</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#anc">ANC降噪信息</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#id10">混响信息</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#id11">音乐控制相关枚举</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#id12">存储信息</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#id13">文件传输相关</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#id14">辅听设置信息（数字助听器）</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#id15">ID3信息</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#id16">通话状态</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="#jlmodeldevfunc">2.1.1.2 设备功能模式模型 (JLModelDevFunc)</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#id17">2.1.1.3 闹钟相关模型</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#jlmodel-rtc-rtc">JLModel_RTC - 闹钟RTC模型</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#jlmodel-ring">JLModel_Ring - 闹钟铃声模型</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#jlmodel-alarmsetting">JLModel_AlarmSetting - 闹钟设置模型</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#rtc-ringinfo">RTC_RingInfo - 闹钟铃声详情模型</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="#jlmodel-file">2.1.1.4 设备文件模型 (JLModel_File)</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#fm-jlmodel-fm">2.1.1.5 设备FM模型 (JLModel_FM)</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#tws-jlmodel-headset">2.1.1.6 TWS耳机参数模型 (JLModel_Headset)</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#jlmodel-bt">2.1.2.7 蓝牙相关参数模型 (JLModel_BT)</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#jlmodel-eq">2.1.2.8 均衡调试器模型 (JLModel_EQ)</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#jlmodel-anc">2.1.2.9 设备降噪模型 (JLModel_ANC)</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#flash-jlmodel-flash">2.1.2.10 设备Flash操作模型 (JLModel_Flash)</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#jlmodelcardinfo">2.1.2.11 存储管理模型 (JLModelCardInfo)</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#jlcardinfo">JLCardInfo - 存储卡信息</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#id18">JLModelCardInfo - 存储卡管理</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="#speex-jlmodel-speex">2.1.2.12 设备Speex模型 (JLModel_SPEEX)</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#jlmodelsmartpickfree">2.1.2.13 智能免摘耳机管理模型 (JLModelSmartPickFree)</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#tws-jlmodelscenenoisereduction">2.1.2.14 TWS场景降噪模型 (JLModelSceneNoiseReduction)</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#tws-jlmodelnoisedetection">2.1.2.15 TWS风噪检测模型 (JLModelNoiseDetection)</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#tws-jlmodelvocalboost">2.1.2.16 TWS人声增强模型 (JLModelVocalBoost)</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#jlmodelfilestruct">2.1.2.17 文件结构模型 (JLModelFileStruct)</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#spdif-jlmodelspdif">2.1.2.18 Spdif模型 (JLModelSpdif)</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#pc-jlmodelpcserver">2.1.2.19 PC模式模型 (JLModelPCServer)</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="#id19">2.1.3 设备灯光相关枚举</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#jl-lightstate">2.1.3.1 灯光状态 (JL_LightState)</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#jl-lightmode">2.1.3.2 灯光模式 (JL_LightMode)</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#jl-lightflashmodeindex">2.1.3.3 闪烁模式索引 (JL_LightFlashModeIndex)</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#jl-lightflashmodefrequency">2.1.3.4 闪烁频率 (JL_LightFlashModeFrequency)</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#jl-lightscenemode">2.1.3.5 情景模式 (JL_LightSceneMode)</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="#id20">2.1.4 常用接口示例</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#id21">2.1.4.1 请求设备信息</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#id22">2.1.4.2 查询设备系统信息</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#id23">2.1.4.3 监听设备状态信息</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#id24">2.1.4.4 切换设备模式</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#id25">2.1.4.5 获取设备功能支持情况</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#id26">2.1.4.6 获取存储卡信息</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#id27">2.1.4.7 设备配置信息（能力开关来源）</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#id28">2.1.4.8 读取与清理接口</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="#id29">2.1.5 已废弃属性说明</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#id30">2.1.6 注意事项</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="cmd_device_volume.html">2.2. 音量控制功能</a></li>
+<li class="toctree-l1"><a class="reference internal" href="cmd_device_media_controller.html">2.3 设备音乐控制</a></li>
+<li class="toctree-l1"><a class="reference internal" href="cmd_device_eq.html">2.4 均衡器调试功能</a></li>
+<li class="toctree-l1"><a class="reference internal" href="cmd_device_alarm.html">2.5 闹钟功能</a></li>
+<li class="toctree-l1"><a class="reference internal" href="cmd_device_linein.html">2.6 外接设备控制功能（LineIn）</a></li>
+<li class="toctree-l1"><a class="reference internal" href="cmd_device_fm.html">2.7 FM 控制功能</a></li>
+<li class="toctree-l1"><a class="reference internal" href="cmd_device_light.html">2.8 灯光控制功能</a></li>
+<li class="toctree-l1"><a class="reference internal" href="cmd_device_id3.html">2.9 ID3 信息控制功能</a></li>
+<li class="toctree-l1"><a class="reference internal" href="cmd_device_tws.html">2.10 TWS 耳机功能</a></li>
+<li class="toctree-l1"><a class="reference internal" href="cmd_device_soundcard.html">2.11 声卡功能配置</a></li>
+<li class="toctree-l1"><a class="reference internal" href="cmd_device_find.html">2.12 查找设备功能</a></li>
+<li class="toctree-l1"><a class="reference internal" href="cmd_device_custom.html">2.13 用户自定义命令功能</a></li>
+<li class="toctree-l1"><a class="reference internal" href="cmd_device_ota.html">2.14 OTA 升级功能</a></li>
+<li class="toctree-l1"><a class="reference internal" href="cmd_device_tips_voice.html">2.15 设备提示音替换</a></li>
+<li class="toctree-l1"><a class="reference internal" href="cmd_device_screen.html">2.16 彩屏充电仓功能</a></li>
+<li class="toctree-l1"><a class="reference internal" href="cmd_device_spdif.html">2.17 SPDIF/PC 模式</a></li>
+<li class="toctree-l1"><a class="reference internal" href="cmd_device_pc_server.html">2.18 PC 从机模式</a></li>
+<li class="toctree-l1"><a class="reference internal" href="cmd_device_record.html">2.19 设备录音传输</a></li>
+<li class="toctree-l1"><a class="reference internal" href="cmd_device_file_transport.html">2.20 普通文件传输</a></li>
+<li class="toctree-l1"><a class="reference internal" href="cmd_device_dial_transport.html">2.21  表盘文件（资源文件）传输</a></li>
+<li class="toctree-l1"><a class="reference internal" href="cmd_device_popup.html">2.22 弹窗逻辑接口使用</a></li>
+<li class="toctree-l1"><a class="reference internal" href="cmd_device_pid_vid.html">2.23 PID/VID 设备产品图与配置接口</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../browse_desc.html">3. 目录浏览</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../translation_desc.html">4. 翻译传输功能使用</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../auracast_desc.html">5. Auracast 设备广播与发射设置交互</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../gatt_over_edr_desc.html">6. GATT Over Edr 连接</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../JLStreamTransfer.html">7. 流媒体传输</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../av_control_desc.html">8. 音视频控制（拍照 / 录像 / 录音）</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">工程介绍</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../resource/index.html">1. SDK开发包介绍</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../resource/index.html#id1">2. 功能实现参考</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../resource/JLBmpConvertKit.html">3. 资源处理框架 (JLBmpConvertKit)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../resource/JLVideoTool.html">4. 图片处理与视频编码工具库 (JLVideoTool)</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">其他</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../Other/debug.html">测试调试</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../Other/faq.html">常见问题（FAQ）</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../Other/AccessorySetupKit.html">AccessorySetupKit 接入指南(<span class="xref std std-ref">🌟BETA🌟</span>)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../Other/version.html">发布记录</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../Other/openSourceCommunity.html">开源社区</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="移动版导航菜单" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../../index.html">杰理之家开发文档(iOS)</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="页面导航">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../../index.html" class="icon icon-home" aria-label="Home"></a></li>
+      <li class="breadcrumb-item active">2.1. 设备信息与系统信息</li>
+      <li class="wy-breadcrumbs-aside">
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section class="tex2jax_ignore mathjax_ignore" id="id1">
+<h1>2.1. 设备信息与系统信息<a class="headerlink" href="#id1" title="链接到此标题。"></a></h1>
+<section id="id2">
+<h2>2.1.1 概述<a class="headerlink" href="#id2" title="链接到此标题。"></a></h2>
+<p>SDK提供了丰富的数据模型用于获取和管理设备信息。本文档详细介绍各类数据模型的结构和使用方法。</p>
+<blockquote>
+<div><p><strong>注意</strong>：</p>
+<ol class="arabic simple">
+<li><p>下列中的数据模型可以通过SDK查看</p></li>
+<li><p>本文档只展示部分重要数据模型</p></li>
+</ol>
+</div></blockquote>
+</section>
+<hr class="docutils" />
+<section id="id3">
+<h2>2.1.2 核心数据模型<a class="headerlink" href="#id3" title="链接到此标题。"></a></h2>
+<section id="jlmodel-device">
+<h3>2.1.2.1 系统信息模型 (JLModel_Device)<a class="headerlink" href="#jlmodel-device" title="链接到此标题。"></a></h3>
+<p><strong>JLModel_Device</strong> 是SDK中最重要的数据模型，系统信息变更/状态获取都通过该模型获取。</p>
+<section id="id4">
+<h4>基础信息<a class="headerlink" href="#id4" title="链接到此标题。"></a></h4>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>属性名</p></th>
+<th class="head"><p>类型</p></th>
+<th class="head"><p>说明</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">mBLE_UUID</span></code></p></td>
+<td><p>NSString</p></td>
+<td><p>设备UUID，唯一标识连接的设备</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">versionProtocol</span></code></p></td>
+<td><p>NSString</p></td>
+<td><p>协议版本，SDK与设备通信协议版本号</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">versionFirmware</span></code></p></td>
+<td><p>NSString</p></td>
+<td><p>固件版本，设备当前运行的固件版本</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">versionUBoot</span></code></p></td>
+<td><p>NSString</p></td>
+<td><p>uboot版本，设备引导程序版本</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">sdkType</span></code></p></td>
+<td><p>JL_SDKType</p></td>
+<td><p>SDK类型，标识设备所属SDK平台</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">battery</span></code></p></td>
+<td><p>NSUInteger</p></td>
+<td><p>电量(0~9)，设备当前电量等级</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">isBatteryCharging</span></code></p></td>
+<td><p>BOOL</p></td>
+<td><p>设备是否正在充电</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">currentVol</span></code></p></td>
+<td><p>NSUInteger</p></td>
+<td><p>当前音量，设备当前音量值</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">mediaVol</span></code></p></td>
+<td><p>NSUInteger</p></td>
+<td><p>媒体音量（仅多通道音量设备有效）</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">callVol</span></code></p></td>
+<td><p>NSUInteger</p></td>
+<td><p>通话音量（仅多通道音量设备有效）</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">maxVol</span></code></p></td>
+<td><p>NSUInteger</p></td>
+<td><p>最大音量，设备支持的最大音量值</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">btAddr</span></code></p></td>
+<td><p>NSString</p></td>
+<td><p>经典蓝牙地址（EDR地址）</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">bleAddr</span></code></p></td>
+<td><p>NSString</p></td>
+<td><p>BLE蓝牙地址，低功耗蓝牙地址</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">pidvid</span></code></p></td>
+<td><p>NSString</p></td>
+<td><p>厂商ID，设备厂商标识</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">license</span></code></p></td>
+<td><p>NSString</p></td>
+<td><p>平台序列号，授权平台序列号</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">platform</span></code></p></td>
+<td><p>JL_DevicePlatform</p></td>
+<td><p>平台类型（图灵Turing、Deepbrain）</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">lowBattery</span></code></p></td>
+<td><p>NSInteger</p></td>
+<td><p>最低允许升级资源/OTA电量，低于此电量禁止升级</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">typeSupport</span></code></p></td>
+<td><p>NSString</p></td>
+<td><p>目录浏览文件类型（设备所支持解码的音频格式）</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">customizeInfo</span></code></p></td>
+<td><p>NSData</p></td>
+<td><p>自定义版本信息（设备上报的原始扩展数据）</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">isSupportMultiChannelVolume</span></code></p></td>
+<td><p>BOOL</p></td>
+<td><p>是否支持多通道音量（媒体音量 + 通话音量）</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">isSupportGOE</span></code></p></td>
+<td><p>BOOL</p></td>
+<td><p>设备是否支持 GATT Over BR/EDR</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">isUseGOE</span></code></p></td>
+<td><p>BOOL</p></td>
+<td><p>是否优先使用 GATT Over BR/EDR 通信</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">usbVid</span></code></p></td>
+<td><p>uint16_t</p></td>
+<td><p>USB VID（设备支持 PC 从机模式时由扩展区上报）</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">usbPid</span></code></p></td>
+<td><p>uint16_t</p></td>
+<td><p>USB PID（设备支持 PC 从机模式时由扩展区上报）</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">pcSlaveUSBOnline</span></code></p></td>
+<td><p>BOOL</p></td>
+<td><p>PC 从机模式的 USB 在线状态（V1.15.0 新增）</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="sdk-jl-sdktype">
+<h4>SDK类型枚举 (JL_SDKType)<a class="headerlink" href="#sdk-jl-sdktype" title="链接到此标题。"></a></h4>
+<div class="highlight-objc notranslate"><div class="highlight"><pre><span></span><span class="k">typedef</span><span class="w"> </span><span class="n">NS_ENUM</span><span class="p">(</span><span class="kt">UInt8</span><span class="p">,</span><span class="w"> </span><span class="n">JL_SDKType</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="n">JL_SDKTypeAI</span><span class="w">                    </span><span class="o">=</span><span class="w"> </span><span class="mh">0x0</span><span class="p">,</span><span class="w">    </span><span class="c1">//AI SDK  AC692x</span>
+<span class="w">    </span><span class="n">JL_SDKTypeST</span><span class="w">                    </span><span class="o">=</span><span class="w"> </span><span class="mh">0x1</span><span class="p">,</span><span class="w">    </span><span class="c1">//标准 SDK AC692x</span>
+<span class="w">    </span><span class="n">JL_SDKType693xTWS</span><span class="w">               </span><span class="o">=</span><span class="w"> </span><span class="mh">0x2</span><span class="p">,</span><span class="w">    </span><span class="c1">//TWS</span>
+<span class="w">    </span><span class="n">JL_SDKType695xSDK</span><span class="w">               </span><span class="o">=</span><span class="w"> </span><span class="mh">0x3</span><span class="p">,</span><span class="w">    </span><span class="c1">//</span>
+<span class="w">    </span><span class="n">JL_SDKType697xTWS</span><span class="w">               </span><span class="o">=</span><span class="w"> </span><span class="mh">0x4</span><span class="p">,</span><span class="w">    </span><span class="c1">//TWS</span>
+<span class="w">    </span><span class="n">JL_SDKType696xSB</span><span class="w">                </span><span class="o">=</span><span class="w"> </span><span class="mh">0x5</span><span class="p">,</span><span class="w">    </span><span class="c1">//696x_soundbox</span>
+<span class="w">    </span><span class="n">JL_SDKType696xTWS</span><span class="w">               </span><span class="o">=</span><span class="w"> </span><span class="mh">0x6</span><span class="p">,</span><span class="w">    </span><span class="c1">//TWS</span>
+<span class="w">    </span><span class="n">JL_SDKType695xSC</span><span class="w">                </span><span class="o">=</span><span class="w"> </span><span class="mh">0x7</span><span class="p">,</span><span class="w">    </span><span class="c1">//695x_sound_card</span>
+<span class="w">    </span><span class="n">JL_SDKType695xWATCH</span><span class="w">             </span><span class="o">=</span><span class="w"> </span><span class="mh">0x8</span><span class="p">,</span><span class="w">    </span><span class="c1">//BR23 Watch</span>
+<span class="w">    </span><span class="n">JL_SDKType701xWATCH</span><span class="w">             </span><span class="o">=</span><span class="w"> </span><span class="mh">0x9</span><span class="p">,</span><span class="w">    </span><span class="c1">//BR28 Watch</span>
+<span class="w">    </span><span class="n">JL_SDKTypeManifestEarphone</span><span class="w">      </span><span class="o">=</span><span class="w"> </span><span class="mh">0x0A</span><span class="p">,</span><span class="w">   </span><span class="c1">//ManifestEarphone</span>
+<span class="w">    </span><span class="n">JL_SDKTypeManifestSoundbox</span><span class="w">      </span><span class="o">=</span><span class="w"> </span><span class="mh">0x0B</span><span class="p">,</span><span class="w">   </span><span class="c1">//ManifestSoundbox</span>
+<span class="w">    </span><span class="n">JL_SDKTypeChargingCase</span><span class="w">          </span><span class="o">=</span><span class="w"> </span><span class="mh">0x0C</span><span class="p">,</span><span class="w">   </span><span class="c1">//ChargingCase 彩屏充电仓</span>
+<span class="w">    </span><span class="n">JL_SDKType707nWATCH</span><span class="w">             </span><span class="o">=</span><span class="w"> </span><span class="mh">0x0D</span><span class="p">,</span><span class="w">   </span><span class="c1">//707N Watch</span>
+<span class="w">    </span><span class="n">JL_SDKTypeDongle</span><span class="w">                </span><span class="o">=</span><span class="w"> </span><span class="mh">0x0E</span><span class="p">,</span><span class="w">   </span><span class="c1">//Dongle</span>
+<span class="w">    </span><span class="n">JL_SDKTypeCommon</span><span class="w">                </span><span class="o">=</span><span class="w"> </span><span class="mh">0x0F</span><span class="p">,</span><span class="w">   </span><span class="c1">//通用</span>
+<span class="w">    </span><span class="n">JL_SDKTypeUnknown</span><span class="p">,</span>
+<span class="p">};</span>
+</pre></div>
+</div>
+</section>
+<section id="jl-functioncode">
+<h4>功能模式枚举 (JL_FunctionCode)<a class="headerlink" href="#jl-functioncode" title="链接到此标题。"></a></h4>
+<div class="highlight-objc notranslate"><div class="highlight"><pre><span></span><span class="k">typedef</span><span class="w"> </span><span class="n">NS_ENUM</span><span class="p">(</span><span class="kt">UInt8</span><span class="p">,</span><span class="w"> </span><span class="n">JL_FunctionCode</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="n">JL_FunctionCodeBT</span><span class="w">               </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span><span class="w">    </span><span class="c1">//BT</span>
+<span class="w">    </span><span class="n">JL_FunctionCodeMUSIC</span><span class="w">            </span><span class="o">=</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span><span class="w">    </span><span class="c1">//音乐</span>
+<span class="w">    </span><span class="n">JL_FunctionCodeRTC</span><span class="w">              </span><span class="o">=</span><span class="w"> </span><span class="mi">2</span><span class="p">,</span><span class="w">    </span><span class="c1">//闹钟</span>
+<span class="w">    </span><span class="n">JL_FunctionCodeLINEIN</span><span class="w">           </span><span class="o">=</span><span class="w"> </span><span class="mi">3</span><span class="p">,</span><span class="w">    </span><span class="c1">//LineIn</span>
+<span class="w">    </span><span class="n">JL_FunctionCodeFM</span><span class="w">               </span><span class="o">=</span><span class="w"> </span><span class="mi">4</span><span class="p">,</span><span class="w">    </span><span class="c1">//FM</span>
+<span class="w">    </span><span class="n">JL_FunctionCodeLIGHT</span><span class="w">            </span><span class="o">=</span><span class="w"> </span><span class="mi">5</span><span class="p">,</span><span class="w">    </span><span class="c1">//LIGHT</span>
+<span class="w">    </span><span class="n">JL_FunctionCodeFMTX</span><span class="w">             </span><span class="o">=</span><span class="w"> </span><span class="mi">6</span><span class="p">,</span><span class="w">    </span><span class="c1">//发射频点</span>
+<span class="w">    </span><span class="n">JL_FunctionCodeEQ</span><span class="w">               </span><span class="o">=</span><span class="w"> </span><span class="mi">7</span><span class="p">,</span><span class="w">    </span><span class="c1">//EQ</span>
+<span class="w">    </span><span class="n">JL_FunctionCodeSPDIF</span><span class="w">            </span><span class="o">=</span><span class="w"> </span><span class="mi">8</span><span class="p">,</span><span class="w">    </span><span class="c1">//SPDIF</span>
+<span class="w">    </span><span class="n">JL_FunctionCodePCServer</span><span class="w">         </span><span class="o">=</span><span class="w"> </span><span class="mi">9</span><span class="p">,</span><span class="w">    </span><span class="c1">//PCServer</span>
+<span class="w">    </span><span class="n">JL_FunctionCodeCOMMON</span><span class="w">           </span><span class="o">=</span><span class="w"> </span><span class="mh">0xff</span><span class="p">,</span><span class="w"> </span><span class="c1">//通用</span>
+<span class="p">};</span>
+</pre></div>
+</div>
+</section>
+<section id="jl-deviceplatform">
+<h4>平台类型枚举 (JL_DevicePlatform)<a class="headerlink" href="#jl-deviceplatform" title="链接到此标题。"></a></h4>
+<div class="highlight-objc notranslate"><div class="highlight"><pre><span></span><span class="k">typedef</span><span class="w"> </span><span class="n">NS_ENUM</span><span class="p">(</span><span class="kt">UInt8</span><span class="p">,</span><span class="w"> </span><span class="n">JL_DevicePlatform</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="n">JL_DevicePlatformTuring</span><span class="w">         </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span><span class="w">    </span><span class="c1">//适用于【图灵】</span>
+<span class="w">    </span><span class="n">JL_DevicePlatformDeepbrain</span><span class="w">      </span><span class="o">=</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span><span class="w">    </span><span class="c1">//适用于【Deepbrain】</span>
+<span class="w">    </span><span class="n">JL_DevicePlatformUnknown</span><span class="p">,</span>
+<span class="p">};</span>
+</pre></div>
+</div>
+</section>
+<section id="id5">
+<h4>功能支持标志枚举<a class="headerlink" href="#id5" title="链接到此标题。"></a></h4>
+<p><strong>BLE Only 枚举 (JL_BLEOnly)</strong></p>
+<div class="highlight-objc notranslate"><div class="highlight"><pre><span></span><span class="k">typedef</span><span class="w"> </span><span class="n">NS_ENUM</span><span class="p">(</span><span class="kt">UInt8</span><span class="p">,</span><span class="w"> </span><span class="n">JL_BLEOnly</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="n">JL_BLEOnlyNO</span><span class="w">                    </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span><span class="w">    </span><span class="c1">//否</span>
+<span class="w">    </span><span class="n">JL_BLEOnlyYES</span><span class="w">                   </span><span class="o">=</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span><span class="w">    </span><span class="c1">//是</span>
+<span class="p">};</span>
+</pre></div>
+</div>
+<p><strong>发射模式枚举 (JL_FasheEnable / JL_FasheType)</strong></p>
+<div class="highlight-objc notranslate"><div class="highlight"><pre><span></span><span class="k">typedef</span><span class="w"> </span><span class="n">NS_ENUM</span><span class="p">(</span><span class="kt">UInt8</span><span class="p">,</span><span class="w"> </span><span class="n">JL_FasheEnable</span><span class="p">)</span><span class="w"> </span><span class="p">{</span><span class="w">    </span><span class="c1">//是否支持发射模式</span>
+<span class="w">    </span><span class="n">JL_FasheEnableNO</span><span class="w">                </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span><span class="w">    </span><span class="c1">//否</span>
+<span class="w">    </span><span class="n">JL_FasheEnableYES</span><span class="w">               </span><span class="o">=</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span><span class="w">    </span><span class="c1">//是</span>
+<span class="p">};</span>
+
+<span class="k">typedef</span><span class="w"> </span><span class="n">NS_ENUM</span><span class="p">(</span><span class="kt">UInt8</span><span class="p">,</span><span class="w"> </span><span class="n">JL_FasheType</span><span class="p">)</span><span class="w"> </span><span class="p">{</span><span class="w">      </span><span class="c1">//当前是否为发射模式</span>
+<span class="w">    </span><span class="n">JL_FasheTypeNO</span><span class="w">                  </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span><span class="w">    </span><span class="c1">//否</span>
+<span class="w">    </span><span class="n">JL_FasheTypeYES</span><span class="w">                 </span><span class="o">=</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span><span class="w">    </span><span class="c1">//是</span>
+<span class="p">};</span>
+</pre></div>
+</div>
+<p><strong>MD5校验枚举 (JL_MD5Type)</strong></p>
+<div class="highlight-objc notranslate"><div class="highlight"><pre><span></span><span class="k">typedef</span><span class="w"> </span><span class="n">NS_ENUM</span><span class="p">(</span><span class="kt">UInt8</span><span class="p">,</span><span class="w"> </span><span class="n">JL_MD5Type</span><span class="p">)</span><span class="w"> </span><span class="p">{</span><span class="w">        </span><span class="c1">//是否支持MD5校验</span>
+<span class="w">    </span><span class="n">JL_MD5TypeNO</span><span class="w">                    </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span><span class="w">    </span><span class="c1">//否</span>
+<span class="w">    </span><span class="n">JL_MD5TypeYES</span><span class="w">                   </span><span class="o">=</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span><span class="w">    </span><span class="c1">//是</span>
+<span class="p">};</span>
+</pre></div>
+</div>
+<p><strong>游戏模式枚举 (JL_GameType)</strong></p>
+<div class="highlight-objc notranslate"><div class="highlight"><pre><span></span><span class="k">typedef</span><span class="w"> </span><span class="n">NS_ENUM</span><span class="p">(</span><span class="kt">UInt8</span><span class="p">,</span><span class="w"> </span><span class="n">JL_GameType</span><span class="p">)</span><span class="w"> </span><span class="p">{</span><span class="w">       </span><span class="c1">//是否为游戏模式</span>
+<span class="w">    </span><span class="n">JL_GameTypeNO</span><span class="w">                   </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span><span class="w">    </span><span class="c1">//否</span>
+<span class="w">    </span><span class="n">JL_GameTypeYES</span><span class="w">                  </span><span class="o">=</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span><span class="w">    </span><span class="c1">//是</span>
+<span class="p">};</span>
+</pre></div>
+</div>
+<p><strong>查找设备枚举 (JL_SearchType)</strong></p>
+<div class="highlight-objc notranslate"><div class="highlight"><pre><span></span><span class="k">typedef</span><span class="w"> </span><span class="n">NS_ENUM</span><span class="p">(</span><span class="kt">UInt8</span><span class="p">,</span><span class="w"> </span><span class="n">JL_SearchType</span><span class="p">)</span><span class="w"> </span><span class="p">{</span><span class="w">     </span><span class="c1">//是否支持查找设备</span>
+<span class="w">    </span><span class="n">JL_SearchTypeNO</span><span class="w">                 </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span><span class="w">    </span><span class="c1">//否</span>
+<span class="w">    </span><span class="n">JL_SearchTypeYES</span><span class="w">                </span><span class="o">=</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span><span class="w">    </span><span class="c1">//是</span>
+<span class="p">};</span>
+</pre></div>
+</div>
+<p><strong>卡拉OK枚举 (JL_KaraokeType / JL_KaraokeEQType)</strong></p>
+<div class="highlight-objc notranslate"><div class="highlight"><pre><span></span><span class="k">typedef</span><span class="w"> </span><span class="n">NS_ENUM</span><span class="p">(</span><span class="kt">UInt8</span><span class="p">,</span><span class="w"> </span><span class="n">JL_KaraokeType</span><span class="p">)</span><span class="w"> </span><span class="p">{</span><span class="w">    </span><span class="c1">//是否支持卡拉OK</span>
+<span class="w">    </span><span class="n">JL_KaraokeTypeNO</span><span class="w">                </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span><span class="w">    </span><span class="c1">//否</span>
+<span class="w">    </span><span class="n">JL_KaraokeTypeYES</span><span class="w">               </span><span class="o">=</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span><span class="w">    </span><span class="c1">//是</span>
+<span class="p">};</span>
+
+<span class="k">typedef</span><span class="w"> </span><span class="n">NS_ENUM</span><span class="p">(</span><span class="kt">UInt8</span><span class="p">,</span><span class="w"> </span><span class="n">JL_KaraokeEQType</span><span class="p">)</span><span class="w"> </span><span class="p">{</span><span class="w">  </span><span class="c1">//是否禁止app调节设备音效</span>
+<span class="w">    </span><span class="n">JL_KaraokeEQTypeNO</span><span class="w">              </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span><span class="w">    </span><span class="c1">//不禁止</span>
+<span class="w">    </span><span class="n">JL_KaraokeEQTypeYES</span><span class="w">             </span><span class="o">=</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span><span class="w">    </span><span class="c1">//禁止</span>
+<span class="p">};</span>
+</pre></div>
+</div>
+<p><strong>Flash支持枚举 (JL_FlashType)</strong></p>
+<div class="highlight-objc notranslate"><div class="highlight"><pre><span></span><span class="k">typedef</span><span class="w"> </span><span class="n">NS_ENUM</span><span class="p">(</span><span class="kt">UInt8</span><span class="p">,</span><span class="w"> </span><span class="n">JL_FlashType</span><span class="p">)</span><span class="w"> </span><span class="p">{</span><span class="w">      </span><span class="c1">//是否支持外挂Flash</span>
+<span class="w">    </span><span class="n">JL_FlashTypeNO</span><span class="w">                  </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span><span class="w">    </span><span class="c1">//不支持</span>
+<span class="w">    </span><span class="n">JL_FlashTypeYES</span><span class="w">                 </span><span class="o">=</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span><span class="w">    </span><span class="c1">//支持</span>
+<span class="p">};</span>
+</pre></div>
+</div>
+<p><strong>ANC支持枚举 (JL_AncType)</strong></p>
+<div class="highlight-objc notranslate"><div class="highlight"><pre><span></span><span class="k">typedef</span><span class="w"> </span><span class="n">NS_ENUM</span><span class="p">(</span><span class="kt">UInt8</span><span class="p">,</span><span class="w"> </span><span class="n">JL_AncType</span><span class="p">)</span><span class="w"> </span><span class="p">{</span><span class="w">        </span><span class="c1">//是否支持ANC</span>
+<span class="w">    </span><span class="n">JL_AncTypeNO</span><span class="w">                    </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span><span class="w">    </span><span class="c1">//不支持</span>
+<span class="w">    </span><span class="n">JL_AncTypeYES</span><span class="w">                   </span><span class="o">=</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span><span class="w">    </span><span class="c1">//支持</span>
+<span class="p">};</span>
+</pre></div>
+</div>
+<p><strong>音频文件传输枚举 (JL_AudioFileType)</strong></p>
+<div class="highlight-objc notranslate"><div class="highlight"><pre><span></span><span class="k">typedef</span><span class="w"> </span><span class="n">NS_ENUM</span><span class="p">(</span><span class="kt">UInt8</span><span class="p">,</span><span class="w"> </span><span class="n">JL_AudioFileType</span><span class="p">)</span><span class="w"> </span><span class="p">{</span><span class="w">  </span><span class="c1">//是否支持音频文件传输</span>
+<span class="w">    </span><span class="n">JL_AudioFileTypeNO</span><span class="w">              </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span><span class="w">    </span><span class="c1">//否</span>
+<span class="w">    </span><span class="n">JL_AudioFileTypeYES</span><span class="w">             </span><span class="o">=</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span><span class="w">    </span><span class="c1">//是</span>
+<span class="p">};</span>
+</pre></div>
+</div>
+<p><strong>OTA BLE连接枚举 (JL_OtaBleAllowConnect)</strong></p>
+<div class="highlight-objc notranslate"><div class="highlight"><pre><span></span><span class="k">typedef</span><span class="w"> </span><span class="n">NS_ENUM</span><span class="p">(</span><span class="kt">UInt8</span><span class="p">,</span><span class="w"> </span><span class="n">JL_OtaBleAllowConnect</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="n">JL_OtaBleAllowConnectYES</span><span class="w">        </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span><span class="w">    </span><span class="c1">//OTA 允许BLE连接</span>
+<span class="w">    </span><span class="n">JL_OtaBleAllowConnectNO</span><span class="w">         </span><span class="o">=</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span><span class="w">    </span><span class="c1">//OTA 禁止BLE连接</span>
+<span class="w">    </span><span class="n">JL_OtaBleAllowConnectUnknow</span><span class="w">     </span><span class="o">=</span><span class="w"> </span><span class="mi">2</span><span class="p">,</span><span class="w">    </span><span class="c1">//未定义</span>
+<span class="p">};</span>
+</pre></div>
+</div>
+</section>
+<section id="id6">
+<h4>设备状态信息<a class="headerlink" href="#id6" title="链接到此标题。"></a></h4>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>属性名</p></th>
+<th class="head"><p>类型</p></th>
+<th class="head"><p>说明</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">currentFunc</span></code></p></td>
+<td><p>JL_FunctionCode</p></td>
+<td><p>当前处于的模式（BT/MUSIC/RTC/LINEIN/FM等）</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">btStatus</span></code></p></td>
+<td><p>JL_DeviceBTStatus</p></td>
+<td><p>经典蓝牙状态，标识EDR连接状态</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">deviceFuncs</span></code></p></td>
+<td><p>JLModelDevFunc</p></td>
+<td><p>设备功能模式支持，查询设备支持的功能列表</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">funcOnlineStatus</span></code></p></td>
+<td><p>uint8_t</p></td>
+<td><p>USB,SD,LineIn,网络电台是否在线的状态位</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">mCallType</span></code></p></td>
+<td><p>JL_CALLType</p></td>
+<td><p>通话状态（0:空闲, 1:通话中）</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">errReason</span></code></p></td>
+<td><p>NSString</p></td>
+<td><p>错误原因描述，设备返回的错误信息</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="mtu">
+<h4>MTU信息<a class="headerlink" href="#mtu" title="链接到此标题。"></a></h4>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>属性名</p></th>
+<th class="head"><p>类型</p></th>
+<th class="head"><p>说明</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">getMtu</span></code></p></td>
+<td><p>NSInteger</p></td>
+<td><p>单包固件最大发送值，APP单次能收到最大的值（固件→APP）</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">sendMtu</span></code></p></td>
+<td><p>NSInteger</p></td>
+<td><p>单包固件最大接收值（MaxMtu），APP单次可发送最大值（APP→固件）</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="id7">
+<h4>功能支持标志<a class="headerlink" href="#id7" title="链接到此标题。"></a></h4>
+<section id="issyncvoice">
+<span id="id8"></span><h5>isSyncVoice<a class="headerlink" href="#issyncvoice" title="链接到此标题。"></a></h5>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>属性名</p></th>
+<th class="head"><p>类型</p></th>
+<th class="head"><p>说明</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">isSyncVoice</span></code></p></td>
+<td><p>BOOL</p></td>
+<td><p>是否支持音量同步，开启后APP与设备音量同步</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">bleOnly</span></code></p></td>
+<td><p>JL_BLEOnly</p></td>
+<td><p>是否仅仅支持BLE（0:否, 1:是），标识是否仅BLE模式</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">fasheEnable</span></code></p></td>
+<td><p>JL_FasheEnable</p></td>
+<td><p>是否支持发射模式（0:否, 1:是）</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">fasheType</span></code></p></td>
+<td><p>JL_FasheType</p></td>
+<td><p>当前是否为发射模式（0:否, 1:是）</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">md5Type</span></code></p></td>
+<td><p>JL_MD5Type</p></td>
+<td><p>是否支持MD5固件校验（0:否, 1:是）</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">gameType</span></code></p></td>
+<td><p>JL_GameType</p></td>
+<td><p>是否为游戏模式（0:否, 1:是）</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">isSupportGameModel</span></code></p></td>
+<td><p>BOOL</p></td>
+<td><p>是否支持游戏模式功能</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">searchType</span></code></p></td>
+<td><p>JL_SearchType</p></td>
+<td><p>是否支持查找设备功能（0:否, 1:是）</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">karaokeType</span></code></p></td>
+<td><p>JL_KaraokeType</p></td>
+<td><p>是否支持卡拉OK功能（0:否, 1:是）</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">karaokeEQType</span></code></p></td>
+<td><p>JL_KaraokeEQType</p></td>
+<td><p>是否禁止app调节设备音效（0:不禁止, 1:禁止）</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">flashType</span></code></p></td>
+<td><p>JL_FlashType</p></td>
+<td><p>是否支持外挂Flash（0:不支持, 1:支持）</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">ancType</span></code></p></td>
+<td><p>JL_AncType</p></td>
+<td><p>是否支持ANC主动降噪（0:不支持, 1:支持）</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">audioFileType</span></code></p></td>
+<td><p>JL_AudioFileType</p></td>
+<td><p>是否支持音频文件传输功能（0:否, 1:是）</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">isSupportLog</span></code></p></td>
+<td><p>BOOL</p></td>
+<td><p>是否支持日志获取功能</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">isSupportDhaFitting</span></code></p></td>
+<td><p>BOOL</p></td>
+<td><p>是否支持辅听设置（数字助听器验配）</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">isSupportDevConfigInfo</span></code></p></td>
+<td><p>BOOL</p></td>
+<td><p>是否支持获取设备配置信息</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">isSupportAutoANC</span></code></p></td>
+<td><p>BOOL</p></td>
+<td><p>是否支持自适应ANC降噪</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">otaBleAllowConnect</span></code></p></td>
+<td><p>JL_OtaBleAllowConnect</p></td>
+<td><p>OTA时是否允许BLE连接（0:允许, 1:禁止）</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+</section>
+<section id="id9">
+<h4>授权与配置信息<a class="headerlink" href="#id9" title="链接到此标题。"></a></h4>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>属性名</p></th>
+<th class="head"><p>类型</p></th>
+<th class="head"><p>说明</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">authKey</span></code></p></td>
+<td><p>NSString</p></td>
+<td><p>授权Key，设备授权密钥</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">proCode</span></code></p></td>
+<td><p>NSString</p></td>
+<td><p>授权Code，设备授权码</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">bootLoaderType</span></code></p></td>
+<td><p>JL_BootLoader</p></td>
+<td><p>是否下载BootLoader，OTA时是否需要下载引导程序</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="tws">
+<h4>TWS相关信息<a class="headerlink" href="#tws" title="链接到此标题。"></a></h4>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>属性名</p></th>
+<th class="head"><p>类型</p></th>
+<th class="head"><p>说明</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">mTWS_Mode</span></code></p></td>
+<td><p>uint8_t</p></td>
+<td><p>TWS模式（0x00:普通模式, 0x01:发射模式）</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">mTWS_Status</span></code></p></td>
+<td><p>uint8_t</p></td>
+<td><p>TWS连接状态（0x00:未连接, 0x01:已连接）</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">mTWS_Addr</span></code></p></td>
+<td><p>NSString</p></td>
+<td><p>发射模式中，连接的外设地址（手机EDR地址）</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="anc">
+<h4>ANC降噪信息<a class="headerlink" href="#anc" title="链接到此标题。"></a></h4>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>属性名</p></th>
+<th class="head"><p>类型</p></th>
+<th class="head"><p>说明</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">mAncModeCurrent</span></code></p></td>
+<td><p>JLModel_ANC</p></td>
+<td><p>当前ANC的模式（普通/降噪/通透）</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">mAncModeArray</span></code></p></td>
+<td><p>NSMutableArray</p></td>
+<td><p>ANC模式数组，设备支持的所有降噪模式列表</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="id10">
+<h4>混响信息<a class="headerlink" href="#id10" title="链接到此标题。"></a></h4>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>属性名</p></th>
+<th class="head"><p>类型</p></th>
+<th class="head"><p>说明</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">reverberationTypes</span></code></p></td>
+<td><p>NSArray</p></td>
+<td><p>混响所支持的类型数组（0:混响, 1:限幅器）</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">reverberationSwitchState</span></code></p></td>
+<td><p>int</p></td>
+<td><p>混响的开关状态（0:关闭, 1:开启）</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">depthValue</span></code></p></td>
+<td><p>int</p></td>
+<td><p>混响深度值，范围0-100</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">intensityValue</span></code></p></td>
+<td><p>int</p></td>
+<td><p>混响强度值，范围0-100</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">dynamicLimiterValue</span></code></p></td>
+<td><p>int</p></td>
+<td><p>动态限幅值，范围-60到0</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">pitchLow</span></code></p></td>
+<td><p>int</p></td>
+<td><p>低音调节值</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">pitchHigh</span></code></p></td>
+<td><p>int</p></td>
+<td><p>高音调节值</p></td>
+</tr>
+</tbody>
+</table>
+<p><strong>混响类型枚举：</strong></p>
+<div class="highlight-objc notranslate"><div class="highlight"><pre><span></span><span class="k">typedef</span><span class="w"> </span><span class="n">NS_ENUM</span><span class="p">(</span><span class="kt">UInt8</span><span class="p">,</span><span class="w"> </span><span class="n">JL_ReverberationType</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="n">JL_ReverberationTypeNormal</span><span class="w">      </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span><span class="w">     </span><span class="c1">//混响</span>
+<span class="w">    </span><span class="n">JL_ReverberationTypeDynamic</span><span class="w">     </span><span class="o">=</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span><span class="w">     </span><span class="c1">//限幅器</span>
+<span class="p">};</span>
+</pre></div>
+</div>
+</section>
+<section id="id11">
+<h4>音乐控制相关枚举<a class="headerlink" href="#id11" title="链接到此标题。"></a></h4>
+<p><strong>音乐播放模式 (JL_MusicMode)</strong></p>
+<div class="highlight-objc notranslate"><div class="highlight"><pre><span></span><span class="k">typedef</span><span class="w"> </span><span class="n">NS_ENUM</span><span class="p">(</span><span class="kt">UInt8</span><span class="p">,</span><span class="w"> </span><span class="n">JL_MusicMode</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="n">JL_MusicModeLoopAll</span><span class="w">             </span><span class="o">=</span><span class="w"> </span><span class="mh">0x01</span><span class="p">,</span><span class="w"> </span><span class="c1">//全部循环</span>
+<span class="w">    </span><span class="n">JL_MusicModeLoopDevice</span><span class="w">          </span><span class="o">=</span><span class="w"> </span><span class="mh">0x02</span><span class="p">,</span><span class="w"> </span><span class="c1">//单设备循环</span>
+<span class="w">    </span><span class="n">JL_MusicModeLoopOne</span><span class="w">             </span><span class="o">=</span><span class="w"> </span><span class="mh">0x03</span><span class="p">,</span><span class="w"> </span><span class="c1">//单曲循环</span>
+<span class="w">    </span><span class="n">JL_MusicModeRandomDevice</span><span class="w">        </span><span class="o">=</span><span class="w"> </span><span class="mh">0x04</span><span class="p">,</span><span class="w"> </span><span class="c1">//单设备随机</span>
+<span class="w">    </span><span class="n">JL_MusicModeLoopFolder</span><span class="w">          </span><span class="o">=</span><span class="w"> </span><span class="mh">0x05</span><span class="p">,</span><span class="w"> </span><span class="c1">//文件夹循环</span>
+<span class="p">};</span>
+</pre></div>
+</div>
+<p><strong>音乐播放状态 (JL_MusicStatus)</strong></p>
+<div class="highlight-objc notranslate"><div class="highlight"><pre><span></span><span class="k">typedef</span><span class="w"> </span><span class="n">NS_ENUM</span><span class="p">(</span><span class="kt">UInt8</span><span class="p">,</span><span class="w"> </span><span class="n">JL_MusicStatus</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="n">JL_MusicStatusPlay</span><span class="w">              </span><span class="o">=</span><span class="w"> </span><span class="mh">0x01</span><span class="p">,</span><span class="w"> </span><span class="c1">//播放</span>
+<span class="w">    </span><span class="n">JL_MusicStatusPause</span><span class="w">             </span><span class="o">=</span><span class="w"> </span><span class="mh">0x00</span><span class="p">,</span><span class="w"> </span><span class="c1">//暂停</span>
+<span class="p">};</span>
+</pre></div>
+</div>
+<p><strong>音乐控制命令 (JL_FCmdMusic)</strong></p>
+<div class="highlight-objc notranslate"><div class="highlight"><pre><span></span><span class="k">typedef</span><span class="w"> </span><span class="n">NS_ENUM</span><span class="p">(</span><span class="kt">UInt8</span><span class="p">,</span><span class="w"> </span><span class="n">JL_FCmdMusic</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="n">JL_FCmdMusicPP</span><span class="w">                  </span><span class="o">=</span><span class="w"> </span><span class="mh">0x01</span><span class="p">,</span><span class="w"> </span><span class="c1">//PP按钮</span>
+<span class="w">    </span><span class="n">JL_FCmdMusicPREV</span><span class="w">                </span><span class="o">=</span><span class="w"> </span><span class="mh">0x02</span><span class="p">,</span><span class="w"> </span><span class="c1">//上一曲</span>
+<span class="w">    </span><span class="n">JL_FCmdMusicNEXT</span><span class="w">                </span><span class="o">=</span><span class="w"> </span><span class="mh">0x03</span><span class="p">,</span><span class="w"> </span><span class="c1">//下一曲</span>
+<span class="w">    </span><span class="n">JL_FCmdMusicMODE</span><span class="w">                </span><span class="o">=</span><span class="w"> </span><span class="mh">0x04</span><span class="p">,</span><span class="w"> </span><span class="c1">//切换播放模式</span>
+<span class="w">    </span><span class="n">JL_FCmdMusicEQ</span><span class="w">                  </span><span class="o">=</span><span class="w"> </span><span class="mh">0x05</span><span class="p">,</span><span class="w"> </span><span class="c1">//EQ</span>
+<span class="w">    </span><span class="n">JL_FCmdMusicFastBack</span><span class="w">            </span><span class="o">=</span><span class="w"> </span><span class="mh">0x06</span><span class="p">,</span><span class="w"> </span><span class="c1">//快退</span>
+<span class="w">    </span><span class="n">JL_FCmdMusicFastPlay</span><span class="w">            </span><span class="o">=</span><span class="w"> </span><span class="mh">0x07</span><span class="p">,</span><span class="w"> </span><span class="c1">//快进</span>
+<span class="p">};</span>
+</pre></div>
+</div>
+</section>
+<section id="id12">
+<h4>存储信息<a class="headerlink" href="#id12" title="链接到此标题。"></a></h4>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>属性名</p></th>
+<th class="head"><p>类型</p></th>
+<th class="head"><p>说明</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">cardInfo</span></code></p></td>
+<td><p>JLModelCardInfo</p></td>
+<td><p>设备存储信息（卡信息），包含所有存储介质状态</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">currentFileHandleType</span></code></p></td>
+<td><p>JL_FileHandleType</p></td>
+<td><p>当前文件传输句柄类型</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">currentCardType</span></code></p></td>
+<td><p>JL_CardType</p></td>
+<td><p>当前文件所存放的位置（只读）</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">devPinMultiplex</span></code></p></td>
+<td><p>BOOL</p></td>
+<td><p>外部SD卡/U盘引脚是否被复用</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">fmtxPoint</span></code></p></td>
+<td><p>uint16_t</p></td>
+<td><p>发射频点值，FMTX模式使用</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">flashInfo</span></code></p></td>
+<td><p>JLModel_Flash</p></td>
+<td><p>外挂flash信息，包含Flash大小、系统类型、版本等详细信息</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="id13">
+<h4>文件传输相关<a class="headerlink" href="#id13" title="链接到此标题。"></a></h4>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>属性名</p></th>
+<th class="head"><p>类型</p></th>
+<th class="head"><p>说明</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">fileSubcontractTransferCrc16Type</span></code></p></td>
+<td><p>JL_FileSubcontractTransferCrc16Type</p></td>
+<td><p>文件分包传输是否支持crc16校验（0:不支持, 1:支持）</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">readFileInNewWayType</span></code></p></td>
+<td><p>JL_ReadFileInNewWayType</p></td>
+<td><p>是否以新的方式读取固件文件（0:不支持, 1:支持）</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">smallFileWayType</span></code></p></td>
+<td><p>JL_SmallFileWayType</p></td>
+<td><p>是否支持小文件方式传输（0:不支持, 1:支持）</p></td>
+</tr>
+</tbody>
+</table>
+<p><strong>文件传输相关枚举：</strong></p>
+<div class="highlight-objc notranslate"><div class="highlight"><pre><span></span><span class="c1">// 文件分包传输CRC16支持</span>
+<span class="k">typedef</span><span class="w"> </span><span class="n">NS_ENUM</span><span class="p">(</span><span class="kt">UInt8</span><span class="p">,</span><span class="w"> </span><span class="n">JL_FileSubcontractTransferCrc16Type</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="n">JL_FileSubcontractTransferCrc16TypeNO</span><span class="w">      </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span><span class="w">    </span><span class="c1">//不支持</span>
+<span class="w">    </span><span class="n">JL_FileSubcontractTransferCrc16TypeYES</span><span class="w">     </span><span class="o">=</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span><span class="w">    </span><span class="c1">//支持</span>
+<span class="p">};</span>
+
+<span class="c1">// 新方式读取固件文件</span>
+<span class="k">typedef</span><span class="w"> </span><span class="n">NS_ENUM</span><span class="p">(</span><span class="kt">UInt8</span><span class="p">,</span><span class="w"> </span><span class="n">JL_ReadFileInNewWayType</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="n">JL_ReadFileInNewWayTypeNO</span><span class="w">                  </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span><span class="w">    </span><span class="c1">//不支持</span>
+<span class="w">    </span><span class="n">JL_ReadFileInNewWayTypeYES</span><span class="w">                 </span><span class="o">=</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span><span class="w">    </span><span class="c1">//支持</span>
+<span class="p">};</span>
+
+<span class="c1">// 小文件传输方式</span>
+<span class="k">typedef</span><span class="w"> </span><span class="n">NS_ENUM</span><span class="p">(</span><span class="kt">UInt8</span><span class="p">,</span><span class="w"> </span><span class="n">JL_SmallFileWayType</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="n">JL_SmallFileWayTypeNO</span><span class="w">                      </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span><span class="w">    </span><span class="c1">//不支持</span>
+<span class="w">    </span><span class="n">JL_SmallFileWayTypeYES</span><span class="w">                     </span><span class="o">=</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span><span class="w">    </span><span class="c1">//支持</span>
+<span class="p">};</span>
+
+<span class="c1">// 文件句柄类型</span>
+<span class="k">typedef</span><span class="w"> </span><span class="n">NS_ENUM</span><span class="p">(</span><span class="kt">UInt8</span><span class="p">,</span><span class="w"> </span><span class="n">JL_FileHandleType</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="n">JL_FileHandleTypeSD_0</span><span class="w">                 </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span><span class="w">    </span><span class="c1">//SD_0</span>
+<span class="w">    </span><span class="n">JL_FileHandleTypeSD_1</span><span class="w">                 </span><span class="o">=</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span><span class="w">    </span><span class="c1">//SD_1</span>
+<span class="w">    </span><span class="n">JL_FileHandleTypeFLASH</span><span class="w">                </span><span class="o">=</span><span class="w"> </span><span class="mi">2</span><span class="p">,</span><span class="w">    </span><span class="c1">//FLASH</span>
+<span class="w">    </span><span class="n">JL_FileHandleTypeUSB</span><span class="w">                  </span><span class="o">=</span><span class="w"> </span><span class="mi">3</span><span class="p">,</span><span class="w">    </span><span class="c1">//USB</span>
+<span class="w">    </span><span class="n">JL_FileHandleTypeLineIn</span><span class="w">               </span><span class="o">=</span><span class="w"> </span><span class="mi">4</span><span class="p">,</span><span class="w">    </span><span class="c1">//LineIn</span>
+<span class="w">    </span><span class="n">JL_FileHandleTypeFLASH2</span><span class="w">               </span><span class="o">=</span><span class="w"> </span><span class="mi">5</span><span class="p">,</span><span class="w">    </span><span class="c1">//FLASH2</span>
+<span class="w">    </span><span class="n">JL_FileHandleTypeFLASH3</span><span class="w">               </span><span class="o">=</span><span class="w"> </span><span class="mi">6</span><span class="p">,</span><span class="w">    </span><span class="c1">//FLASH3</span>
+<span class="w">    </span><span class="n">JL_FileHandleTypeReservedArea</span><span class="w">         </span><span class="o">=</span><span class="w"> </span><span class="mi">7</span><span class="p">,</span><span class="w">    </span><span class="c1">//ReservedArea</span>
+<span class="p">};</span>
+</pre></div>
+</div>
+</section>
+<section id="id14">
+<h4>辅听设置信息（数字助听器）<a class="headerlink" href="#id14" title="链接到此标题。"></a></h4>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>属性名</p></th>
+<th class="head"><p>类型</p></th>
+<th class="head"><p>说明</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">dhaFitInfo</span></code></p></td>
+<td><p>DhaFittingInfo</p></td>
+<td><p>验配信息交互：版本、通道数、通道频率</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">dhaFitSwitch</span></code></p></td>
+<td><p>DhaFittingSwitch</p></td>
+<td><p>验配中断/开启的对象，仅限于监听状态变化</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">dhaFittingList</span></code></p></td>
+<td><p>NSArray&lt;NSNumber *&gt;</p></td>
+<td><p>通道增益值数组，先左耳后右耳，个数和验配信息中返回的一致</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="id15">
+<h4>ID3信息<a class="headerlink" href="#id15" title="链接到此标题。"></a></h4>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>属性名</p></th>
+<th class="head"><p>类型</p></th>
+<th class="head"><p>说明</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">ID3_Title</span></code></p></td>
+<td><p>NSString</p></td>
+<td><p>歌曲标题</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">ID3_Artist</span></code></p></td>
+<td><p>NSString</p></td>
+<td><p>艺术家</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">ID3_AlBum</span></code></p></td>
+<td><p>NSString</p></td>
+<td><p>专辑</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">ID3_Number</span></code></p></td>
+<td><p>uint8_t</p></td>
+<td><p>序号</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">ID3_Total</span></code></p></td>
+<td><p>uint16_t</p></td>
+<td><p>总数</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">ID3_Genre</span></code></p></td>
+<td><p>NSString</p></td>
+<td><p>流派</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">ID3_Time</span></code></p></td>
+<td><p>uint32_t</p></td>
+<td><p>时长</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">ID3_Status</span></code></p></td>
+<td><p>uint8_t</p></td>
+<td><p>0x01:播放 0x00:暂停</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">ID3_CurrentTime</span></code></p></td>
+<td><p>uint32_t</p></td>
+<td><p>当前播放时间</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="id16">
+<h4>通话状态<a class="headerlink" href="#id16" title="链接到此标题。"></a></h4>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>属性名</p></th>
+<th class="head"><p>类型</p></th>
+<th class="head"><p>说明</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">mCallType</span></code></p></td>
+<td><p>JL_CALLType</p></td>
+<td><p>通话状态</p></td>
+</tr>
+</tbody>
+</table>
+<div class="highlight-objc notranslate"><div class="highlight"><pre><span></span><span class="k">typedef</span><span class="w"> </span><span class="n">NS_ENUM</span><span class="p">(</span><span class="kt">UInt8</span><span class="p">,</span><span class="n">JL_CALLType</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="n">JL_CALLType_OFF</span><span class="w">                 </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span><span class="w">    </span><span class="c1">//空闲</span>
+<span class="w">    </span><span class="n">JL_CALLType_ON</span><span class="w">                  </span><span class="o">=</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span><span class="w">    </span><span class="c1">//通话中</span>
+<span class="p">};</span>
+</pre></div>
+</div>
+</section>
+</section>
+<hr class="docutils" />
+<section id="jlmodeldevfunc">
+<h3>2.1.1.2 设备功能模式模型 (JLModelDevFunc)<a class="headerlink" href="#jlmodeldevfunc" title="链接到此标题。"></a></h3>
+<p>用于查询设备支持的功能模式。</p>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>属性名</p></th>
+<th class="head"><p>类型</p></th>
+<th class="head"><p>说明</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">currentModel</span></code></p></td>
+<td><p>uint8_t</p></td>
+<td><p>当前模式(0x16代表低功耗模式)</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">isSupportEDR</span></code></p></td>
+<td><p>BOOL</p></td>
+<td><p>设备是否支持蓝牙（EDR）</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">isSupportDevMusic</span></code></p></td>
+<td><p>BOOL</p></td>
+<td><p>设备是否支持音乐模式</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">isSupportDevRTC</span></code></p></td>
+<td><p>BOOL</p></td>
+<td><p>设备是否支持RTC</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">isSupportDevLineIn</span></code></p></td>
+<td><p>BOOL</p></td>
+<td><p>设备是否支持LineIn</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">isSupportDevFm</span></code></p></td>
+<td><p>BOOL</p></td>
+<td><p>设备是否支持FM</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">isSupportDevLight</span></code></p></td>
+<td><p>BOOL</p></td>
+<td><p>设备是否支持氛围灯</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">isSupportDevFMTX</span></code></p></td>
+<td><p>BOOL</p></td>
+<td><p>设备是否支持FMTX</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">isSupportDevEQ</span></code></p></td>
+<td><p>BOOL</p></td>
+<td><p>设备是否支持EQ</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">isSupportSPDIF</span></code></p></td>
+<td><p>BOOL</p></td>
+<td><p>设备是否支持SPDIF</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">isSupportPCServer</span></code></p></td>
+<td><p>BOOL</p></td>
+<td><p>设备是否支持PC Server</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">isShowOfflineFunc</span></code></p></td>
+<td><p>BOOL</p></td>
+<td><p>是否显示不在线的usb、sd、linein功能</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">isSupportUSB</span></code></p></td>
+<td><p>BOOL</p></td>
+<td><p>设备是否持有USB</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">isSupportSD0</span></code></p></td>
+<td><p>BOOL</p></td>
+<td><p>设备是否持有SD0</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">isSupportSD1</span></code></p></td>
+<td><p>BOOL</p></td>
+<td><p>设备是否持有SD1</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">isSupportNetRadio</span></code></p></td>
+<td><p>BOOL</p></td>
+<td><p>设备是否支持网络电台</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+<hr class="docutils" />
+<section id="id17">
+<h3>2.1.1.3 闹钟相关模型<a class="headerlink" href="#id17" title="链接到此标题。"></a></h3>
+<section id="jlmodel-rtc-rtc">
+<h4>JLModel_RTC - 闹钟RTC模型<a class="headerlink" href="#jlmodel-rtc-rtc" title="链接到此标题。"></a></h4>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>属性名</p></th>
+<th class="head"><p>类型</p></th>
+<th class="head"><p>说明</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">rtcYear</span></code></p></td>
+<td><p>uint16_t</p></td>
+<td><p>年</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">rtcMonth</span></code></p></td>
+<td><p>uint8_t</p></td>
+<td><p>月</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">rtcDay</span></code></p></td>
+<td><p>uint8_t</p></td>
+<td><p>日</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">rtcHour</span></code></p></td>
+<td><p>uint8_t</p></td>
+<td><p>时</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">rtcMin</span></code></p></td>
+<td><p>uint8_t</p></td>
+<td><p>分</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">rtcSec</span></code></p></td>
+<td><p>uint8_t</p></td>
+<td><p>秒</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">rtcEnable</span></code></p></td>
+<td><p>BOOL</p></td>
+<td><p>RTC使能</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">rtcMode</span></code></p></td>
+<td><p>uint8_t</p></td>
+<td><p>RTC循环模式</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">rtcIndex</span></code></p></td>
+<td><p>uint8_t</p></td>
+<td><p>RTC索引</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">rtcName</span></code></p></td>
+<td><p>NSString</p></td>
+<td><p>名称</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">ringInfo</span></code></p></td>
+<td><p>RTC_RingInfo</p></td>
+<td><p>自定义闹铃内容</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">RingData</span></code></p></td>
+<td><p>NSData</p></td>
+<td><p>闹铃数据</p></td>
+</tr>
+</tbody>
+</table>
+<p><strong>rtcMode 循环模式说明：</strong></p>
+<ul class="simple">
+<li><p>mode: 值为 0 时只响一次</p></li>
+<li><p>bit0: 每天</p></li>
+<li><p>bit1: 周一</p></li>
+<li><p>bit2: 周二</p></li>
+<li><p>bit3: 周三</p></li>
+<li><p>bit4: 周四</p></li>
+<li><p>bit5: 周五</p></li>
+<li><p>bit6: 周六</p></li>
+<li><p>bit7: 周日</p></li>
+</ul>
+</section>
+<section id="jlmodel-ring">
+<h4>JLModel_Ring - 闹钟铃声模型<a class="headerlink" href="#jlmodel-ring" title="链接到此标题。"></a></h4>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>属性名</p></th>
+<th class="head"><p>类型</p></th>
+<th class="head"><p>说明</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">index</span></code></p></td>
+<td><p>uint8_t</p></td>
+<td><p>默认铃声序号</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">name</span></code></p></td>
+<td><p>NSString</p></td>
+<td><p>默认铃声名称</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="jlmodel-alarmsetting">
+<h4>JLModel_AlarmSetting - 闹钟设置模型<a class="headerlink" href="#jlmodel-alarmsetting" title="链接到此标题。"></a></h4>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>属性名</p></th>
+<th class="head"><p>类型</p></th>
+<th class="head"><p>说明</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">index</span></code></p></td>
+<td><p>uint8_t</p></td>
+<td><p>闹钟索引</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">isCount</span></code></p></td>
+<td><p>uint8_t</p></td>
+<td><p>是否可以设置【闹铃次数】</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">count</span></code></p></td>
+<td><p>uint8_t</p></td>
+<td><p>闹铃次数</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">isInterval</span></code></p></td>
+<td><p>uint8_t</p></td>
+<td><p>是否可以设置【时间间隔】</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">interval</span></code></p></td>
+<td><p>uint8_t</p></td>
+<td><p>时间间隔</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">isTime</span></code></p></td>
+<td><p>uint8_t</p></td>
+<td><p>是否可以设置【时间长度】</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">time</span></code></p></td>
+<td><p>uint8_t</p></td>
+<td><p>时间长度</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="rtc-ringinfo">
+<h4>RTC_RingInfo - 闹钟铃声详情模型<a class="headerlink" href="#rtc-ringinfo" title="链接到此标题。"></a></h4>
+<blockquote>
+<div><p>部分设备不支持，需要考虑固件实际版本</p>
+</div></blockquote>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>属性名</p></th>
+<th class="head"><p>类型</p></th>
+<th class="head"><p>说明</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">type</span></code></p></td>
+<td><p>uint8_t</p></td>
+<td><p>铃声类型(0x00设备默认, 0x01多媒体选取)</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">dev</span></code></p></td>
+<td><p>uint8_t</p></td>
+<td><p>设备索引</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">clust</span></code></p></td>
+<td><p>uint32_t</p></td>
+<td><p>闹铃文件簇号</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">len</span></code></p></td>
+<td><p>uint8_t</p></td>
+<td><p>铃声名称长度</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">data</span></code></p></td>
+<td><p>NSData</p></td>
+<td><p>铃声名称</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+</section>
+<hr class="docutils" />
+<section id="jlmodel-file">
+<h3>2.1.1.4 设备文件模型 (JLModel_File)<a class="headerlink" href="#jlmodel-file" title="链接到此标题。"></a></h3>
+<p>用于文件浏览/播放等一系列的文件操作相关功能。</p>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>属性名</p></th>
+<th class="head"><p>类型</p></th>
+<th class="head"><p>说明</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">fileType</span></code></p></td>
+<td><p>JL_BrowseType</p></td>
+<td><p>文件类型(文件夹/文件)</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">cardType</span></code></p></td>
+<td><p>JL_CardType</p></td>
+<td><p>卡类型</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">fileClus</span></code></p></td>
+<td><p>uint32_t</p></td>
+<td><p>文件簇号</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">fileIndex</span></code></p></td>
+<td><p>uint16_t</p></td>
+<td><p>文件索引</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">fileHandle</span></code></p></td>
+<td><p>NSString</p></td>
+<td><p>文件句柄</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">fileName</span></code></p></td>
+<td><p>NSString</p></td>
+<td><p>文件名</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">folderName</span></code></p></td>
+<td><p>NSString</p></td>
+<td><p>文件夹名</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">pathData</span></code></p></td>
+<td><p>NSData</p></td>
+<td><p>路径数据</p></td>
+</tr>
+</tbody>
+</table>
+<p><strong>文件类型枚举：</strong></p>
+<div class="highlight-objc notranslate"><div class="highlight"><pre><span></span><span class="k">typedef</span><span class="w"> </span><span class="n">NS_ENUM</span><span class="p">(</span><span class="kt">UInt8</span><span class="p">,</span><span class="w"> </span><span class="n">JL_BrowseType</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="n">JL_BrowseTypeFolder</span><span class="w">             </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span><span class="w">    </span><span class="c1">//文件夹</span>
+<span class="w">    </span><span class="n">JL_BrowseTypeFile</span><span class="w">               </span><span class="o">=</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span><span class="w">    </span><span class="c1">//文件</span>
+<span class="p">};</span>
+</pre></div>
+</div>
+<p><strong>卡类型枚举：</strong></p>
+<div class="highlight-objc notranslate"><div class="highlight"><pre><span></span><span class="k">typedef</span><span class="w"> </span><span class="n">NS_ENUM</span><span class="p">(</span><span class="kt">UInt8</span><span class="p">,</span><span class="w"> </span><span class="n">JL_CardType</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="n">JL_CardTypeUSB</span><span class="w">                  </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span><span class="w">    </span><span class="c1">//USB</span>
+<span class="w">    </span><span class="n">JL_CardTypeSD_0</span><span class="w">                 </span><span class="o">=</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span><span class="w">    </span><span class="c1">//SD_0</span>
+<span class="w">    </span><span class="n">JL_CardTypeSD_1</span><span class="w">                 </span><span class="o">=</span><span class="w"> </span><span class="mi">2</span><span class="p">,</span><span class="w">    </span><span class="c1">//SD_1</span>
+<span class="w">    </span><span class="n">JL_CardTypeFLASH</span><span class="w">                </span><span class="o">=</span><span class="w"> </span><span class="mi">3</span><span class="p">,</span><span class="w">    </span><span class="c1">//FLASH</span>
+<span class="w">    </span><span class="n">JL_CardTypeLineIn</span><span class="w">               </span><span class="o">=</span><span class="w"> </span><span class="mi">4</span><span class="p">,</span><span class="w">    </span><span class="c1">//LineIn</span>
+<span class="w">    </span><span class="n">JL_CardTypeFLASH2</span><span class="w">               </span><span class="o">=</span><span class="w"> </span><span class="mi">5</span><span class="p">,</span><span class="w">    </span><span class="c1">//FLASH2</span>
+<span class="w">    </span><span class="n">JL_CardTypeFLASH3</span><span class="w">               </span><span class="o">=</span><span class="w"> </span><span class="mi">6</span><span class="p">,</span><span class="w">    </span><span class="c1">//FLASH3</span>
+<span class="w">    </span><span class="n">JL_CardTypeReservedArea</span><span class="w">         </span><span class="o">=</span><span class="w"> </span><span class="mi">7</span><span class="p">,</span><span class="w">    </span><span class="c1">//ReservedArea</span>
+<span class="p">};</span>
+</pre></div>
+</div>
+</section>
+<hr class="docutils" />
+<section id="fm-jlmodel-fm">
+<h3>2.1.1.5 设备FM模型 (JLModel_FM)<a class="headerlink" href="#fm-jlmodel-fm" title="链接到此标题。"></a></h3>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>属性名</p></th>
+<th class="head"><p>类型</p></th>
+<th class="head"><p>说明</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">fmChannel</span></code></p></td>
+<td><p>uint8_t</p></td>
+<td><p>FM频道</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">fmFrequency</span></code></p></td>
+<td><p>uint16_t</p></td>
+<td><p>FM频率</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+<hr class="docutils" />
+<section id="tws-jlmodel-headset">
+<h3>2.1.1.6 TWS耳机参数模型 (JLModel_Headset)<a class="headerlink" href="#tws-jlmodel-headset" title="链接到此标题。"></a></h3>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>属性名</p></th>
+<th class="head"><p>类型</p></th>
+<th class="head"><p>说明</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">mCharging_L</span></code></p></td>
+<td><p>BOOL</p></td>
+<td><p>左耳是否充电中</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">mCharging_R</span></code></p></td>
+<td><p>BOOL</p></td>
+<td><p>右耳是否充电中</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">mCharging_C</span></code></p></td>
+<td><p>BOOL</p></td>
+<td><p>充电仓是否充电中</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">mPower</span></code></p></td>
+<td><p>uint8_t</p></td>
+<td><p>总电量</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">mPower_L</span></code></p></td>
+<td><p>uint8_t</p></td>
+<td><p>左耳电量</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">mPower_R</span></code></p></td>
+<td><p>uint8_t</p></td>
+<td><p>右耳电量</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">mPower_C</span></code></p></td>
+<td><p>uint8_t</p></td>
+<td><p>充电仓电量</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">mLedScene</span></code></p></td>
+<td><p>uint8_t</p></td>
+<td><p>LED场景</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">mLedEffect</span></code></p></td>
+<td><p>uint8_t</p></td>
+<td><p>LED效果</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">mKeyLR</span></code></p></td>
+<td><p>uint8_t</p></td>
+<td><p>按键左右</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">mKeyAction</span></code></p></td>
+<td><p>uint8_t</p></td>
+<td><p>按键动作</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">mKeyFunction</span></code></p></td>
+<td><p>uint8_t</p></td>
+<td><p>按键功能</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">mMicMode</span></code></p></td>
+<td><p>uint8_t</p></td>
+<td><p>麦克风模式</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">mWorkMode</span></code></p></td>
+<td><p>uint8_t</p></td>
+<td><p>工作模式</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">mEdr</span></code></p></td>
+<td><p>NSString</p></td>
+<td><p>EDR地址</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+<hr class="docutils" />
+<section id="jlmodel-bt">
+<h3>2.1.2.7 蓝牙相关参数模型 (JLModel_BT)<a class="headerlink" href="#jlmodel-bt" title="链接到此标题。"></a></h3>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>属性名</p></th>
+<th class="head"><p>类型</p></th>
+<th class="head"><p>说明</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">mBtType</span></code></p></td>
+<td><p>uint32_t</p></td>
+<td><p>蓝牙类型</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">mBtAddress</span></code></p></td>
+<td><p>NSData</p></td>
+<td><p>蓝牙地址</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">mBtRssi</span></code></p></td>
+<td><p>uint8_t</p></td>
+<td><p>信号强度</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">mBtName</span></code></p></td>
+<td><p>NSString</p></td>
+<td><p>蓝牙名称</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+<hr class="docutils" />
+<section id="jlmodel-eq">
+<h3>2.1.2.8 均衡调试器模型 (JLModel_EQ)<a class="headerlink" href="#jlmodel-eq" title="链接到此标题。"></a></h3>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>属性名</p></th>
+<th class="head"><p>类型</p></th>
+<th class="head"><p>说明</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">mMode</span></code></p></td>
+<td><p>JL_EQMode</p></td>
+<td><p>EQ模式</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">mEqArray</span></code></p></td>
+<td><p>NSArray</p></td>
+<td><p>EQ参数数组</p></td>
+</tr>
+</tbody>
+</table>
+<p><strong>EQ模式枚举：</strong></p>
+<div class="highlight-objc notranslate"><div class="highlight"><pre><span></span><span class="k">typedef</span><span class="w"> </span><span class="n">NS_ENUM</span><span class="p">(</span><span class="kt">UInt8</span><span class="p">,</span><span class="w"> </span><span class="n">JL_EQMode</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="n">JL_EQModeNORMAL</span><span class="w">                 </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span><span class="w">    </span><span class="c1">//自然</span>
+<span class="w">    </span><span class="n">JL_EQModeROCK</span><span class="w">                   </span><span class="o">=</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span><span class="w">    </span><span class="c1">//摇滚</span>
+<span class="w">    </span><span class="n">JL_EQModePOP</span><span class="w">                    </span><span class="o">=</span><span class="w"> </span><span class="mi">2</span><span class="p">,</span><span class="w">    </span><span class="c1">//流行</span>
+<span class="w">    </span><span class="n">JL_EQModeCLASSIC</span><span class="w">                </span><span class="o">=</span><span class="w"> </span><span class="mi">3</span><span class="p">,</span><span class="w">    </span><span class="c1">//经典</span>
+<span class="w">    </span><span class="n">JL_EQModeJAZZ</span><span class="w">                   </span><span class="o">=</span><span class="w"> </span><span class="mi">4</span><span class="p">,</span><span class="w">    </span><span class="c1">//爵士</span>
+<span class="w">    </span><span class="n">JL_EQModeCOUNTRY</span><span class="w">                </span><span class="o">=</span><span class="w"> </span><span class="mi">5</span><span class="p">,</span><span class="w">    </span><span class="c1">//乡村</span>
+<span class="w">    </span><span class="n">JL_EQModeCUSTOM</span><span class="w">                 </span><span class="o">=</span><span class="w"> </span><span class="mi">6</span><span class="p">,</span><span class="w">    </span><span class="c1">//用户自定义</span>
+<span class="w">    </span><span class="n">JL_EQModeLATIN</span><span class="w">                  </span><span class="o">=</span><span class="w"> </span><span class="mi">7</span><span class="p">,</span><span class="w">    </span><span class="c1">//拉丁</span>
+<span class="w">    </span><span class="n">JL_EQModeDANCE</span><span class="w">                  </span><span class="o">=</span><span class="w"> </span><span class="mi">8</span><span class="p">,</span><span class="w">    </span><span class="c1">//舞蹈</span>
+<span class="p">};</span>
+</pre></div>
+</div>
+<p><strong>EQ段数类型：</strong></p>
+<div class="highlight-objc notranslate"><div class="highlight"><pre><span></span><span class="k">typedef</span><span class="w"> </span><span class="n">NS_ENUM</span><span class="p">(</span><span class="kt">UInt8</span><span class="p">,</span><span class="w"> </span><span class="n">JL_EQType</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="n">JL_EQType10</span><span class="w">                     </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span><span class="w">    </span><span class="c1">//固定10段式</span>
+<span class="w">    </span><span class="n">JL_EQTypeMutable</span><span class="w">                </span><span class="o">=</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span><span class="w">    </span><span class="c1">//动态EQ段</span>
+<span class="p">};</span>
+</pre></div>
+</div>
+</section>
+<hr class="docutils" />
+<section id="jlmodel-anc">
+<h3>2.1.2.9 设备降噪模型 (JLModel_ANC)<a class="headerlink" href="#jlmodel-anc" title="链接到此标题。"></a></h3>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>属性名</p></th>
+<th class="head"><p>类型</p></th>
+<th class="head"><p>说明</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">mAncMode</span></code></p></td>
+<td><p>JL_AncMode</p></td>
+<td><p>耳机降噪模式</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">mAncMax_L</span></code></p></td>
+<td><p>uint16_t</p></td>
+<td><p>左耳最大增益</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">mAncCurrent_L</span></code></p></td>
+<td><p>uint16_t</p></td>
+<td><p>左耳当前增益</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">mAncMax_R</span></code></p></td>
+<td><p>uint16_t</p></td>
+<td><p>右耳最大增益</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">mAncCurrent_R</span></code></p></td>
+<td><p>uint16_t</p></td>
+<td><p>右耳当前增益</p></td>
+</tr>
+</tbody>
+</table>
+<p><strong>ANC模式枚举：</strong></p>
+<div class="highlight-objc notranslate"><div class="highlight"><pre><span></span><span class="k">typedef</span><span class="w"> </span><span class="n">NS_ENUM</span><span class="p">(</span><span class="kt">UInt8</span><span class="p">,</span><span class="n">JL_AncMode</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="n">JL_AncMode_Normal</span><span class="w">               </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span><span class="w">    </span><span class="c1">//普通模式</span>
+<span class="w">    </span><span class="n">JL_AncMode_NoiseReduction</span><span class="w">       </span><span class="o">=</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span><span class="w">    </span><span class="c1">//降噪模式</span>
+<span class="w">    </span><span class="n">JL_AncMode_Transparent</span><span class="w">          </span><span class="o">=</span><span class="w"> </span><span class="mi">2</span><span class="p">,</span><span class="w">    </span><span class="c1">//通透模式</span>
+<span class="p">};</span>
+</pre></div>
+</div>
+</section>
+<hr class="docutils" />
+<section id="flash-jlmodel-flash">
+<h3>2.1.2.10 设备Flash操作模型 (JLModel_Flash)<a class="headerlink" href="#flash-jlmodel-flash" title="链接到此标题。"></a></h3>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>属性名</p></th>
+<th class="head"><p>类型</p></th>
+<th class="head"><p>说明</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">mFlashSize</span></code></p></td>
+<td><p>uint32_t</p></td>
+<td><p>flash大小</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">mFatfsSize</span></code></p></td>
+<td><p>uint32_t</p></td>
+<td><p>FAT系统大小</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">mFlashType</span></code></p></td>
+<td><p>JL_FlashSystemType</p></td>
+<td><p>系统类型(0:FATFS, 1:RCSP)</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">mFlashStatus</span></code></p></td>
+<td><p>uint8_t</p></td>
+<td><p>系统当前状态(0x00正常, 0x01异常)</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">mFlashVersion</span></code></p></td>
+<td><p>uint16_t</p></td>
+<td><p>Flash版本</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">mFlashReadMtu</span></code></p></td>
+<td><p>uint16_t</p></td>
+<td><p>读数MTU</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">mFlashCluster</span></code></p></td>
+<td><p>uint16_t</p></td>
+<td><p>扇区大小</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">mFlashMatchVersion</span></code></p></td>
+<td><p>NSString</p></td>
+<td><p>手表兼容列表</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">mFlashWriteMtu</span></code></p></td>
+<td><p>uint16_t</p></td>
+<td><p>写数MTU</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">mScreenWidth</span></code></p></td>
+<td><p>uint16_t</p></td>
+<td><p>屏幕宽度</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">mScreenHeight</span></code></p></td>
+<td><p>uint16_t</p></td>
+<td><p>屏幕高度</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+<hr class="docutils" />
+<section id="jlmodelcardinfo">
+<h3>2.1.2.11 存储管理模型 (JLModelCardInfo)<a class="headerlink" href="#jlmodelcardinfo" title="链接到此标题。"></a></h3>
+<section id="jlcardinfo">
+<h4>JLCardInfo - 存储卡信息<a class="headerlink" href="#jlcardinfo" title="链接到此标题。"></a></h4>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>属性名</p></th>
+<th class="head"><p>类型</p></th>
+<th class="head"><p>说明</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">type</span></code></p></td>
+<td><p>uint8_t</p></td>
+<td><p>存储类型(0x00 USB, 0x01 SD0, 0x02 SD1, 0x03 flash…)</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">isOnline</span></code></p></td>
+<td><p>BOOL</p></td>
+<td><p>是否在线</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">handle</span></code></p></td>
+<td><p>NSData</p></td>
+<td><p>文件句柄</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="id18">
+<h4>JLModelCardInfo - 存储卡管理<a class="headerlink" href="#id18" title="链接到此标题。"></a></h4>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>属性名</p></th>
+<th class="head"><p>类型</p></th>
+<th class="head"><p>说明</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">version</span></code></p></td>
+<td><p>uint8_t</p></td>
+<td><p>版本信息</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">usbOnline</span></code></p></td>
+<td><p>BOOL</p></td>
+<td><p>USB在线状态</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">sd0Online</span></code></p></td>
+<td><p>BOOL</p></td>
+<td><p>SD0在线状态</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">sd1Online</span></code></p></td>
+<td><p>BOOL</p></td>
+<td><p>SD1在线状态</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">lineInOnline</span></code></p></td>
+<td><p>BOOL</p></td>
+<td><p>lineIn在线状态</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">flashOnline</span></code></p></td>
+<td><p>BOOL</p></td>
+<td><p>flash在线状态</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">flash2Online</span></code></p></td>
+<td><p>BOOL</p></td>
+<td><p>flash2在线状态</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">flash3Online</span></code></p></td>
+<td><p>BOOL</p></td>
+<td><p>flash3在线状态</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">reservedAreaOnline</span></code></p></td>
+<td><p>BOOL</p></td>
+<td><p>ReservedArea在线状态</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">isComplex</span></code></p></td>
+<td><p>BOOL</p></td>
+<td><p>是否处于设备复用状态</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">usbHandle</span></code></p></td>
+<td><p>NSData</p></td>
+<td><p>USB句柄</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">sd0Handle</span></code></p></td>
+<td><p>NSData</p></td>
+<td><p>SD0句柄</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">sd1Handle</span></code></p></td>
+<td><p>NSData</p></td>
+<td><p>SD1句柄</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">flashHandle</span></code></p></td>
+<td><p>NSData</p></td>
+<td><p>flash句柄</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">flash2Handle</span></code></p></td>
+<td><p>NSData</p></td>
+<td><p>flash2句柄</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">flash3Handle</span></code></p></td>
+<td><p>NSData</p></td>
+<td><p>flash3句柄</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">reservedAreaHandle</span></code></p></td>
+<td><p>NSData</p></td>
+<td><p>ReservedArea句柄</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">cardInfos</span></code></p></td>
+<td><p>NSArray&lt;JLCardInfo *&gt;</p></td>
+<td><p>卡在线数组信息</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+</section>
+<hr class="docutils" />
+<section id="speex-jlmodel-speex">
+<h3>2.1.2.12 设备Speex模型 (JLModel_SPEEX)<a class="headerlink" href="#speex-jlmodel-speex" title="链接到此标题。"></a></h3>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>属性名</p></th>
+<th class="head"><p>类型</p></th>
+<th class="head"><p>说明</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">mSpeakType</span></code></p></td>
+<td><p>JL_SpeakType</p></td>
+<td><p>录音类型</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">mDataType</span></code></p></td>
+<td><p>JL_SpeakDataType</p></td>
+<td><p>数据类型</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">mDownReason</span></code></p></td>
+<td><p>JLSpeakDownReason</p></td>
+<td><p>结束原因</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">mSampleRate</span></code></p></td>
+<td><p>uint8_t</p></td>
+<td><p>采样率(0x08=8k, 0x10=16k)</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">mVad</span></code></p></td>
+<td><p>uint8_t</p></td>
+<td><p>断句方(0:固件, 1:APP)</p></td>
+</tr>
+</tbody>
+</table>
+<p><strong>录音类型枚举：</strong></p>
+<div class="highlight-objc notranslate"><div class="highlight"><pre><span></span><span class="k">typedef</span><span class="w"> </span><span class="n">NS_ENUM</span><span class="p">(</span><span class="kt">UInt8</span><span class="p">,</span><span class="w"> </span><span class="n">JL_SpeakType</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="n">JL_SpeakTypeDo</span><span class="w">                  </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span><span class="w">    </span><span class="c1">//开始录音</span>
+<span class="w">    </span><span class="n">JL_SpeakTypeDone</span><span class="w">                </span><span class="o">=</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span><span class="w">    </span><span class="c1">//结束录音</span>
+<span class="w">    </span><span class="n">JL_SpeakTypeDoing</span><span class="w">               </span><span class="o">=</span><span class="w"> </span><span class="mi">2</span><span class="p">,</span><span class="w">    </span><span class="c1">//正在录音</span>
+<span class="w">    </span><span class="n">JL_SpeakTypeDoneFail</span><span class="w">            </span><span class="o">=</span><span class="w"> </span><span class="mh">0x0f</span><span class="p">,</span><span class="w"> </span><span class="c1">//结束失败</span>
+<span class="p">};</span>
+</pre></div>
+</div>
+<p><strong>数据类型枚举：</strong></p>
+<div class="highlight-objc notranslate"><div class="highlight"><pre><span></span><span class="k">typedef</span><span class="w"> </span><span class="n">NS_ENUM</span><span class="p">(</span><span class="kt">UInt8</span><span class="p">,</span><span class="w"> </span><span class="n">JL_SpeakDataType</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="n">JL_SpeakDataTypePCM</span><span class="w">             </span><span class="o">=</span><span class="w"> </span><span class="mh">0x00</span><span class="p">,</span><span class="w">    </span><span class="c1">//PCM数据</span>
+<span class="w">    </span><span class="n">JL_SpeakDataTypeSPEEX</span><span class="w">           </span><span class="o">=</span><span class="w"> </span><span class="mh">0x01</span><span class="p">,</span><span class="w">    </span><span class="c1">//SPEEX数据</span>
+<span class="w">    </span><span class="n">JL_SpeakDataTypeOPUS</span><span class="w">            </span><span class="o">=</span><span class="w"> </span><span class="mh">0x02</span><span class="p">,</span><span class="w">    </span><span class="c1">//OPUS数据</span>
+<span class="w">    </span><span class="n">JL_SpeakDataTypeMSBC</span><span class="w">            </span><span class="o">=</span><span class="w"> </span><span class="mh">0x03</span><span class="p">,</span><span class="w">    </span><span class="c1">//MSBC数据</span>
+<span class="w">    </span><span class="n">JL_SpeakDataTypeJLA_V2</span><span class="w">          </span><span class="o">=</span><span class="w"> </span><span class="mh">0x04</span><span class="p">,</span><span class="w">    </span><span class="c1">//JLA_V2</span>
+<span class="p">};</span>
+</pre></div>
+</div>
+</section>
+<hr class="docutils" />
+<section id="jlmodelsmartpickfree">
+<h3>2.1.2.13 智能免摘耳机管理模型 (JLModelSmartPickFree)<a class="headerlink" href="#jlmodelsmartpickfree" title="链接到此标题。"></a></h3>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>属性名</p></th>
+<th class="head"><p>类型</p></th>
+<th class="head"><p>说明</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">version</span></code></p></td>
+<td><p>uint8_t</p></td>
+<td><p>版本号</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">funcType</span></code></p></td>
+<td><p>uint8_t</p></td>
+<td><p>功能类型</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">funcStatus</span></code></p></td>
+<td><p>BOOL</p></td>
+<td><p>功能开关</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">senivitiy</span></code></p></td>
+<td><p>uint8_t</p></td>
+<td><p>灵敏度(0x00高, 0x01低)</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">autoInterval</span></code></p></td>
+<td><p>uint8_t</p></td>
+<td><p>启动后关闭时间</p></td>
+</tr>
+</tbody>
+</table>
+<p><strong>功能类型：</strong></p>
+<ul class="simple">
+<li><p>0x00: 仅设置开关</p></li>
+<li><p>0x01: 仅设置灵敏度</p></li>
+<li><p>0x02: 仅设置启动后关闭时间</p></li>
+<li><p>0xff: 仅获取全部参数</p></li>
+</ul>
+<p><strong>自动关闭时间：</strong></p>
+<ul class="simple">
+<li><p>0x00: 不自动关闭</p></li>
+<li><p>0x01: 短(5s)</p></li>
+<li><p>0x02: 标准(15s)</p></li>
+<li><p>0x03: 长(30s)</p></li>
+</ul>
+</section>
+<hr class="docutils" />
+<section id="tws-jlmodelscenenoisereduction">
+<h3>2.1.2.14 TWS场景降噪模型 (JLModelSceneNoiseReduction)<a class="headerlink" href="#tws-jlmodelscenenoisereduction" title="链接到此标题。"></a></h3>
+<p>用于TWS耳机的场景降噪功能管理。</p>
+</section>
+<hr class="docutils" />
+<section id="tws-jlmodelnoisedetection">
+<h3>2.1.2.15 TWS风噪检测模型 (JLModelNoiseDetection)<a class="headerlink" href="#tws-jlmodelnoisedetection" title="链接到此标题。"></a></h3>
+<p>用于TWS耳机的风噪检测功能管理。</p>
+</section>
+<hr class="docutils" />
+<section id="tws-jlmodelvocalboost">
+<h3>2.1.2.16 TWS人声增强模型 (JLModelVocalBoost)<a class="headerlink" href="#tws-jlmodelvocalboost" title="链接到此标题。"></a></h3>
+<p>用于TWS耳机的人声增强功能管理。</p>
+</section>
+<hr class="docutils" />
+<section id="jlmodelfilestruct">
+<h3>2.1.2.17 文件结构模型 (JLModelFileStruct)<a class="headerlink" href="#jlmodelfilestruct" title="链接到此标题。"></a></h3>
+<p>用于管理设备文件结构信息。</p>
+</section>
+<hr class="docutils" />
+<section id="spdif-jlmodelspdif">
+<h3>2.1.2.18 Spdif模型 (JLModelSpdif)<a class="headerlink" href="#spdif-jlmodelspdif" title="链接到此标题。"></a></h3>
+<p>用于SPDIF功能管理。</p>
+</section>
+<hr class="docutils" />
+<section id="pc-jlmodelpcserver">
+<h3>2.1.2.19 PC模式模型 (JLModelPCServer)<a class="headerlink" href="#pc-jlmodelpcserver" title="链接到此标题。"></a></h3>
+<p>用于PC Server功能管理。</p>
+</section>
+</section>
+<hr class="docutils" />
+<section id="id19">
+<h2>2.1.3 设备灯光相关枚举<a class="headerlink" href="#id19" title="链接到此标题。"></a></h2>
+<section id="jl-lightstate">
+<h3>2.1.3.1 灯光状态 (JL_LightState)<a class="headerlink" href="#jl-lightstate" title="链接到此标题。"></a></h3>
+<div class="highlight-objc notranslate"><div class="highlight"><pre><span></span><span class="k">typedef</span><span class="w"> </span><span class="n">NS_ENUM</span><span class="p">(</span><span class="kt">UInt8</span><span class="p">,</span><span class="w"> </span><span class="n">JL_LightState</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="n">JL_LightStateClose</span><span class="w">          </span><span class="o">=</span><span class="w"> </span><span class="mh">0x00</span><span class="p">,</span><span class="w"> </span><span class="c1">//关闭</span>
+<span class="w">    </span><span class="n">JL_LightStateOpen</span><span class="w">           </span><span class="o">=</span><span class="w"> </span><span class="mh">0x01</span><span class="p">,</span><span class="w"> </span><span class="c1">//开启</span>
+<span class="w">    </span><span class="n">JL_LightStateSetting</span><span class="w">        </span><span class="o">=</span><span class="w"> </span><span class="mh">0x02</span><span class="p">,</span><span class="w"> </span><span class="c1">//设置模式</span>
+<span class="p">};</span>
+</pre></div>
+</div>
+</section>
+<section id="jl-lightmode">
+<h3>2.1.3.2 灯光模式 (JL_LightMode)<a class="headerlink" href="#jl-lightmode" title="链接到此标题。"></a></h3>
+<div class="highlight-objc notranslate"><div class="highlight"><pre><span></span><span class="k">typedef</span><span class="w"> </span><span class="n">NS_ENUM</span><span class="p">(</span><span class="kt">UInt8</span><span class="p">,</span><span class="w"> </span><span class="n">JL_LightMode</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="n">JL_LightModeNormal</span><span class="w">          </span><span class="o">=</span><span class="w"> </span><span class="mh">0x00</span><span class="p">,</span><span class="w"> </span><span class="c1">//彩色模式</span>
+<span class="w">    </span><span class="n">JL_LightModeFlash</span><span class="w">           </span><span class="o">=</span><span class="w"> </span><span class="mh">0x01</span><span class="p">,</span><span class="w"> </span><span class="c1">//闪烁模式</span>
+<span class="w">    </span><span class="n">JL_LightModeScene</span><span class="w">           </span><span class="o">=</span><span class="w"> </span><span class="mh">0x02</span><span class="p">,</span><span class="w"> </span><span class="c1">//情景模式</span>
+<span class="p">};</span>
+</pre></div>
+</div>
+</section>
+<section id="jl-lightflashmodeindex">
+<h3>2.1.3.3 闪烁模式索引 (JL_LightFlashModeIndex)<a class="headerlink" href="#jl-lightflashmodeindex" title="链接到此标题。"></a></h3>
+<div class="highlight-objc notranslate"><div class="highlight"><pre><span></span><span class="k">typedef</span><span class="w"> </span><span class="n">NS_ENUM</span><span class="p">(</span><span class="kt">UInt8</span><span class="p">,</span><span class="w"> </span><span class="n">JL_LightFlashModeIndex</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="n">JL_LightModeIndexColorfulFlash</span><span class="w">          </span><span class="o">=</span><span class="w"> </span><span class="mh">0x00</span><span class="p">,</span><span class="w"> </span><span class="c1">//七彩闪烁</span>
+<span class="w">    </span><span class="n">JL_LightModeIndexRedFlash</span><span class="w">               </span><span class="o">=</span><span class="w"> </span><span class="mh">0x01</span><span class="p">,</span><span class="w"> </span><span class="c1">//红色闪烁</span>
+<span class="w">    </span><span class="n">JL_LightModeIndexOrangeFlash</span><span class="w">            </span><span class="o">=</span><span class="w"> </span><span class="mh">0x02</span><span class="p">,</span><span class="w"> </span><span class="c1">//橙色闪烁</span>
+<span class="w">    </span><span class="n">JL_LightModeIndexYeallowFlash</span><span class="w">           </span><span class="o">=</span><span class="w"> </span><span class="mh">0x03</span><span class="p">,</span><span class="w"> </span><span class="c1">//黄色闪烁</span>
+<span class="w">    </span><span class="n">JL_LightModeIndexGreenFlash</span><span class="w">             </span><span class="o">=</span><span class="w"> </span><span class="mh">0x04</span><span class="p">,</span><span class="w"> </span><span class="c1">//绿色闪烁</span>
+<span class="w">    </span><span class="n">JL_LightModeIndexCyanFlash</span><span class="w">              </span><span class="o">=</span><span class="w"> </span><span class="mh">0x05</span><span class="p">,</span><span class="w"> </span><span class="c1">//青色闪烁</span>
+<span class="w">    </span><span class="n">JL_LightModeIndexBlueFlash</span><span class="w">              </span><span class="o">=</span><span class="w"> </span><span class="mh">0x06</span><span class="p">,</span><span class="w"> </span><span class="c1">//蓝色闪烁</span>
+<span class="w">    </span><span class="n">JL_LightModeIndexPurpleFlash</span><span class="w">            </span><span class="o">=</span><span class="w"> </span><span class="mh">0x07</span><span class="p">,</span><span class="w"> </span><span class="c1">//紫色闪烁</span>
+<span class="p">};</span>
+</pre></div>
+</div>
+</section>
+<section id="jl-lightflashmodefrequency">
+<h3>2.1.3.4 闪烁频率 (JL_LightFlashModeFrequency)<a class="headerlink" href="#jl-lightflashmodefrequency" title="链接到此标题。"></a></h3>
+<div class="highlight-objc notranslate"><div class="highlight"><pre><span></span><span class="k">typedef</span><span class="w"> </span><span class="n">NS_ENUM</span><span class="p">(</span><span class="kt">UInt8</span><span class="p">,</span><span class="w"> </span><span class="n">JL_LightFlashModeFrequency</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="n">JL_LightFlashModeFrequencyFast</span><span class="w">          </span><span class="o">=</span><span class="w"> </span><span class="mh">0x00</span><span class="p">,</span><span class="w"> </span><span class="c1">//快闪</span>
+<span class="w">    </span><span class="n">JL_LightFlashModeFrequencySlow</span><span class="w">          </span><span class="o">=</span><span class="w"> </span><span class="mh">0x01</span><span class="p">,</span><span class="w"> </span><span class="c1">//慢闪</span>
+<span class="w">    </span><span class="n">JL_LightFlashModeFrequencyNormal</span><span class="w">        </span><span class="o">=</span><span class="w"> </span><span class="mh">0x02</span><span class="p">,</span><span class="w"> </span><span class="c1">//缓闪</span>
+<span class="w">    </span><span class="n">JL_LightFlashModeFrequencyMusic</span><span class="w">         </span><span class="o">=</span><span class="w"> </span><span class="mh">0x03</span><span class="p">,</span><span class="w"> </span><span class="c1">//音乐闪烁</span>
+<span class="p">};</span>
+</pre></div>
+</div>
+</section>
+<section id="jl-lightscenemode">
+<h3>2.1.3.5 情景模式 (JL_LightSceneMode)<a class="headerlink" href="#jl-lightscenemode" title="链接到此标题。"></a></h3>
+<div class="highlight-objc notranslate"><div class="highlight"><pre><span></span><span class="k">typedef</span><span class="w"> </span><span class="n">NS_ENUM</span><span class="p">(</span><span class="kt">UInt8</span><span class="p">,</span><span class="w"> </span><span class="n">JL_LightSceneMode</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="n">JL_LightSceneModeRainbow</span><span class="w">                </span><span class="o">=</span><span class="w"> </span><span class="mh">0x00</span><span class="p">,</span><span class="w"> </span><span class="c1">//彩虹</span>
+<span class="w">    </span><span class="n">JL_LightSceneModeHeartbeat</span><span class="w">              </span><span class="o">=</span><span class="w"> </span><span class="mh">0x01</span><span class="p">,</span><span class="w"> </span><span class="c1">//心跳</span>
+<span class="w">    </span><span class="n">JL_LightSceneModeCandlelight</span><span class="w">            </span><span class="o">=</span><span class="w"> </span><span class="mh">0x02</span><span class="p">,</span><span class="w"> </span><span class="c1">//烛火</span>
+<span class="w">    </span><span class="n">JL_LightSceneModeNightLight</span><span class="w">             </span><span class="o">=</span><span class="w"> </span><span class="mh">0x03</span><span class="p">,</span><span class="w"> </span><span class="c1">//夜灯</span>
+<span class="w">    </span><span class="n">JL_LightSceneModeStage</span><span class="w">                  </span><span class="o">=</span><span class="w"> </span><span class="mh">0x04</span><span class="p">,</span><span class="w"> </span><span class="c1">//舞台</span>
+<span class="w">    </span><span class="n">JL_LightSceneModeDiffuseColourBreathing</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mh">0x05</span><span class="p">,</span><span class="w"> </span><span class="c1">//漫彩呼吸</span>
+<span class="w">    </span><span class="n">JL_LightSceneModeDiffuseRedBreathing</span><span class="w">    </span><span class="o">=</span><span class="w"> </span><span class="mh">0x06</span><span class="p">,</span><span class="w"> </span><span class="c1">//漫红呼吸</span>
+<span class="w">    </span><span class="n">JL_LightSceneModeDiffuseGreenBreathing</span><span class="w">  </span><span class="o">=</span><span class="w"> </span><span class="mh">0x07</span><span class="p">,</span><span class="w"> </span><span class="c1">//漫绿呼吸</span>
+<span class="w">    </span><span class="n">JL_LightSceneModeDiffuseBlueBreathing</span><span class="w">   </span><span class="o">=</span><span class="w"> </span><span class="mh">0x08</span><span class="p">,</span><span class="w"> </span><span class="c1">//漫蓝呼吸</span>
+<span class="w">    </span><span class="n">JL_LightSceneModeGreenMood</span><span class="w">              </span><span class="o">=</span><span class="w"> </span><span class="mh">0x09</span><span class="p">,</span><span class="w"> </span><span class="c1">//绿色心情</span>
+<span class="w">    </span><span class="n">JL_LightSceneModeSettingSunView</span><span class="w">         </span><span class="o">=</span><span class="w"> </span><span class="mh">0x10</span><span class="p">,</span><span class="w"> </span><span class="c1">//夕阳美景</span>
+<span class="w">    </span><span class="n">JL_LightSceneModeMusicRhythm</span><span class="w">            </span><span class="o">=</span><span class="w"> </span><span class="mh">0x11</span><span class="p">,</span><span class="w"> </span><span class="c1">//音乐律动</span>
+<span class="p">};</span>
+</pre></div>
+</div>
+</section>
+</section>
+<hr class="docutils" />
+<section id="id20">
+<h2>2.1.4 常用接口示例<a class="headerlink" href="#id20" title="链接到此标题。"></a></h2>
+<section id="id21">
+<h3>2.1.4.1 请求设备信息<a class="headerlink" href="#id21" title="链接到此标题。"></a></h3>
+<p>获取设备的基础信息，包括设备电量、设备各个模块状态、所处模式等。</p>
+<div class="highlight-objc notranslate"><div class="highlight"><pre><span></span><span class="cm">/*--- 获取设备信息 ---*/</span>
+<span class="p">[</span><span class="nb">self</span><span class="p">.</span><span class="n">mBleEntityM</span><span class="p">.</span><span class="n">mCmdManager</span><span class="w"> </span><span class="n">cmdTargetFeatureResult</span><span class="o">:^</span><span class="p">(</span><span class="n">JL_CMDStatus</span><span class="w"> </span><span class="n">status</span><span class="p">,</span><span class="w"> </span><span class="kt">uint8_t</span><span class="w"> </span><span class="n">sn</span><span class="p">,</span><span class="w"> </span><span class="bp">NSData</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">_Nullable</span><span class="w"> </span><span class="n">data</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="n">JL_CMDStatus</span><span class="w"> </span><span class="n">st</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">status</span><span class="p">;</span>
+<span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">st</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="n">JL_CMDStatusSuccess</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="n">JLModel_Device</span><span class="w"> </span><span class="o">*</span><span class="n">device</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">[</span><span class="nb">self</span><span class="p">.</span><span class="n">mBleEntityM</span><span class="p">.</span><span class="n">mCmdManager</span><span class="w"> </span><span class="n">outputDeviceModel</span><span class="p">];</span>
+<span class="w">        </span><span class="n">NSLog</span><span class="p">(</span><span class="s">@&quot;设备信息：%@&quot;</span><span class="p">,</span><span class="w"> </span><span class="n">device</span><span class="p">);</span>
+<span class="w">        </span>
+<span class="w">        </span><span class="c1">// 获取具体信息</span>
+<span class="w">        </span><span class="n">NSLog</span><span class="p">(</span><span class="s">@&quot;固件版本：%@&quot;</span><span class="p">,</span><span class="w"> </span><span class="n">device</span><span class="p">.</span><span class="n">versionFirmware</span><span class="p">);</span>
+<span class="w">        </span><span class="n">NSLog</span><span class="p">(</span><span class="s">@&quot;当前电量：%lu&quot;</span><span class="p">,</span><span class="w"> </span><span class="p">(</span><span class="kt">unsigned</span><span class="w"> </span><span class="kt">long</span><span class="p">)</span><span class="n">device</span><span class="p">.</span><span class="n">battery</span><span class="p">);</span>
+<span class="w">        </span><span class="n">NSLog</span><span class="p">(</span><span class="s">@&quot;当前音量：%lu/%lu&quot;</span><span class="p">,</span><span class="w"> </span><span class="p">(</span><span class="kt">unsigned</span><span class="w"> </span><span class="kt">long</span><span class="p">)</span><span class="n">device</span><span class="p">.</span><span class="n">currentVol</span><span class="p">,</span><span class="w"> </span><span class="p">(</span><span class="kt">unsigned</span><span class="w"> </span><span class="kt">long</span><span class="p">)</span><span class="n">device</span><span class="p">.</span><span class="n">maxVol</span><span class="p">);</span>
+<span class="w">        </span><span class="n">NSLog</span><span class="p">(</span><span class="s">@&quot;当前模式：%d&quot;</span><span class="p">,</span><span class="w"> </span><span class="n">device</span><span class="p">.</span><span class="n">currentFunc</span><span class="p">);</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="p">}];</span>
+</pre></div>
+</div>
+</section>
+<section id="id22">
+<h3>2.1.4.2 查询设备系统信息<a class="headerlink" href="#id22" title="链接到此标题。"></a></h3>
+<p>获取设备系统的信息内容，为后续操作提供基础信息。</p>
+<div class="highlight-objc notranslate"><div class="highlight"><pre><span></span><span class="cm">/*--- 查询设备系统信息 ---*/</span>
+<span class="p">[</span><span class="nb">self</span><span class="p">.</span><span class="n">mBleEntityM</span><span class="p">.</span><span class="n">mCmdManager</span><span class="w"> </span><span class="n">cmdGetSystemInfo</span><span class="o">:</span><span class="n">JL_FunctionCodeCOMMON</span>
+<span class="w">                                         </span><span class="nl">Result</span><span class="p">:</span><span class="o">^</span><span class="p">(</span><span class="n">JL_CMDStatus</span><span class="w"> </span><span class="n">status</span><span class="p">,</span><span class="w"> </span><span class="kt">uint8_t</span><span class="w"> </span><span class="n">sn</span><span class="p">,</span><span class="w"> </span><span class="bp">NSData</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">_Nullable</span><span class="w"> </span><span class="n">data</span><span class="p">)</span><span class="w"> </span>
+<span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="n">JL_CMDStatus</span><span class="w"> </span><span class="n">st</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">status</span><span class="p">;</span>
+<span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">st</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="n">JL_CMDStatusSuccess</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="n">JLModel_SystemInfo</span><span class="w"> </span><span class="o">*</span><span class="n">systemInfo</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">[</span><span class="nb">self</span><span class="p">.</span><span class="n">mBleEntityM</span><span class="p">.</span><span class="n">mCmdManager</span><span class="w"> </span><span class="n">outputSystemInfoModel</span><span class="p">];</span>
+<span class="w">        </span><span class="n">NSLog</span><span class="p">(</span><span class="s">@&quot;设备系统信息：%@&quot;</span><span class="p">,</span><span class="w"> </span><span class="n">systemInfo</span><span class="p">);</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="p">}];</span>
+</pre></div>
+</div>
+</section>
+<section id="id23">
+<h3>2.1.4.3 监听设备状态信息<a class="headerlink" href="#id23" title="链接到此标题。"></a></h3>
+<p>对于设备的状态信息变化，可通过系统的 KVO 方式监听设备模型的属性变化。</p>
+<div class="highlight-objc notranslate"><div class="highlight"><pre><span></span><span class="k">@interface</span> <span class="nc">MyViewController</span><span class="w"> </span><span class="p">()</span>
+<span class="k">@property</span><span class="w"> </span><span class="p">(</span><span class="k">nonatomic</span><span class="p">,</span><span class="w"> </span><span class="k">strong</span><span class="p">)</span><span class="w"> </span><span class="n">JLModel_Device</span><span class="w"> </span><span class="o">*</span><span class="n">deviceModel</span><span class="p">;</span>
+<span class="k">@end</span>
+
+<span class="k">@implementation</span> <span class="nc">MyViewController</span>
+
+<span class="p">-(</span><span class="kt">void</span><span class="p">)</span><span class="nf">viewDidLoad</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="p">[</span><span class="nb">super</span><span class="w"> </span><span class="n">viewDidLoad</span><span class="p">];</span>
+<span class="w">    </span><span class="p">[</span><span class="nb">self</span><span class="w"> </span><span class="n">setupDeviceModelObserver</span><span class="p">];</span>
+<span class="p">}</span>
+
+<span class="cm">/*--- 设置设备模型监听 ---*/</span>
+<span class="p">-(</span><span class="kt">void</span><span class="p">)</span><span class="nf">setupDeviceModelObserver</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="c1">// 获取设备模型</span>
+<span class="w">    </span><span class="n">JL_EntityM</span><span class="w"> </span><span class="o">*</span><span class="n">entity</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">[[</span><span class="n">JL_RunSDK</span><span class="w"> </span><span class="n">sharedMe</span><span class="p">]</span><span class="w"> </span><span class="n">mBleEntityM</span><span class="p">];</span>
+<span class="w">    </span><span class="nb">self</span><span class="p">.</span><span class="n">deviceModel</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">[</span><span class="n">entity</span><span class="p">.</span><span class="n">mCmdManager</span><span class="w"> </span><span class="n">getDeviceModel</span><span class="p">];</span>
+<span class="w">    </span>
+<span class="w">    </span><span class="c1">// 使用系统 KVO 监听属性变化</span>
+<span class="w">    </span><span class="p">[</span><span class="nb">self</span><span class="p">.</span><span class="n">deviceModel</span><span class="w"> </span><span class="n">addObserver</span><span class="o">:</span><span class="nb">self</span>
+<span class="w">                       </span><span class="nl">forKeyPath</span><span class="p">:</span><span class="s">@&quot;currentFunc&quot;</span>
+<span class="w">                          </span><span class="nl">options</span><span class="p">:</span><span class="n">NSKeyValueObservingOptionNew</span>
+<span class="w">                          </span><span class="nl">context</span><span class="p">:</span><span class="nb">nil</span><span class="p">];</span>
+<span class="w">    </span>
+<span class="w">    </span><span class="p">[</span><span class="nb">self</span><span class="p">.</span><span class="n">deviceModel</span><span class="w"> </span><span class="n">addObserver</span><span class="o">:</span><span class="nb">self</span>
+<span class="w">                       </span><span class="nl">forKeyPath</span><span class="p">:</span><span class="s">@&quot;battery&quot;</span>
+<span class="w">                          </span><span class="nl">options</span><span class="p">:</span><span class="n">NSKeyValueObservingOptionNew</span>
+<span class="w">                          </span><span class="nl">context</span><span class="p">:</span><span class="nb">nil</span><span class="p">];</span>
+<span class="w">    </span>
+<span class="w">    </span><span class="p">[</span><span class="nb">self</span><span class="p">.</span><span class="n">deviceModel</span><span class="w"> </span><span class="n">addObserver</span><span class="o">:</span><span class="nb">self</span>
+<span class="w">                       </span><span class="nl">forKeyPath</span><span class="p">:</span><span class="s">@&quot;currentVol&quot;</span>
+<span class="w">                          </span><span class="nl">options</span><span class="p">:</span><span class="n">NSKeyValueObservingOptionNew</span>
+<span class="w">                          </span><span class="nl">context</span><span class="p">:</span><span class="nb">nil</span><span class="p">];</span>
+<span class="p">}</span>
+
+<span class="cm">/*--- KVO 回调方法 ---*/</span>
+<span class="p">-(</span><span class="kt">void</span><span class="p">)</span><span class="nf">observeValueForKeyPath:</span><span class="p">(</span><span class="bp">NSString</span><span class="w"> </span><span class="o">*</span><span class="p">)</span><span class="nv">keyPath</span>
+<span class="w">                     </span><span class="nl">ofObject</span><span class="p">:(</span><span class="kt">id</span><span class="p">)</span><span class="nv">object</span>
+<span class="w">                       </span><span class="nl">change</span><span class="p">:(</span><span class="bp">NSDictionary</span><span class="o">&lt;</span><span class="n">NSKeyValueChangeKey</span><span class="p">,</span><span class="kt">id</span><span class="o">&gt;</span><span class="w"> </span><span class="o">*</span><span class="p">)</span><span class="nv">change</span>
+<span class="w">                      </span><span class="nl">context</span><span class="p">:(</span><span class="kt">void</span><span class="w"> </span><span class="o">*</span><span class="p">)</span><span class="nv">context</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span>
+<span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">([</span><span class="n">keyPath</span><span class="w"> </span><span class="n">isEqualToString</span><span class="o">:</span><span class="s">@&quot;currentFunc&quot;</span><span class="p">])</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="n">JL_FunctionCode</span><span class="w"> </span><span class="n">newFunc</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">[</span><span class="n">change</span><span class="p">[</span><span class="n">NSKeyValueChangeNewKey</span><span class="p">]</span><span class="w"> </span><span class="n">unsignedIntegerValue</span><span class="p">];</span>
+<span class="w">        </span><span class="p">[</span><span class="nb">self</span><span class="w"> </span><span class="n">handleFunctionChange</span><span class="o">:</span><span class="n">newFunc</span><span class="p">];</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="w">    </span><span class="k">else</span><span class="w"> </span><span class="k">if</span><span class="w"> </span><span class="p">([</span><span class="n">keyPath</span><span class="w"> </span><span class="n">isEqualToString</span><span class="o">:</span><span class="s">@&quot;battery&quot;</span><span class="p">])</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="n">NSUInteger</span><span class="w"> </span><span class="n">newBattery</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">[</span><span class="n">change</span><span class="p">[</span><span class="n">NSKeyValueChangeNewKey</span><span class="p">]</span><span class="w"> </span><span class="n">unsignedIntegerValue</span><span class="p">];</span>
+<span class="w">        </span><span class="n">NSLog</span><span class="p">(</span><span class="s">@&quot;电量变化：%lu&quot;</span><span class="p">,</span><span class="w"> </span><span class="p">(</span><span class="kt">unsigned</span><span class="w"> </span><span class="kt">long</span><span class="p">)</span><span class="n">newBattery</span><span class="p">);</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="w">    </span><span class="k">else</span><span class="w"> </span><span class="k">if</span><span class="w"> </span><span class="p">([</span><span class="n">keyPath</span><span class="w"> </span><span class="n">isEqualToString</span><span class="o">:</span><span class="s">@&quot;currentVol&quot;</span><span class="p">])</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="n">NSUInteger</span><span class="w"> </span><span class="n">newVolume</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">[</span><span class="n">change</span><span class="p">[</span><span class="n">NSKeyValueChangeNewKey</span><span class="p">]</span><span class="w"> </span><span class="n">unsignedIntegerValue</span><span class="p">];</span>
+<span class="w">        </span><span class="n">NSLog</span><span class="p">(</span><span class="s">@&quot;音量变化：%lu&quot;</span><span class="p">,</span><span class="w"> </span><span class="p">(</span><span class="kt">unsigned</span><span class="w"> </span><span class="kt">long</span><span class="p">)</span><span class="n">newVolume</span><span class="p">);</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="p">}</span>
+
+<span class="cm">/*--- 处理模式变化 ---*/</span>
+<span class="p">-(</span><span class="kt">void</span><span class="p">)</span><span class="nf">handleFunctionChange:</span><span class="p">(</span><span class="n">JL_FunctionCode</span><span class="p">)</span><span class="nv">func</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="k">switch</span><span class="w"> </span><span class="p">(</span><span class="n">func</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="k">case</span><span class="w"> </span><span class="no">JL_FunctionCodeBT</span><span class="p">:</span>
+<span class="w">            </span><span class="n">NSLog</span><span class="p">(</span><span class="s">@&quot;当前模式：蓝牙模式&quot;</span><span class="p">);</span>
+<span class="w">            </span><span class="k">break</span><span class="p">;</span>
+<span class="w">        </span><span class="k">case</span><span class="w"> </span><span class="no">JL_FunctionCodeMUSIC</span><span class="p">:</span>
+<span class="w">            </span><span class="n">NSLog</span><span class="p">(</span><span class="s">@&quot;当前模式：音乐模式&quot;</span><span class="p">);</span>
+<span class="w">            </span><span class="k">break</span><span class="p">;</span>
+<span class="w">        </span><span class="k">case</span><span class="w"> </span><span class="no">JL_FunctionCodeRTC</span><span class="p">:</span>
+<span class="w">            </span><span class="n">NSLog</span><span class="p">(</span><span class="s">@&quot;当前模式：闹钟模式&quot;</span><span class="p">);</span>
+<span class="w">            </span><span class="k">break</span><span class="p">;</span>
+<span class="w">        </span><span class="k">case</span><span class="w"> </span><span class="no">JL_FunctionCodeFM</span><span class="p">:</span>
+<span class="w">            </span><span class="n">NSLog</span><span class="p">(</span><span class="s">@&quot;当前模式：FM模式&quot;</span><span class="p">);</span>
+<span class="w">            </span><span class="k">break</span><span class="p">;</span>
+<span class="w">        </span><span class="k">case</span><span class="w"> </span><span class="no">JL_FunctionCodeLINEIN</span><span class="p">:</span>
+<span class="w">            </span><span class="n">NSLog</span><span class="p">(</span><span class="s">@&quot;当前模式：LineIn模式&quot;</span><span class="p">);</span>
+<span class="w">            </span><span class="k">break</span><span class="p">;</span>
+<span class="w">        </span><span class="k">case</span><span class="w"> </span><span class="no">JL_FunctionCodeLIGHT</span><span class="p">:</span>
+<span class="w">            </span><span class="n">NSLog</span><span class="p">(</span><span class="s">@&quot;当前模式：灯光模式&quot;</span><span class="p">);</span>
+<span class="w">            </span><span class="k">break</span><span class="p">;</span>
+<span class="w">        </span><span class="k">default</span><span class="o">:</span>
+<span class="w">            </span><span class="n">NSLog</span><span class="p">(</span><span class="s">@&quot;其他模式或关闭状态&quot;</span><span class="p">);</span>
+<span class="w">            </span><span class="k">break</span><span class="p">;</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="p">}</span>
+
+<span class="cm">/*--- 移除监听 ---*/</span>
+<span class="p">-(</span><span class="kt">void</span><span class="p">)</span><span class="nf">dealloc</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="p">[</span><span class="nb">self</span><span class="p">.</span><span class="n">deviceModel</span><span class="w"> </span><span class="n">removeObserver</span><span class="o">:</span><span class="nb">self</span><span class="w"> </span><span class="n">forKeyPath</span><span class="o">:</span><span class="s">@&quot;currentFunc&quot;</span><span class="p">];</span>
+<span class="w">    </span><span class="p">[</span><span class="nb">self</span><span class="p">.</span><span class="n">deviceModel</span><span class="w"> </span><span class="n">removeObserver</span><span class="o">:</span><span class="nb">self</span><span class="w"> </span><span class="n">forKeyPath</span><span class="o">:</span><span class="s">@&quot;battery&quot;</span><span class="p">];</span>
+<span class="w">    </span><span class="p">[</span><span class="nb">self</span><span class="p">.</span><span class="n">deviceModel</span><span class="w"> </span><span class="n">removeObserver</span><span class="o">:</span><span class="nb">self</span><span class="w"> </span><span class="n">forKeyPath</span><span class="o">:</span><span class="s">@&quot;currentVol&quot;</span><span class="p">];</span>
+<span class="p">}</span>
+
+<span class="k">@end</span>
+</pre></div>
+</div>
+</section>
+<section id="id24">
+<h3>2.1.4.4 切换设备模式<a class="headerlink" href="#id24" title="链接到此标题。"></a></h3>
+<div class="highlight-objc notranslate"><div class="highlight"><pre><span></span><span class="cm">/*--- 切换设备模式 ---*/</span>
+<span class="p">-(</span><span class="kt">void</span><span class="p">)</span><span class="nf">changeDeviceMode:</span><span class="p">(</span><span class="n">JL_FunctionCode</span><span class="p">)</span><span class="nv">code</span><span class="p">{</span>
+<span class="w">    </span><span class="n">JL_EntityM</span><span class="w"> </span><span class="o">*</span><span class="n">entity</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">[[</span><span class="n">JL_RunSDK</span><span class="w"> </span><span class="n">sharedMe</span><span class="p">]</span><span class="w"> </span><span class="n">mBleEntityM</span><span class="p">];</span>
+<span class="w">    </span><span class="p">[</span><span class="n">entity</span><span class="p">.</span><span class="n">mCmdManager</span><span class="w"> </span><span class="n">cmdFunction</span><span class="o">:</span><span class="n">JL_FunctionCodeCOMMON</span><span class="w"> </span><span class="n">Command</span><span class="o">:</span><span class="n">code</span><span class="w"> </span><span class="n">Extend</span><span class="o">:</span><span class="mh">0x00</span><span class="w"> </span><span class="n">Result</span><span class="o">:^</span><span class="p">(</span><span class="n">JL_CMDStatus</span><span class="w"> </span><span class="n">status</span><span class="p">,</span><span class="w"> </span><span class="kt">uint8_t</span><span class="w"> </span><span class="n">sn</span><span class="p">,</span><span class="w"> </span><span class="bp">NSData</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">_Nullable</span><span class="w"> </span><span class="n">data</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span>
+<span class="w">        </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">code</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="n">JL_FunctionCodeBT</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">            </span><span class="c1">// 切换到蓝牙模式</span>
+<span class="w">            </span><span class="n">NSLog</span><span class="p">(</span><span class="s">@&quot;已切换到蓝牙模式&quot;</span><span class="p">);</span>
+<span class="w">        </span><span class="p">}</span>
+<span class="w">        </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">code</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="n">JL_FunctionCodeFM</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">            </span><span class="c1">// 切换到FM模式，获取FM信息</span>
+<span class="w">            </span><span class="p">[</span><span class="n">entity</span><span class="p">.</span><span class="n">mCmdManager</span><span class="w"> </span><span class="n">cmdGetSystemInfo</span><span class="o">:</span><span class="n">JL_FunctionCodeFM</span><span class="w"> </span><span class="n">Result</span><span class="o">:</span><span class="nb">nil</span><span class="p">];</span>
+<span class="w">        </span><span class="p">}</span>
+<span class="w">        </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">code</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="n">JL_FunctionCodeFMTX</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">            </span><span class="c1">// 切换到FMTX模式</span>
+<span class="w">            </span><span class="p">[</span><span class="n">entity</span><span class="p">.</span><span class="n">mCmdManager</span><span class="w"> </span><span class="n">cmdGetSystemInfo</span><span class="o">:</span><span class="n">JL_FunctionCodeFMTX</span><span class="w"> </span><span class="n">Result</span><span class="o">:</span><span class="nb">nil</span><span class="p">];</span>
+<span class="w">        </span><span class="p">}</span>
+<span class="w">    </span><span class="p">}];</span>
+<span class="p">}</span>
+</pre></div>
+</div>
+</section>
+<section id="id25">
+<h3>2.1.4.5 获取设备功能支持情况<a class="headerlink" href="#id25" title="链接到此标题。"></a></h3>
+<div class="highlight-objc notranslate"><div class="highlight"><pre><span></span><span class="n">JL_EntityM</span><span class="w"> </span><span class="o">*</span><span class="n">entity</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">[[</span><span class="n">JL_RunSDK</span><span class="w"> </span><span class="n">sharedMe</span><span class="p">]</span><span class="w"> </span><span class="n">mBleEntityM</span><span class="p">];</span>
+<span class="n">JLModel_Device</span><span class="w"> </span><span class="o">*</span><span class="n">device</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">[</span><span class="n">entity</span><span class="p">.</span><span class="n">mCmdManager</span><span class="w"> </span><span class="n">outputDeviceModel</span><span class="p">];</span>
+<span class="n">JLModelDevFunc</span><span class="w"> </span><span class="o">*</span><span class="n">devFuncs</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">device</span><span class="p">.</span><span class="n">deviceFuncs</span><span class="p">;</span>
+
+<span class="n">NSLog</span><span class="p">(</span><span class="s">@&quot;支持EDR：%@&quot;</span><span class="p">,</span><span class="w"> </span><span class="n">devFuncs</span><span class="p">.</span><span class="n">isSupportEDR</span><span class="w"> </span><span class="o">?</span><span class="w"> </span><span class="s">@&quot;是&quot;</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="s">@&quot;否&quot;</span><span class="p">);</span>
+<span class="n">NSLog</span><span class="p">(</span><span class="s">@&quot;支持音乐：%@&quot;</span><span class="p">,</span><span class="w"> </span><span class="n">devFuncs</span><span class="p">.</span><span class="n">isSupportDevMusic</span><span class="w"> </span><span class="o">?</span><span class="w"> </span><span class="s">@&quot;是&quot;</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="s">@&quot;否&quot;</span><span class="p">);</span>
+<span class="n">NSLog</span><span class="p">(</span><span class="s">@&quot;支持RTC：%@&quot;</span><span class="p">,</span><span class="w"> </span><span class="n">devFuncs</span><span class="p">.</span><span class="n">isSupportDevRTC</span><span class="w"> </span><span class="o">?</span><span class="w"> </span><span class="s">@&quot;是&quot;</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="s">@&quot;否&quot;</span><span class="p">);</span>
+<span class="n">NSLog</span><span class="p">(</span><span class="s">@&quot;支持LineIn：%@&quot;</span><span class="p">,</span><span class="w"> </span><span class="n">devFuncs</span><span class="p">.</span><span class="n">isSupportDevLineIn</span><span class="w"> </span><span class="o">?</span><span class="w"> </span><span class="s">@&quot;是&quot;</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="s">@&quot;否&quot;</span><span class="p">);</span>
+<span class="n">NSLog</span><span class="p">(</span><span class="s">@&quot;支持FM：%@&quot;</span><span class="p">,</span><span class="w"> </span><span class="n">devFuncs</span><span class="p">.</span><span class="n">isSupportDevFm</span><span class="w"> </span><span class="o">?</span><span class="w"> </span><span class="s">@&quot;是&quot;</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="s">@&quot;否&quot;</span><span class="p">);</span>
+<span class="n">NSLog</span><span class="p">(</span><span class="s">@&quot;支持灯光：%@&quot;</span><span class="p">,</span><span class="w"> </span><span class="n">devFuncs</span><span class="p">.</span><span class="n">isSupportDevLight</span><span class="w"> </span><span class="o">?</span><span class="w"> </span><span class="s">@&quot;是&quot;</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="s">@&quot;否&quot;</span><span class="p">);</span>
+<span class="n">NSLog</span><span class="p">(</span><span class="s">@&quot;支持EQ：%@&quot;</span><span class="p">,</span><span class="w"> </span><span class="n">devFuncs</span><span class="p">.</span><span class="n">isSupportDevEQ</span><span class="w"> </span><span class="o">?</span><span class="w"> </span><span class="s">@&quot;是&quot;</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="s">@&quot;否&quot;</span><span class="p">);</span>
+</pre></div>
+</div>
+</section>
+<section id="id26">
+<h3>2.1.4.6 获取存储卡信息<a class="headerlink" href="#id26" title="链接到此标题。"></a></h3>
+<div class="highlight-objc notranslate"><div class="highlight"><pre><span></span><span class="n">JL_EntityM</span><span class="w"> </span><span class="o">*</span><span class="n">entity</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">[[</span><span class="n">JL_RunSDK</span><span class="w"> </span><span class="n">sharedMe</span><span class="p">]</span><span class="w"> </span><span class="n">mBleEntityM</span><span class="p">];</span>
+<span class="n">JLModel_Device</span><span class="w"> </span><span class="o">*</span><span class="n">device</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">[</span><span class="n">entity</span><span class="p">.</span><span class="n">mCmdManager</span><span class="w"> </span><span class="n">outputDeviceModel</span><span class="p">];</span>
+<span class="n">JLModelCardInfo</span><span class="w"> </span><span class="o">*</span><span class="n">cardInfo</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">device</span><span class="p">.</span><span class="n">cardInfo</span><span class="p">;</span>
+
+<span class="n">NSLog</span><span class="p">(</span><span class="s">@&quot;USB在线：%@&quot;</span><span class="p">,</span><span class="w"> </span><span class="n">cardInfo</span><span class="p">.</span><span class="n">usbOnline</span><span class="w"> </span><span class="o">?</span><span class="w"> </span><span class="s">@&quot;是&quot;</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="s">@&quot;否&quot;</span><span class="p">);</span>
+<span class="n">NSLog</span><span class="p">(</span><span class="s">@&quot;SD0在线：%@&quot;</span><span class="p">,</span><span class="w"> </span><span class="n">cardInfo</span><span class="p">.</span><span class="n">sd0Online</span><span class="w"> </span><span class="o">?</span><span class="w"> </span><span class="s">@&quot;是&quot;</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="s">@&quot;否&quot;</span><span class="p">);</span>
+<span class="n">NSLog</span><span class="p">(</span><span class="s">@&quot;SD1在线：%@&quot;</span><span class="p">,</span><span class="w"> </span><span class="n">cardInfo</span><span class="p">.</span><span class="n">sd1Online</span><span class="w"> </span><span class="o">?</span><span class="w"> </span><span class="s">@&quot;是&quot;</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="s">@&quot;否&quot;</span><span class="p">);</span>
+<span class="n">NSLog</span><span class="p">(</span><span class="s">@&quot;Flash在线：%@&quot;</span><span class="p">,</span><span class="w"> </span><span class="n">cardInfo</span><span class="p">.</span><span class="n">flashOnline</span><span class="w"> </span><span class="o">?</span><span class="w"> </span><span class="s">@&quot;是&quot;</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="s">@&quot;否&quot;</span><span class="p">);</span>
+
+<span class="c1">// 获取所有在线存储卡</span>
+<span class="k">for</span><span class="w"> </span><span class="p">(</span><span class="n">JLCardInfo</span><span class="w"> </span><span class="o">*</span><span class="n">info</span><span class="w"> </span><span class="k">in</span><span class="w"> </span><span class="n">cardInfo</span><span class="p">.</span><span class="n">cardInfos</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="n">NSLog</span><span class="p">(</span><span class="s">@&quot;存储类型：%d, 在线状态：%@&quot;</span><span class="p">,</span><span class="w"> </span><span class="n">info</span><span class="p">.</span><span class="n">type</span><span class="p">,</span><span class="w"> </span><span class="n">info</span><span class="p">.</span><span class="n">isOnline</span><span class="w"> </span><span class="o">?</span><span class="w"> </span><span class="s">@&quot;在线&quot;</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="s">@&quot;离线&quot;</span><span class="p">);</span>
+<span class="p">}</span>
+</pre></div>
+</div>
+</section>
+<hr class="docutils" />
+<section id="id27">
+<h3>2.1.4.7 设备配置信息（能力开关来源）<a class="headerlink" href="#id27" title="链接到此标题。"></a></h3>
+<p>设备支持哪些功能（翻译、Auracast、健康、AI 能力位等）由<strong>设备配置信息</strong>描述，统一入口是单例 <code class="docutils literal notranslate"><span class="pre">JLDeviceConfig</span></code>。
+连接设备后应先取配置，再按配置决定展示哪些入口。</p>
+<div class="highlight-objc notranslate"><div class="highlight"><pre><span></span><span class="c1">// 按设备形态查询（以智能眼镜为例，其余形态同理）</span>
+<span class="p">[[</span><span class="n">JLDeviceConfig</span><span class="w"> </span><span class="n">share</span><span class="p">]</span><span class="w"> </span><span class="n">deviceAIGlassesGetConfig</span><span class="o">:</span><span class="n">manager</span>
+<span class="w">                                          </span><span class="nl">result</span><span class="p">:</span><span class="o">^</span><span class="p">(</span><span class="n">JL_CMDStatus</span><span class="w"> </span><span class="n">status</span><span class="p">,</span><span class="w"> </span><span class="kt">uint8_t</span><span class="w"> </span><span class="n">sn</span><span class="p">,</span><span class="w"> </span><span class="n">JLDeviceConfigAIGlasses</span><span class="w"> </span><span class="o">*</span><span class="n">config</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">status</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="n">JL_CMDStatusSuccess</span><span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="n">config</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="c1">// 按能力位渲染功能入口</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="p">}];</span>
+</pre></div>
+</div>
+<p><strong>按 UUID 取缓存（多设备场景）</strong></p>
+<div class="highlight-objc notranslate"><div class="highlight"><pre><span></span><span class="c1">// 指定设备、指定类型是否已成功获取到真实配置（区分「真实配置」与「占位空对象/默认兜底」）</span>
+<span class="kt">BOOL</span><span class="w"> </span><span class="n">has</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">[[</span><span class="n">JLDeviceConfig</span><span class="w"> </span><span class="n">share</span><span class="p">]</span><span class="w"> </span><span class="n">deviceHasConfigWithUUID</span><span class="o">:</span><span class="n">uuidStr</span><span class="w"> </span><span class="n">type</span><span class="o">:</span><span class="n">JLDeviceConfigTypeAIGlasses</span><span class="p">];</span>
+
+<span class="c1">// 按设备类型获取已缓存的真实配置；未获取到返回 nil（不做默认兜底）</span>
+<span class="n">JLDeviceConfigBasic</span><span class="w"> </span><span class="o">*</span><span class="n">config</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">[[</span><span class="n">JLDeviceConfig</span><span class="w"> </span><span class="n">share</span><span class="p">]</span><span class="w"> </span><span class="n">deviceGetConfigWithUUID</span><span class="o">:</span><span class="n">uuidStr</span><span class="w"> </span><span class="n">type</span><span class="o">:</span><span class="n">JLDeviceConfigTypeAIGlasses</span><span class="p">];</span>
+</pre></div>
+</div>
+<div class="highlight-objc notranslate"><div class="highlight"><pre><span></span><span class="c1">/// 设备配置类型（与 JLDeviceConfigBasic.deviceType 取值一致）</span>
+<span class="k">typedef</span><span class="w"> </span><span class="n">NS_ENUM</span><span class="p">(</span><span class="kt">uint8_t</span><span class="p">,</span><span class="w"> </span><span class="n">JLDeviceConfigType</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="n">JLDeviceConfigTypeWatch</span><span class="w">    </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span><span class="w">   </span><span class="c1">// 手表</span>
+<span class="w">    </span><span class="n">JLDeviceConfigTypeTws</span><span class="w">      </span><span class="o">=</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span><span class="w">   </span><span class="c1">// TWS 耳机</span>
+<span class="w">    </span><span class="n">JLDeviceConfigTypeSoundBox</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">2</span><span class="p">,</span><span class="w">   </span><span class="c1">// SoundBox</span>
+<span class="w">    </span><span class="n">JLDeviceConfigTypeDongle</span><span class="w">   </span><span class="o">=</span><span class="w"> </span><span class="mi">3</span><span class="p">,</span><span class="w">   </span><span class="c1">// Dongle</span>
+<span class="w">    </span><span class="n">JLDeviceConfigTypeAIGlasses</span><span class="o">=</span><span class="w"> </span><span class="mi">4</span><span class="p">,</span><span class="w">   </span><span class="c1">// 智能眼镜</span>
+<span class="p">};</span>
+</pre></div>
+</div>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>接口</p></th>
+<th class="head"><p>说明</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">+</span> <span class="pre">(instancetype)share</span></code></p></td>
+<td><p>配置管理单例，统一查询入口</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">-</span> <span class="pre">(void)deviceConfigGet:(JL_ManagerM</span> <span class="pre">*)manager</span></code></p></td>
+<td><p>获取设备配置信息（通用入口）</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">-</span> <span class="pre">(void)deviceGetConfig:result:</span></code></p></td>
+<td><p>手表配置查询</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">-</span> <span class="pre">(void)deviceTwsGetConfig:result:</span></code></p></td>
+<td><p>TWS 配置查询</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">-</span> <span class="pre">(void)deviceDongleGetConfig:result:</span></code></p></td>
+<td><p>Dongle 配置查询</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">-</span> <span class="pre">(void)deviceSoundBoxGetConfig:result:</span></code></p></td>
+<td><p>SoundBox 配置查询</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">-</span> <span class="pre">(void)deviceAIGlassesGetConfig:result:</span></code></p></td>
+<td><p>智能眼镜配置查询</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">-</span> <span class="pre">(BOOL)deviceHasConfigWithUUID:type:</span></code></p></td>
+<td><p>是否已成功获取到真实配置（V1.15.0 新增）</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">-</span> <span class="pre">(JLDeviceConfigBasic</span> <span class="pre">*)deviceGetConfigWithUUID:type:</span></code></p></td>
+<td><p>按类型取真实配置，未获取到返回 nil（V1.15.0 新增）</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">-</span> <span class="pre">(JLDeviceConfigBasic</span> <span class="pre">*)deviceGet*ConfigWithUUID:</span></code></p></td>
+<td><p>按形态取对应配置对象（Tws/Dongle/SoundBox/AIGlasses）</p></td>
+</tr>
+</tbody>
+</table>
+<blockquote>
+<div><p><strong>注意</strong>：<code class="docutils literal notranslate"><span class="pre">deviceHasConfigWithUUID:type:</span></code> 与 <code class="docutils literal notranslate"><span class="pre">deviceGetConfigWithUUID:type:</span></code> 用于区分
+「真实配置」与「占位空对象/默认兜底」——两者都不做默认兜底，未获取到配置时返回 <code class="docutils literal notranslate"><span class="pre">NO</span></code> / <code class="docutils literal notranslate"><span class="pre">nil</span></code>，
+业务侧据此决定是等待配置还是展示降级 UI。</p>
+</div></blockquote>
+<p><strong>TWS 能力位（耳机 / 智能眼镜）</strong></p>
+<p>TWS 耳机通过 <code class="docutils literal notranslate"><span class="pre">JLDeviceConfigTws</span></code> 的属性读取，智能眼镜通过 <code class="docutils literal notranslate"><span class="pre">JLDeviceConfigAIGlasses.twsFunc</span></code>（<code class="docutils literal notranslate"><span class="pre">JLGlassesTwsFunc</span></code>）读取；智能眼镜的 <code class="docutils literal notranslate"><span class="pre">twsFunc</span></code> 为可选节点，使用前需判空。</p>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>能力</p></th>
+<th class="head"><p>TWS 耳机属性</p></th>
+<th class="head"><p>智能眼镜属性</p></th>
+<th class="head"><p>说明</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>支持 TWS 设备功能</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">isSupportTwsFunc</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">twsFunc.supported</span></code></p></td>
+<td><p>前置条件，其余 TWS 能力需它为 YES</p></td>
+</tr>
+<tr class="row-odd"><td><p>支持修改设备名</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">isSupportRename</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">twsFunc.supportRename</span></code></p></td>
+<td><p>不能单独开启</p></td>
+</tr>
+<tr class="row-even"><td><p>支持恢复出厂设置</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">isSupportFactoryReset</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">twsFunc.supportFactoryReset</span></code></p></td>
+<td><p>不能单独开启</p></td>
+</tr>
+</tbody>
+</table>
+<div class="highlight-objc notranslate"><div class="highlight"><pre><span></span><span class="c1">// 耳机：恢复出厂设置入口</span>
+<span class="kt">BOOL</span><span class="w"> </span><span class="n">canResetTws</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">twsConfig</span><span class="p">.</span><span class="n">isSupportTwsFunc</span><span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="n">twsConfig</span><span class="p">.</span><span class="n">isSupportFactoryReset</span><span class="p">;</span>
+
+<span class="c1">// 智能眼镜：恢复出厂设置入口</span>
+<span class="kt">BOOL</span><span class="w"> </span><span class="n">canResetGlasses</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">glassesConfig</span><span class="p">.</span><span class="n">twsFunc</span><span class="p">.</span><span class="n">supported</span><span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="n">glassesConfig</span><span class="p">.</span><span class="n">twsFunc</span><span class="p">.</span><span class="n">supportFactoryReset</span><span class="p">;</span>
+
+<span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">canResetTws</span><span class="w"> </span><span class="o">||</span><span class="w"> </span><span class="n">canResetGlasses</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="p">[</span><span class="n">manager</span><span class="w"> </span><span class="n">cmdDeviceFactoryResetResult</span><span class="o">:^</span><span class="p">(</span><span class="n">JL_CMDStatus</span><span class="w"> </span><span class="n">status</span><span class="p">,</span><span class="w"> </span><span class="kt">uint8_t</span><span class="w"> </span><span class="n">sn</span><span class="p">,</span><span class="w"> </span><span class="bp">NSData</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">_Nullable</span><span class="w"> </span><span class="n">data</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="c1">// status 为命令收发结果；设备随后会重启，需等待重连</span>
+<span class="w">    </span><span class="p">}];</span>
+<span class="p">}</span>
+</pre></div>
+</div>
+<blockquote>
+<div><p>恢复出厂设置会清空设备端用户数据并触发设备重启，建议做二次确认，并在回调后按「设备重启」流程等待重连。</p>
+</div></blockquote>
+<p><strong>SoundBox 能力位（音箱）</strong></p>
+<p>音箱通过 <code class="docutils literal notranslate"><span class="pre">JLDeviceConfigSoundBox</span></code> 读取，<code class="docutils literal notranslate"><span class="pre">0xD9</span></code> 产品标识为 <code class="docutils literal notranslate"><span class="pre">0x02</span></code>。能力位来自 LTV 数据组：</p>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>LTV</p></th>
+<th class="head"><p>能力</p></th>
+<th class="head"><p>属性</p></th>
+<th class="head"><p>说明</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">0x03</span></code></p></td>
+<td><p>支持翻译</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">isSupportTranslate</span></code></p></td>
+<td><p>Bit0；为 YES 才可初始化翻译流程</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">0x03</span></code></p></td>
+<td><p>使用 A2DP 播报</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">isUseA2DP</span></code></p></td>
+<td><p>Bit1；APP 播放译文时走 A2DP，而非下发音频数据</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">0x03</span></code></p></td>
+<td><p>通话翻译 OPUS 立体声</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">isSupportOpusStereo</span></code></p></td>
+<td><p>Bit2；本期设备端不支持，使用前需判空/判位</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">0x03</span></code></p></td>
+<td><p>音视频翻译由 APP 播报</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">isAudioVideoTranslatePlayedByApp</span></code></p></td>
+<td><p>Bit3；为 YES 时设备不下发播报音频</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">0x04</span></code></p></td>
+<td><p>情景模式灯效</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">isSupportLightSceneMode</span></code></p></td>
+<td><p>Bit0</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">0x04</span></code></p></td>
+<td><p>闪烁灯效</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">isSupportLightFlashMode</span></code></p></td>
+<td><p>Bit1</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">0x04</span></code></p></td>
+<td><p>彩灯工作模式上报</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">isSupportColorLightWorkModeReport</span></code></p></td>
+<td><p>Bit2；表示设备支持主动上报当前彩灯工作模式</p></td>
+</tr>
+</tbody>
+</table>
+<div class="highlight-objc notranslate"><div class="highlight"><pre><span></span><span class="c1">// 音箱：先确认已取到真实配置，再读能力位</span>
+<span class="kt">BOOL</span><span class="w"> </span><span class="n">hasConfig</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">[[</span><span class="n">JLDeviceConfig</span><span class="w"> </span><span class="n">share</span><span class="p">]</span><span class="w"> </span><span class="n">deviceHasConfigWithUUID</span><span class="o">:</span><span class="n">uuidStr</span><span class="w"> </span><span class="n">type</span><span class="o">:</span><span class="n">JLDeviceConfigTypeSoundBox</span><span class="p">];</span>
+<span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">hasConfig</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="n">JLDeviceConfigSoundBox</span><span class="w"> </span><span class="o">*</span><span class="n">box</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">[[</span><span class="n">JLDeviceConfig</span><span class="w"> </span><span class="n">share</span><span class="p">]</span><span class="w"> </span><span class="n">deviceGetSoundBoxConfigWithUUID</span><span class="o">:</span><span class="n">uuidStr</span><span class="p">];</span>
+<span class="w">    </span><span class="kt">BOOL</span><span class="w"> </span><span class="n">showTranslate</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">box</span><span class="p">.</span><span class="n">isSupportTranslate</span><span class="p">;</span>
+<span class="w">    </span><span class="kt">BOOL</span><span class="w"> </span><span class="n">showFlashLight</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">box</span><span class="p">.</span><span class="n">isSupportLightFlashMode</span><span class="p">;</span>
+<span class="p">}</span>
+</pre></div>
+</div>
+<blockquote>
+<div><p>原始配置值可通过 <code class="docutils literal notranslate"><span class="pre">translationCfgValue</span></code> / <code class="docutils literal notranslate"><span class="pre">lightCfgValue</span></code> 获取；保留位后续扩展时按位判断，不要按整字节等值比较。</p>
+</div></blockquote>
+</section>
+<section id="id28">
+<h3>2.1.4.8 读取与清理接口<a class="headerlink" href="#id28" title="链接到此标题。"></a></h3>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>方法</p></th>
+<th class="head"><p>说明</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">-</span> <span class="pre">(void)deviceInfoData:(NSData</span> <span class="pre">*)infoData</span></code></p></td>
+<td><p>用设备上报的原始数据刷新基础信息（命令中心内部调用，业务侧一般不需要直接使用）</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">-</span> <span class="pre">(void)deviceModeInfoData:(NSData</span> <span class="pre">*)infoData</span></code></p></td>
+<td><p>用设备上报的原始数据刷新各功能模式信息</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">-</span> <span class="pre">(void)cleanMe</span></code></p></td>
+<td><p>清空模型内全部字段，切换设备或断开重连时使用，避免上一台设备的信息残留</p></td>
+</tr>
+</tbody>
+</table>
+<div class="highlight-objc notranslate"><div class="highlight"><pre><span></span><span class="c1">// 断开/切换设备时清理，避免旧设备信息残留（如电量、名称、能力位）</span>
+<span class="p">[[</span><span class="n">manager</span><span class="w"> </span><span class="n">outputDeviceModel</span><span class="p">]</span><span class="w"> </span><span class="n">cleanMe</span><span class="p">];</span>
+</pre></div>
+</div>
+<blockquote>
+<div><p><strong>注意</strong>：<code class="docutils literal notranslate"><span class="pre">observeModelProperty:Action:Own:</span></code> 与 <code class="docutils literal notranslate"><span class="pre">removeModelProperty:Own:</span></code> 已废弃，
+请直接使用系统 KVO 监听 <code class="docutils literal notranslate"><span class="pre">JLModel_Device</span></code> 的属性变化。</p>
+</div></blockquote>
+<blockquote>
+<div><p><strong>从哪里取模型</strong>：设备模型通过命令中心获取，即 <code class="docutils literal notranslate"><span class="pre">[[manager</span> <span class="pre">outputDeviceModel]</span> <span class="pre">...]</span></code>；
+同一 <code class="docutils literal notranslate"><span class="pre">JL_ManagerM</span></code> 始终返回同一份模型实例，跨设备不可混用。</p>
+</div></blockquote>
+</section>
+</section>
+<section id="id29">
+<h2>2.1.5 已废弃属性说明<a class="headerlink" href="#id29" title="链接到此标题。"></a></h2>
+<p>以下属性已标记为废弃，建议使用新的替代方案：</p>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>属性名</p></th>
+<th class="head"><p>类型</p></th>
+<th class="head"><p>说明</p></th>
+<th class="head"><p>替代方案</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">function</span></code></p></td>
+<td><p>uint32_t</p></td>
+<td><p>设备功能位图（BIT0:BT, BIT1:MUSIC, BIT2:RTC）</p></td>
+<td><p>使用 <code class="docutils literal notranslate"><span class="pre">deviceFuncs</span></code> 替代</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">partitionType</span></code></p></td>
+<td><p>JL_Partition</p></td>
+<td><p>设备单、双备份类型</p></td>
+<td><p>使用 <code class="docutils literal notranslate"><span class="pre">JL_OTAManager</span></code> 替代</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">isSupportReuseSpaceOTA</span></code></p></td>
+<td><p>BOOL</p></td>
+<td><p>是否支持复用空间进行OTA</p></td>
+<td><p>使用 <code class="docutils literal notranslate"><span class="pre">JL_OTAManager</span></code> 替代</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">otaStatus</span></code></p></td>
+<td><p>JL_OtaStatus</p></td>
+<td><p>OTA状态</p></td>
+<td><p>使用 <code class="docutils literal notranslate"><span class="pre">JL_OTAManager</span></code> 替代</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">otaHeadset</span></code></p></td>
+<td><p>JL_OtaHeadset</p></td>
+<td><p>耳机单备份是否需要强制升级</p></td>
+<td><p>使用 <code class="docutils literal notranslate"><span class="pre">JL_OTAManager</span></code> 替代</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">otaWatch</span></code></p></td>
+<td><p>JL_OtaWatch</p></td>
+<td><p>手表资源是否需要强制升级</p></td>
+<td><p>使用 <code class="docutils literal notranslate"><span class="pre">JL_OTAManager</span></code> 替代</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">otaSourceMode</span></code></p></td>
+<td><p>JLOtaSourcesExtendMode</p></td>
+<td><p>资源是否需要强制升级</p></td>
+<td><p>使用 <code class="docutils literal notranslate"><span class="pre">JL_OTAManager</span></code> 替代</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">cardArray</span></code></p></td>
+<td><p>NSArray</p></td>
+<td><p>卡的数组</p></td>
+<td><p>使用 <code class="docutils literal notranslate"><span class="pre">JLModelCardInfo.cardInfos</span></code> 替代</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">handleUSB</span></code></p></td>
+<td><p>NSString</p></td>
+<td><p>USB句柄</p></td>
+<td><p>使用 <code class="docutils literal notranslate"><span class="pre">JLModelCardInfo.usbHandle</span></code> 替代</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">handleSD_0</span></code></p></td>
+<td><p>NSString</p></td>
+<td><p>SD_0句柄</p></td>
+<td><p>使用 <code class="docutils literal notranslate"><span class="pre">JLModelCardInfo.sd0Handle</span></code> 替代</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">handleSD_1</span></code></p></td>
+<td><p>NSString</p></td>
+<td><p>SD_1句柄</p></td>
+<td><p>使用 <code class="docutils literal notranslate"><span class="pre">JLModelCardInfo.sd1Handle</span></code> 替代</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">handleFlash</span></code></p></td>
+<td><p>NSString</p></td>
+<td><p>Flash句柄</p></td>
+<td><p>使用 <code class="docutils literal notranslate"><span class="pre">JLModelCardInfo.flashHandle</span></code> 替代</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">handleFlash2</span></code></p></td>
+<td><p>NSString</p></td>
+<td><p>Flash2句柄</p></td>
+<td><p>使用 <code class="docutils literal notranslate"><span class="pre">JLModelCardInfo.flash2Handle</span></code> 替代</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">handleFlash3</span></code></p></td>
+<td><p>NSString</p></td>
+<td><p>Flash3句柄</p></td>
+<td><p>使用 <code class="docutils literal notranslate"><span class="pre">JLModelCardInfo.flash3Handle</span></code> 替代</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">handleUSBData</span></code></p></td>
+<td><p>NSData</p></td>
+<td><p>USB句柄数据</p></td>
+<td><p>使用 <code class="docutils literal notranslate"><span class="pre">JLModelCardInfo.usbHandle</span></code> 替代</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">handleSD_0Data</span></code></p></td>
+<td><p>NSData</p></td>
+<td><p>SD_0句柄数据</p></td>
+<td><p>使用 <code class="docutils literal notranslate"><span class="pre">JLModelCardInfo.sd0Handle</span></code> 替代</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">handleSD_1Data</span></code></p></td>
+<td><p>NSData</p></td>
+<td><p>SD_1句柄数据</p></td>
+<td><p>使用 <code class="docutils literal notranslate"><span class="pre">JLModelCardInfo.sd1Handle</span></code> 替代</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">handleFlashData</span></code></p></td>
+<td><p>NSData</p></td>
+<td><p>Flash句柄数据</p></td>
+<td><p>使用 <code class="docutils literal notranslate"><span class="pre">JLModelCardInfo.flashHandle</span></code> 替代</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">handleFlash2Data</span></code></p></td>
+<td><p>NSData</p></td>
+<td><p>Flash2句柄数据</p></td>
+<td><p>使用 <code class="docutils literal notranslate"><span class="pre">JLModelCardInfo.flash2Handle</span></code> 替代</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">handleFlash3Data</span></code></p></td>
+<td><p>NSData</p></td>
+<td><p>Flash3句柄数据</p></td>
+<td><p>使用 <code class="docutils literal notranslate"><span class="pre">JLModelCardInfo.flash3Handle</span></code> 替代</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+<hr class="docutils" />
+<section id="id30">
+<h2>2.1.6 注意事项<a class="headerlink" href="#id30" title="链接到此标题。"></a></h2>
+<ol class="arabic simple">
+<li><p><strong>数据模型更新</strong>：设备信息通过蓝牙通信实时更新，建议通过KVO或通知机制监听变化。</p></li>
+<li><p><strong>版本兼容性</strong>：部分功能（如RTC_RingInfo）需要固件支持，使用前请检查设备版本。</p></li>
+<li><p><strong>废弃属性</strong>：部分属性已标记为废弃，请使用推荐的新属性替代。</p></li>
+<li><p><strong>线程安全</strong>：数据模型在多线程环境下访问时需注意线程安全问题。</p></li>
+<li><p><strong>内存管理</strong>：部分模型包含大量数据，使用时注意内存管理，避免循环引用。</p></li>
+</ol>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="页脚">
+        <a href="index.html" class="btn btn-neutral float-left" title="2.功能模块开发说明" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> 上一页</a>
+        <a href="cmd_device_volume.html" class="btn btn-neutral float-right" title="2.2. 音量控制功能" accesskey="n" rel="next">下一页 <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; 版权所有 2026, 珠海市杰理科技股份有限公司。
+      <span class="lastupdated">最后更新于 12月 28, 2026.
+      </span></p>
+  </div>
+
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

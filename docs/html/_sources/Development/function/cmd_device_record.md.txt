@@ -1,0 +1,436 @@
+# 2.19 设备录音传输
+
+## 2.19.1 功能描述
+
+设备录音传输功能提供了对设备录音功能的全面控制，包括录音控制、状态监听和数据回调等功能。
+
+**主要功能：**
+- 控制设备开始/停止录音
+- 监听录音状态变化
+- 接收录音数据回调
+- 处理设备主动发起的录音请求
+
+**重要说明：**
+- `JL_SpeexManager` 为旧版录音管理类，已标记为弃用
+- `JLDevAudioManager` 为新版录音管理类，建议优先使用
+- 两个类对外接口保持一致，可无缝切换
+- 本章介绍的是**设备录音音频流传输**；如果需要控制设备端录音/录像/拍照并保存为文件，请参考 [音视频控制（拍照 / 录像 / 录音）](../av_control_desc.md)
+
+---
+
+## 2.19.2 类说明
+
+### 2.19.2.1 JLDevAudioManager（推荐）
+
+`JLDevAudioManager` 是杰理科技蓝牙开发套件(JL_BLEKit)中用于管理设备录音功能的类，为旧版 `JL_SpeexManager` 的替代封装。
+
+```objectivec
+@interface JLDevAudioManager : NSObject
+
+@property (nonatomic, weak) id<JLDevAudioManagerDelegate> delegate;
+
+/// 获取单例
++ (JLDevAudioManager *)shareDevAudioManager:(id<JLDevAudioManagerDelegate>)delegate 
+                                WithManager:(JL_ManagerM *)manager;
+
+/// 获取录音状态
+- (JL_SpeakType)cmdCheckRecordStatus;
+
+/// 开始录音
+- (void)cmdStartRecord:(JL_ManagerM *)manager 
+                Params:(JLRecordParams *)params 
+                Result:(JL_CMD_RESPOND __nullable)result;
+
+/// 停止录音
+- (void)cmdStopRecord:(JL_ManagerM *)manager 
+               Reason:(JLSpeakDownReason)reason 
+               Result:(JL_CMD_RESPOND __nullable)result;
+
+/// 停止录音（带语音助手配置）
+- (void)cmdStopRecord:(JL_ManagerM *)manager 
+               Reason:(JLSpeakDownReason)reason 
+       SpeechHelper:(JLSpeechRecognition *)schr 
+               Result:(JL_CMD_RESPOND __nullable)result;
+
+/// 允许录音（设备端主动发起时的同意响应）
+- (void)cmdAllowSpeak;
+
+/// 拒绝录音（设备端主动发起时的拒绝响应）
+- (void)cmdRejectSpeak;
+
+@end
+```
+
+### 2.19.2.2 JL_SpeexManager（已弃用）
+
+```objectivec
+DEPRECATED_MSG_ATTRIBUTE("Use JLDevAudioManager instead.")
+@interface JL_SpeexManager : NSObject
+
+@property(nonatomic, weak) id<JL_SpeexManagerDelegate> delegate;
+
++(JL_SpeexManager *)shareSpeexManager:(id<JL_SpeexManagerDelegate>)delegate 
+                          WithManager:(JL_ManagerM *)manager;
+
+-(JL_SpeakType)cmdCheckRecordStatus;
+
+-(void)cmdStartRecord:(JL_ManagerM *)manager 
+               Params:(JLRecordParams *)params 
+               Result:(JL_CMD_RESPOND __nullable)result;
+
+-(void)cmdStopRecord:(JL_ManagerM *)manager 
+              Reason:(JLSpeakDownReason)reason 
+              Result:(JL_CMD_RESPOND __nullable)result;
+
+-(void)cmdAllowSpeak;
+-(void)cmdRejectSpeak;
+
+@end
+```
+
+---
+
+## 2.19.3 代理协议
+
+### 2.19.3.1 JLDevAudioManagerDelegate
+
+```objectivec
+@protocol JLDevAudioManagerDelegate <NSObject>
+
+/// 录音数据回调
+- (void)devAudioManager:(JLDevAudioManager *)manager Audio:(NSData *)data;
+
+/// 设备端开始录音
+- (void)devAudioManager:(JLDevAudioManager *)manager 
+   StartByDeviceWithParam:(JLRecordParams *)param;
+
+/// 设备端结束录音
+- (void)devAudioManager:(JLDevAudioManager *)manager 
+    StopByDeviceWithParam:(JLSpeechRecognition *)param;
+
+/// 录音状态回调
+- (void)devAudioManager:(JLDevAudioManager *)manager Status:(JL_SpeakType)status;
+
+@end
+```
+
+### 2.19.3.2 JL_SpeexManagerDelegate
+
+```objectivec
+@protocol JL_SpeexManagerDelegate <NSObject>
+
+-(void)speexManager:(JL_SpeexManager *)manager Audio:(NSData *)data;
+-(void)speexManager:(JL_SpeexManager *)manager StartByDeviceWithParam:(JLRecordParams *)param;
+-(void)speexManager:(JL_SpeexManager *)manager StopByDeviceWithParam:(JLSpeechRecognition *)param;
+-(void)speexManager:(JL_SpeexManager *)manager Status:(JL_SpeakType)status;
+
+@end
+```
+
+---
+
+## 2.19.4 数据模型
+
+### 2.19.4.1 录音参数 (JLRecordParams)
+
+| 属性 | 类型 | 说明 |
+|------|------|------|
+| `mDataType` | `JL_SpeakDataType` | 音频数据类型 |
+| `mVadWay` | `JLSpeakDownReason` | VAD方式 |
+| `mSampleRate` | `JLRecordSampleRate` | 采样率 |
+| `speechRecognit` | `JLSpeechRecognition` | 语音助手配置参数 |
+
+### 2.19.4.2 音频数据类型 (JL_SpeakDataType)
+
+| 枚举值 | 值 | 说明 |
+|--------|-----|------|
+| `JL_SpeakDataTypePCM` | 0 | PCM数据 |
+| `JL_SpeakDataTypeSPEEX` | 1 | SPEEX数据 |
+| `JL_SpeakDataTypeOPUS` | 2 | OPUS数据 |
+| `JL_SpeakDataTypeMSBC` | 3 | MSBC数据 |
+| `JL_SpeakDataTypeJLA_V2` | 4 | JLA_V2数据 |
+
+### 2.19.4.3 采样率 (JLRecordSampleRate)
+
+| 枚举值 | 值 | 实际采样率 |
+|--------|-----|-----------|
+| `JLRecordSampleRate8K` | 0x08 | 8000 Hz |
+| `JLRecordSampleRate16K` | 0x10 | 16000 Hz |
+
+### 2.19.4.4 录音状态 (JL_SpeakType)
+
+| 枚举值 | 值 | 说明 |
+|--------|-----|------|
+| `JL_SpeakTypeDo` | 0 | 开始录音 |
+| `JL_SpeakTypeDoing` | 2 | 正在录音 |
+| `JL_SpeakTypeDone` | 1 | 结束录音 |
+| `JL_SpeakTypeDoneFail` | 0x0f | 录音失败 |
+
+### 2.19.4.5 录音结束原因 (JLSpeakDownReason)
+
+| 枚举值 | 值 | 说明 |
+|--------|-----|------|
+| `JLSpeakDownNormal` | 0x00 | 正常结束 |
+| `JLSpeakDownByDevice` | 0x01 | 设备取消 |
+
+### 2.19.4.6 语音助手配置 (JLSpeechRecognition)
+
+| 属性 | 类型 | 说明 |
+|------|------|------|
+| `sendText` | `BOOL` | 是否下发识别文本 |
+| `sendAIText` | `BOOL` | 是否下发AI文本 |
+| `needPlayTTS` | `BOOL` | 是否播放AI TTS语音 |
+
+---
+
+## 2.19.5 使用步骤
+
+### 2.19.5.1 初始化并设置代理
+
+```objectivec
+// 在类声明中遵守协议
+@interface MyClass () <JLDevAudioManagerDelegate>
+@property (nonatomic, strong) JLDevAudioManager *audioManager;
+@end
+
+// 初始化
+self.audioManager = [JLDevAudioManager shareDevAudioManager:self WithManager:yourJLManagerMInstance];
+```
+
+### 2.19.5.2 实现代理方法
+
+```objectivec
+#pragma mark - JLDevAudioManagerDelegate
+
+// 录音数据回调
+- (void)devAudioManager:(JLDevAudioManager *)manager Audio:(NSData *)data {
+    NSLog(@"收到录音数据: %@", data);
+    // 处理录音数据，如保存或上传
+}
+
+// 设备端开始录音
+- (void)devAudioManager:(JLDevAudioManager *)manager StartByDeviceWithParam:(JLRecordParams *)param {
+    NSLog(@"设备端开始录音，参数: %@", param);
+    // 可以选择允许或拒绝录音
+    [manager cmdAllowSpeak]; // 允许录音
+    // [manager cmdRejectSpeak]; // 拒绝录音
+}
+
+// 设备端结束录音
+- (void)devAudioManager:(JLDevAudioManager *)manager StopByDeviceWithParam:(JLSpeechRecognition *)param {
+    NSLog(@"设备端结束录音，参数: %@", param);
+}
+
+// 录音状态回调
+- (void)devAudioManager:(JLDevAudioManager *)manager Status:(JL_SpeakType)status {
+    switch (status) {
+        case JL_SpeakTypeDo:
+            NSLog(@"开始录音");
+            break;
+        case JL_SpeakTypeDoing:
+            NSLog(@"正在录音");
+            break;
+        case JL_SpeakTypeDone:
+            NSLog(@"结束录音");
+            break;
+        case JL_SpeakTypeDoneFail:
+            NSLog(@"录音失败");
+            break;
+    }
+}
+```
+
+### 2.19.5.3 控制录音
+
+```objectivec
+// 检查录音状态
+JL_SpeakType status = [self.audioManager cmdCheckRecordStatus];
+NSLog(@"当前录音状态: %ld", (long)status);
+
+// 开始录音
+JLRecordParams *params = [JLRecordParams new];
+params.mDataType = JL_SpeakDataTypeSPEEX; // 设置音频类型
+params.mVadWay = JLSpeakDownNormal; // 设置VAD方式
+params.mSampleRate = JLRecordSampleRate16K; // 设置采样率16K
+
+[self.audioManager cmdStartRecord:yourJLManagerMInstance 
+                           Params:params 
+                           Result:^(JL_CMD_RESPOND result) {
+    if (result == JL_CMD_RESPOND_OK) {
+        NSLog(@"开始录音命令发送成功");
+    } else {
+        NSLog(@"开始录音命令发送失败");
+    }
+}];
+
+// 停止录音
+[self.audioManager cmdStopRecord:yourJLManagerMInstance 
+                          Reason:JLSpeakDownNormal 
+                          Result:^(JL_CMD_RESPOND result) {
+    if (result == JL_CMD_RESPOND_OK) {
+        NSLog(@"停止录音命令发送成功");
+    } else {
+        NSLog(@"停止录音命令发送失败");
+    }
+}];
+
+// 停止录音（带语音助手配置）
+JLSpeechRecognition *schr = [JLSpeechRecognition new];
+schr.sendText = YES;      // 下发识别文本
+schr.sendAIText = YES;    // 下发AI文本
+schr.needPlayTTS = YES;   // 播放AI TTS语音
+
+[self.audioManager cmdStopRecord:yourJLManagerMInstance 
+                          Reason:JLSpeakDownNormal 
+                  SpeechHelper:schr 
+                          Result:^(JL_CMD_RESPOND result) {
+    if (result == JL_CMD_RESPOND_OK) {
+        NSLog(@"停止录音成功");
+    }
+}];
+```
+
+---
+
+## 2.19.6 完整示例代码
+
+```objectivec
+#import "ViewController.h"
+#import <JL_BLEKit/JL_BLEKit.h>
+
+/**
+ * 类 ViewController
+ * 职责：演示 JLDevAudioManager 的使用，包括录音控制、状态监听和回调处理。
+ */
+@interface ViewController () <JLDevAudioManagerDelegate>
+@property (nonatomic, strong) JLDevAudioManager *audioManager;
+@property (nonatomic, strong) JL_ManagerM *bleManager;
+@end
+
+@implementation ViewController
+
+- (void)viewDidLoad {
+    [super viewDidLoad];
+    
+    // 初始化BLE Manager (假设已实现)
+    self.bleManager = [JL_ManagerM sharedInstance];
+    
+    // 初始化录音管理
+    self.audioManager = [JLDevAudioManager shareDevAudioManager:self WithManager:self.bleManager];
+}
+
+#pragma mark - JLDevAudioManagerDelegate
+
+- (void)devAudioManager:(JLDevAudioManager *)manager Audio:(NSData *)data {
+    NSLog(@"收到录音数据，长度: %lu", (unsigned long)data.length);
+    // 这里可以处理录音数据，如保存或上传
+}
+
+- (void)devAudioManager:(JLDevAudioManager *)manager StartByDeviceWithParam:(JLRecordParams *)param {
+    NSLog(@"设备请求开始录音");
+    // 允许设备录音
+    [manager cmdAllowSpeak];
+}
+
+- (void)devAudioManager:(JLDevAudioManager *)manager StopByDeviceWithParam:(JLSpeechRecognition *)param {
+    NSLog(@"设备结束录音");
+}
+
+- (void)devAudioManager:(JLDevAudioManager *)manager Status:(JL_SpeakType)status {
+    switch (status) {
+        case JL_SpeakTypeDo:
+            NSLog(@"状态: 开始录音");
+            break;
+        case JL_SpeakTypeDoing:
+            NSLog(@"状态: 正在录音");
+            break;
+        case JL_SpeakTypeDone:
+            NSLog(@"状态: 结束录音");
+            break;
+        case JL_SpeakTypeDoneFail:
+            NSLog(@"状态: 录音失败");
+            break;
+    }
+}
+
+#pragma mark - UI Actions
+
+- (IBAction)startRecording:(id)sender {
+    JLRecordParams *params = [JLRecordParams new];
+    params.mDataType = JL_SpeakDataTypeSPEEX;
+    params.mVadWay = JLSpeakDownNormal;
+    params.mSampleRate = JLRecordSampleRate16K;
+    
+    [self.audioManager cmdStartRecord:self.bleManager 
+                               Params:params 
+                               Result:^(JL_CMD_RESPOND result) {
+        if (result == JL_CMD_RESPOND_OK) {
+            NSLog(@"开始录音成功");
+        } else {
+            NSLog(@"开始录音失败");
+        }
+    }];
+}
+
+- (IBAction)stopRecording:(id)sender {
+    [self.audioManager cmdStopRecord:self.bleManager 
+                              Reason:JLSpeakDownNormal 
+                              Result:^(JL_CMD_RESPOND result) {
+        if (result == JL_CMD_RESPOND_OK) {
+            NSLog(@"停止录音成功");
+        } else {
+            NSLog(@"停止录音失败");
+        }
+    }];
+}
+
+- (IBAction)checkStatus:(id)sender {
+    JL_SpeakType status = [self.audioManager cmdCheckRecordStatus];
+    NSLog(@"当前录音状态: %ld", (long)status);
+}
+
+@end
+```
+
+---
+
+## 2.19.7 旧版接口兼容
+
+如需兼容旧版 `JL_SpeexManager`，只需将类名和代理方法名替换即可：
+
+| 新版 (JLDevAudioManager) | 旧版 (JL_SpeexManager) |
+|-------------------------|----------------------|
+| `JLDevAudioManager` | `JL_SpeexManager` |
+| `JLDevAudioManagerDelegate` | `JL_SpeexManagerDelegate` |
+| `shareDevAudioManager:WithManager:` | `shareSpeexManager:WithManager:` |
+| `devAudioManager:Audio:` | `speexManager:Audio:` |
+| `devAudioManager:StartByDeviceWithParam:` | `speexManager:StartByDeviceWithParam:` |
+| `devAudioManager:StopByDeviceWithParam:` | `speexManager:StopByDeviceWithParam:` |
+| `devAudioManager:Status:` | `speexManager:Status:` |
+
+---
+
+## 2.19.8 注意事项
+
+1. **蓝牙连接**：使用前确保已正确初始化 `JL_ManagerM` 实例并建立蓝牙连接
+
+2. **录音参数**：`JLRecordParams` 需要根据设备支持的格式设置
+   - 音频数据类型：`PCM`、`SPEEX`、`OPUS`、`MSBC`、`JLA_V2`
+   - 采样率：`8000 Hz` 或 `16000 Hz`
+
+3. **设备请求响应**：设备主动发起的录音请求需要通过 `cmdAllowSpeak` 或 `cmdRejectSpeak` 响应
+   - `cmdAllowSpeak`：允许录音，设备会播放提示音
+   - `cmdRejectSpeak`：拒绝录音
+
+4. **性能优化**：录音数据回调可能频繁触发，注意处理性能问题
+
+5. **停止原因**：停止录音时可以根据不同原因 (`JLSpeakDownReason`) 选择不同的处理方式
+   - `JLSpeakDownNormal`：正常结束
+   - `JLSpeakDownByDevice`：设备取消
+
+6. **语音助手配置**：停止录音时可配置语音助手参数
+   - `sendText`：是否下发识别文本
+   - `sendAIText`：是否下发AI文本
+   - `needPlayTTS`：是否播放AI TTS语音
+
+7. **推荐使用**：新项目建议直接使用 `JLDevAudioManager`，旧项目可逐步迁移

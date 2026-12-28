@@ -1,0 +1,158 @@
+# 2.6 外接设备控制功能（LineIn）
+
+## 2.6.1 功能描述
+
+LineIn 外接设备控制功能用于切换到 LineIn 模式，以及在该模式下的播放控制操作。
+
+## 2.6.2 数据模型
+
+### JL_LineInStatus 枚举
+
+```objc
+typedef NS_ENUM(UInt8, JL_LineInStatus) {
+    JL_LineInStatusPause            = 0x00, //暂停
+    JL_LineInStatusPlay             = 0x01, //播放
+    JL_LineInStatusUnknown,
+};
+```
+
+## 2.6.3 API 接口
+
+### 切换到 LineIn 模式
+
+```objc
+/// 切换到 LineIn 模式
+/// @param functionCode 功能码
+/// @param command 命令码
+/// @param extend 扩展参数
+/// @param result 回调结果
+-(void)cmdFunction:(JL_FunctionCode)functionCode
+           Command:(uint8_t)command
+            Extend:(uint8_t)extend
+            Result:(JL_CMD_BK __nullable)result;
+```
+
+### 获取 LineIn 模式信息
+
+```objc
+/// 获取系统信息
+/// @param func 功能码
+/// @param result 回调结果
+-(void)cmdGetSystemInfo:(JL_FunctionCode)func
+                 Result:(JL_CMD_BK __nullable)result;
+```
+
+### LineIn 播放控制命令
+
+```objc
+typedef NS_ENUM(UInt8, JL_FCmdLineIn) {
+    JL_FCmdLineInPP                 = 0x01, //播放/暂停
+    // 其他控制命令...
+};
+```
+
+## 2.6.4 使用示例
+
+### 切换到 LineIn 模式
+
+```objc
+JL_EntityM *entity = [[JL_RunSDK sharedMe] mBleEntityM];
+
+// 切换到 LineIn 模式
+[entity.mCmdManager cmdFunction:JL_FunctionCodeCOMMON
+                        Command:JL_FunctionCodeLINEIN
+                         Extend:0x00
+                         Result:nil];
+```
+
+### 获取 LineIn 模式信息
+
+```objc
+JL_EntityM *entity = [[JL_RunSDK sharedMe] mBleEntityM];
+
+// 获取 LineIn 模式下的信息
+[entity.mCmdManager cmdGetSystemInfo:JL_FunctionCodeLINEIN
+                              Result:^(JL_CMDStatus status, uint8_t sn, NSData * _Nullable data) {
+    // 处理返回信息
+}];
+```
+
+### LineIn 播放/暂停控制
+
+```objc
+JL_EntityM *entity = [[JL_RunSDK sharedMe] mBleEntityM];
+
+// 设置 LineIn 下的播放和暂停
+[entity.mCmdManager cmdFunction:JL_FunctionCodeLINEIN
+                        Command:JL_FCmdLineInPP
+                         Extend:0
+                         Result:nil];
+```
+
+### Swift 示例
+
+```swift
+// 切换到 LineIn 模式
+BleManager.shared.currentCmdMgr?.cmdFunction(.COMMON,
+                                             command: UInt8(JL_FunctionCode.LINEIN.rawValue),
+                                             extend: 0x00,
+                                             result: nil)
+
+// 获取 LineIn 信息
+BleManager.shared.currentCmdMgr?.cmdGetSystemInfo(.LINEIN) { status, sn, data in
+    // 处理返回信息
+}
+
+// 播放/暂停控制
+BleManager.shared.currentCmdMgr?.cmdFunction(.LINEIN,
+                                             command: 0x01, // PP
+                                             extend: 0,
+                                             result: nil)
+```
+
+## 2.6.5 获取 LineIn 状态
+
+通过 `JL_ManagerM` 的 `outputDeviceModel` 方法获取 LineIn 状态：
+
+```objc
+JL_EntityM *entity = [[JL_RunSDK sharedMe] mBleEntityM];
+JLModel_Device *model = [entity.mCmdManager outputDeviceModel];
+
+// 获取 LineIn 状态
+JL_LineInStatus lineInStatus = model.lineInStatus;
+
+switch (lineInStatus) {
+    case JL_LineInStatusPause:
+        NSLog(@"LineIn 暂停状态");
+        break;
+    case JL_LineInStatusPlay:
+        NSLog(@"LineIn 播放状态");
+        break;
+    default:
+        NSLog(@"LineIn 未知状态");
+        break;
+}
+```
+
+### Swift 示例
+
+```swift
+let model = BleManager.shared.currentCmdMgr?.outputDeviceModel()
+let lineInStatus = model?.lineInStatus
+
+switch lineInStatus {
+case .pause:
+    print("LineIn 暂停状态")
+case .play:
+    print("LineIn 播放状态")
+default:
+    print("LineIn 未知状态")
+}
+```
+
+## 2.6.6 注意事项
+
+1. **模式切换**：在发送 LineIn 控制命令前，需要先切换到 LineIn 模式
+2. **状态查询**：通过 `JLModel_Device` 的 `lineInStatus` 属性获取当前 LineIn 状态
+3. **功能支持**：部分设备可能不支持 LineIn 功能，建议先检查设备功能支持情况
+4. **回调处理**：控制命令发送后，通过回调结果判断操作是否成功

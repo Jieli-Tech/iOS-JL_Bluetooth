@@ -1,0 +1,288 @@
+# 2.15 设备提示音替换
+
+## 2.15.1 功能描述
+
+对设备端的提示音进行批量更换。
+
+**当前功能仅经过部分客户使用验证，属于 Beta 版本 功能。**
+
+---
+
+## 2.15.2 音频文件转码 .WTS
+
+将 PCM 音频文件转换为 .WTS 特殊格式的文件，当前要求的 PCM 文件参数为：
+
+| 参数 | 值 |
+|------|-----|
+| 采样率 | 16000 |
+| 声道数 | 1 |
+| 位深 | 16 |
+| 采样格式 | 16位 PCM |
+
+### 2.15.2.1 代码示例
+
+```swift
+// 这里是先从本地的沙盒中读取文件，然后转换为 WTS 格式
+let wtsPath = R.path.tipsVoice + "/" + model.fileName
+try? FileManager.default.removeItem(atPath: wtsPath)
+JLPcmToWts.share().pcm(toWts: R.path.library + "/temp.pcm",
+                       bitOutFileName: wtsPath,
+                       targetRate: 20000,
+                       sr_in: 16000,
+                       vadthr: 0,
+                       usesavemodef: 0) { status, data, path in
+    if status {
+        print("pcm2wts success")
+        self.view.makeToast("生成成功")
+        self.finishIndex += 1
+        let md = TipsVoiceModel(name: model.nickName,
+                                file: model.fileName,
+                                path: wtsPath,
+                                type: false)
+        self.tipsVoiceInfos.append(md)
+        self.subTable.reloadData()
+        self.tipsView.isHidden = true
+    }
+}
+```
+
+### 2.15.2.2 接口参考
+
+```objectivec
+/// PCM 转换 WTS
+@interface JLPcmToWts : NSObject
+
+/// 单例
++ (instancetype)share;
+
+/// PCM 文件编码 WTS 文件
+/// - Parameters:
+///   - speechInFileName: PCM 文件路径
+///   - bitOutFileName: WTS 文件路径
+///   - targetRate: wts 文件的目标码率
+///   - sr_in: pcm 文件的采样率
+///   - vadthr: vad 阈值
+///   - usesavemodef: 0:位流优先 1:质量优先
+///   - block: 数据回调
+- (void)pcmToWts:(NSString *)speechInFileName
+    bitOutFileName:(NSString *)bitOutFileName
+        targetRate:(int)targetRate
+             sr_in:(int)sr_in
+            vadthr:(float)vadthr
+      usesavemodef:(int)usesavemodef
+            Result:(wtsResultBlock)block;
+
+@end
+```
+
+---
+
+## 2.15.3 打包/解包音频文件
+
+提示音替换时，需要对多个 WTS 文件进行打包，然后传输给到设备。
+
+**注意**：打包后的文件不能超过设备所支持的最大空间值，具体可以参考查询命令 `voicesReplaceGetVoiceInfo` 的返回值。
+
+### 2.15.3.1 代码示例
+
+```swift
+var paths = [String]()  // 存放 WTS 文件的路径
+var names = [String]()  // 存放 WTS 文件的名字
+
+for item in self.items.value {
+    if item.type {
+        paths.append(item.path)
+        names.append(item.nickName)
+    }
+}
+
+if paths.count > 0 {
+    self.statusLab.text = "正在生成..."
+    
+    let dt = JLVoicePackageManager.makePks(paths, fileNames: names, info: info)
+    
+    self.statusLab.text = "生成成功"
+    let filePath = R.path.document + "/tone.cfg"
+    try? FileManager.default.removeItem(atPath: filePath)
+    FileManager.default.createFile(atPath: filePath, contents: dt)
+}
+```
+
+### 2.15.3.2 接口说明
+
+```objectivec
+@interface JLVoicePackageManager : NSObject
+
+/// 打包多个 .wts 文件成 tone.cfg 数据
+/// - Parameters:
+///   - paths: 文件存放路径
+///   - names: 文件在设备端使用时的名称
+///   - info: 设备限制的信息
++ (NSData *)makePks:(NSArray *)paths
+          FileNames:(NSArray *)names
+               Info:(JLVoiceReplaceInfo *)info;
+
+/// 解包 tone.cfg 数据
+/// - Parameter data: tone.cfg 数据
++ (NSArray<JLToneCfgModel *> *)parsePks:(NSData *)data;
+
+/// 当前 SDK 版本
++ (NSString *)getVersion;
+
+@end
+```
+
+---
+
+## 2.15.4 获取设备的提示音信息
+
+获取设备的提示音信息，用于提示音替换。
+
+### 2.15.4.1 代码示例
+
+```swift
+guard let cmdMgr = BleManager.shared.currentCmdMgr else { return }
+
+let voiceReplace = JLVoicePackageManager.share()
+voiceReplace.voicesReplaceGetVoiceInfo(cmdMgr) { cmdStatus, info in
+    if cmdStatus != .success {
+        self.view.makeToast("请求设备信息错误：\(cmdStatus)")
+        return
+    }
+    
+    self.voiceInfo = info
+    guard let info = info else { return }
+    
+    self.infoLab.text = "文件数目：" + String(info.maxNum) +
+                        "\n文件名称：" + info.fileName +
+                        "\n预留区域大小：" + String(info.blockSize)
+    self.items.accept(info.infoArray)
+}
+```
+
+### 2.15.4.2 接口说明
+
+```objectivec
+@interface JLVoicePackageManager : NSObject
+
+/// 单例
++ (instancetype)share;
+
+/// 是否处于替换中
+- (BOOL)isReplacing;
+
+/// 是否支持提示音替换查询
+/// - Parameters:
+///   - manager: 设备
+///   - result: 回调结果
+- (void)isSupportTipsVoiceReplace:(JL_ManagerM *)manager
+                           result:(JLConfigTwsRsp)result;
+
+/// 获取设备端提示音的信息
+/// - Parameters:
+///   - manager: 设备
+///   - result: 回调
+- (void)voicesReplaceGetVoiceInfo:(JL_ManagerM *)manager
+                           Result:(JLTipsVoiceBlock)result;
+
+@end
+```
+
+---
+
+## 2.15.5 替换设备的提示音
+
+### 2.15.5.1 代码示例
+
+```swift
+guard let cmdMgr = BleManager.shared.currentCmdMgr else { return }
+
+let filePath = R.path.document + "/tone.cfg"
+let url = URL(fileURLWithPath: filePath)
+guard let dt = try? Data(contentsOf: url) else { return }
+
+let model = cmdMgr.getDeviceModel()
+
+self.voiceManager.voicesReplacePushDataRequest(cmdMgr,
+                                               devHandle: model.cardInfo.flashHandle,
+                                               tonePath: filePath,
+                                               isReborn: true) { transportStatus, progress in
+    switch transportStatus {
+    case .transferStart:
+        print("开始传输")
+    case .transferDownload:
+        print("传输中")
+        self.progressView.progress = progress
+        self.statusLab.text = "\(progress * 100)%"
+    case .transferEnd:
+        print("传输完成")
+        self.view.makeToast("传输完成", position: .center)
+    case .transferOutOfRange:
+        print("超出范围")
+        self.view.makeToast("超出范围", position: .center)
+    case .transferFail:
+        print("传输失败")
+        self.view.makeToast("传输失败", position: .center)
+    case .crcError:
+        print("CRC错误")
+        self.view.makeToast("CRC错误", position: .center)
+    case .outOfMemory:
+        print("内存不足")
+        self.view.makeToast("内存不足", position: .center)
+    case .transferCancel:
+        print("取消传输")
+    case .transferNoResponse:
+        print("没有响应")
+    @unknown default:
+        break
+    }
+}
+```
+
+### 2.15.5.2 接口说明
+
+```objectivec
+@interface JLVoicePackageManager : NSObject
+
+/// 推送提示音数据到设备
+/// - Parameters:
+///   - mgr: 设备
+///   - devhandle: 设备句柄，当前句柄需要通过获取设备存储信息获得，
+///                可参考 JLModel_Device 类的 cardInfo 属性，
+///                当设备不作要求时，此值填 0xffffffff
+///   - path: 提示音本地存放路径
+///   - isReborn: 完成后是否重启设备
+///   - result: 回调结果
+- (void)voicesReplacePushDataRequest:(JL_ManagerM *)mgr
+                           DevHandle:(NSData *)devhandle
+                            TonePath:(NSString *)path
+                            IsReborn:(BOOL)isReborn
+                              Result:(JL_BIGFILE_RT __nullable)result;
+
+@end
+```
+
+---
+
+## 2.15.6 传输状态说明
+
+| 状态 | 说明 |
+|------|------|
+| `transferStart` | 开始传输 |
+| `transferDownload` | 传输中 |
+| `transferEnd` | 传输完成 |
+| `transferOutOfRange` | 超出范围 |
+| `transferFail` | 传输失败 |
+| `crcError` | CRC 错误 |
+| `outOfMemory` | 内存不足 |
+| `transferCancel` | 取消传输 |
+| `transferNoResponse` | 没有响应 |
+
+---
+
+## 2.15.7 注意事项
+
+1. **PCM 文件参数**：采样率 16000、声道数 1、位深 16、16位 PCM 格式
+2. **文件大小限制**：打包后的文件不能超过设备所支持的最大空间值
+3. **设备句柄**：`devhandle` 可通过 `JLModel_Device` 类的 `cardInfo` 属性获取，设备无要求时填 `0xffffffff`
+4. **重启设备**：根据需求设置 `isReborn` 参数，决定是否在完成替换后重启设备

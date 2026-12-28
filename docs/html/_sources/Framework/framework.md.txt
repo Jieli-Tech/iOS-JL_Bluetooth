@@ -1,0 +1,165 @@
+# SDK架构
+
+## 1. SDK简介
+
+本 SDK 基于 iOS CoreBluetooth 框架开发，通过 iOS 设备连接杰理蓝牙设备并收发数据。SDK 基于 RCSP 协议实现，配套 AC69x 系列蓝牙芯片，覆盖基础连接、音乐控制、设备设置、文件浏览、功能管理、翻译、Auracast、流媒体与 AI 对话等能力。本文档面向 JL_PiHome（杰理之家）iOS 工程以及使用 JL_BLEKit 进行二次开发的接入方。
+
+**版本环境**
+
+| 项目 | 说明 |
+|------|------|
+| 文档版本 | V1.16.0 |
+| JL_PiHome 版本 | App V1.7.0（Build 26） |
+| SDK 版本 | JL_BLEKit 运行时 `1.16.0_20261224`（子模块 developer 分支） |
+| 最低系统 | iOS 15.0（V1.16.0 起；V1.14.x 及更早为 iOS 10.0） |
+| Xcode | 15.0 及以上 |
+| 连接方式 | BLE、SPP、GATT Over BR/EDR（CTKD） |
+
+**JL_BLEKit 子模块框架版本（PiHome Release/Libs 实际打包）：**
+
+| 框架 | 版本 | 说明 |
+|------|------|------|
+| `JL_BLEKit` | 1.15.0 | 蓝牙连接、RCSP 命令中心与业务 Manager |
+| `JL_OTALib` | 2.6.0 | OTA 升级业务库 |
+| `JL_AdvParse` | 1.2.0 | 杰理设备广播包解析 |
+| `JL_HashPair` | 1.0.3 | 设备认证 |
+| `JLLogHelper` | 1.4.0 | 日志管理 |
+| `JLPackageResKit` | 1.0 | 提示音/资源打包 |
+| `JLBmpConvertKit` | 1.5.2 | PNG/GIF 图片转换（依赖 `IMGKit`、`libpng`） |
+| `JLDialUnit` | 1.1.1 | 屏幕/表盘文件操作 |
+
+> `JLVideoTool` 不在 PiHome 默认打包列表中；接入流媒体（JPEG 编解码、JPEG→H264、实时预览）或使用动图/视频格式转换时再按需引入。
+
+## 2. SDK Framework Structure
+
+```text
++-----------------------------------------------------------------------------+
+|                         Application Layer                                   |
+|  +-------------+  +-------------+  +-------------+  +-------------+         |
+|  |Device Conn  |  |Music Control|  |File Browse  |  |Func Settings|         |
+|  +-------------+  +-------------+  +-------------+  +-------------+         |
++-----------------------------------------------------------------------------+
+                                       |
+                                       v
++-----------------------------------------------------------------------------+
+|                        SDK Core Layer (JL_BLEKit)                           |
+|  +------------------------------------------------------------------------+ |
+|  |                    JL_ManagerM (Command Center)                        | |
+|  +------------------------------------------------------------------------+ |
+|  |                    JL_EntityM (BLE Entity Manager)                     | |
+|  +------------------------------------------------------------------------+ |
+|  |                    JL_Assist (SDK Deployment)                          | |
+|  +------------------------------------------------------------------------+ |
++-----------------------------------------------------------------------------+
+                                       |
+                                       v
++-----------------------------------------------------------------------------+
+|                         Data Models Layer                                   |
+|  +------------+  +------------+  +------------+  +------------+  +--------+ |
+|  |JLModel_    |  |JLModel_    |  |JLModel_    |  |JLModel_    |  |JLModel_| |
+|  |Device      |  |Alarm       |  |FM          |  |ANC         |  |EQ      | |
+|  +------------+  +------------+  +------------+  +------------+  +--------+ |
+|  +------------+  +------------+  +------------+  +------------+  +--------+ |
+|  |JLModel_    |  |JLModel_    |  |JLModel_    |  |JLModel_    |  |  ...   | |
+|  |CardInfo    |  |DevFunc     |  |Flash       |  |Headset     |  |        | |
+|  +------------+  +------------+  +------------+  +------------+  +--------+ |
++-----------------------------------------------------------------------------+
+                                       |
+                                       v
++-----------------------------------------------------------------------------+
+|                      Function Managers Layer                                |
+|  +--------------+  +--------------+  +--------------+  +--------------+     |
+|  | TwsManager   |  | FmManager    |  | LightManager |  | AlarmManager |     |
+|  +--------------+  +--------------+  +--------------+  +--------------+     |
+|  +--------------+  +--------------+  +--------------+  +--------------+     |
+|  | EqManager    |  | ID3Manager   |  | LineInManager|  | DevPlayerCtrl|     |
+|  +--------------+  +--------------+  +--------------+  +--------------+     |
+|  +--------------+  +--------------+  +--------------+  +--------------+     |
+|  | OtaManager   |  | DevAudioMgr  |  | DialManager  |  |  ...         |     |
+|  +--------------+  +--------------+  +--------------+  +--------------+     |
++-----------------------------------------------------------------------------+
+                                       |
+                                       v
++-----------------------------------------------------------------------------+
+|                      Extension Libraries Layer                              |
+|  +------------------+  +------------------+  +------------------+           |
+|  | JL_OTALib        |  | JL_AdvParse      |  | JL_HashPair      |           |
+|  | (OTA Upgrade)    |  | (Adv Parse)      |  | (Device Auth)    |           |
+|  +------------------+  +------------------+  +------------------+           |
+|  +------------------+  +------------------+  +------------------+           |
+|  | JLPackageResKit  |  | JLBmpConvertKit  |  | JLDialUnit       |           |
+|  | (Res Package)    |  | (Image Convert)  |  | (Dial Operation) |           |
+|  +------------------+  +------------------+  +------------------+           |
+|  +------------------+                                                       |
+|  | JLLogHelper      |                                                       |
+|  | (Log Manager)    |                                                       |
+|  +------------------+                                                       |
++-----------------------------------------------------------------------------+
+                                       |
+                                       v
++-----------------------------------------------------------------------------+
+|                        iOS System Layer                                     |
+|  +------------------------------------------------------------------------+ |
+|  |                  CoreBluetooth (BLE Framework)                         | |
+|  +------------------------------------------------------------------------+ |
++-----------------------------------------------------------------------------+
+```
+
+## 3. 模块划分
+
+| 分层 | 主要类 / 库 | 职责 |
+|------|-------------|------|
+| 连接层 | `JL_BLEMultiple`、`JL_EntityM`、`JL_Assist` | 扫描、连接、回连、认证、实体管理；支持 BLE / SPP / GATT Over BR/EDR |
+| 命令中心 | `JL_ManagerM` | 命令打包收发、超时重试、按 UUID 分发通知，是所有功能 Manager 的挂载点 |
+| 功能 Manager | `JL_FileManager`、`JL_TwsManager`、`JL_SystemVolume`、`JL_SystemEQ`、`JLPublicSetting`、`JLDeviceConfig`、`JL_BigDataManager` | 按业务域封装 RCSP 命令 |
+| 专项能力 | `JLTranslationManager`、`JLAVControlManager`、`JLAIChatManager`、`JLStreamTransfer`、`JLAuracastManager`、`JLTwsHealthManager` | 翻译、音视频控制、AI 对话、流媒体传输、Auracast、健康数据等独立业务 |
+| 扩展框架 | `JL_OTALib`、`JL_AdvParse`、`JL_HashPair`、`JLLogHelper` | OTA、广播解析、认证、日志 |
+| 资源框架 | `JLBmpConvertKit`（依赖 `IMGKit`、`libpng`）、`JLPackageResKit`、`JLDialUnit`、`JLVideoTool`（可选） | 图片/提示音/表盘资源处理与 APP 侧编解码，覆盖 JPEG、视频解码与播放预览、动图格式转换 |
+
+> **依赖关系**：`JL_OTALib` / `JL_AdvParse` / `JL_HashPair` 依赖 `JLLogHelper`；`JL_BLEKit` 依赖三者；
+> `JLDialUnit`、`JLPackageResKit` 为 `JL_BLEKit` 之上的可选能力库；`JLBmpConvertKit` 依赖 `IMGKit` 与 `libpng`；
+> `JLVideoTool` 为 APP 侧独立工具库（配合《7. 流媒体传输》使用，PiHome 当前未内置）。
+
+## 4. JL_PiHome 工程架构
+
+JL_PiHome 是面向杰理蓝牙设备（耳机、音箱、手表、充电仓、Dongle、智能眼镜）的 iOS 配套 App，ObjC + Swift 混编，最低 iOS 15.0。
+
+```text
+AppDelegate / SceneDelegate
+  └─ NavViewController
+       └─ MainTabBarVC (UITabBarController)
+            ├─ DevicesViewController (Swift)   设备列表、搜索、连接
+            ├─ MultiMediaVC (ObjC)             音乐、FM、闹钟、健康、翻译等
+            ├─ EQSettingVC (ObjC)              均衡器、混响、音效
+            └─ AppSettingVC (ObjC)             设置、语言、关于、调试
+```
+
+| 路径 | 职责 |
+|------|------|
+| `NewJieliZhiNeng/JL_RunSDK.h/.m` | 中央 SDK 单例：BLE 生命周期、设备切换、当前 `JL_EntityM`、`JLDeviceConfigTws` 等 |
+| `NewJieliZhiNeng/JLPreparation.h/.m` | 连接后协议准备：设备信息、配置信息、功能 Manager 就绪 |
+| `NewJieliZhiNeng/DevicesViewController/` | 设备搜索/列表/连接、设备信息、按键设置、彩屏舱、Auracast 入口 |
+| `NewJieliZhiNeng/MediasViewController/` | 音乐、FM、闹钟、健康数据、灯效、声卡、TWS 翻译 |
+| `NewJieliZhiNeng/EQViewController/` | 均衡器、混响、音效增强 |
+| `NewJieliZhiNeng/GlobalViews/` | 设置、协议页、连接弹窗、启动动画 |
+| `NewJieliZhiNeng/DataBase/` | FMDB SQLite 数据、健康数据库、默认配置 |
+| `NewJieliZhiNeng/ToolsUtils/` | HTTP 接口、图片缓存、App 状态记录 |
+| `JL_BLEKit/` | SDK 子模块（8 个可发布 xcframework 的源码工程） |
+| `JLAudioUnitKit.xcframework`、`JLAV2Lib.framework` | APP 侧音频采集/播放与编解码 |
+| `AMap*Kit.framework`、`IJKMediaFrameworkWithSSL.framework` | 高德地图/定位、视频播放 |
+| `Sources/Theme.bundle` | 两套主题（`kJL_UI_SERIES` 0/1）共用图片资源 |
+| `Docs/Documents/source/` | 本文档源码（Sphinx + MyST） |
+
+**PiHome 当前功能接入情况：**
+
+| 能力 | 工程使用情况 |
+|------|--------------|
+| 设备配置 `JLDeviceConfig` | 已接入；连接准备、设备信息页、Auracast/翻译/健康入口按能力位判断 |
+| 产品配置 `PRODUCT_MESSAGE` | 已接入；`DeviceInfoVC` 拉取、校验、合并与本地兜底 |
+| 彩屏舱资源 | 已接入；本地 + 云端彩屏仓服务器（壁纸/开机动画/屏保） |
+| 翻译 `JLTranslationManager` | 已接入通话/面对面/同声三种模式（详见《4. 翻译传输功能使用》） |
+| Auracast | 已接入 `JLAuracastManager` / `JLAuracastLancerManager` |
+| 穿戴/健康 | 已接入 `JLWearable`、`JLWearSync`、`JLTwsHealthManager`、`JLDialUnitMgr` |
+| 公共设置/存储 | 已接入 `JLPublicSetting`（亮度、手电筒、绑定状态、资源、提示音、存储格式化） |
+| 测试/日志 | `JLLogManager` 全量接入；日志目录 `Documents/JLLog` |
+| 流媒体/AI 对话/大数据 | SDK 已提供，PiHome 当前未接入业务页面 |

@@ -1,0 +1,718 @@
+# 2.20 普通文件传输
+
+## 2.20.1 功能描述
+
+> **术语说明**：本文档中的"普通文件"是指**不会保存到设备 Flash 作为系统资源使用**的文件。这类文件通常存储在 **SD 卡、USB 等外部存储设备**中，用于用户数据交换，而非设备系统功能（如表盘、字体等资源文件）。
+>
+> 如需传输设备系统资源文件（表盘、字体、图片等），请参考 [表盘文件（资源文件）传输](./cmd_device_dial_transport.md)。
+
+`JL_FileManager` 是杰理蓝牙 SDK (`JL_BLEKit`) 中负责文件传输管理的核心类，提供了设备与 APP 之间的双向文件传输能力。
+
+**主要功能：**
+- **文件浏览**：浏览设备存储中的文件目录
+- **文件下载**：从设备下载文件到 APP（固件 → APP）
+- **文件上传**：从 APP 上传文件到设备（APP → 固件）
+- **文件删除**：删除设备上的文件
+- **存储设备选择**：支持 SD 卡、USB、Flash 等多种存储设备
+- **大文件传输**：支持大文件的分片传输
+
+**涉及的核心文件：**
+- `JL_FileManager`: 文件传输管理类
+- `JLModel_File`: 文件数据模型
+
+**普通文件 vs 资源文件：**
+
+| 特性 | 普通文件传输 | 资源文件传输 |
+|------|-------------|-------------|
+| 存储位置 | SD 卡、USB 等外部存储 | Flash（设备系统存储） |
+| 文件用途 | 用户数据交换 | 设备系统资源（表盘、字体等） |
+| 使用场景 | 音乐、文档、图片等 | 表盘、字体、配置文件等 |
+| 文件系统 | 普通文件系统 | FATFS 文件系统 |
+| 初始化要求 | 直接操作 | 需先打开资源文件系统 |
+| 激活机制 | 无需激活 | 传输后需激活才能使用 |
+| 管理类 | `JL_FileManager` | `DialManager` / `JLDialUnitMgr` |
+
+---
+
+## 2.20.2 使用步骤
+
+### 2.20.2.1 初始化
+
+```objc
+#import <JL_BLEKit/JL_BLEKit.h>
+
+// 通过 JL_ManagerM 获取文件管理器实例
+JL_ManagerM *manager = [JL_RunSDK sharedMe].mBleEntityM.mCmdManager;
+JL_FileManager *fileManager = manager.mFileManager;
+```
+
+### 2.20.2.2 获取设备系统信息
+
+在选择存储设备前，需要先获取设备系统信息，以确定设备支持的存储设备类型：
+
+```objc
+// 查询设备系统信息
+[manager cmdGetSystemInfo:JL_FunctionCodeCOMMON
+                   Result:^(JL_CMDStatus status, uint8_t sn, NSData * _Nullable data) {
+    if (status == JL_CMDStatusSuccess) {
+        // 获取设备信息
+        JLModel_Device *deviceModel = [manager getDeviceModel];
+        NSArray *cardArray = deviceModel.cardInfo.cardArray;
+        NSLog(@"支持的存储设备: %@", cardArray);
+    }
+}];
+```
+
+### 2.20.2.3 选择存储设备
+
+在获取设备系统信息后，选择要操作的存储设备：
+
+```objc
+// 获取设备支持的存储设备列表
+JLModel_Device *deviceModel = [manager getDeviceModel];
+NSArray *cardArray = deviceModel.cardInfo.cardArray;
+// 选择存储设备（示例：SD_0）
+[fileManager setCurrentFileHandleType:JL_CardTypeSD_0];
+```
+
+**支持的存储设备类型：**
+
+| 类型 | 说明 |
+|------|------|
+| `JL_CardTypeSD_0` | SD 卡槽 0 |
+| `JL_CardTypeSD_1` | SD 卡槽 1 |
+| `JL_CardTypeUSB` | USB 存储设备 |
+| `JL_CardTypeFLASH` | 内部 Flash |
+| `JL_CardTypeFLASH2` | 内部 Flash 2 |
+| `JL_CardTypeFLASH3` | 内部 Flash 3 |
+| `JL_CardTypeLineIn` | LineIn 设备 |
+| `JL_CardTypeReservedArea` | 保留区域 |
+
+---
+
+## 2.20.3 使用示例
+
+### 2.20.3.1 场景一：浏览设备文件目录
+
+> **相关文档**: 详细的目录浏览实现请参考 [目录浏览模块](../browse_desc.md)
+
+```objc
+// 创建根目录文件模型
+JLModel_File *rootModel = [[JLModel_File alloc] init];
+rootModel.fileName = @"/";
+rootModel.fileType = JL_FileTypeFolder;
+
+// 发起目录浏览请求（每次建议读取 < 20 条）
+[fileManager cmdBrowseModel:rootModel Number:20 Result:^(JL_CMD_RESPOND respond) {
+    if (respond == JL_CMD_RESPOND_OK) {
+        NSLog(@"浏览请求发送成功");
+    } else {
+        NSLog(@"浏览请求发送失败");
+    }
+}];
+
+// 增量刷新目录：保留已缓存内容，仅请求新增条目
+// 无新增时直接回调 FolderEnd；有新增时追加到缓存后回调
+[fileManager cmdBrowseModel:rootModel Number:20 Refresh:YES Result:^(JL_CMD_RESPOND respond) {
+}];
+
+// 目录结构变化 / 需要全量重读时，先清除指定目录缓存
+// [fileManager cmdCleanCacheWithModel:rootModel];
+
+// 监听目录数据回调
+[fileManager cmdBrowseMonitorResult:^(NSArray *array, JL_BrowseReason reason) {
+    switch (reason) {
+        case JL_BrowseReasonCommandEnd:
+            NSLog(@"当前命令请求的文件读取完成");
+            break;
+        case JL_BrowseReasonFolderEnd:
+            NSLog(@"当前目录的文件读取完成");
+            break;
+        case JL_BrowseReasonDataFail:
+            NSLog(@"目录数据发送失败");
+            break;
+        case JL_BrowseReasonReading:
+            NSLog(@"正在读取中...");
+            break;
+        default:
+            break;
+    }
+    
+    // 处理文件列表
+    for (JLModel_File *fileModel in array) {
+        NSLog(@"文件名: %@, 类型: %d, 大小: %d", 
+              fileModel.fileName, 
+              fileModel.fileType,
+              fileModel.fileSize);
+    }
+}];
+```
+
+**增量刷新与缓存：**
+
+- `cmdBrowseModel:Number:Refresh:YES` 复用已有目录缓存，只向设备请求缓存之后的新增条目
+- 设备无新增时回调 `JL_BrowseReasonFolderEnd`，`array` 为缓存内容；有新增时先回调 `JL_BrowseReasonReading` 追加条目，再回调 `FolderEnd`
+- 增量刷新只追加，不主动感知设备端删除
+- 设备格式化、目录重建或需要全量重读时，先调用 `cmdCleanCacheWithModel:` 清理目标目录缓存，再发起普通浏览
+- 完整流程与 Swift 示例见 [目录浏览模块](../browse_desc.md)
+
+### 2.20.3.2 场景二：从设备下载文件（文件名方式）
+
+```objc
+// 准备环境
+[fileManager cmdPreEnvironment:JL_FileOperationEnvironmentTypeBigFileTransmission 
+                          Result:^(JL_CMD_RESPOND respond, uint8_t sn, NSData *data) {
+    if (respond == JL_CMD_RESPOND_OK) {
+        // 开始读取文件内容
+        [self startDownloadFile];
+    }
+}];
+
+- (void)startDownloadFile {
+    // 使用文件名方式读取文件
+    [fileManager cmdFileReadContentWithName:@"example.txt" 
+                                       Result:^(JL_FileContentResult result, 
+                                               uint32_t size, 
+                                               NSData *data, 
+                                               float progress) {
+        switch (result) {
+            case JL_FileContentResultStart:
+                NSLog(@"开始传输文件，总大小: %u", size);
+                // 创建本地文件
+                [self createLocalFile];
+                break;
+                
+            case JL_FileContentResultReading:
+                // 写入文件数据
+                [self appendDataToFile:data];
+                NSLog(@"下载进度: %.2f%%", progress * 100);
+                break;
+                
+            case JL_FileContentResultEnd:
+                NSLog(@"文件下载完成");
+                [self closeFile];
+                break;
+                
+            case JL_FileContentResultFail:
+                NSLog(@"文件下载失败");
+                break;
+                
+            case JL_FileContentResultNull:
+                NSLog(@"文件不存在");
+                break;
+                
+            default:
+                break;
+        }
+    }];
+}
+
+// 取消下载
+- (void)cancelDownload {
+    [fileManager cmdFileReadContentCancel];
+}
+```
+
+### 2.20.3.3 场景三：从设备下载文件（簇号方式）
+
+```objc
+// 从已浏览的文件列表中获取文件簇号
+JLModel_File *fileModel = ...; // 从浏览结果中获取
+uint32_t fileClus = fileModel.fileClus;
+
+// 使用簇号方式读取文件（效率更高）
+[fileManager cmdFileReadContentWithFileClus:fileClus 
+                                       Result:^(JL_FileContentResult result, 
+                                               uint32_t size, 
+                                               NSData *data, 
+                                               float progress) {
+    // 处理回调（同上）
+}];
+```
+
+### 2.20.3.4 场景四：上传文件到设备
+
+```objc
+// 准备环境
+[fileManager cmdPreEnvironment:JL_FileOperationEnvironmentTypeBigFileTransmission 
+                          Result:^(JL_CMD_RESPOND respond, uint8_t sn, NSData *data) {
+    if (respond == JL_CMD_RESPOND_OK) {
+        [self startUploadFile];
+    }
+}];
+
+- (void)startUploadFile {
+    // 本地文件路径
+    NSString *localPath = @"/path/to/local/file.txt";
+    
+    // 目标文件路径（设备端）
+    // 可以指定文件夹：Download/abc/def.txt
+    // 或直接指定文件名：def.txt（存放到默认文件夹）
+    NSString *targetFileName = @"Download/file.txt";
+    
+    // 开始大文件传输
+    [fileManager cmdBigFileData:localPath 
+                   WithFileName:targetFileName 
+                         Result:^(JL_BigFileResult result, float progress) {
+        switch (result) {
+            case JL_BigFileTransferStart:
+                NSLog(@"开始上传文件");
+                break;
+                
+            case JL_BigFileTransferDownload:
+                NSLog(@"上传进度: %.2f%%", progress * 100);
+                break;
+                
+            case JL_BigFileTransferEnd:
+                NSLog(@"文件上传完成");
+                break;
+                
+            case JL_BigFileTransferFail:
+                NSLog(@"文件上传失败");
+                break;
+                
+            case JL_BigFileCrcError:
+                NSLog(@"CRC 校验失败");
+                break;
+                
+            case JL_BigFileOutOfMemory:
+                NSLog(@"设备空间不足");
+                break;
+                
+            case JL_BigFileTransferCancel:
+                NSLog(@"上传已取消");
+                break;
+                
+            default:
+                break;
+        }
+    }];
+}
+
+// 取消上传
+- (void)cancelUpload {
+    [fileManager cmdStopBigFileData];
+}
+```
+
+### 2.20.3.5 场景五：删除设备文件
+
+```objc
+// 创建要删除的文件模型数组
+JLModel_File *file1 = [[JLModel_File alloc] init];
+file1.fileName = @"file1.txt";
+file1.fileType = JL_FileTypeFile;
+
+JLModel_File *file2 = [[JLModel_File alloc] init];
+file2.fileName = @"file2.txt";
+file2.fileType = JL_FileTypeFile;
+
+NSArray *filesToDelete = @[file1, file2];
+
+// 异步执行删除
+BOOL canDelete = [fileManager cmdDeleteFileModels:filesToDelete];
+if (canDelete) {
+    NSLog(@"删除命令已发送");
+}
+
+// 或者删除单个文件
+[fileManager cmdDeleteFile:file1 
+                    IsLast:JL_DeleteFileLastTypeIsLast 
+                    Result:^(JL_CMD_RESPOND respond, uint8_t sn, NSData *data) {
+    if (respond == JL_CMD_RESPOND_OK) {
+        NSLog(@"文件删除成功");
+    }
+}];
+
+// 使用文件名删除（部分设备支持）
+[fileManager cmdFileDeleteWithName:@"example.txt" 
+                             Result:^(JL_CMD_RESPOND respond, uint8_t sn, NSData *data) {
+    if (respond == JL_CMD_RESPOND_OK) {
+        NSLog(@"文件删除成功");
+    }
+}];
+```
+
+### 2.20.3.6 场景六：格式化存储设备
+
+```objc
+// 格式化指定存储设备
+NSString *handle = @"SD_0"; // 设备句柄
+[fileManager cmdDeviceFormat:handle 
+                       Result:^(JL_CMD_RESPOND respond, uint8_t sn, NSData *data) {
+    if (respond == JL_CMD_RESPOND_OK) {
+        NSLog(@"格式化成功");
+    } else {
+        NSLog(@"格式化失败");
+    }
+}];
+```
+
+---
+
+## 2.20.4 Swift 完整示例
+
+```swift
+import UIKit
+import JL_BLEKit
+import JLLogHelper
+
+class FileTransportViewController: UIViewController {
+    
+    private var fileManager: JL_FileManager?
+    private var isTransporting = false
+    private var readSavePath = ""
+    
+    override func viewDidLoad() {
+        super.viewDidLoad()
+        setupFileManager()
+    }
+    
+    private func setupFileManager() {
+        guard let manager = BleManager.shared.currentCmdMgr else {
+            JLLogManager.logLevel(.ERROR, content: "BLE 未连接")
+            return
+        }
+        fileManager = manager.mFileManager
+    }
+    
+    // MARK: - 选择存储设备
+    private func selectStorageDevice() {
+        guard let manager = BleManager.shared.currentCmdMgr else { return }
+        
+        manager.cmdGetSystemInfo(.COMMON) { [weak self] _, _, _ in
+            guard let self = self,
+                  let deviceModel = manager.getDeviceModel() else { return }
+            
+            let alert = UIAlertController(title: "选择存储设备",
+                                          message: nil,
+                                          preferredStyle: .actionSheet)
+            
+            for card in deviceModel.cardInfo.cardArray {
+                guard let cardValue = card as? Int else { continue }
+                let cardType = JL_CardType(rawValue: UInt8(cardValue))
+                let title = self.cardTypeString(cardType)
+                
+                let action = UIAlertAction(title: title, style: .default) { _ in
+                    self.fileManager?.setCurrentFileHandleType(cardType)
+                    self.startFileTransport()
+                }
+                alert.addAction(action)
+            }
+            
+            alert.addAction(UIAlertAction(title: "取消", style: .cancel))
+            self.present(alert, animated: true)
+        }
+    }
+    
+    private func cardTypeString(_ type: JL_CardType?) -> String {
+        guard let type = type else { return "未知" }
+        switch type {
+        case .SD_0: return "SD_0"
+        case .SD_1: return "SD_1"
+        case .USB: return "USB"
+        case .FLASH: return "FLASH"
+        case .FLASH2: return "FLASH2"
+        case .FLASH3: return "FLASH3"
+        case .lineIn: return "lineIn"
+        case .reservedArea: return "reservedArea"
+        default: return "未知"
+        }
+    }
+    
+    // MARK: - 上传文件
+    private func uploadFile(localPath: String, targetName: String) {
+        guard let fileManager = fileManager else { return }
+        
+        // 准备环境
+        fileManager.cmdPreEnvironment(.bigFileTransmission) { [weak self] status, _, _ in
+            guard let self = self else { return }
+            
+            if status == .success {
+                self.isTransporting = true
+                
+                // 开始上传
+                fileManager.cmdBigFileData(localPath, withFileName: targetName) { result, progress in
+                    DispatchQueue.main.async {
+                        self.handleUploadResult(result, progress: progress)
+                    }
+                }
+            } else {
+                JLLogManager.logLevel(.ERROR, content: "环境准备失败")
+            }
+        }
+    }
+    
+    private func handleUploadResult(_ result: JL_BigFileResult, progress: Float) {
+        switch result {
+        case .transferStart, .transferDownload:
+            let progressPercent = String(format: "%.0f%%", progress * 100)
+            JLLogManager.logLevel(.DEBUG, content: "上传进度: \(progressPercent)")
+            
+        case .transferEnd:
+            JLLogManager.logLevel(.INFO, content: "上传完成")
+            isTransporting = false
+            
+        case .transferFail:
+            JLLogManager.logLevel(.ERROR, content: "上传失败")
+            isTransporting = false
+            
+        case .transferCancel:
+            JLLogManager.logLevel(.INFO, content: "上传已取消")
+            isTransporting = false
+            
+        default:
+            JLLogManager.logLevel(.ERROR, content: "上传错误: \(result)")
+            isTransporting = false
+        }
+    }
+    
+    // MARK: - 下载文件
+    private func downloadFile(fileName: String) {
+        guard let fileManager = fileManager else { return }
+        
+        // 准备环境
+        fileManager.cmdPreEnvironment(.bigFileTransmission) { [weak self] status, _, _ in
+            guard let self = self else { return }
+            
+            if status == .success {
+                self.isTransporting = true
+                self.startFileDownload(fileName: fileName)
+            }
+        }
+    }
+    
+    private func startFileDownload(fileName: String) {
+        guard let fileManager = fileManager else { return }
+        
+        // 使用文件名方式下载
+        fileManager.cmdFileReadContent(withName: fileName) { [weak self] result, size, data, progress in
+            guard let self = self else { return }
+            
+            DispatchQueue.main.async {
+                self.handleDownloadResult(result, size: size, data: data, progress: progress, fileName: fileName)
+            }
+        }
+    }
+    
+    private func handleDownloadResult(_ result: JL_FileContentResult, 
+                                     size: UInt32, 
+                                     data: Data?, 
+                                     progress: Float,
+                                     fileName: String) {
+        switch result {
+        case .start:
+            JLLogManager.logLevel(.INFO, content: "开始下载，文件大小: \(size)")
+            // 创建本地文件
+            readSavePath = NSTemporaryDirectory() + fileName
+            FileManager.default.createFile(atPath: readSavePath, contents: nil)
+            
+        case .reading:
+            // 追加数据到文件
+            if let fileData = data {
+                if let handle = FileHandle(forWritingAtPath: readSavePath) {
+                    handle.seekToEndOfFile()
+                    handle.write(fileData)
+                    handle.closeFile()
+                }
+            }
+            let progressPercent = String(format: "%.2f%%", progress * 100)
+            JLLogManager.logLevel(.DEBUG, content: "下载进度: \(progressPercent)")
+            
+        case .end:
+            JLLogManager.logLevel(.INFO, content: "下载完成，保存路径: \(readSavePath)")
+            isTransporting = false
+            
+        case .fail:
+            JLLogManager.logLevel(.ERROR, content: "下载失败")
+            isTransporting = false
+            
+        default:
+            JLLogManager.logLevel(.ERROR, content: "下载错误: \(result)")
+            isTransporting = false
+        }
+    }
+    
+    // MARK: - 取消传输
+    private func cancelTransport() {
+        if isTransporting {
+            fileManager?.cmdStopBigFileData()
+            fileManager?.cmdFileReadContentCancel()
+            isTransporting = false
+        }
+    }
+}
+```
+
+---
+
+## 2.20.5 API 参考
+
+### 2.20.5.1 存储设备操作
+
+| 方法 | 说明 |
+|------|------|
+| `setCurrentFileHandleType:` | 设置当前文件传输句柄（存储设备类型） |
+| `getCurrentFileHandleType` | 获取当前的传输文件句柄 |
+| `currentDeviceHandleData` | 获取文件传输的句柄数据 |
+| `cmdSetDeviceStorage:Result:` | 设置当前使用的存储设备 |
+
+### 2.20.5.2 文件浏览
+
+| 方法 | 说明 |
+|------|------|
+| `cmdBrowseModel:Number:Result:` | 发起文件目录浏览 |
+| `cmdBrowseModel:Number:Refresh:Result:` | 发起目录浏览，`Refresh:YES` 时增量刷新（保留缓存，只请求新增条目） |
+| `cmdBrowseMonitorResult:` | 监听目录数据回调 |
+
+### 2.20.5.3 文件下载（固件 → APP）
+
+| 方法 | 说明 |
+|------|------|
+| `cmdFileReadContentWithName:Result:` | 通过文件名读取文件内容 |
+| `cmdFileReadContentWithFileClus:Result:` | 通过文件簇号读取文件内容 |
+| `cmdFileReadContentCancel` | 取消读取文件内容 |
+
+### 2.20.5.4 文件上传（APP → 固件）
+
+| 方法 | 说明 |
+|------|------|
+| `cmdBigFileData:WithFileName:Result:` | 大文件传输（上传） |
+| `cmdStopBigFileData` | 取消文件传输 |
+
+### 2.20.5.5 文件删除
+
+| 方法 | 说明 |
+|------|------|
+| `cmdDeleteFileModels:` | 批量删除文件 |
+| `cmdDeleteFile:IsLast:Result:` | 删除单个文件 |
+| `cmdFileDeleteWithName:Result:` | 通过文件名删除文件 |
+
+### 2.20.5.6 环境准备
+
+| 方法 | 说明 |
+|------|------|
+| `cmdPreEnvironment:Result:` | 通知固件进行环境准备 |
+
+### 2.20.5.7 其他操作
+
+| 方法 | 说明 |
+|------|------|
+| `cmdDeviceFormat:Result:` | 格式化存储设备 |
+| `cmdCleanCacheType:` | 清除设备音乐缓存记录 |
+| `cmdCleanCacheWithModel:` | 清除指定目录缓存（与浏览时使用的目录模型保持一致） |
+| `closeTimer` | 停止超时计算 |
+
+---
+
+## 2.20.6 数据模型
+
+### 2.20.6.1 文件模型 (JLModel_File)
+
+| 属性 | 类型 | 说明 |
+|------|------|------|
+| `fileName` | `NSString *` | 文件名 |
+| `fileType` | `JL_FileType` | 文件类型（文件/文件夹） |
+| `fileSize` | `uint32_t` | 文件大小 |
+| `fileClus` | `uint32_t` | 文件簇号 |
+| `fileDate` | `uint16_t` | 文件日期 |
+| `fileTime` | `uint16_t` | 文件时间 |
+
+### 2.20.6.2 文件类型枚举 (JL_FileType)
+
+| 枚举值 | 说明 |
+|--------|------|
+| `JL_FileTypeFile` | 普通文件 |
+| `JL_FileTypeFolder` | 文件夹 |
+
+### 2.20.6.3 浏览原因枚举 (JL_BrowseReason)
+
+| 枚举值 | 说明 |
+|--------|------|
+| `JL_BrowseReasonCommandEnd` | 读取完当前命令请求的文件 |
+| `JL_BrowseReasonFolderEnd` | 读取完当前目录的文件 |
+| `JL_BrowseReasonPlaySuccess` | 点播成功 |
+| `JL_BrowseReasonBusy` | 设备繁忙 |
+| `JL_BrowseReasonDataFail` | 目录数据发送失败 |
+| `JL_BrowseReasonReading` | 正在读取中 |
+
+### 2.20.6.4 文件内容结果枚举 (JL_FileContentResult)
+
+| 枚举值 | 说明 |
+|--------|------|
+| `JL_FileContentResultStart` | 开始传输 |
+| `JL_FileContentResultReading` | 正在读取 |
+| `JL_FileContentResultEnd` | 读取结束 |
+| `JL_FileContentResultCancel` | 取消读取 |
+| `JL_FileContentResultFail` | 读取失败 |
+| `JL_FileContentResultNull` | 文件不存在 |
+
+### 2.20.6.5 大文件传输结果枚举 (JL_BigFileResult)
+
+| 枚举值 | 说明 |
+|--------|------|
+| `JL_BigFileTransferStart` | 开始大文件数据传输 |
+| `JL_BigFileTransferDownload` | 传输大文件有效数据 |
+| `JL_BigFileTransferEnd` | 结束大文件数据传输 |
+| `JL_BigFileTransferFail` | 大文件传输失败 |
+| `JL_BigFileCrcError` | 大文件校验失败 |
+| `JL_BigFileOutOfMemory` | 空间不足 |
+| `JL_BigFileTransferCancel` | 取消传输 |
+
+### 2.20.6.6 文件操作环境类型 (JL_FileOperationEnvironmentType)
+
+| 枚举值 | 说明 |
+|--------|------|
+| `JL_FileOperationEnvironmentTypeBigFileTransmission` | 大文件传输 |
+| `JL_FileOperationEnvironmentTypeDeleteFile` | 删除文件 |
+| `JL_FileOperationEnvironmentTypeFormatting` | 格式化 |
+| `JL_FileOperationEnvironmentTypeFatfsTransmission` | FAT 文件传输 |
+
+---
+
+## 2.20.7 注意事项
+
+1. **存储设备选择**：在进行文件操作前，必须先选择存储设备类型，否则操作会失败。
+
+2. **环境准备**：在进行大文件传输（上传/下载）前，建议先调用 `cmdPreEnvironment:` 通知设备准备环境。
+
+3. **文件编码**：
+   - 短文件名使用 GBK 编码
+   - 长文件名使用 Unicode16L 编码
+   - 可通过 `isOtherEncode` 和 `encodeType` 属性自定义编码
+
+4. **超时设置**：可通过 `maxTimeout` 属性设置操作超时时间。
+
+5. **浏览数量限制**：单次浏览请求建议读取数量小于 20 条，避免数据量过大。
+
+6. **文件路径**：
+   - 上传时可以指定目标文件夹路径，如 `Download/abc/def.txt`
+   - 或直接指定文件名 `def.txt`，由系统存放到默认文件夹
+
+7. **取消操作**：
+   - 上传过程中可随时调用 `cmdStopBigFileData` 取消
+   - 下载过程中可随时调用 `cmdFileReadContentCancel` 取消
+
+8. **线程安全**：所有回调都在主线程执行，文件读写操作建议在后台线程执行。
+
+9. **内存管理**：确保 `JL_FileManager` 实例的生命周期覆盖整个传输过程。
+
+10. **回调处理**：文件传输回调可能频繁触发，注意更新 UI 时避免阻塞主线程。
+
+11. **目录缓存与增量刷新**：
+    - 普通浏览会从缓存起点读取目录；需要完整列表时先 `cmdCleanCacheWithModel:` 清目标目录缓存
+    - 只需要新增文件时使用 `cmdBrowseModel:Number:Refresh:YES`，避免每次从根目录逐层遍历
+    - 增量刷新只追加，不处理设备端删除；设备格式化/目录重建后必须清缓存重读
+
+12. **普通文件与资源文件的区别**：
+    - 普通文件存储在 SD/USB 等外部存储，用于用户数据交换
+    - 资源文件存储在 Flash，用于设备系统功能（表盘、字体等）
+    - 如需传输资源文件，请使用 `DialManager` 而非 `JL_FileManager`
+    - 资源文件传输后需要激活才能使用，普通文件不需要
+
+13. **相关文档**：
+    - 资源文件传输请参考 [表盘文件（资源文件）传输](./cmd_device_dial_transport.md)
+    - 目录浏览请参考 [目录浏览模块](../browse_desc.md)
+
+> 存储设备未选导致失败、增量刷新看不到删除等问题的排查，见
+> 《[常见问题（FAQ）](../../Other/faq.md)》第 4 章「文件与目录浏览」。

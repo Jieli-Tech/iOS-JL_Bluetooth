@@ -1,0 +1,355 @@
+# 2.9 ID3 信息控制功能
+
+## 2.9.1 功能描述
+
+ID3 信息控制功能用于设备通过 ID3 协议向 APP 发送正在播放歌曲的相关信息，APP 可以通过相关接口控制音乐播放，并显示歌曲信息（标题、艺术家、专辑等）。
+
+## 2.9.2 控制类 API 接口
+
+ID3 控制接口位于 `JL_ChargingBinManager` 中：
+
+### 播放/暂停
+
+```objc
+/// 播放/暂停切换
++(void)cmdID3_PP;
+```
+
+### 上一曲
+
+```objc
+/// 切换到上一曲
++(void)cmdID3_Before;
+```
+
+### 下一曲
+
+```objc
+/// 切换到下一曲
++(void)cmdID3_Next;
+```
+
+### 开启/暂停音乐信息推送
+
+```objc
+/// 开启或暂停音乐信息推送
+/// @param enable YES:开启推送 NO:暂停推送
++(void)cmdID3_PushEnable:(BOOL)enable;
+```
+
+### 设置 ID3 播放状态
+
+```objc
+/// 主动设置 ID3 播放状态
+/// @param st 播放状态 (0:暂停, 1:播放)
++(void)setID3_Status:(uint8_t)st;
+```
+
+## 2.9.3 使用示例
+
+### 播放/暂停控制
+
+```objc
+JL_EntityM *entity = [[JL_RunSDK sharedMe] mBleEntityM];
+[entity.mCmdManager.mChargingBinManager cmdID3_PP];
+```
+
+### 上一曲
+
+```objc
+JL_EntityM *entity = [[JL_RunSDK sharedMe] mBleEntityM];
+[entity.mCmdManager.mChargingBinManager cmdID3_Before];
+```
+
+### 下一曲
+
+```objc
+JL_EntityM *entity = [[JL_RunSDK sharedMe] mBleEntityM];
+[entity.mCmdManager.mChargingBinManager cmdID3_Next];
+```
+
+### 开启/暂停音乐信息推送
+
+```objc
+JL_EntityM *entity = [[JL_RunSDK sharedMe] mBleEntityM];
+
+// 开启音乐信息推送
+[entity.mCmdManager.mChargingBinManager cmdID3_PushEnable:YES];
+
+// 暂停音乐信息推送
+[entity.mCmdManager.mChargingBinManager cmdID3_PushEnable:NO];
+```
+
+### 主动设置播放状态
+
+```objc
+JL_EntityM *entity = [[JL_RunSDK sharedMe] mBleEntityM];
+JLModel_Device *model = [entity.mCmdManager outputDeviceModel];
+
+if (model.ID3_Status == 1) { // 当前播放中
+    // 设置为暂停
+    [entity.mCmdManager.mChargingBinManager setID3_Status:0];
+} else { // 当前暂停
+    // 设置为播放
+    [entity.mCmdManager.mChargingBinManager setID3_Status:1];
+}
+```
+
+### Swift 示例
+
+```swift
+// 播放/暂停
+BleManager.shared.currentCmdMgr?.mChargingBinManager.cmdID3_PP()
+
+// 上一曲
+BleManager.shared.currentCmdMgr?.mChargingBinManager.cmdID3_Before()
+
+// 下一曲
+BleManager.shared.currentCmdMgr?.mChargingBinManager.cmdID3_Next()
+
+// 开启音乐信息推送
+BleManager.shared.currentCmdMgr?.mChargingBinManager.cmdID3_PushEnable(true)
+
+// 设置播放状态
+let model = BleManager.shared.currentCmdMgr?.outputDeviceModel()
+if model?.id3_Status == 1 {
+    BleManager.shared.currentCmdMgr?.mChargingBinManager.setID3_Status(0)
+} else {
+    BleManager.shared.currentCmdMgr?.mChargingBinManager.setID3_Status(1)
+}
+```
+
+## 2.9.4 监听 ID3 信息
+
+ID3 是手机其他播放器在播放音乐时，向设备发送的一些信息。APP 可以通过通知机制监听到这些信息。
+
+### 注册监听
+
+```objc
+-(void)addNote {
+    // 监听 ID3 播放状态
+    [JL_Tools add:kUI_JL_SHOW_ID3 Action:@selector(noteShowId3:) Own:self];
+}
+```
+
+### 处理通知
+
+```objc
+-(void)noteShowId3:(NSNotification*)note {
+    // 第三方音乐，关闭设备音乐的定时器
+    [DFAction timingStop:myTimer];
+    NSLog(@"----------> showID3UI");
+    [self showID3UI:YES];
+    
+    JL_EntityM *entity = [[JL_RunSDK sharedMe] mBleEntityM];
+    JLModel_Device *model = [entity.mCmdManager outputDeviceModel];
+    
+    // 获取 ID3 信息
+    NSString *title = [NSString stringWithFormat:@"%@", model.ID3_Title];      // 歌曲标题
+    NSString *artist = [NSString stringWithFormat:@"%@", model.ID3_Artist];    // 艺术家
+    NSString *album = [NSString stringWithFormat:@"%@", model.ID3_AlBum];      // 专辑
+    
+    NSLog(@"标题: %@", title);
+    NSLog(@"艺术家: %@", artist);
+    NSLog(@"专辑: %@", album);
+}
+```
+
+### Swift 示例
+
+```swift
+// 注册通知监听
+NotificationCenter.default.addObserver(self,
+                                       selector: #selector(noteShowId3(_:)),
+                                       name: NSNotification.Name(kUI_JL_SHOW_ID3),
+                                       object: nil)
+
+// 处理通知
+@objc func noteShowId3(_ notification: Notification) {
+    let model = BleManager.shared.currentCmdMgr?.outputDeviceModel()
+    
+    let title = model?.id3_Title ?? "未知标题"
+    let artist = model?.id3_Artist ?? "未知艺术家"
+    let album = model?.id3_AlBum ?? "未知专辑"
+    
+    print("标题: \(title)")
+    print("艺术家: \(artist)")
+    print("专辑: \(album)")
+}
+```
+
+## 2.9.5 ID3 信息属性
+
+通过 `JLModel_Device` 可以获取以下 ID3 信息：
+
+| 属性名 | 类型 | 说明 |
+|--------|------|------|
+| `ID3_Title` | NSString | 歌曲标题 |
+| `ID3_Artist` | NSString | 艺术家/歌手 |
+| `ID3_AlBum` | NSString | 专辑名称 |
+| `ID3_Status` | uint8_t | 播放状态 (0:暂停, 1:播放) |
+
+### 获取 ID3 信息示例
+
+```objc
+JL_EntityM *entity = [[JL_RunSDK sharedMe] mBleEntityM];
+JLModel_Device *model = [entity.mCmdManager outputDeviceModel];
+
+// 获取歌曲信息
+NSString *title = model.ID3_Title;
+NSString *artist = model.ID3_Artist;
+NSString *album = model.ID3_AlBum;
+uint8_t status = model.ID3_Status;
+
+// 更新 UI
+self.titleLabel.text = title ?: @"未知标题";
+self.artistLabel.text = artist ?: @"未知艺术家";
+self.albumLabel.text = album ?: @"未知专辑";
+self.playButton.selected = (status == 1);
+```
+
+## 2.9.6 设备 LRC 歌词显示
+
+### 功能描述
+
+设备可以通过 LRC 管理器向 APP 传输歌词内容，APP 可以实时显示歌词。
+
+### API 接口
+
+```objc
+@interface JL_LrcManager : NSObject
+
+/// 监听歌词
+/// @param result 歌词回调
+-(void)cmdLrcMonitorResult:(void(^_Nullable)(NSString * _Nullable lrc, JL_LRCType type))result;
+
+@end
+```
+
+### 使用示例
+
+```objc
+-(void)startLrcMonitor {
+    JL_ManagerM *manager = [[JL_RunSDK sharedMe].mBleEntityM mCmdManager];
+    
+    [manager.mLrcManager cmdLrcMonitorResult:^(NSString * _Nullable lrc, JL_LRCType type) {
+        // 处理歌词
+        if (lrc) {
+            NSLog(@"收到歌词: %@", lrc);
+            // 更新歌词显示
+            self.lrcLabel.text = lrc;
+        }
+    }];
+}
+```
+
+### Swift 示例
+
+```swift
+func startLrcMonitor() {
+    BleManager.shared.currentCmdMgr?.mLrcManager.cmdLrcMonitorResult { lrc, type in
+        if let lrc = lrc {
+            print("收到歌词: \(lrc)")
+            self.lrcLabel.text = lrc
+        }
+    }
+}
+```
+
+## 2.9.7 完整示例代码
+
+### ID3 音乐控制器示例
+
+```objc
+@interface ID3MusicViewController : UIViewController
+
+@property (weak, nonatomic) IBOutlet UILabel *titleLabel;
+@property (weak, nonatomic) IBOutlet UILabel *artistLabel;
+@property (weak, nonatomic) IBOutlet UILabel *albumLabel;
+@property (weak, nonatomic) IBOutlet UIButton *playButton;
+
+@end
+
+@implementation ID3MusicViewController
+
+- (void)viewDidLoad {
+    [super viewDidLoad];
+    [self addNotifications];
+    [self enableID3Push];
+}
+
+- (void)dealloc {
+    [self removeNotifications];
+}
+
+#pragma mark - 通知管理
+- (void)addNotifications {
+    [JL_Tools add:kUI_JL_SHOW_ID3 Action:@selector(noteShowId3:) Own:self];
+}
+
+- (void)removeNotifications {
+    [JL_Tools remove:kUI_JL_SHOW_ID3 Own:self];
+}
+
+#pragma mark - ID3 通知处理
+- (void)noteShowId3:(NSNotification*)note {
+    [self updateID3Info];
+}
+
+#pragma mark - 更新 ID3 信息
+- (void)updateID3Info {
+    JL_EntityM *entity = [[JL_RunSDK sharedMe] mBleEntityM];
+    JLModel_Device *model = [entity.mCmdManager outputDeviceModel];
+    
+    dispatch_async(dispatch_get_main_queue(), ^{
+        self.titleLabel.text = model.ID3_Title ?: @"未知标题";
+        self.artistLabel.text = model.ID3_Artist ?: @"未知艺术家";
+        self.albumLabel.text = model.ID3_AlBum ?: @"未知专辑";
+        self.playButton.selected = (model.ID3_Status == 1);
+    });
+}
+
+#pragma mark - 开启 ID3 推送
+- (void)enableID3Push {
+    JL_EntityM *entity = [[JL_RunSDK sharedMe] mBleEntityM];
+    [entity.mCmdManager.mChargingBinManager cmdID3_PushEnable:YES];
+}
+
+#pragma mark - 播放控制
+- (IBAction)playPauseAction:(UIButton *)sender {
+    JL_EntityM *entity = [[JL_RunSDK sharedMe] mBleEntityM];
+    [entity.mCmdManager.mChargingBinManager cmdID3_PP];
+}
+
+- (IBAction)previousAction:(UIButton *)sender {
+    JL_EntityM *entity = [[JL_RunSDK sharedMe] mBleEntityM];
+    [entity.mCmdManager.mChargingBinManager cmdID3_Before];
+}
+
+- (IBAction)nextAction:(UIButton *)sender {
+    JL_EntityM *entity = [[JL_RunSDK sharedMe] mBleEntityM];
+    [entity.mCmdManager.mChargingBinManager cmdID3_Next];
+}
+
+@end
+```
+
+## 2.9.8 注意事项
+
+1. **主动查询**：ID3 信息需要开发者主动定时查询变化，或通过通知机制监听更新
+
+2. **第三方音乐**：ID3 信息通常来自手机其他播放器（如系统音乐、QQ音乐、网易云音乐等）
+
+3. **推送开关**：
+   - 使用 `cmdID3_PushEnable:` 开启/暂停音乐信息推送
+   - 建议在需要显示 ID3 信息时开启，不需要时关闭以节省资源
+
+4. **播放状态**：
+   - `ID3_Status` 表示当前播放状态
+   - 可以通过 `setID3_Status:` 主动设置状态，但实际播放控制建议使用 `cmdID3_PP`
+
+5. **歌词显示**：
+   - LRC 歌词需要设备支持并主动推送
+   - 通过 `JL_LrcManager` 监听歌词内容
+
+6. **线程安全**：UI 更新需要在主线程执行

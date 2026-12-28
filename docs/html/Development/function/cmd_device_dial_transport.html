@@ -1,0 +1,1104 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="zh-CN" data-content_root="../../">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>2.21 表盘文件（资源文件）传输 &mdash; 杰理之家开发文档(iOS) 1.16.0 文档</title>
+      <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="../../_static/css/theme.css?v=9edc463e" />
+      <link rel="stylesheet" type="text/css" href="../../_static/graphviz.css?v=4ae1632d" />
+      <link rel="stylesheet" type="text/css" href="https://doc.zh-jieli.com/Apps/static/css/custom.css" />
+
+  
+      <script src="../../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../../_static/documentation_options.js?v=ba97674d"></script>
+      <script src="../../_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="../../_static/sphinx_highlight.js?v=6ffebe34"></script>
+      <script src="../../_static/translations.js?v=540d3cec"></script>
+      <script src="https://doc.zh-jieli.com/Apps/static/js/custom.js"></script>
+    <script src="../../_static/js/theme.js"></script>
+    <link rel="index" title="索引" href="../../genindex.html" />
+    <link rel="search" title="搜索" href="../../search.html" />
+    <link rel="next" title="2.22 弹窗逻辑接口使用" href="cmd_device_popup.html" />
+    <link rel="prev" title="2.20 普通文件传输" href="cmd_device_file_transport.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../../index.html">
+            
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../../search.html" method="get">
+    <input type="text" name="q" placeholder="搜索文档" aria-label="搜索文档" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="导航菜单">
+              <p class="caption" role="heading"><span class="caption-text">开发框架</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../Framework/framework.html">SDK架构</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">开发说明</span></p>
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="../import_desc.html">1. 接入流程</a></li>
+<li class="toctree-l1"><a class="reference internal" href="index.html">2.功能模块开发说明</a></li>
+<li class="toctree-l1"><a class="reference internal" href="cmd_system_device_info.html">2.1. 设备信息与系统信息</a></li>
+<li class="toctree-l1"><a class="reference internal" href="cmd_device_volume.html">2.2. 音量控制功能</a></li>
+<li class="toctree-l1"><a class="reference internal" href="cmd_device_media_controller.html">2.3 设备音乐控制</a></li>
+<li class="toctree-l1"><a class="reference internal" href="cmd_device_eq.html">2.4 均衡器调试功能</a></li>
+<li class="toctree-l1"><a class="reference internal" href="cmd_device_alarm.html">2.5 闹钟功能</a></li>
+<li class="toctree-l1"><a class="reference internal" href="cmd_device_linein.html">2.6 外接设备控制功能（LineIn）</a></li>
+<li class="toctree-l1"><a class="reference internal" href="cmd_device_fm.html">2.7 FM 控制功能</a></li>
+<li class="toctree-l1"><a class="reference internal" href="cmd_device_light.html">2.8 灯光控制功能</a></li>
+<li class="toctree-l1"><a class="reference internal" href="cmd_device_id3.html">2.9 ID3 信息控制功能</a></li>
+<li class="toctree-l1"><a class="reference internal" href="cmd_device_tws.html">2.10 TWS 耳机功能</a></li>
+<li class="toctree-l1"><a class="reference internal" href="cmd_device_soundcard.html">2.11 声卡功能配置</a></li>
+<li class="toctree-l1"><a class="reference internal" href="cmd_device_find.html">2.12 查找设备功能</a></li>
+<li class="toctree-l1"><a class="reference internal" href="cmd_device_custom.html">2.13 用户自定义命令功能</a></li>
+<li class="toctree-l1"><a class="reference internal" href="cmd_device_ota.html">2.14 OTA 升级功能</a></li>
+<li class="toctree-l1"><a class="reference internal" href="cmd_device_tips_voice.html">2.15 设备提示音替换</a></li>
+<li class="toctree-l1"><a class="reference internal" href="cmd_device_screen.html">2.16 彩屏充电仓功能</a></li>
+<li class="toctree-l1"><a class="reference internal" href="cmd_device_spdif.html">2.17 SPDIF/PC 模式</a></li>
+<li class="toctree-l1"><a class="reference internal" href="cmd_device_pc_server.html">2.18 PC 从机模式</a></li>
+<li class="toctree-l1"><a class="reference internal" href="cmd_device_record.html">2.19 设备录音传输</a></li>
+<li class="toctree-l1"><a class="reference internal" href="cmd_device_file_transport.html">2.20 普通文件传输</a></li>
+<li class="toctree-l1 current"><a class="current reference internal" href="#">2.21  表盘文件（资源文件）传输</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="#id2">2.21.1 功能描述</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#id3">2.21.2 使用步骤</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#id4">2.21.2.1 初始化表盘文件系统</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#flash">2.21.2.2 查询 Flash 剩余空间</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#jldialunitmgr">2.21.2.3 使用 JLDialUnitMgr 进行高级操作</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="#id5">2.21.3 使用示例</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#id6">2.21.3.1 场景一：传输表盘文件到设备</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#id7">2.21.3.2 场景二：删除设备表盘文件</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#id8">2.21.3.3 场景三：查询设备表盘列表</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#id9">2.21.3.4 场景四：设置当前表盘</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#id10">2.21.3.5 场景五：传输并激活自定义表盘背景</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#id11">2.21.3.6 场景六：批量更新表盘资源</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="#swift">2.21.4 Swift 完整示例</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#api">2.21.5 API 参考</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#dialmanager">2.21.5.1 DialManager 类方法</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#id12">2.21.5.2 JLDialUnitMgr 实例方法</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#id13">基础管理方法</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#id14">文件操作方法</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#id15">空间查询方法</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#id16">表盘专用方法</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="#id17">2.21.6 数据模型</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#dialoperatetype">2.21.6.1 操作类型枚举 (DialOperateType)</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#dialupdateresult">2.21.6.2 更新结果枚举 (DialUpdateResult)</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#jldialsourcemodel">2.21.6.3 JLDialSourceModel 属性</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="#id18">2.21.7 注意事项</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="cmd_device_popup.html">2.22 弹窗逻辑接口使用</a></li>
+<li class="toctree-l1"><a class="reference internal" href="cmd_device_pid_vid.html">2.23 PID/VID 设备产品图与配置接口</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../browse_desc.html">3. 目录浏览</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../translation_desc.html">4. 翻译传输功能使用</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../auracast_desc.html">5. Auracast 设备广播与发射设置交互</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../gatt_over_edr_desc.html">6. GATT Over Edr 连接</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../JLStreamTransfer.html">7. 流媒体传输</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../av_control_desc.html">8. 音视频控制（拍照 / 录像 / 录音）</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">工程介绍</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../resource/index.html">1. SDK开发包介绍</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../resource/index.html#id1">2. 功能实现参考</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../resource/JLBmpConvertKit.html">3. 资源处理框架 (JLBmpConvertKit)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../resource/JLVideoTool.html">4. 图片处理与视频编码工具库 (JLVideoTool)</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">其他</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../Other/debug.html">测试调试</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../Other/faq.html">常见问题（FAQ）</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../Other/AccessorySetupKit.html">AccessorySetupKit 接入指南(<span class="xref std std-ref">🌟BETA🌟</span>)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../Other/version.html">发布记录</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../Other/openSourceCommunity.html">开源社区</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="移动版导航菜单" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../../index.html">杰理之家开发文档(iOS)</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="页面导航">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../../index.html" class="icon icon-home" aria-label="Home"></a></li>
+      <li class="breadcrumb-item active">2.21  表盘文件（资源文件）传输</li>
+      <li class="wy-breadcrumbs-aside">
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section class="tex2jax_ignore mathjax_ignore" id="id1">
+<h1>2.21  表盘文件（资源文件）传输<a class="headerlink" href="#id1" title="链接到此标题。"></a></h1>
+<section id="id2">
+<h2>2.21.1 功能描述<a class="headerlink" href="#id2" title="链接到此标题。"></a></h2>
+<blockquote>
+<div><p><strong>术语说明</strong>：虽然类名包含 “Dial”（表盘），但 <code class="docutils literal notranslate"><span class="pre">DialManager</span></code> 和 <code class="docutils literal notranslate"><span class="pre">JLDialUnitMgr</span></code> 实际上是<strong>通用的资源文件传输管理类</strong>。除了表盘文件外，它们还支持传输字体、图片、配置文件等各种资源文件到设备的 Flash 存储中。</p>
+</div></blockquote>
+<p><code class="docutils literal notranslate"><span class="pre">DialManager</span></code> 和 <code class="docutils literal notranslate"><span class="pre">JLDialUnitMgr</span></code> 是杰理蓝牙 SDK 中专用于<strong>资源文件传输</strong>的管理类，基于 FATFS 文件系统操作设备的 Flash 存储。与普通文件传输不同，资源文件传输需要预先打开专用的文件系统，并提供更高级的资源管理功能。</p>
+<p><strong>主要功能：</strong></p>
+<ul class="simple">
+<li><p><strong>资源文件系统管理</strong>：初始化和管理设备资源文件系统</p></li>
+<li><p><strong>资源文件传输</strong>：上传、下载、删除资源文件（表盘、字体、图片等）</p></li>
+<li><p><strong>资源批量更新</strong>：批量更新设备资源包</p></li>
+<li><p><strong>资源背景设置</strong>：自定义资源背景（如表盘背景）传输</p></li>
+<li><p><strong>当前资源管理</strong>：获取和设置当前使用的资源（如当前表盘）</p></li>
+<li><p><strong>存储空间管理</strong>：查询 Flash 剩余空间</p></li>
+</ul>
+<p><strong>涉及的核心类：</strong></p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">DialManager</span></code>: 资源文件系统管理类（单例）</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">JLDialUnitMgr</span></code>: 资源单元管理类</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">JLDialSourceModel</span></code>: 资源数据模型</p></li>
+</ul>
+<p><strong>支持传输的资源类型：</strong></p>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>资源类型</p></th>
+<th class="head"><p>文件示例</p></th>
+<th class="head"><p>说明</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>表盘文件</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">/WATCH1.bin</span></code>, <code class="docutils literal notranslate"><span class="pre">/DIAL2.bin</span></code></p></td>
+<td><p>智能手表/手环表盘</p></td>
+</tr>
+<tr class="row-odd"><td><p>字体文件</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">/FONT.bin</span></code>, <code class="docutils literal notranslate"><span class="pre">/FONT_CN.bin</span></code></p></td>
+<td><p>设备显示字体</p></td>
+</tr>
+<tr class="row-even"><td><p>图片资源</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">/BG_IMAGE.bin</span></code>, <code class="docutils literal notranslate"><span class="pre">/ICON_PACK.bin</span></code></p></td>
+<td><p>背景图片、图标包</p></td>
+</tr>
+<tr class="row-odd"><td><p>配置文件</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">/CONFIG.bin</span></code>, <code class="docutils literal notranslate"><span class="pre">/SETTINGS.bin</span></code></p></td>
+<td><p>设备配置数据</p></td>
+</tr>
+<tr class="row-even"><td><p>其他资源</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">/RESOURCE.bin</span></code></p></td>
+<td><p>自定义资源文件</p></td>
+</tr>
+</tbody>
+</table>
+<p><strong>与普通文件传输的区别：</strong></p>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>特性</p></th>
+<th class="head"><p>资源文件传输</p></th>
+<th class="head"><p>普通文件传输</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>存储位置</p></td>
+<td><p>Flash 句柄</p></td>
+<td><p>SD/USB/Flash 等</p></td>
+</tr>
+<tr class="row-odd"><td><p>文件系统</p></td>
+<td><p>FATFS 文件系统</p></td>
+<td><p>普通文件系统</p></td>
+</tr>
+<tr class="row-even"><td><p>使用场景</p></td>
+<td><p>表盘、字体、图片等资源文件</p></td>
+<td><p>通用文件操作</p></td>
+</tr>
+<tr class="row-odd"><td><p>初始化要求</p></td>
+<td><p>需先打开资源文件系统</p></td>
+<td><p>直接操作</p></td>
+</tr>
+<tr class="row-even"><td><p>专用接口</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">DialManager</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">JL_FileManager</span></code></p></td>
+</tr>
+</tbody>
+</table>
+</section>
+<hr class="docutils" />
+<section id="id3">
+<h2>2.21.2 使用步骤<a class="headerlink" href="#id3" title="链接到此标题。"></a></h2>
+<section id="id4">
+<h3>2.21.2.1 初始化表盘文件系统<a class="headerlink" href="#id4" title="链接到此标题。"></a></h3>
+<p>在设备连接成功后，<strong>必须</strong>先调用此方法初始化表盘文件系统：</p>
+<div class="highlight-objc notranslate"><div class="highlight"><pre><span></span><span class="cp">#import &lt;JLDialUnit/DialManager.h&gt;</span>
+
+<span class="c1">// 连接成功后初始化</span>
+<span class="p">[</span><span class="n">DialManager</span><span class="w"> </span><span class="n">openDialFileSystemWithCmdManager</span><span class="o">:</span><span class="n">manager</span>
+<span class="w">                                     </span><span class="nl">withResult</span><span class="p">:</span><span class="o">^</span><span class="p">(</span><span class="n">DialOperateType</span><span class="w"> </span><span class="n">type</span><span class="p">,</span><span class="w"> </span><span class="kt">float</span><span class="w"> </span><span class="n">progress</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="k">switch</span><span class="w"> </span><span class="p">(</span><span class="n">type</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="k">case</span><span class="w"> </span><span class="no">DialOperateTypeSuccess</span><span class="p">:</span>
+<span class="w">            </span><span class="n">NSLog</span><span class="p">(</span><span class="s">@&quot;资源文件系统打开成功&quot;</span><span class="p">);</span>
+<span class="w">            </span><span class="k">break</span><span class="p">;</span>
+<span class="w">        </span><span class="k">case</span><span class="w"> </span><span class="no">DialOperateTypeNoSpace</span><span class="p">:</span>
+<span class="w">            </span><span class="n">NSLog</span><span class="p">(</span><span class="s">@&quot;空间不足&quot;</span><span class="p">);</span>
+<span class="w">            </span><span class="k">break</span><span class="p">;</span>
+<span class="w">        </span><span class="k">case</span><span class="w"> </span><span class="no">DialOperateTypeFail</span><span class="p">:</span>
+<span class="w">            </span><span class="n">NSLog</span><span class="p">(</span><span class="s">@&quot;打开失败&quot;</span><span class="p">);</span>
+<span class="w">            </span><span class="k">break</span><span class="p">;</span>
+<span class="w">        </span><span class="k">case</span><span class="w"> </span><span class="no">DialOperateTypeUnnecessary</span><span class="p">:</span>
+<span class="w">            </span><span class="n">NSLog</span><span class="p">(</span><span class="s">@&quot;无需重复打开&quot;</span><span class="p">);</span>
+<span class="w">            </span><span class="k">break</span><span class="p">;</span>
+<span class="w">        </span><span class="k">default</span><span class="o">:</span>
+<span class="w">            </span><span class="k">break</span><span class="p">;</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="p">}];</span>
+</pre></div>
+</div>
+</section>
+<section id="flash">
+<h3>2.21.2.2 查询 Flash 剩余空间<a class="headerlink" href="#flash" title="链接到此标题。"></a></h3>
+<div class="highlight-objc notranslate"><div class="highlight"><pre><span></span><span class="c1">// 方式一：同步获取（需要在异步线程调用）</span>
+<span class="n">dispatch_async</span><span class="p">(</span><span class="n">dispatch_get_global_queue</span><span class="p">(</span><span class="n">DISPATCH_QUEUE_PRIORITY_DEFAULT</span><span class="p">,</span><span class="w"> </span><span class="mi">0</span><span class="p">),</span><span class="w"> </span><span class="o">^</span><span class="p">{</span>
+<span class="w">    </span><span class="kt">uint32_t</span><span class="w"> </span><span class="n">freeSize</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">[</span><span class="n">DialManager</span><span class="w"> </span><span class="n">getFatfsFree</span><span class="p">];</span>
+<span class="w">    </span><span class="n">NSLog</span><span class="p">(</span><span class="s">@&quot;剩余空间: %u bytes&quot;</span><span class="p">,</span><span class="w"> </span><span class="n">freeSize</span><span class="p">);</span>
+<span class="p">});</span>
+
+<span class="c1">// 方式二：异步回调</span>
+<span class="p">[</span><span class="n">DialManager</span><span class="w"> </span><span class="n">getFatfsFree</span><span class="o">:^</span><span class="p">(</span><span class="kt">uint32_t</span><span class="w"> </span><span class="n">freeSize</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="n">NSLog</span><span class="p">(</span><span class="s">@&quot;剩余空间: %u bytes&quot;</span><span class="p">,</span><span class="w"> </span><span class="n">freeSize</span><span class="p">);</span>
+<span class="p">}];</span>
+</pre></div>
+</div>
+</section>
+<section id="jldialunitmgr">
+<h3>2.21.2.3 使用 JLDialUnitMgr 进行高级操作<a class="headerlink" href="#jldialunitmgr" title="链接到此标题。"></a></h3>
+<div class="highlight-objc notranslate"><div class="highlight"><pre><span></span><span class="cp">#import &lt;JLDialUnit/JLDialUnitMgr.h&gt;</span>
+
+<span class="c1">// 初始化</span>
+<span class="n">JLDialUnitMgr</span><span class="w"> </span><span class="o">*</span><span class="n">dialMgr</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">[[</span><span class="n">JLDialUnitMgr</span><span class="w"> </span><span class="n">alloc</span><span class="p">]</span><span class="w"> </span><span class="n">initWithManager</span><span class="o">:</span><span class="n">manager</span><span class="w"> </span>
+<span class="w">                                                     </span><span class="nl">completion</span><span class="p">:</span><span class="o">^</span><span class="p">(</span><span class="bp">NSError</span><span class="w"> </span><span class="o">*</span><span class="n">error</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">error</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="n">NSLog</span><span class="p">(</span><span class="s">@&quot;初始化失败: %@&quot;</span><span class="p">,</span><span class="w"> </span><span class="n">error</span><span class="p">);</span>
+<span class="w">    </span><span class="p">}</span><span class="w"> </span><span class="k">else</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="n">NSLog</span><span class="p">(</span><span class="s">@&quot;初始化成功&quot;</span><span class="p">);</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="p">}];</span>
+
+<span class="c1">// 获取文件列表</span>
+<span class="p">[</span><span class="n">dialMgr</span><span class="w"> </span><span class="n">getFileList</span><span class="o">:</span><span class="n">JL_CardTypeFLASH</span><span class="w"> </span>
+<span class="w">               </span><span class="nl">count</span><span class="p">:</span><span class="mi">100</span><span class="w"> </span>
+<span class="w">          </span><span class="nl">completion</span><span class="p">:</span><span class="o">^</span><span class="p">(</span><span class="bp">NSArray</span><span class="o">&lt;</span><span class="n">JLDialSourceModel</span><span class="w"> </span><span class="o">*&gt;</span><span class="w"> </span><span class="o">*</span><span class="n">fileList</span><span class="p">,</span><span class="w"> </span><span class="bp">NSError</span><span class="w"> </span><span class="o">*</span><span class="n">error</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="o">!</span><span class="n">error</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="k">for</span><span class="w"> </span><span class="p">(</span><span class="n">JLDialSourceModel</span><span class="w"> </span><span class="o">*</span><span class="n">model</span><span class="w"> </span><span class="k">in</span><span class="w"> </span><span class="n">fileList</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">            </span><span class="n">NSLog</span><span class="p">(</span><span class="s">@&quot;文件名: %@&quot;</span><span class="p">,</span><span class="w"> </span><span class="n">model</span><span class="p">.</span><span class="n">fileName</span><span class="p">);</span>
+<span class="w">        </span><span class="p">}</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="p">}];</span>
+
+<span class="c1">// 获取剩余空间</span>
+<span class="p">[</span><span class="n">dialMgr</span><span class="w"> </span><span class="n">getFlashRemainingSpace</span><span class="o">:^</span><span class="p">(</span><span class="kt">int</span><span class="w"> </span><span class="n">freeSize</span><span class="p">,</span><span class="w"> </span><span class="bp">NSError</span><span class="w"> </span><span class="o">*</span><span class="n">error</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="o">!</span><span class="n">error</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="n">NSLog</span><span class="p">(</span><span class="s">@&quot;Flash 剩余空间: %d bytes&quot;</span><span class="p">,</span><span class="w"> </span><span class="n">freeSize</span><span class="p">);</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="p">}];</span>
+</pre></div>
+</div>
+</section>
+</section>
+<hr class="docutils" />
+<section id="id5">
+<h2>2.21.3 使用示例<a class="headerlink" href="#id5" title="链接到此标题。"></a></h2>
+<section id="id6">
+<h3>2.21.3.1 场景一：传输表盘文件到设备<a class="headerlink" href="#id6" title="链接到此标题。"></a></h3>
+<div class="highlight-objc notranslate"><div class="highlight"><pre><span></span><span class="c1">// 1. 准备表盘文件数据</span>
+<span class="bp">NSString</span><span class="w"> </span><span class="o">*</span><span class="n">filePath</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">@&quot;/path/to/watch/dial.bin&quot;</span><span class="p">;</span>
+<span class="bp">NSData</span><span class="w"> </span><span class="o">*</span><span class="n">fileData</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">[</span><span class="bp">NSData</span><span class="w"> </span><span class="n">dataWithContentsOfFile</span><span class="o">:</span><span class="n">filePath</span><span class="p">];</span>
+<span class="bp">NSString</span><span class="w"> </span><span class="o">*</span><span class="n">fileName</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">@&quot;/WATCH1&quot;</span><span class="p">;</span><span class="w">  </span><span class="c1">// 注意：文件名需要加斜杠</span>
+
+<span class="c1">// 2. 检查剩余空间</span>
+<span class="kt">uint32_t</span><span class="w"> </span><span class="n">freeSize</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">[</span><span class="n">DialManager</span><span class="w"> </span><span class="n">getFatfsFree</span><span class="p">];</span>
+<span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">freeSize</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="n">fileData</span><span class="p">.</span><span class="n">length</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="n">NSLog</span><span class="p">(</span><span class="s">@&quot;空间不足&quot;</span><span class="p">);</span>
+<span class="w">    </span><span class="k">return</span><span class="p">;</span>
+<span class="p">}</span>
+
+<span class="c1">// 3. 传输文件</span>
+<span class="p">[</span><span class="n">DialManager</span><span class="w"> </span><span class="n">addFile</span><span class="o">:</span><span class="n">fileName</span><span class="w"> </span>
+<span class="w">             </span><span class="nl">Content</span><span class="p">:</span><span class="n">fileData</span><span class="w"> </span>
+<span class="w">              </span><span class="nl">Result</span><span class="p">:</span><span class="o">^</span><span class="p">(</span><span class="n">DialOperateType</span><span class="w"> </span><span class="n">type</span><span class="p">,</span><span class="w"> </span><span class="kt">float</span><span class="w"> </span><span class="n">progress</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="k">switch</span><span class="w"> </span><span class="p">(</span><span class="n">type</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="k">case</span><span class="w"> </span><span class="no">DialOperateTypeDoing</span><span class="p">:</span>
+<span class="w">            </span><span class="n">NSLog</span><span class="p">(</span><span class="s">@&quot;传输进度: %.2f%%&quot;</span><span class="p">,</span><span class="w"> </span><span class="n">progress</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="mi">100</span><span class="p">);</span>
+<span class="w">            </span><span class="k">break</span><span class="p">;</span>
+<span class="w">        </span><span class="k">case</span><span class="w"> </span><span class="no">DialOperateTypeSuccess</span><span class="p">:</span>
+<span class="w">            </span><span class="n">NSLog</span><span class="p">(</span><span class="s">@&quot;传输成功&quot;</span><span class="p">);</span>
+<span class="w">            </span><span class="c1">// 设置为当前表盘</span>
+<span class="w">            </span><span class="p">[</span><span class="nb">self</span><span class="w"> </span><span class="n">setCurrentDial</span><span class="o">:</span><span class="n">fileName</span><span class="p">];</span>
+<span class="w">            </span><span class="k">break</span><span class="p">;</span>
+<span class="w">        </span><span class="k">case</span><span class="w"> </span><span class="no">DialOperateTypeNoSpace</span><span class="p">:</span>
+<span class="w">            </span><span class="n">NSLog</span><span class="p">(</span><span class="s">@&quot;空间不足&quot;</span><span class="p">);</span>
+<span class="w">            </span><span class="k">break</span><span class="p">;</span>
+<span class="w">        </span><span class="k">case</span><span class="w"> </span><span class="no">DialOperateTypeFail</span><span class="p">:</span>
+<span class="w">            </span><span class="n">NSLog</span><span class="p">(</span><span class="s">@&quot;传输失败&quot;</span><span class="p">);</span>
+<span class="w">            </span><span class="k">break</span><span class="p">;</span>
+<span class="w">        </span><span class="k">default</span><span class="o">:</span>
+<span class="w">            </span><span class="k">break</span><span class="p">;</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="p">}];</span>
+</pre></div>
+</div>
+</section>
+<section id="id7">
+<h3>2.21.3.2 场景二：删除设备表盘文件<a class="headerlink" href="#id7" title="链接到此标题。"></a></h3>
+<div class="highlight-objc notranslate"><div class="highlight"><pre><span></span><span class="c1">// 删除单个文件</span>
+<span class="bp">NSString</span><span class="w"> </span><span class="o">*</span><span class="n">fileName</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">@&quot;/WATCH1&quot;</span><span class="p">;</span>
+<span class="p">[</span><span class="n">DialManager</span><span class="w"> </span><span class="n">deleteFile</span><span class="o">:</span><span class="n">fileName</span><span class="w"> </span>
+<span class="w">                 </span><span class="nl">Result</span><span class="p">:</span><span class="o">^</span><span class="p">(</span><span class="n">DialOperateType</span><span class="w"> </span><span class="n">type</span><span class="p">,</span><span class="w"> </span><span class="kt">float</span><span class="w"> </span><span class="n">progress</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">type</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="n">DialOperateTypeSuccess</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="n">NSLog</span><span class="p">(</span><span class="s">@&quot;删除成功&quot;</span><span class="p">);</span>
+<span class="w">    </span><span class="p">}</span><span class="w"> </span><span class="k">else</span><span class="w"> </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">type</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="n">DialOperateTypeFail</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="n">NSLog</span><span class="p">(</span><span class="s">@&quot;删除失败&quot;</span><span class="p">);</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="p">}];</span>
+
+<span class="c1">// 使用 JLDialUnitMgr 删除</span>
+<span class="p">[</span><span class="n">dialMgr</span><span class="w"> </span><span class="n">deleteFile</span><span class="o">:</span><span class="s">@&quot;/WATCH1&quot;</span><span class="w"> </span>
+<span class="w">        </span><span class="nl">getFileList</span><span class="p">:</span><span class="nb">YES</span><span class="w">  </span><span class="c1">// 删除后是否刷新文件列表</span>
+<span class="w">         </span><span class="nl">Completion</span><span class="p">:</span><span class="o">^</span><span class="p">(</span><span class="kt">BOOL</span><span class="w"> </span><span class="n">state</span><span class="p">,</span><span class="w"> </span><span class="bp">NSError</span><span class="w"> </span><span class="o">*</span><span class="n">error</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">state</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="n">NSLog</span><span class="p">(</span><span class="s">@&quot;删除成功&quot;</span><span class="p">);</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="p">}];</span>
+
+<span class="c1">// 批量删除</span>
+<span class="bp">NSArray</span><span class="w"> </span><span class="o">*</span><span class="n">filePaths</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="l">@[</span><span class="s">@&quot;/WATCH1&quot;</span><span class="p">,</span><span class="w"> </span><span class="s">@&quot;/WATCH2&quot;</span><span class="l">]</span><span class="p">;</span>
+<span class="p">[</span><span class="n">dialMgr</span><span class="w"> </span><span class="n">deleteFiles</span><span class="o">:</span><span class="n">filePaths</span><span class="w"> </span>
+<span class="w">          </span><span class="nl">Completion</span><span class="p">:</span><span class="o">^</span><span class="p">(</span><span class="kt">BOOL</span><span class="w"> </span><span class="n">state</span><span class="p">,</span><span class="w"> </span><span class="bp">NSError</span><span class="w"> </span><span class="o">*</span><span class="n">error</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">state</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="n">NSLog</span><span class="p">(</span><span class="s">@&quot;批量删除成功&quot;</span><span class="p">);</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="p">}];</span>
+</pre></div>
+</div>
+</section>
+<section id="id8">
+<h3>2.21.3.3 场景三：查询设备表盘列表<a class="headerlink" href="#id8" title="链接到此标题。"></a></h3>
+<div class="highlight-objc notranslate"><div class="highlight"><pre><span></span><span class="c1">// 使用 DialManager</span>
+<span class="p">[</span><span class="n">DialManager</span><span class="w"> </span><span class="n">listFile</span><span class="o">:^</span><span class="p">(</span><span class="n">DialOperateType</span><span class="w"> </span><span class="n">type</span><span class="p">,</span><span class="w"> </span><span class="bp">NSArray</span><span class="w"> </span><span class="o">*</span><span class="n">array</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">type</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="n">DialOperateTypeSuccess</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="k">for</span><span class="w"> </span><span class="p">(</span><span class="bp">NSString</span><span class="w"> </span><span class="o">*</span><span class="n">fileName</span><span class="w"> </span><span class="k">in</span><span class="w"> </span><span class="n">array</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">            </span><span class="n">NSLog</span><span class="p">(</span><span class="s">@&quot;表盘文件: %@&quot;</span><span class="p">,</span><span class="w"> </span><span class="n">fileName</span><span class="p">);</span>
+<span class="w">            </span>
+<span class="w">            </span><span class="c1">// 获取文件大小</span>
+<span class="w">            </span><span class="kt">uint32_t</span><span class="w"> </span><span class="n">fileSize</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">[</span><span class="n">DialManager</span><span class="w"> </span><span class="n">getSizeOfFileName</span><span class="o">:</span><span class="n">fileName</span><span class="p">];</span>
+<span class="w">            </span><span class="n">NSLog</span><span class="p">(</span><span class="s">@&quot;文件大小: %u&quot;</span><span class="p">,</span><span class="w"> </span><span class="n">fileSize</span><span class="p">);</span>
+<span class="w">        </span><span class="p">}</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="p">}];</span>
+
+<span class="c1">// 使用 JLDialUnitMgr</span>
+<span class="p">[</span><span class="n">dialMgr</span><span class="w"> </span><span class="n">getFileList</span><span class="o">:</span><span class="n">JL_CardTypeFLASH</span><span class="w"> </span>
+<span class="w">               </span><span class="nl">count</span><span class="p">:</span><span class="mi">100</span><span class="w"> </span>
+<span class="w">          </span><span class="nl">completion</span><span class="p">:</span><span class="o">^</span><span class="p">(</span><span class="bp">NSArray</span><span class="o">&lt;</span><span class="n">JLDialSourceModel</span><span class="w"> </span><span class="o">*&gt;</span><span class="w"> </span><span class="o">*</span><span class="n">fileList</span><span class="p">,</span><span class="w"> </span><span class="bp">NSError</span><span class="w"> </span><span class="o">*</span><span class="n">error</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="o">!</span><span class="n">error</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="k">for</span><span class="w"> </span><span class="p">(</span><span class="n">JLDialSourceModel</span><span class="w"> </span><span class="o">*</span><span class="n">model</span><span class="w"> </span><span class="k">in</span><span class="w"> </span><span class="n">fileList</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">            </span><span class="n">NSLog</span><span class="p">(</span><span class="s">@&quot;文件名: %@, 大小: %d&quot;</span><span class="p">,</span><span class="w"> </span><span class="n">model</span><span class="p">.</span><span class="n">fileName</span><span class="p">,</span><span class="w"> </span><span class="n">model</span><span class="p">.</span><span class="n">fileSize</span><span class="p">);</span>
+<span class="w">        </span><span class="p">}</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="p">}];</span>
+</pre></div>
+</div>
+</section>
+<section id="id9">
+<h3>2.21.3.4 场景四：设置当前表盘<a class="headerlink" href="#id9" title="链接到此标题。"></a></h3>
+<blockquote>
+<div><p><strong>重要提示</strong>：传输表盘文件到设备后，<strong>必须</strong>调用 <code class="docutils literal notranslate"><span class="pre">dialSetCurrent:</span></code> 方法将其设置为当前表盘，否则设备不会显示该表盘。</p>
+</div></blockquote>
+<div class="highlight-objc notranslate"><div class="highlight"><pre><span></span><span class="c1">// 获取当前使用的表盘</span>
+<span class="p">[</span><span class="n">dialMgr</span><span class="w"> </span><span class="n">dialGetCurrent</span><span class="o">:^</span><span class="p">(</span><span class="n">JLDialSourceModel</span><span class="w"> </span><span class="o">*</span><span class="n">model</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">model</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="n">NSLog</span><span class="p">(</span><span class="s">@&quot;当前表盘: %@&quot;</span><span class="p">,</span><span class="w"> </span><span class="n">model</span><span class="p">.</span><span class="n">fileName</span><span class="p">);</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="p">}];</span>
+
+<span class="c1">// 设置当前表盘（传输后必须调用才能生效）</span>
+<span class="n">JLDialSourceModel</span><span class="w"> </span><span class="o">*</span><span class="n">targetDial</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">...;</span><span class="w"> </span><span class="c1">// 从文件列表中获取</span>
+<span class="p">[</span><span class="n">dialMgr</span><span class="w"> </span><span class="n">dialSetCurrent</span><span class="o">:</span><span class="n">targetDial</span><span class="w"> </span>
+<span class="w">             </span><span class="nl">Completion</span><span class="p">:</span><span class="o">^</span><span class="p">(</span><span class="kt">BOOL</span><span class="w"> </span><span class="n">state</span><span class="p">,</span><span class="w"> </span><span class="bp">NSError</span><span class="w"> </span><span class="o">*</span><span class="n">error</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">state</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="n">NSLog</span><span class="p">(</span><span class="s">@&quot;设置当前表盘成功，设备将显示该表盘&quot;</span><span class="p">);</span>
+<span class="w">    </span><span class="p">}</span><span class="w"> </span><span class="k">else</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="n">NSLog</span><span class="p">(</span><span class="s">@&quot;设置失败: %@&quot;</span><span class="p">,</span><span class="w"> </span><span class="n">error</span><span class="p">);</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="p">}];</span>
+</pre></div>
+</div>
+<p><strong>完整流程示例</strong>：</p>
+<div class="highlight-objc notranslate"><div class="highlight"><pre><span></span><span class="c1">// 1. 传输表盘文件</span>
+<span class="bp">NSString</span><span class="w"> </span><span class="o">*</span><span class="n">dialFileName</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">@&quot;/WATCH_NEW.bin&quot;</span><span class="p">;</span>
+<span class="bp">NSData</span><span class="w"> </span><span class="o">*</span><span class="n">dialData</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">[</span><span class="bp">NSData</span><span class="w"> </span><span class="n">dataWithContentsOfFile</span><span class="o">:</span><span class="s">@&quot;/path/to/dial.bin&quot;</span><span class="p">];</span>
+
+<span class="p">[</span><span class="n">DialManager</span><span class="w"> </span><span class="n">addFile</span><span class="o">:</span><span class="n">dialFileName</span><span class="w"> </span><span class="n">Content</span><span class="o">:</span><span class="n">dialData</span><span class="w"> </span><span class="n">Result</span><span class="o">:^</span><span class="p">(</span><span class="n">DialOperateType</span><span class="w"> </span><span class="n">type</span><span class="p">,</span><span class="w"> </span><span class="kt">float</span><span class="w"> </span><span class="n">progress</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">type</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="n">DialOperateTypeSuccess</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="n">NSLog</span><span class="p">(</span><span class="s">@&quot;表盘文件传输完成&quot;</span><span class="p">);</span>
+<span class="w">        </span>
+<span class="w">        </span><span class="c1">// 2. 刷新文件列表获取最新的 JLDialSourceModel</span>
+<span class="w">        </span><span class="p">[</span><span class="nb">self</span><span class="p">.</span><span class="n">dialMgr</span><span class="w"> </span><span class="n">getFileList</span><span class="o">:</span><span class="n">JL_CardTypeFLASH</span><span class="w"> </span><span class="n">count</span><span class="o">:</span><span class="mi">100</span><span class="w"> </span><span class="n">completion</span><span class="o">:^</span><span class="p">(</span><span class="bp">NSArray</span><span class="o">&lt;</span><span class="n">JLDialSourceModel</span><span class="w"> </span><span class="o">*&gt;</span><span class="w"> </span><span class="o">*</span><span class="n">fileList</span><span class="p">,</span><span class="w"> </span><span class="bp">NSError</span><span class="w"> </span><span class="o">*</span><span class="n">error</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">            </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="o">!</span><span class="n">error</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">                </span><span class="c1">// 3. 找到刚传输的表盘并设置为当前表盘</span>
+<span class="w">                </span><span class="k">for</span><span class="w"> </span><span class="p">(</span><span class="n">JLDialSourceModel</span><span class="w"> </span><span class="o">*</span><span class="n">model</span><span class="w"> </span><span class="k">in</span><span class="w"> </span><span class="n">fileList</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">                    </span><span class="k">if</span><span class="w"> </span><span class="p">([</span><span class="n">model</span><span class="p">.</span><span class="n">fileName</span><span class="w"> </span><span class="n">isEqualToString</span><span class="o">:</span><span class="n">dialFileName</span><span class="p">])</span><span class="w"> </span><span class="p">{</span>
+<span class="w">                        </span><span class="p">[</span><span class="nb">self</span><span class="p">.</span><span class="n">dialMgr</span><span class="w"> </span><span class="n">dialSetCurrent</span><span class="o">:</span><span class="n">model</span><span class="w"> </span><span class="n">Completion</span><span class="o">:^</span><span class="p">(</span><span class="kt">BOOL</span><span class="w"> </span><span class="n">state</span><span class="p">,</span><span class="w"> </span><span class="bp">NSError</span><span class="w"> </span><span class="o">*</span><span class="n">error</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">                            </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">state</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">                                </span><span class="n">NSLog</span><span class="p">(</span><span class="s">@&quot;表盘已激活并显示&quot;</span><span class="p">);</span>
+<span class="w">                            </span><span class="p">}</span>
+<span class="w">                        </span><span class="p">}];</span>
+<span class="w">                        </span><span class="k">break</span><span class="p">;</span>
+<span class="w">                    </span><span class="p">}</span>
+<span class="w">                </span><span class="p">}</span>
+<span class="w">            </span><span class="p">}</span>
+<span class="w">        </span><span class="p">}];</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="p">}];</span>
+</pre></div>
+</div>
+</section>
+<section id="id10">
+<h3>2.21.3.5 场景五：传输并激活自定义表盘背景<a class="headerlink" href="#id10" title="链接到此标题。"></a></h3>
+<blockquote>
+<div><p><strong>重要提示</strong>：传输自定义表盘背景文件到设备后，<strong>必须</strong>调用 <code class="docutils literal notranslate"><span class="pre">dialActiveCustomBackground:</span></code> 方法激活，否则设备不会应用该背景。</p>
+</div></blockquote>
+<div class="highlight-objc notranslate"><div class="highlight"><pre><span></span><span class="c1">// 1. 选择背景图片并转换为表盘格式</span>
+<span class="c1">// 使用 JLBmpConvertKit 转换图片为设备支持的格式</span>
+
+<span class="c1">// 2. 传输背景文件到设备</span>
+<span class="bp">NSString</span><span class="w"> </span><span class="o">*</span><span class="n">bgFileName</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">@&quot;/CUSTOM_BG.bin&quot;</span><span class="p">;</span>
+<span class="bp">NSData</span><span class="w"> </span><span class="o">*</span><span class="n">bgData</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">...;</span><span class="w"> </span><span class="c1">// 转换后的背景数据</span>
+
+<span class="p">[</span><span class="n">DialManager</span><span class="w"> </span><span class="n">addFile</span><span class="o">:</span><span class="n">bgFileName</span><span class="w"> </span>
+<span class="w">             </span><span class="nl">Content</span><span class="p">:</span><span class="n">bgData</span><span class="w"> </span>
+<span class="w">              </span><span class="nl">Result</span><span class="p">:</span><span class="o">^</span><span class="p">(</span><span class="n">DialOperateType</span><span class="w"> </span><span class="n">type</span><span class="p">,</span><span class="w"> </span><span class="kt">float</span><span class="w"> </span><span class="n">progress</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">type</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="n">DialOperateTypeSuccess</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="n">NSLog</span><span class="p">(</span><span class="s">@&quot;背景文件传输完成&quot;</span><span class="p">);</span>
+<span class="w">        </span>
+<span class="w">        </span><span class="c1">// 3. 创建 JLDialSourceModel 并激活背景</span>
+<span class="w">        </span><span class="n">JLDialSourceModel</span><span class="w"> </span><span class="o">*</span><span class="n">bgModel</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">[[</span><span class="n">JLDialSourceModel</span><span class="w"> </span><span class="n">alloc</span><span class="p">]</span><span class="w"> </span><span class="n">init</span><span class="p">];</span>
+<span class="w">        </span><span class="n">bgModel</span><span class="p">.</span><span class="n">fileName</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">bgFileName</span><span class="p">;</span>
+<span class="w">        </span><span class="n">bgModel</span><span class="p">.</span><span class="n">fileSize</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">(</span><span class="kt">uint32_t</span><span class="p">)</span><span class="n">bgData</span><span class="p">.</span><span class="n">length</span><span class="p">;</span>
+<span class="w">        </span>
+<span class="w">        </span><span class="c1">// 激活自定义背景（必须调用才能生效）</span>
+<span class="w">        </span><span class="p">[</span><span class="nb">self</span><span class="p">.</span><span class="n">dialMgr</span><span class="w"> </span><span class="n">dialActiveCustomBackground</span><span class="o">:</span><span class="n">bgModel</span><span class="w"> </span><span class="n">Completion</span><span class="o">:^</span><span class="p">(</span><span class="kt">BOOL</span><span class="w"> </span><span class="n">state</span><span class="p">,</span><span class="w"> </span><span class="bp">NSError</span><span class="w"> </span><span class="o">*</span><span class="n">error</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">            </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">state</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">                </span><span class="n">NSLog</span><span class="p">(</span><span class="s">@&quot;自定义背景已激活，设备将显示该背景&quot;</span><span class="p">);</span>
+<span class="w">            </span><span class="p">}</span><span class="w"> </span><span class="k">else</span><span class="w"> </span><span class="p">{</span>
+<span class="w">                </span><span class="n">NSLog</span><span class="p">(</span><span class="s">@&quot;激活失败: %@&quot;</span><span class="p">,</span><span class="w"> </span><span class="n">error</span><span class="p">);</span>
+<span class="w">            </span><span class="p">}</span>
+<span class="w">        </span><span class="p">}];</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="p">}];</span>
+</pre></div>
+</div>
+<p><strong>使用 JLDialUnitMgr 获取背景信息</strong>：</p>
+<div class="highlight-objc notranslate"><div class="highlight"><pre><span></span><span class="c1">// 获取指定路径的表盘背景信息</span>
+<span class="p">[</span><span class="n">dialMgr</span><span class="w"> </span><span class="n">dialGetDial</span><span class="o">:</span><span class="s">@&quot;/WATCH&quot;</span><span class="w"> </span><span class="n">BackgroundInfo</span><span class="o">:^</span><span class="p">(</span><span class="n">JLDialSourceModel</span><span class="w"> </span><span class="o">*</span><span class="n">model</span><span class="p">,</span><span class="w"> </span><span class="bp">NSError</span><span class="w"> </span><span class="o">*</span><span class="n">error</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="o">!</span><span class="n">error</span><span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="n">model</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="n">NSLog</span><span class="p">(</span><span class="s">@&quot;当前背景文件: %@&quot;</span><span class="p">,</span><span class="w"> </span><span class="n">model</span><span class="p">.</span><span class="n">fileName</span><span class="p">);</span>
+<span class="w">        </span><span class="n">NSLog</span><span class="p">(</span><span class="s">@&quot;是否为自定义背景: %@&quot;</span><span class="p">,</span><span class="w"> </span><span class="n">model</span><span class="p">.</span><span class="n">isCustomBg</span><span class="w"> </span><span class="o">?</span><span class="w"> </span><span class="s">@&quot;是&quot;</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="s">@&quot;否&quot;</span><span class="p">);</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="p">}];</span>
+
+<span class="c1">// 重置为默认背景（取消自定义背景）</span>
+<span class="p">[</span><span class="n">dialMgr</span><span class="w"> </span><span class="n">dialResetCustomBackground</span><span class="o">:^</span><span class="p">(</span><span class="kt">BOOL</span><span class="w"> </span><span class="n">state</span><span class="p">,</span><span class="w"> </span><span class="bp">NSError</span><span class="w"> </span><span class="o">*</span><span class="n">error</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">state</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="n">NSLog</span><span class="p">(</span><span class="s">@&quot;已恢复默认背景&quot;</span><span class="p">);</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="p">}];</span>
+</pre></div>
+</div>
+</section>
+<section id="id11">
+<h3>2.21.3.6 场景六：批量更新表盘资源<a class="headerlink" href="#id11" title="链接到此标题。"></a></h3>
+<div class="highlight-objc notranslate"><div class="highlight"><pre><span></span><span class="c1">// 更新设备表盘资源包（ZIP 格式）</span>
+<span class="bp">NSString</span><span class="w"> </span><span class="o">*</span><span class="n">resourcePath</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">@&quot;/path/to/dial_resource.zip&quot;</span><span class="p">;</span>
+<span class="bp">NSArray</span><span class="w"> </span><span class="o">*</span><span class="n">currentDialList</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">...;</span><span class="w"> </span><span class="c1">// 当前表盘列表</span>
+
+<span class="p">[</span><span class="n">DialManager</span><span class="w"> </span><span class="n">updateResourcePath</span><span class="o">:</span><span class="n">resourcePath</span><span class="w"> </span>
+<span class="w">                           </span><span class="nl">List</span><span class="p">:</span><span class="n">currentDialList</span><span class="w"> </span>
+<span class="w">                         </span><span class="nl">Result</span><span class="p">:</span><span class="o">^</span><span class="p">(</span><span class="n">DialUpdateResult</span><span class="w"> </span><span class="n">updateResult</span><span class="p">,</span><span class="w"> </span>
+<span class="w">                                 </span><span class="bp">NSArray</span><span class="w"> </span><span class="o">*</span><span class="n">array</span><span class="p">,</span><span class="w"> </span>
+<span class="w">                                 </span><span class="bp">NSString</span><span class="w"> </span><span class="o">*</span><span class="n">filePath</span><span class="p">,</span><span class="w"> </span>
+<span class="w">                                 </span><span class="n">NSInteger</span><span class="w"> </span><span class="n">index</span><span class="p">,</span><span class="w"> </span>
+<span class="w">                                 </span><span class="kt">float</span><span class="w"> </span><span class="n">progress</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="k">switch</span><span class="w"> </span><span class="p">(</span><span class="n">updateResult</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="k">case</span><span class="w"> </span><span class="no">DialUpdateResultFinished</span><span class="p">:</span>
+<span class="w">            </span><span class="n">NSLog</span><span class="p">(</span><span class="s">@&quot;资源更新完成&quot;</span><span class="p">);</span>
+<span class="w">            </span><span class="k">break</span><span class="p">;</span>
+<span class="w">        </span><span class="k">case</span><span class="w"> </span><span class="no">DialUpdateResultNewest</span><span class="p">:</span>
+<span class="w">            </span><span class="n">NSLog</span><span class="p">(</span><span class="s">@&quot;资源已是最新&quot;</span><span class="p">);</span>
+<span class="w">            </span><span class="k">break</span><span class="p">;</span>
+<span class="w">        </span><span class="k">case</span><span class="w"> </span><span class="no">DialUpdateResultNoSpace</span><span class="p">:</span>
+<span class="w">            </span><span class="n">NSLog</span><span class="p">(</span><span class="s">@&quot;空间不足&quot;</span><span class="p">);</span>
+<span class="w">            </span><span class="k">break</span><span class="p">;</span>
+<span class="w">        </span><span class="k">case</span><span class="w"> </span><span class="no">DialUpdateResultZipError</span><span class="p">:</span>
+<span class="w">            </span><span class="n">NSLog</span><span class="p">(</span><span class="s">@&quot;ZIP 文件错误&quot;</span><span class="p">);</span>
+<span class="w">            </span><span class="k">break</span><span class="p">;</span>
+<span class="w">        </span><span class="k">default</span><span class="o">:</span>
+<span class="w">            </span><span class="k">break</span><span class="p">;</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="p">}];</span>
+</pre></div>
+</div>
+</section>
+</section>
+<hr class="docutils" />
+<section id="swift">
+<h2>2.21.4 Swift 完整示例<a class="headerlink" href="#swift" title="链接到此标题。"></a></h2>
+<div class="highlight-swift notranslate"><div class="highlight"><pre><span></span><span class="kd">import</span><span class="w"> </span><span class="nc">UIKit</span>
+<span class="kd">import</span><span class="w"> </span><span class="nc">JLDialUnit</span>
+<span class="kd">import</span><span class="w"> </span><span class="nc">JL_BLEKit</span>
+<span class="kd">import</span><span class="w"> </span><span class="nc">JLLogHelper</span>
+
+<span class="kd">class</span><span class="w"> </span><span class="nc">DialTransportViewController</span><span class="p">:</span><span class="w"> </span><span class="bp">UIViewController</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span>
+<span class="w">    </span><span class="kd">private</span><span class="w"> </span><span class="kd">var</span><span class="w"> </span><span class="nv">dialMgr</span><span class="p">:</span><span class="w"> </span><span class="n">JLDialUnitMgr</span><span class="p">?</span>
+<span class="w">    </span><span class="kd">private</span><span class="w"> </span><span class="kd">var</span><span class="w"> </span><span class="nv">filePath</span><span class="p">:</span><span class="w"> </span><span class="nb">String</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="s">&quot;&quot;</span>
+<span class="w">    </span><span class="kd">private</span><span class="w"> </span><span class="kd">var</span><span class="w"> </span><span class="nv">isDial</span><span class="p">:</span><span class="w"> </span><span class="nb">Bool</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="kc">true</span>
+<span class="w">    </span>
+<span class="w">    </span><span class="c1">// UI 组件</span>
+<span class="w">    </span><span class="kd">private</span><span class="w"> </span><span class="kd">let</span><span class="w"> </span><span class="nv">progressView</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="bp">UIProgressView</span><span class="p">()</span>
+<span class="w">    </span><span class="kd">private</span><span class="w"> </span><span class="kd">let</span><span class="w"> </span><span class="nv">progressLabel</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="bp">UILabel</span><span class="p">()</span>
+<span class="w">    </span><span class="kd">private</span><span class="w"> </span><span class="kd">let</span><span class="w"> </span><span class="nv">statusLabel</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="bp">UILabel</span><span class="p">()</span>
+<span class="w">    </span>
+<span class="w">    </span><span class="kr">override</span><span class="w"> </span><span class="kd">func</span><span class="w"> </span><span class="nf">viewDidLoad</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="kc">super</span><span class="p">.</span><span class="n">viewDidLoad</span><span class="p">()</span>
+<span class="w">        </span><span class="n">setupUI</span><span class="p">()</span>
+<span class="w">        </span><span class="n">initDialSystem</span><span class="p">()</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="w">    </span>
+<span class="w">    </span><span class="c1">// MARK: - 初始化表盘系统</span>
+<span class="w">    </span><span class="kd">private</span><span class="w"> </span><span class="kd">func</span><span class="w"> </span><span class="nf">initDialSystem</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="k">guard</span><span class="w"> </span><span class="kd">let</span><span class="w"> </span><span class="nv">manager</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="n">BleManager</span><span class="p">.</span><span class="n">shared</span><span class="p">.</span><span class="n">currentCmdMgr</span><span class="w"> </span><span class="k">else</span><span class="w"> </span><span class="p">{</span>
+<span class="w">            </span><span class="n">JLLogManager</span><span class="p">.</span><span class="n">logLevel</span><span class="p">(.</span><span class="n">ERROR</span><span class="p">,</span><span class="w"> </span><span class="n">content</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;BLE 未连接&quot;</span><span class="p">)</span>
+<span class="w">            </span><span class="k">return</span>
+<span class="w">        </span><span class="p">}</span>
+<span class="w">        </span>
+<span class="w">        </span><span class="c1">// 打开表盘文件系统</span>
+<span class="w">        </span><span class="n">DialManager</span><span class="p">.</span><span class="n">openDialFileSystem</span><span class="p">(</span><span class="n">withCmdManager</span><span class="p">:</span><span class="w"> </span><span class="n">manager</span><span class="p">)</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="p">[</span><span class="kr">weak</span><span class="w"> </span><span class="kc">self</span><span class="p">]</span><span class="w"> </span><span class="n">type</span><span class="p">,</span><span class="w"> </span><span class="n">progress</span><span class="w"> </span><span class="k">in</span>
+<span class="w">            </span><span class="n">DispatchQueue</span><span class="p">.</span><span class="n">main</span><span class="p">.</span><span class="k">async</span><span class="w"> </span><span class="p">{</span>
+<span class="w">                </span><span class="kc">self</span><span class="p">?.</span><span class="n">handleOpenResult</span><span class="p">(</span><span class="n">type</span><span class="p">:</span><span class="w"> </span><span class="n">type</span><span class="p">,</span><span class="w"> </span><span class="n">progress</span><span class="p">:</span><span class="w"> </span><span class="n">progress</span><span class="p">)</span>
+<span class="w">            </span><span class="p">}</span>
+<span class="w">        </span><span class="p">}</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="w">    </span>
+<span class="w">    </span><span class="kd">private</span><span class="w"> </span><span class="kd">func</span><span class="w"> </span><span class="nf">handleOpenResult</span><span class="p">(</span><span class="n">type</span><span class="p">:</span><span class="w"> </span><span class="n">DialOperateType</span><span class="p">,</span><span class="w"> </span><span class="n">progress</span><span class="p">:</span><span class="w"> </span><span class="nb">Float</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="k">switch</span><span class="w"> </span><span class="n">type</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="k">case</span><span class="w"> </span><span class="p">.</span><span class="n">success</span><span class="p">:</span>
+<span class="w">            </span><span class="n">statusLabel</span><span class="p">.</span><span class="n">text</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="s">&quot;表盘文件系统已打开&quot;</span>
+<span class="w">            </span><span class="n">initDialUnitMgr</span><span class="p">()</span>
+<span class="w">        </span><span class="k">case</span><span class="w"> </span><span class="p">.</span><span class="n">noSpace</span><span class="p">:</span>
+<span class="w">            </span><span class="n">statusLabel</span><span class="p">.</span><span class="n">text</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="s">&quot;空间不足&quot;</span>
+<span class="w">        </span><span class="k">case</span><span class="w"> </span><span class="p">.</span><span class="n">fail</span><span class="p">:</span>
+<span class="w">            </span><span class="n">statusLabel</span><span class="p">.</span><span class="n">text</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="s">&quot;打开失败&quot;</span>
+<span class="w">        </span><span class="k">case</span><span class="w"> </span><span class="p">.</span><span class="n">unnecessary</span><span class="p">:</span>
+<span class="w">            </span><span class="n">statusLabel</span><span class="p">.</span><span class="n">text</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="s">&quot;文件系统已打开&quot;</span>
+<span class="w">            </span><span class="n">initDialUnitMgr</span><span class="p">()</span>
+<span class="w">        </span><span class="k">default</span><span class="p">:</span>
+<span class="w">            </span><span class="k">break</span>
+<span class="w">        </span><span class="p">}</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="w">    </span>
+<span class="w">    </span><span class="c1">// MARK: - 初始化 JLDialUnitMgr</span>
+<span class="w">    </span><span class="kd">private</span><span class="w"> </span><span class="kd">func</span><span class="w"> </span><span class="nf">initDialUnitMgr</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="k">guard</span><span class="w"> </span><span class="kd">let</span><span class="w"> </span><span class="nv">manager</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="n">BleManager</span><span class="p">.</span><span class="n">shared</span><span class="p">.</span><span class="n">currentCmdMgr</span><span class="w"> </span><span class="k">else</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">return</span><span class="w"> </span><span class="p">}</span>
+<span class="w">        </span>
+<span class="w">        </span><span class="n">dialMgr</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="n">JLDialUnitMgr</span><span class="p">(</span><span class="n">manager</span><span class="p">:</span><span class="w"> </span><span class="n">manager</span><span class="p">)</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="p">[</span><span class="kr">weak</span><span class="w"> </span><span class="kc">self</span><span class="p">]</span><span class="w"> </span><span class="n">error</span><span class="w"> </span><span class="k">in</span>
+<span class="w">            </span><span class="k">if</span><span class="w"> </span><span class="kd">let</span><span class="w"> </span><span class="nv">error</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="n">error</span><span class="w"> </span><span class="p">{</span>
+<span class="w">                </span><span class="n">JLLogManager</span><span class="p">.</span><span class="n">logLevel</span><span class="p">(.</span><span class="n">ERROR</span><span class="p">,</span><span class="w"> </span><span class="n">content</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;初始化失败: </span><span class="si">\(</span><span class="n">error</span><span class="si">)</span><span class="s">&quot;</span><span class="p">)</span>
+<span class="w">            </span><span class="p">}</span><span class="w"> </span><span class="k">else</span><span class="w"> </span><span class="p">{</span>
+<span class="w">                </span><span class="n">JLLogManager</span><span class="p">.</span><span class="n">logLevel</span><span class="p">(.</span><span class="n">INFO</span><span class="p">,</span><span class="w"> </span><span class="n">content</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;JLDialUnitMgr 初始化成功&quot;</span><span class="p">)</span>
+<span class="w">                </span><span class="kc">self</span><span class="p">?.</span><span class="n">loadFileList</span><span class="p">()</span>
+<span class="w">                </span><span class="kc">self</span><span class="p">?.</span><span class="n">checkRemainingSpace</span><span class="p">()</span>
+<span class="w">            </span><span class="p">}</span>
+<span class="w">        </span><span class="p">}</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="w">    </span>
+<span class="w">    </span><span class="c1">// MARK: - 加载文件列表</span>
+<span class="w">    </span><span class="kd">private</span><span class="w"> </span><span class="kd">func</span><span class="w"> </span><span class="nf">loadFileList</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="k">guard</span><span class="w"> </span><span class="kd">let</span><span class="w"> </span><span class="nv">dialMgr</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="n">dialMgr</span><span class="w"> </span><span class="k">else</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">return</span><span class="w"> </span><span class="p">}</span>
+<span class="w">        </span>
+<span class="w">        </span><span class="c1">// 获取设备型号以确定当前存储类型</span>
+<span class="w">        </span><span class="kd">let</span><span class="w"> </span><span class="nv">deviceModel</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="n">BleManager</span><span class="p">.</span><span class="n">shared</span><span class="p">.</span><span class="n">currentCmdMgr</span><span class="p">?.</span><span class="n">outputDeviceModel</span><span class="p">()</span>
+<span class="w">        </span><span class="kd">let</span><span class="w"> </span><span class="nv">cardType</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="n">deviceModel</span><span class="p">?.</span><span class="n">currentCardType</span><span class="w"> </span><span class="p">??</span><span class="w"> </span><span class="p">.</span><span class="n">FLASH</span>
+<span class="w">        </span>
+<span class="w">        </span><span class="n">dialMgr</span><span class="p">.</span><span class="n">getFileList</span><span class="p">(</span><span class="n">cardType</span><span class="p">,</span><span class="w"> </span><span class="bp">count</span><span class="p">:</span><span class="w"> </span><span class="mi">100</span><span class="p">)</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="p">[</span><span class="kr">weak</span><span class="w"> </span><span class="kc">self</span><span class="p">]</span><span class="w"> </span><span class="n">fileList</span><span class="p">,</span><span class="w"> </span><span class="n">error</span><span class="w"> </span><span class="k">in</span>
+<span class="w">            </span><span class="k">guard</span><span class="w"> </span><span class="kd">let</span><span class="w"> </span><span class="nv">self</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="kc">self</span><span class="w"> </span><span class="k">else</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">return</span><span class="w"> </span><span class="p">}</span>
+<span class="w">            </span>
+<span class="w">            </span><span class="k">if</span><span class="w"> </span><span class="kd">let</span><span class="w"> </span><span class="nv">error</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="n">error</span><span class="w"> </span><span class="p">{</span>
+<span class="w">                </span><span class="n">JLLogManager</span><span class="p">.</span><span class="n">logLevel</span><span class="p">(.</span><span class="n">ERROR</span><span class="p">,</span><span class="w"> </span><span class="n">content</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;获取文件列表失败: </span><span class="si">\(</span><span class="n">error</span><span class="si">)</span><span class="s">&quot;</span><span class="p">)</span>
+<span class="w">                </span><span class="k">return</span>
+<span class="w">            </span><span class="p">}</span>
+<span class="w">            </span>
+<span class="w">            </span><span class="k">guard</span><span class="w"> </span><span class="kd">let</span><span class="w"> </span><span class="nv">files</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="n">fileList</span><span class="w"> </span><span class="k">else</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">return</span><span class="w"> </span><span class="p">}</span>
+<span class="w">            </span>
+<span class="w">            </span><span class="k">for</span><span class="w"> </span><span class="n">file</span><span class="w"> </span><span class="k">in</span><span class="w"> </span><span class="n">files</span><span class="w"> </span><span class="p">{</span>
+<span class="w">                </span><span class="n">JLLogManager</span><span class="p">.</span><span class="n">logLevel</span><span class="p">(.</span><span class="n">DEBUG</span><span class="p">,</span><span class="w"> </span><span class="n">content</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;文件: </span><span class="si">\(</span><span class="n">file</span><span class="p">.</span><span class="n">fileName</span><span class="si">)</span><span class="s">, 大小: </span><span class="si">\(</span><span class="n">file</span><span class="p">.</span><span class="n">fileSize</span><span class="si">)</span><span class="s">&quot;</span><span class="p">)</span>
+<span class="w">            </span><span class="p">}</span>
+<span class="w">        </span><span class="p">}</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="w">    </span>
+<span class="w">    </span><span class="c1">// MARK: - 检查剩余空间</span>
+<span class="w">    </span><span class="kd">private</span><span class="w"> </span><span class="kd">func</span><span class="w"> </span><span class="nf">checkRemainingSpace</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="n">dialMgr</span><span class="p">?.</span><span class="n">getFlashRemainingSpace</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="p">[</span><span class="kr">weak</span><span class="w"> </span><span class="kc">self</span><span class="p">]</span><span class="w"> </span><span class="n">size</span><span class="p">,</span><span class="w"> </span><span class="n">error</span><span class="w"> </span><span class="k">in</span>
+<span class="w">            </span><span class="k">if</span><span class="w"> </span><span class="kd">let</span><span class="w"> </span><span class="nv">error</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="n">error</span><span class="w"> </span><span class="p">{</span>
+<span class="w">                </span><span class="n">JLLogManager</span><span class="p">.</span><span class="n">logLevel</span><span class="p">(.</span><span class="n">ERROR</span><span class="p">,</span><span class="w"> </span><span class="n">content</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;获取空间失败: </span><span class="si">\(</span><span class="n">error</span><span class="si">)</span><span class="s">&quot;</span><span class="p">)</span>
+<span class="w">            </span><span class="p">}</span><span class="w"> </span><span class="k">else</span><span class="w"> </span><span class="p">{</span>
+<span class="w">                </span><span class="kc">self</span><span class="p">?.</span><span class="n">statusLabel</span><span class="p">.</span><span class="n">text</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="s">&quot;剩余空间: </span><span class="si">\(</span><span class="n">size</span><span class="si">)</span><span class="s"> bytes&quot;</span>
+<span class="w">            </span><span class="p">}</span>
+<span class="w">        </span><span class="p">}</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="w">    </span>
+<span class="w">    </span><span class="c1">// MARK: - 传输表盘文件</span>
+<span class="w">    </span><span class="kd">private</span><span class="w"> </span><span class="kd">func</span><span class="w"> </span><span class="nf">transportDialFile</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="k">guard</span><span class="w"> </span><span class="kd">let</span><span class="w"> </span><span class="nv">data</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="k">try</span><span class="p">?</span><span class="w"> </span><span class="n">Data</span><span class="p">(</span><span class="n">contentsOf</span><span class="p">:</span><span class="w"> </span><span class="n">URL</span><span class="p">(</span><span class="n">fileURLWithPath</span><span class="p">:</span><span class="w"> </span><span class="n">filePath</span><span class="p">))</span><span class="w"> </span><span class="k">else</span><span class="w"> </span><span class="p">{</span>
+<span class="w">            </span><span class="n">JLLogManager</span><span class="p">.</span><span class="n">logLevel</span><span class="p">(.</span><span class="n">ERROR</span><span class="p">,</span><span class="w"> </span><span class="n">content</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;读取文件失败&quot;</span><span class="p">)</span>
+<span class="w">            </span><span class="k">return</span>
+<span class="w">        </span><span class="p">}</span>
+<span class="w">        </span>
+<span class="w">        </span><span class="kd">let</span><span class="w"> </span><span class="nv">fileName</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="s">&quot;/&quot;</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="p">(</span><span class="n">filePath</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="bp">NSString</span><span class="p">).</span><span class="n">lastPathComponent</span><span class="p">.</span><span class="n">uppercased</span><span class="p">()</span>
+<span class="w">        </span>
+<span class="w">        </span><span class="n">DialManager</span><span class="p">.</span><span class="n">addFile</span><span class="p">(</span><span class="n">fileName</span><span class="p">,</span><span class="w"> </span><span class="n">content</span><span class="p">:</span><span class="w"> </span><span class="n">data</span><span class="p">)</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="p">[</span><span class="kr">weak</span><span class="w"> </span><span class="kc">self</span><span class="p">]</span><span class="w"> </span><span class="n">type</span><span class="p">,</span><span class="w"> </span><span class="n">progress</span><span class="w"> </span><span class="k">in</span>
+<span class="w">            </span><span class="n">DispatchQueue</span><span class="p">.</span><span class="n">main</span><span class="p">.</span><span class="k">async</span><span class="w"> </span><span class="p">{</span>
+<span class="w">                </span><span class="kc">self</span><span class="p">?.</span><span class="n">handleTransportResult</span><span class="p">(</span><span class="n">type</span><span class="p">:</span><span class="w"> </span><span class="n">type</span><span class="p">,</span><span class="w"> </span><span class="n">progress</span><span class="p">:</span><span class="w"> </span><span class="n">progress</span><span class="p">)</span>
+<span class="w">            </span><span class="p">}</span>
+<span class="w">        </span><span class="p">}</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="w">    </span>
+<span class="w">    </span><span class="kd">private</span><span class="w"> </span><span class="kd">func</span><span class="w"> </span><span class="nf">handleTransportResult</span><span class="p">(</span><span class="n">type</span><span class="p">:</span><span class="w"> </span><span class="n">DialOperateType</span><span class="p">,</span><span class="w"> </span><span class="n">progress</span><span class="p">:</span><span class="w"> </span><span class="nb">Float</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="k">switch</span><span class="w"> </span><span class="n">type</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="k">case</span><span class="w"> </span><span class="p">.</span><span class="n">doing</span><span class="p">:</span>
+<span class="w">            </span><span class="n">progressView</span><span class="p">.</span><span class="n">progress</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="n">progress</span>
+<span class="w">            </span><span class="n">progressLabel</span><span class="p">.</span><span class="n">text</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="nb">String</span><span class="p">(</span><span class="n">format</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;%.0f%%&quot;</span><span class="p">,</span><span class="w"> </span><span class="n">progress</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="mi">100</span><span class="p">)</span>
+<span class="w">            </span><span class="n">statusLabel</span><span class="p">.</span><span class="n">text</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="s">&quot;传输中...&quot;</span>
+<span class="w">            </span>
+<span class="w">        </span><span class="k">case</span><span class="w"> </span><span class="p">.</span><span class="n">success</span><span class="p">:</span>
+<span class="w">            </span><span class="n">statusLabel</span><span class="p">.</span><span class="n">text</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="s">&quot;传输成功&quot;</span>
+<span class="w">            </span><span class="n">setCurrentDial</span><span class="p">()</span>
+<span class="w">            </span>
+<span class="w">        </span><span class="k">case</span><span class="w"> </span><span class="p">.</span><span class="n">noSpace</span><span class="p">:</span>
+<span class="w">            </span><span class="n">statusLabel</span><span class="p">.</span><span class="n">text</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="s">&quot;空间不足&quot;</span>
+<span class="w">            </span>
+<span class="w">        </span><span class="k">case</span><span class="w"> </span><span class="p">.</span><span class="n">fail</span><span class="p">:</span>
+<span class="w">            </span><span class="n">statusLabel</span><span class="p">.</span><span class="n">text</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="s">&quot;传输失败&quot;</span>
+<span class="w">            </span>
+<span class="w">        </span><span class="k">default</span><span class="p">:</span>
+<span class="w">            </span><span class="k">break</span>
+<span class="w">        </span><span class="p">}</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="w">    </span>
+<span class="w">    </span><span class="c1">// MARK: - 设置为当前表盘</span>
+<span class="w">    </span><span class="kd">private</span><span class="w"> </span><span class="kd">func</span><span class="w"> </span><span class="nf">setCurrentDial</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="k">guard</span><span class="w"> </span><span class="kd">let</span><span class="w"> </span><span class="nv">currentDial</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="n">dialMgr</span><span class="p">?.</span><span class="n">currentFileSource</span><span class="w"> </span><span class="k">else</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">return</span><span class="w"> </span><span class="p">}</span>
+<span class="w">        </span>
+<span class="w">        </span><span class="n">dialMgr</span><span class="p">?.</span><span class="n">dialSetCurrent</span><span class="p">(</span><span class="n">currentDial</span><span class="p">)</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="p">[</span><span class="kr">weak</span><span class="w"> </span><span class="kc">self</span><span class="p">]</span><span class="w"> </span><span class="n">state</span><span class="p">,</span><span class="w"> </span><span class="n">error</span><span class="w"> </span><span class="k">in</span>
+<span class="w">            </span><span class="k">if</span><span class="w"> </span><span class="n">state</span><span class="w"> </span><span class="p">{</span>
+<span class="w">                </span><span class="kc">self</span><span class="p">?.</span><span class="n">statusLabel</span><span class="p">.</span><span class="n">text</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="s">&quot;已设置为当前表盘&quot;</span>
+<span class="w">            </span><span class="p">}</span>
+<span class="w">        </span><span class="p">}</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="w">    </span>
+<span class="w">    </span><span class="c1">// MARK: - 删除表盘文件</span>
+<span class="w">    </span><span class="kd">private</span><span class="w"> </span><span class="kd">func</span><span class="w"> </span><span class="nf">deleteDialFile</span><span class="p">(</span><span class="n">fileName</span><span class="p">:</span><span class="w"> </span><span class="nb">String</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="n">DialManager</span><span class="p">.</span><span class="n">deleteFile</span><span class="p">(</span><span class="s">&quot;/&quot;</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">fileName</span><span class="p">)</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="p">[</span><span class="kr">weak</span><span class="w"> </span><span class="kc">self</span><span class="p">]</span><span class="w"> </span><span class="n">type</span><span class="p">,</span><span class="w"> </span><span class="kc">_</span><span class="w"> </span><span class="k">in</span>
+<span class="w">            </span><span class="k">if</span><span class="w"> </span><span class="n">type</span><span class="w"> </span><span class="p">==</span><span class="w"> </span><span class="p">.</span><span class="n">success</span><span class="w"> </span><span class="p">{</span>
+<span class="w">                </span><span class="kc">self</span><span class="p">?.</span><span class="n">statusLabel</span><span class="p">.</span><span class="n">text</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="s">&quot;删除成功&quot;</span>
+<span class="w">                </span><span class="kc">self</span><span class="p">?.</span><span class="n">loadFileList</span><span class="p">()</span>
+<span class="w">            </span><span class="p">}</span>
+<span class="w">        </span><span class="p">}</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="w">    </span>
+<span class="w">    </span><span class="c1">// MARK: - 取消传输</span>
+<span class="w">    </span><span class="kd">private</span><span class="w"> </span><span class="kd">func</span><span class="w"> </span><span class="nf">cancelTransport</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="n">BleManager</span><span class="p">.</span><span class="n">shared</span><span class="p">.</span><span class="n">currentCmdMgr</span><span class="p">?.</span><span class="n">mFileManager</span><span class="p">.</span><span class="n">cmdStopBigFileData</span><span class="p">()</span>
+<span class="w">        </span><span class="n">statusLabel</span><span class="p">.</span><span class="n">text</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="s">&quot;已取消&quot;</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="w">    </span>
+<span class="w">    </span><span class="c1">// MARK: - UI Setup</span>
+<span class="w">    </span><span class="kd">private</span><span class="w"> </span><span class="kd">func</span><span class="w"> </span><span class="nf">setupUI</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="c1">// 配置 UI 组件...</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="p">}</span>
+</pre></div>
+</div>
+</section>
+<hr class="docutils" />
+<section id="api">
+<h2>2.21.5 API 参考<a class="headerlink" href="#api" title="链接到此标题。"></a></h2>
+<section id="dialmanager">
+<h3>2.21.5.1 DialManager 类方法<a class="headerlink" href="#dialmanager" title="链接到此标题。"></a></h3>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>方法</p></th>
+<th class="head"><p>说明</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">openDialFileSystemWithCmdManager:withResult:</span></code></p></td>
+<td><p>打开表盘文件系统（<strong>必须首先调用</strong>）</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">resetDialFileSystemWithCmdManager:withResult:</span></code></p></td>
+<td><p>重置表盘文件系统</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">listFile:</span></code></p></td>
+<td><p>查询文件列表</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">addFile:Content:Result:</span></code></p></td>
+<td><p>添加/传输文件</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">deleteFile:Result:</span></code></p></td>
+<td><p>删除文件</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">deleteDialResourceWithFileModel:Result:</span></code></p></td>
+<td><p>通过文件模型删除</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">repaceFile:Content:Result:</span></code></p></td>
+<td><p>替换文件</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">formatFlash:Result:</span></code></p></td>
+<td><p>格式化外部 Flash</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">updateResourcePath:List:Result:</span></code></p></td>
+<td><p>更新表盘资源包</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">getFatfsFree</span></code></p></td>
+<td><p>获取 FATFS 剩余空间（同步）</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">getFatfsFree:</span></code></p></td>
+<td><p>获取 FATFS 剩余空间（异步）</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">getSizeOfFileName:</span></code></p></td>
+<td><p>获取指定文件大小</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">resetTimeout:</span></code></p></td>
+<td><p>重置超时时间</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="id12">
+<h3>2.21.5.2 JLDialUnitMgr 实例方法<a class="headerlink" href="#id12" title="链接到此标题。"></a></h3>
+<section id="id13">
+<h4>基础管理方法<a class="headerlink" href="#id13" title="链接到此标题。"></a></h4>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>方法</p></th>
+<th class="head"><p>说明</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">initWithManager:completion:</span></code></p></td>
+<td><p>初始化管理器，传入蓝牙管理对象</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">getFileList:count:completion:</span></code></p></td>
+<td><p>获取指定存储类型的文件列表，<code class="docutils literal notranslate"><span class="pre">count</span></code>为请求数量</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">cleanFileList</span></code></p></td>
+<td><p>清空当前文件列表缓存</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">updateFileSources:completion:</span></code></p></td>
+<td><p>将 <code class="docutils literal notranslate"><span class="pre">JLModel_File</span></code> 数组转换为 <code class="docutils literal notranslate"><span class="pre">JLDialSourceModel</span></code> 数组</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="id14">
+<h4>文件操作方法<a class="headerlink" href="#id14" title="链接到此标题。"></a></h4>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>方法</p></th>
+<th class="head"><p>说明</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">updateFileToDevice:Data:FilePath:completion:</span></code></p></td>
+<td><p>传输文件到设备，<code class="docutils literal notranslate"><span class="pre">state</span></code>: 0成功/1传输中/-1失败，<code class="docutils literal notranslate"><span class="pre">progress</span></code>: 0~100</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">deleteFile:getFileList:Completion:</span></code></p></td>
+<td><p>删除单个文件，<code class="docutils literal notranslate"><span class="pre">isGet</span></code>: 删除后是否刷新文件列表</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">deleteFiles:Completion:</span></code></p></td>
+<td><p>批量删除多个文件</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="id15">
+<h4>空间查询方法<a class="headerlink" href="#id15" title="链接到此标题。"></a></h4>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>方法</p></th>
+<th class="head"><p>说明</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">getRemainingSpace:</span></code></p></td>
+<td><p>获取剩余空间（通用方法）</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">getFlashRemainingSpace:</span></code></p></td>
+<td><p>获取 Flash 剩余空间（V1版本，推荐使用）</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="id16">
+<h4>表盘专用方法<a class="headerlink" href="#id16" title="链接到此标题。"></a></h4>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>方法</p></th>
+<th class="head"><p>说明</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">dialGetCurrent:</span></code></p></td>
+<td><p>获取当前正在使用的表盘</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">dialSetCurrent:Completion:</span></code></p></td>
+<td><p><strong>设置当前表盘</strong>，传输后必须调用才能显示</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">dialActiveCustomBackground:Completion:</span></code></p></td>
+<td><p><strong>激活自定义表盘背景</strong>，传输后必须调用才能生效</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">dialResetCustomBackground:</span></code></p></td>
+<td><p>重置为默认背景，取消自定义背景</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">dialGetDial:BackgroundInfo:</span></code></p></td>
+<td><p>获取指定路径的表盘背景信息</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+</section>
+</section>
+<hr class="docutils" />
+<section id="id17">
+<h2>2.21.6 数据模型<a class="headerlink" href="#id17" title="链接到此标题。"></a></h2>
+<section id="dialoperatetype">
+<h3>2.21.6.1 操作类型枚举 (DialOperateType)<a class="headerlink" href="#dialoperatetype" title="链接到此标题。"></a></h3>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>枚举值</p></th>
+<th class="head"><p>说明</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">DialOperateTypeNoSpace</span></code></p></td>
+<td><p>空间不足</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">DialOperateTypeDoing</span></code></p></td>
+<td><p>正在操作</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">DialOperateTypeFail</span></code></p></td>
+<td><p>操作失败</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">DialOperateTypeSuccess</span></code></p></td>
+<td><p>操作成功</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">DialOperateTypeUnnecessary</span></code></p></td>
+<td><p>无需重复打开文件系统</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">DialOperateTypeResetFial</span></code></p></td>
+<td><p>重置文件系统失败</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">DialOperateTypeNormal</span></code></p></td>
+<td><p>文件系统正常</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">DialOperateTypeCmdFail</span></code></p></td>
+<td><p>流程命令执行失败</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="dialupdateresult">
+<h3>2.21.6.2 更新结果枚举 (DialUpdateResult)<a class="headerlink" href="#dialupdateresult" title="链接到此标题。"></a></h3>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>枚举值</p></th>
+<th class="head"><p>说明</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">DialUpdateResultFinished</span></code></p></td>
+<td><p>更新资源完成</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">DialUpdateResultNewest</span></code></p></td>
+<td><p>资源已最新</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">DialUpdateResultInvalid</span></code></p></td>
+<td><p>资源无效</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">DialUpdateResultEmpty</span></code></p></td>
+<td><p>资源为空</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">DialUpdateResultReplace</span></code></p></td>
+<td><p>资源替换</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">DialUpdateResultAdd</span></code></p></td>
+<td><p>资源新增</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">DialUpdateResultNoSpace</span></code></p></td>
+<td><p>空间不足</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">DialUpdateResultZipError</span></code></p></td>
+<td><p>ZIP 资源文件错误</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">DialUpdateResultCompareFail</span></code></p></td>
+<td><p>资源对比失败</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">DialUpdateResultUpdateUfw</span></code></p></td>
+<td><p>更新固件 ufw</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="jldialsourcemodel">
+<h3>2.21.6.3 JLDialSourceModel 属性<a class="headerlink" href="#jldialsourcemodel" title="链接到此标题。"></a></h3>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>属性</p></th>
+<th class="head"><p>类型</p></th>
+<th class="head"><p>说明</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">fileName</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">NSString</span> <span class="pre">*</span></code></p></td>
+<td><p>文件名</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">fileSize</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">uint32_t</span></code></p></td>
+<td><p>文件大小</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">fileClus</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">uint32_t</span></code></p></td>
+<td><p>文件簇号</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">fileType</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">JL_FileType</span></code></p></td>
+<td><p>文件类型</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">isCurrentDial</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">BOOL</span></code></p></td>
+<td><p>是否为当前表盘</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">isCustomBg</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">BOOL</span></code></p></td>
+<td><p>是否为自定义背景</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+</section>
+<hr class="docutils" />
+<section id="id18">
+<h2>2.21.7 注意事项<a class="headerlink" href="#id18" title="链接到此标题。"></a></h2>
+<ol class="arabic simple">
+<li><p><strong>必须先初始化</strong>：在使用任何资源文件功能前，<strong>必须</strong>先调用 <code class="docutils literal notranslate"><span class="pre">openDialFileSystemWithCmdManager:withResult:</span></code> 打开资源文件系统。</p></li>
+<li><p><strong>文件名格式</strong>：资源文件名需要以斜杠开头，如 <code class="docutils literal notranslate"><span class="pre">/WATCH1</span></code>、 <code class="docutils literal notranslate"><span class="pre">/FONT.bin</span></code>，而不是 <code class="docutils literal notranslate"><span class="pre">WATCH1</span></code>。</p></li>
+<li><p><strong>存储位置</strong>：资源文件通常存储在设备的 Flash 中，使用 <code class="docutils literal notranslate"><span class="pre">JL_CardTypeFLASH</span></code> 类型。</p></li>
+<li><p><strong>空间检查</strong>：传输大文件前，建议先检查剩余空间，避免传输过程中空间不足。</p></li>
+<li><p><strong>超时设置</strong>：可通过 <code class="docutils literal notranslate"><span class="pre">resetTimeout:</span></code> 方法设置操作超时时间，默认 10 秒。</p></li>
+<li><p><strong>线程安全</strong>：<code class="docutils literal notranslate"><span class="pre">getFatfsFree</span></code> 同步方法需要在异步线程调用，避免阻塞主线程。</p></li>
+<li><p><strong>文件系统状态</strong>：</p>
+<ul class="simple">
+<li><p>设备连接成功后，资源文件系统可能需要一定时间初始化</p></li>
+<li><p>如果返回 <code class="docutils literal notranslate"><span class="pre">DialOperateTypeUnnecessary</span></code>，表示文件系统已打开，可直接使用</p></li>
+</ul>
+</li>
+<li><p><strong>表盘激活机制</strong>（重要）：</p>
+<ul class="simple">
+<li><p>传输表盘文件后，<strong>必须</strong>调用 <code class="docutils literal notranslate"><span class="pre">dialSetCurrent:</span></code> 设置为当前表盘，否则设备不会显示</p></li>
+<li><p>传输自定义背景后，<strong>必须</strong>调用 <code class="docutils literal notranslate"><span class="pre">dialActiveCustomBackground:</span></code> 激活，否则不会生效</p></li>
+<li><p>仅完成文件传输是不够的，激活步骤不可省略</p></li>
+</ul>
+</li>
+<li><p><strong>资源更新</strong>：</p>
+<ul class="simple">
+<li><p>批量更新资源时，资源包需要是 ZIP 格式</p></li>
+<li><p>更新过程中会对比设备端和包内的资源差异</p></li>
+</ul>
+</li>
+<li><p><strong>与普通文件传输的区别</strong>：</p>
+<ul class="simple">
+<li><p>资源文件传输使用专用的 <code class="docutils literal notranslate"><span class="pre">DialManager</span></code>，不是 <code class="docutils literal notranslate"><span class="pre">JL_FileManager</span></code></p></li>
+<li><p>资源文件系统基于 FATFS，有专门的文件系统管理</p></li>
+<li><p>操作前必须先打开文件系统，普通文件传输不需要</p></li>
+</ul>
+</li>
+<li><p><strong>类名说明</strong>：</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">DialManager</span></code> 和 <code class="docutils literal notranslate"><span class="pre">JLDialUnitMgr</span></code> 虽然类名包含 “Dial”，但支持传输任意类型的资源文件</p></li>
+<li><p>不仅限于表盘，还包括字体、图片、配置文件等</p></li>
+</ul>
+</li>
+<li><p><strong>相关文档</strong>：</p>
+<ul class="simple">
+<li><p>普通文件传输请参考 <a class="reference internal" href="cmd_device_file_transport.html"><span class="std std-doc">普通文件传输</span></a></p></li>
+<li><p>目录浏览请参考 <a class="reference internal" href="../browse_desc.html"><span class="std std-doc">目录浏览模块</span></a></p></li>
+</ul>
+</li>
+</ol>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="页脚">
+        <a href="cmd_device_file_transport.html" class="btn btn-neutral float-left" title="2.20 普通文件传输" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> 上一页</a>
+        <a href="cmd_device_popup.html" class="btn btn-neutral float-right" title="2.22 弹窗逻辑接口使用" accesskey="n" rel="next">下一页 <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; 版权所有 2026, 珠海市杰理科技股份有限公司。
+      <span class="lastupdated">最后更新于 12月 28, 2026.
+      </span></p>
+  </div>
+
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

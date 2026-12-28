@@ -6,7 +6,7 @@
   <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>1. SDK开发包介绍 &mdash; 杰理之家开发文档(IOS) 1.14.0 文档</title>
+  <title>1. SDK开发包介绍 &mdash; 杰理之家开发文档(iOS) 1.16.0 文档</title>
       <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=b86133f3" />
       <link rel="stylesheet" type="text/css" href="../_static/css/theme.css?v=9edc463e" />
       <link rel="stylesheet" type="text/css" href="../_static/graphviz.css?v=4ae1632d" />
@@ -15,7 +15,7 @@
   
       <script src="../_static/jquery.js?v=5d32c60e"></script>
       <script src="../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
-      <script src="../_static/documentation_options.js?v=5f634838"></script>
+      <script src="../_static/documentation_options.js?v=ba97674d"></script>
       <script src="../_static/doctools.js?v=fd6eb6e6"></script>
       <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
       <script src="../_static/translations.js?v=540d3cec"></script>
@@ -23,8 +23,8 @@
     <script src="../_static/js/theme.js"></script>
     <link rel="index" title="索引" href="../genindex.html" />
     <link rel="search" title="搜索" href="../search.html" />
-    <link rel="next" title="测试调试" href="../Other/debug.html" />
-    <link rel="prev" title="6. GATT Over Edr 连接" href="../Development/gatt_over_edr_desc.html" /> 
+    <link rel="next" title="3. 资源处理框架 (JLBmpConvertKit)" href="JLBmpConvertKit.html" />
+    <link rel="prev" title="8. 音视频控制（拍照 / 录像 / 录音）" href="../Development/av_control_desc.html" /> 
 </head>
 
 <body class="wy-body-for-nav"> 
@@ -52,21 +52,50 @@
 </ul>
 <p class="caption" role="heading"><span class="caption-text">开发说明</span></p>
 <ul>
-<li class="toctree-l1"><a class="reference internal" href="../Development/import_desc.html">1.接入流程</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../Development/function.html">2.功能模块说明</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../Development/browse_desc.html">3 目录浏览</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Development/import_desc.html">1. 接入流程</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Development/function/index.html">2.功能模块开发说明</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Development/function/cmd_system_device_info.html">2.1. 设备信息与系统信息</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Development/function/cmd_device_volume.html">2.2. 音量控制功能</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Development/function/cmd_device_media_controller.html">2.3 设备音乐控制</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Development/function/cmd_device_eq.html">2.4 均衡器调试功能</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Development/function/cmd_device_alarm.html">2.5 闹钟功能</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Development/function/cmd_device_linein.html">2.6 外接设备控制功能（LineIn）</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Development/function/cmd_device_fm.html">2.7 FM 控制功能</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Development/function/cmd_device_light.html">2.8 灯光控制功能</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Development/function/cmd_device_id3.html">2.9 ID3 信息控制功能</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Development/function/cmd_device_tws.html">2.10 TWS 耳机功能</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Development/function/cmd_device_soundcard.html">2.11 声卡功能配置</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Development/function/cmd_device_find.html">2.12 查找设备功能</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Development/function/cmd_device_custom.html">2.13 用户自定义命令功能</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Development/function/cmd_device_ota.html">2.14 OTA 升级功能</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Development/function/cmd_device_tips_voice.html">2.15 设备提示音替换</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Development/function/cmd_device_screen.html">2.16 彩屏充电仓功能</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Development/function/cmd_device_spdif.html">2.17 SPDIF/PC 模式</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Development/function/cmd_device_pc_server.html">2.18 PC 从机模式</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Development/function/cmd_device_record.html">2.19 设备录音传输</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Development/function/cmd_device_file_transport.html">2.20 普通文件传输</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Development/function/cmd_device_dial_transport.html">2.21  表盘文件（资源文件）传输</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Development/function/cmd_device_popup.html">2.22 弹窗逻辑接口使用</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Development/function/cmd_device_pid_vid.html">2.23 PID/VID 设备产品图与配置接口</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Development/browse_desc.html">3. 目录浏览</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../Development/translation_desc.html">4. 翻译传输功能使用</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../Development/auracast_desc.html">5. Auracast 设备广播与发射设置交互</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../Development/gatt_over_edr_desc.html">6. GATT Over Edr 连接</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Development/JLStreamTransfer.html">7. 流媒体传输</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Development/av_control_desc.html">8. 音视频控制（拍照 / 录像 / 录音）</a></li>
 </ul>
 <p class="caption" role="heading"><span class="caption-text">工程介绍</span></p>
 <ul class="current">
 <li class="toctree-l1 current"><a class="current reference internal" href="#">1. SDK开发包介绍</a></li>
 <li class="toctree-l1"><a class="reference internal" href="#id1">2. 功能实现参考</a></li>
+<li class="toctree-l1"><a class="reference internal" href="JLBmpConvertKit.html">3. 资源处理框架 (JLBmpConvertKit)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="JLVideoTool.html">4. 图片处理与视频编码工具库 (JLVideoTool)</a></li>
 </ul>
 <p class="caption" role="heading"><span class="caption-text">其他</span></p>
 <ul>
 <li class="toctree-l1"><a class="reference internal" href="../Other/debug.html">测试调试</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Other/faq.html">常见问题（FAQ）</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Other/AccessorySetupKit.html">AccessorySetupKit 接入指南(<span class="xref std std-ref">🌟BETA🌟</span>)</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../Other/version.html">发布记录</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../Other/openSourceCommunity.html">开源社区</a></li>
 </ul>
@@ -77,7 +106,7 @@
 
     <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="移动版导航菜单" >
           <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
-          <a href="../index.html">杰理之家开发文档(IOS)</a>
+          <a href="../index.html">杰理之家开发文档(iOS)</a>
       </nav>
 
       <div class="wy-nav-content">
@@ -98,52 +127,57 @@
 <h1>1. SDK开发包介绍<a class="headerlink" href="#sdk" title="链接到此标题。"></a></h1>
 <p><strong>开发资料文件结构</strong></p>
 <ul class="simple">
-<li><p>code  --- 参考Demo源码存</p></li>
-<li><p>doc   --- 开发文档</p>
-<ul>
-<li><p>JieLi Bluetooth Control SDK Development Instructions (iOS).pdf</p></li>
-<li><p>tws耳机图片规范_V1.0.0.zip</p></li>
-<li><p>杰理开放平台接入说明文档_V1.0.3.pdf</p></li>
-<li><p>设备使用说明规范_V1.0.0.rar</p></li>
-<li><p>音箱图片规范_V1.0.0.rar</p></li>
+<li><p>code  --- 参考 Demo 源码（<cite>Release/Code/JieLi_Home_Demo</cite>）</p></li>
+<li><p>doc   --- 开发文档（<cite>Docs/Documents</cite> 构建产物及离线资料）</p></li>
+<li><p>libs  --- 核心开发库（<cite>Release/Libs</cite>）</p></li>
 </ul>
-</li>
-<li><p>libs  --- 相关库</p></li>
+<p><strong>PiHome 实际打包的核心库（共 8 个 xcframework）：</strong></p>
+<ul class="simple">
+<li><p><strong>JL_BLEKit.xcframework</strong> : 蓝牙功能库</p></li>
+<li><p><strong>JL_OTALib.xcframework</strong> : OTA 升级业务库</p></li>
+<li><p><strong>JL_AdvParse.xcframework</strong> : 杰理蓝牙设备广播包解析业务库</p></li>
+<li><p><strong>JL_HashPair.xcframework</strong> : 设备认证业务库</p></li>
+<li><p><strong>JLLogHelper.xcframework</strong> : 日志打印管理库</p></li>
+<li><p><strong>JLPackageResKit.xcframework</strong> : 设备提示音/资源打包替换业务库</p></li>
+<li><p><strong>JLBmpConvertKit.xcframework</strong> : PNG/GIF 图片转换库
+- 详细使用说明请参考 <a class="reference internal" href="JLBmpConvertKit.html"><span class="doc">3. 资源处理框架 (JLBmpConvertKit)</span></a></p></li>
+<li><p><strong>JLDialUnit.xcframework</strong> : 屏幕/表盘操作库</p></li>
 </ul>
-<blockquote>
-<div><ul class="simple">
-<li><p><strong>JL_BLEKit.framework</strong> : 蓝牙功能库</p></li>
-<li><p><strong>JL_OTALib.framework</strong> : OTA升级业务库</p></li>
-<li><p><strong>JL_AdvParse.framework</strong> : 杰理蓝牙设备广播包解析业务库</p></li>
-<li><p><strong>JL_HashPair.framework</strong> ： 设备认证业务库</p></li>
-<li><p><strong>JLLogHelper.framework</strong> :日志打印管理库</p></li>
+<p><strong>依赖库（随 JLBmpConvertKit 一并导入，位于 `JL_BLEKit/` 子模块根目录）：</strong></p>
+<ul class="simple">
+<li><p><strong>IMGKit.xcframework</strong> : JLBmpConvertKit 依赖的图片编解码库</p></li>
+<li><p><strong>libpng.xcframework</strong> : PNG 处理库</p></li>
+<li><p>系统库 <strong>libz.tbd</strong></p></li>
 </ul>
-</div></blockquote>
 <p><strong>可选配置库：</strong></p>
 <ul class="simple">
-<li><p><strong>JLPackageResKit.framework</strong>: 设备提示音/资源打包替换业务库</p></li>
-<li><p><strong>JLBmpConvertKit.framework</strong> : PNG/GIF图片转换库</p></li>
-<li><p><strong>JLDialUnit.framework</strong> ：屏幕/表盘操作库</p></li>
+<li><p><strong>JLVideoTool.xcframework</strong> : APP 侧图片/视频处理工具库（JPEG 编码与解分离、JPEG→H264 转码、视频解码、流式预览、ANI/AVI/GIF 转换等）
+- PiHome 默认不内置；接入流媒体时按需引入
+- 详细使用说明请参考 <a class="reference internal" href="JLVideoTool.html"><span class="doc">4. 图片处理与视频编码工具库 (JLVideoTool)</span></a></p></li>
 </ul>
 </section>
 <section id="id1">
 <h1>2. 功能实现参考<a class="headerlink" href="#id1" title="链接到此标题。"></a></h1>
 <p>请查看当前文档。</p>
+<div class="admonition warning" id="beta-warning">
+<p class="admonition-title">警告</p>
+<p>警告：所有带(🌟BETA🌟)的版本功能，不建议在生产环境中使用。</p>
+</div>
 </section>
 
 
            </div>
           </div>
           <footer><div class="rst-footer-buttons" role="navigation" aria-label="页脚">
-        <a href="../Development/gatt_over_edr_desc.html" class="btn btn-neutral float-left" title="6. GATT Over Edr 连接" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> 上一页</a>
-        <a href="../Other/debug.html" class="btn btn-neutral float-right" title="测试调试" accesskey="n" rel="next">下一页 <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+        <a href="../Development/av_control_desc.html" class="btn btn-neutral float-left" title="8. 音视频控制（拍照 / 录像 / 录音）" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> 上一页</a>
+        <a href="JLBmpConvertKit.html" class="btn btn-neutral float-right" title="3. 资源处理框架 (JLBmpConvertKit)" accesskey="n" rel="next">下一页 <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
     </div>
 
   <hr/>
 
   <div role="contentinfo">
-    <p>&#169; 版权所有 2024, 珠海市杰理科技股份有限公司。
-      <span class="lastupdated">最后更新于 1月 27, 2026.
+    <p>&#169; 版权所有 2026, 珠海市杰理科技股份有限公司。
+      <span class="lastupdated">最后更新于 12月 28, 2026.
       </span></p>
   </div>
 

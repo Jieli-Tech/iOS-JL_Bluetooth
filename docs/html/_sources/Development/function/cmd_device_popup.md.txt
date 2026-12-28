@@ -1,0 +1,1163 @@
+# 2.22 弹窗逻辑接口使用
+> 本章基于 JL_BLEKit（含 JL_AdvParse 广播解析库）的公开接口，介绍设备弹窗逻辑所需的数据、状态与回调接口。弹窗 UI 由接入方自行实现，本章描述库为弹窗逻辑提供的数据模型、解析接口、通知回调与使用流程。
+---
+
+## 2.22.1 接口概述
+
+### 2.22.1.1 JL_EntityM — 弹窗数据载体
+
+```objectivec
+// JL_BLEKit/JL_BLEKit/JL_EntityM.h
+#import <JL_BLEKit/JL_BLEKit.h>
+
+typedef NS_ENUM(NSInteger, JL_EntityM_Status) {
+    JL_EntityM_StatusBleOFF         = 0,   // BLE蓝牙未开启
+    JL_EntityM_StatusConnectFail    = 1,   // BLE连接失败
+    JL_EntityM_StatusConnecting     = 2,   // BLE正在连接
+    JL_EntityM_StatusConnectRepeat  = 3,   // BLE重复连接
+    JL_EntityM_StatusConnectTimeout = 4,   // BLE连接超时
+    JL_EntityM_StatusConnectRefuse  = 5,   // BLE被拒绝
+    JL_EntityM_StatusPairFail       = 6,   // 配对失败
+    JL_EntityM_StatusPairTimeout    = 7,   // 配对超时
+    JL_EntityM_StatusPaired         = 8,   // 已配对
+    JL_EntityM_StatusMasterChanging = 9,   // 正在主从切换
+    JL_EntityM_StatusDisconnectOk   = 10,  // 已断开成功
+    JL_EntityM_StatusNull           = 11,  // Entity为空
+};
+
+typedef NS_ENUM(NSUInteger, JLEntityConnectType) {
+    JLEntityConnectTypeBLE = 0,   // BLE 通讯
+    JLEntityConnectTypeSPP = 1,   // SPP 通讯
+    JLEntityConnectTypeATT = 2,   // GATT Over BR/EDR
+};
+
+typedef NS_ENUM(NSInteger, JL_DeviceType) {  // 定义于 JLAdvParse.h
+    JL_DeviceTypeSoundBox    = 0,   // AI音箱
+    JL_DeviceTypeChargingBin = 1,   // 充电仓
+    JL_DeviceTypeTWS         = 2,   // TWS耳机
+    JL_DeviceTypeHeadset     = 3,   // 普通耳机
+    JL_DeviceTypeSoundCard   = 4,   // 声卡
+    JL_DeviceTypeWatch       = 5,   // 手表
+    JL_DeviceTypeDongle      = 6,   // Dongle
+    JL_DeviceTypeTradition   = -1,  // 传统设备
+};
+
+@interface JL_EntityM : NSObject<NSCopying>
+
+/// 命令中心（连接后可用）
+@property(nonatomic,strong) JL_ManagerM *mCmdManager;
+/// BLE外设
+@property(nonatomic,readonly,copy) CBPeripheral *_Nullable mPeripheral;
+/// 设备名称
+@property(readonly,copy,nonatomic) NSString *mItem;
+/// 设备类型（见 JL_DeviceType）
+@property(assign,nonatomic) JL_DeviceType mType;
+/// 设备认证码
+@property(nonatomic,copy) NSData *_Nullable mAuthKey;
+/// 是否已认证
+@property(assign,nonatomic) BOOL mIsAuth;
+/// 是否需要OTA
+@property(assign,nonatomic) BOOL mBLE_NEED_OTA;
+
+/* --- 电量与充电状态（弹窗展示核心字段） --- */
+@property(assign,nonatomic) uint8_t mPower;       // 整体电量
+@property(assign,nonatomic) uint8_t mPower_L;     // 左耳电量
+@property(assign,nonatomic) uint8_t mPower_R;     // 右耳电量
+@property(assign,nonatomic) uint8_t mPower_C;     // 充电仓电量
+@property(assign,nonatomic) BOOL isCharging;      // 是否充电中
+@property(assign,nonatomic) BOOL isCharging_L;    // 左耳充电中
+@property(assign,nonatomic) BOOL isCharging_R;    // 右耳充电中
+@property(assign,nonatomic) BOOL isCharging_C;    // 充电仓充电中
+
+/* --- 广播信息字段 --- */
+@property(strong,nonatomic) NSString *mUID;       // 厂商唯一标识
+@property(strong,nonatomic) NSString *mPID;       // 产品唯一标识
+@property(strong,nonatomic) NSString *mEdr;       // 经典蓝牙地址
+@property(assign,nonatomic) uint8_t mSeq;         // 开机序列号（区分是否同一次开机）
+@property(assign,nonatomic) uint8_t mChipType;    // 芯片类型 0:690x 1:692x 2:693x
+@property(assign,nonatomic) uint8_t mProtocolType;// 协议版本（3 = PTLVersion 挂脖耳机）
+@property(assign,nonatomic) JLEntityConnectType mConnectWay;  // 连接方式
+
+/* --- 弹窗场景（核心路由字段） --- */
+@property(assign,nonatomic) int8_t mScene;
+
+/* --- 充电仓 / LE Audio 扩展 --- */
+@property(assign,nonatomic) BOOL mIsSupportChargeBin;
+@property(assign,nonatomic) BOOL mIsSupportLeAudio;
+@property(assign,nonatomic) BOOL mLeAudioConnected;
+@property(assign,nonatomic) BOOL mLeAudioIsReUseRCSPAddr;
+
+@end
+```
+
+#### mScene 字段语义（弹窗逻辑核心）
+
+`mScene` 由设备广播包携带，经库解析后写入 `JL_EntityM`。接入方弹窗视图应以 `mScene` 为路由依据：
+
+```objectivec
+/**
+ 0x00 - dismiss 不显示弹窗
+ 0x01 - unconnected 经典蓝牙未连接
+    iOS : 不显示电量，请手动连接XXX
+    Android：不显示电量，显示连接按钮
+ 0x02 - connected 经典蓝牙已连接
+    iOS：判断已连接的经典蓝牙名是否一致，若未连接或蓝牙名不一致，
+         显示"设备已被占用"。若一致，显示电量等信息。
+    Android：判断已连接的经典蓝牙Mac是否一致，若未连接或蓝牙Mac不一致，
+             显示"设备已被占用"。若一致，显示电量等信息。
+ 0x03 - connecting 设备正在自动回连
+    Android 和 iOS 显示"设备正在自动回连"
+ 0x04 - connectionless 设备不可连接（需要按下配对按键）
+    Android 和 iOS 显示配对操作方式
+ */
+```
+
+---
+
+### 2.22.1.2 JLAdvParse — 广播包解析接口
+
+```objectivec
+// JL_BLEKit/JL_AdvParse/JLAdvParse.h
+#import <JL_AdvParse/JL_AdvParse.h>
+
+@interface JLAdvParse : NSObject
+
+/// 打印当前SDK的版本
++ (void)sdkVersion;
+
+/// 解析设备广播包内容
+/// @param key 过滤码(只针对传统设备生效，默认填空即可)
+/// @param advertData 蓝牙广播字典
+/// @return 解析后的设备信息字典
++ (NSDictionary *)bluetoothAdvParse:(NSData *_Nullable)key
+                            AdvData:(NSDictionary *_Nonnull)advertData;
+
+/// 解析蓝牙广播包
+/// @param advertData 蓝牙广播报字典
+/// @param rssi 蓝牙信号强度
+/// @return 解析后的设备信息字典
++ (NSDictionary *)bluetoothAdvData:(NSDictionary *)advertData
+                              RSSI:(NSNumber *)rssi;
+
+#pragma mark - 回连广播包信息
+/// 获取广播包 kCBAdvDataManufacturerData 里面 'JLOTA' 标识的蓝牙地址
+/// @param kCBAdvDataManufacturerData 广播包
++ (NSString *_Nullable)otaBleMacAddressFromCBAdvDataManufacturerData:(NSData *)kCBAdvDataManufacturerData;
+
+/// 判断当前蓝牙地址是否等于广播包 kCBAdvDataManufacturerData 里面的蓝牙地址
+/// @param otaBleMacAddress ota升级中设备的蓝牙地址
+/// @param kCBAdvDataManufacturerData 广播包
++ (Boolean)otaBleMacAddress:(NSString *)otaBleMacAddress
+isEqualToCBAdvDataManufacturerData:(NSData *)kCBAdvDataManufacturerData;
+
+@end
+```
+
+**参数与返回值说明**：
+
+| 接口 | 参数 | 返回值 |
+|------|------|--------|
+| `bluetoothAdvParse:AdvData:` | `key`：过滤码（仅传统设备生效，通常传 `nil`）；`advertData`：CoreBluetooth 回调的 `CBAdvertisementData*` 字典 | 设备信息字典，包含 UID/PID/类型/电量/EDR 地址等 |
+| `bluetoothAdvData:RSSI:` | `advertData`：广播字典；`rssi`：信号强度 | 同上的设备信息字典（附带 RSSI 相关解析） |
+| `otaBleMacAddressFromCBAdvDataManufacturerData:` | `kCBAdvDataManufacturerData`：厂商数据段 | OTA 设备的蓝牙地址字符串，无则返回 `nil` |
+| `otaBleMacAddress:isEqualToCBAdvDataManufacturerData:` | 待比对地址 + 厂商数据段 | `YES` 表示一致 |
+
+---
+
+### 2.22.1.3 设备广播解析模型
+
+`JL_AdvParse` 框架为各设备类型提供专用解析模型，公共头文件通过 `JL_AdvParse.h` 统一导出：
+
+```objectivec
+// JL_BLEKit/JL_AdvParse/JL_AdvParse.h
+#import <JL_AdvParse/JLAdvParse.h>
+#import <JL_AdvParse/JLDevicesAdv.h>
+#import <JL_AdvParse/JLTwsAdv.h>
+#import <JL_AdvParse/JLSoundBoxAdv.h>
+#import <JL_AdvParse/JLSoundCardAdv.h>
+#import <JL_AdvParse/JLChargingBoxAdv.h>
+#import <JL_AdvParse/JLEarphoneAdv.h>
+#import <JL_AdvParse/JLWatchAdv.h>
+#import <JL_AdvParse/JLOtaAdv.h>
+```
+
+#### 模型继承关系
+
+```
+JLDevicesAdv（基类）
+ ├── JLTwsAdv（TWS 耳机）
+ │    ├── JLSoundBoxAdv（AI 音箱）
+ │    └── JLSoundCardAdv（声卡）
+ ├── JLChargingBoxAdv（充电仓）
+ ├── JLEarphoneAdv（普通耳机）
+ └── JLWatchAdv（手表）
+```
+
+#### 各模型关键属性（与弹窗逻辑相关的字段）
+
+**JLDevicesAdv（基类）**
+
+| 属性 | 类型 | 说明 |
+|------|------|------|
+| `uid` | `uint16_t` | 客户唯一标识 |
+| `pid` | `uint16_t` | 产品唯一标识 |
+| `type` | `JL_DeviceType` | 设备类型 |
+| `version` | `uint8_t` | 协议版本 |
+
+> **设备类型枚举（V1.15.0 起）**：`JL_DeviceType` 新增 `Dongle` 与 `AI眼镜` 两类，
+> 广播包类型枚举 `JL_AdvType` 与之对应（含新增的 `JL_AdvTypeAIGlasses = 7`）。
+> 业务侧按 `type` 分发弹窗样式时，需要为新增类型补分支，否则会落到默认样式。
+
+```objectivec
+typedef NS_ENUM(NSInteger, JL_DeviceType) {
+    JL_DeviceTypeSoundBox    = 0,   // AI 音箱
+    JL_DeviceTypeChargingBin = 1,   // 充电仓
+    JL_DeviceTypeTWS         = 2,   // TWS 耳机
+    JL_DeviceTypeHeadset     = 3,   // 普通耳机
+    JL_DeviceTypeSoundCard   = 4,   // 声卡
+    JL_DeviceTypeWatch       = 5,   // 手表
+    JL_DeviceTypeDongle      = 6,   // Dongle
+    JL_DeviceTypeAIGlasses   = 7,   // AI 眼镜
+    JL_DeviceTypeTradition   = -1,  // 传统设备
+};
+```
+
+构造方法：`- (instancetype)initWithData:(NSData *)data;`  
+静态工厂：`+ (JLDevicesAdv *_Nullable)advertDataToModel:(NSData *)basicData;`、`+ (JLDevicesAdv *_Nullable)advertDataHexStrToModel:(NSString *)basicHexStr;`
+
+**JLTwsAdv（TWS 耳机）**
+
+| 属性 | 类型 | 说明 |
+|------|------|------|
+| `edrAddr` | `NSString` | 经典蓝牙地址 |
+| `status` | `uint8_t` | 耳机状态（0x00~0x04，与 `mScene` 同语义） |
+| `batteryLeft/Right/Box` | `uint8_t` | 左/右/仓电量 |
+| `isChargingLeft/Right/Box` | `BOOL` | 左/右/仓充电状态 |
+| `seq` | `uint8_t` | 开机序列号 |
+| `bleEnable` | `BOOL` | BLE 连接属性（V1） |
+| `connectWay` | `uint8_t` | 连接方式 0x00 BLE / 0x01 SPP / 0x02 GATT over BR/EDR（V2） |
+| `supportLeAudio` / `leAudioConnectedStatus` | `BOOL` | LE Audio 支持/连接状态（V4+） |
+| `protocolVersion` | `uint8_t` | 协议版本号 |
+
+**JLChargingBoxAdv（充电仓）**
+
+| 属性 | 类型 | 说明 |
+|------|------|------|
+| `edrAddr` | `NSString` | 经典蓝牙地址 |
+| `isParied` / `isOpen` | `BOOL` | 是否已配对 / 是否开盖 |
+| `status` | `uint8_t` | 0x00~0x04 弹窗场景 |
+| `batteryLeft/Right/Box` | `uint8_t` | 电量 |
+| `isChargingLeft/Right/Box` | `BOOL` | 充电状态 |
+| `seq` | `uint8_t` | 开机序列号 |
+| `mode` | `uint8_t` | 0x00 充电模式 / 0x01 发射模式 |
+
+**JLEarphoneAdv（普通耳机）**
+
+| 属性 | 类型 | 说明 |
+|------|------|------|
+| `batteryLeft/Right` | `uint8_t` | 左右耳电量 |
+| `isChargingLeft/Right` | `BOOL` | 充电状态 |
+| `isParied` / `isMaster` / `enableConnect` | `BOOL` | 配对 / 主机 / 可连接 |
+| `status` | `uint8_t` | 0x00~0x04 弹窗场景 |
+
+**JLWatchAdv（手表）**
+
+| 属性 | 类型 | 说明 |
+|------|------|------|
+| `edrAddr` | `NSString` | 经典蓝牙地址 |
+| `connectWay` | `int8_t` | 0x00 ble / 0x01 spp |
+| `connectState` | `int8_t` | 0x00 经典蓝牙未连接 / 0x01 已连接 / 0x02 回连中 / 0x03 不可连接（需手动配对） |
+| `priorityConnection` | `BOOL` | 是否需要先连上 BLE |
+
+**JLSoundBoxAdv / JLSoundCardAdv**：继承 `JLTwsAdv`，额外提供 `battery`（整体电量）。
+
+> 解析模型中的 `status` / `connectState` 字段与 `JL_EntityM.mScene` 语义一致，是弹窗场景值的直接数据来源。
+
+---
+
+### 2.22.1.4 JL_BLEMultiple — 扫描与连接管理
+
+```objectivec
+// JL_BLEKit/JL_BLEKit/JL_BLEMultiple.h
+
+@interface JL_BLEMultiple : NSObject
+
+/// 过滤码
+@property (strong, nonatomic) NSData *_Nullable filterKey;
+/// 是否【开启过滤】
+@property (assign, nonatomic) BOOL BLE_FILTER_ENABLE;
+/// 设备认证码
+@property (copy, nonatomic) NSData *_Nullable authKey;
+/// 是否【开启认证】
+@property (assign, nonatomic) BOOL authEnable;
+/// 连接超时时间
+@property (assign, nonatomic) int BLE_TIMEOUT;
+/// 是否有设备正在连接
+@property (assign, nonatomic) BOOL BLE_IS_CONNECTING;
+/// 当前蓝牙状态
+@property (assign, nonatomic) CBManagerState bleManagerState;
+/// 发现的设备列表
+@property (strong, nonatomic) NSMutableArray<JL_EntityM *> *blePeripheralArr;
+/// 已连接的设备列表
+@property (strong, nonatomic) NSMutableArray<JL_EntityM *> *bleConnectedArr;
+
+/// 开始搜索
+- (void)scanStart;
+/// 继续搜索
+- (void)scanContinue;
+/// 停止搜索
+- (void)scanStop;
+
+/// 通过UUID生成Entity
+- (JL_EntityM *_Nullable)makeEntityWithUUID:(NSString *)uuid;
+
+/// 连接设备
+/// @param entity 蓝牙设备类
+/// @param result 连接结果回调（JL_EntityM_Status）
+- (void)connectEntity:(JL_EntityM *)entity Result:(JL_EntityM_STATUS_BK)result;
+
+/// 根据设备 ADV 广播报中的 Mac 连接设备
+- (void)connectEntityWithAdvMac:(NSString *)advMac Result:(JL_EntityM_STATUS_BK)result;
+
+/// 根据设备Mac去回连
+- (void)connectEntityForMac:(NSString *)mac Result:(JL_EntityM_STATUS_BK)result;
+
+/// 断开连接
+- (void)disconnectEntity:(JL_EntityM *)entity Result:(JL_EntityM_STATUS_BK)result;
+
+/// 返回经典蓝牙信息
+/// @return @{@"ADDRESS":@"7c9a1da7330e", @"TYPE":@"BluetoothA2DPOutput", @"NAME":@"earphone"}
++ (NSDictionary *)outputEdrInfo;
+
+/// 返回经典蓝牙edr列表
++ (NSArray<NSString *> *)outputEdrList;
+
+/// 获取当前正在连接的entity
+- (JL_EntityM *_Nullable)connectingEntity;
+
+@end
+```
+
+---
+
+### 2.22.1.5 JL_TwsManager — 耳机广播数据
+
+连接成功后，库通过耳机广播通知持续推送电量等实时数据，用于弹窗内容刷新：
+
+```objectivec
+// JL_BLEKit/JL_BLEKit/AudioDevices/JL_TwsManager/JL_TwsManager.h
+
+/// 设备广播通知(耳机)
+/// 通知 object 为 NSDictionary，键如下：
+/// @{@"JLID":  杰理ID,
+///   @"UID":   厂商ID,
+///   @"PID":   产品ID,
+///   @"EDR":   经典蓝牙地址,
+///   @"SCENE": 场景值,
+///   @"ISCHARGING_L": 左耳充电中,
+///   @"ISCHARGING_R": 右耳充电中,
+///   @"ISCHARGING_C": 充电仓充电中,
+///   @"POWER_L": 左耳电量,
+///   @"POWER_R": 右耳电量,
+///   @"POWER_C": 充电仓电量,
+///   @"CHIP_TYPE": 芯片类型,
+///   @"PROTOCOL_TYPE": 协议类型,
+///   @"SEQ": 开机序列号};
+extern NSString *kJL_MANAGER_HEADSET_ADV;
+
+/// 关闭或开启设备广播(耳机)
+/// @param enable 使能位
+- (void)cmdHeadsetAdvEnable:(BOOL)enable;
+
+/// 耳机广播通知的通用键（JL_ManagerM.h）
+extern NSString *kJL_MANAGER_KEY_UUID;    // 当前设备的UUID
+extern NSString *kJL_MANAGER_KEY_OBJECT;  // 外抛的对象
+```
+
+> 接入方可订阅 `kJL_MANAGER_HEADSET_ADV` 通知，在主线程中刷新弹窗内的电量/充电状态展示。
+
+---
+
+### 2.22.1.6 库通知列表
+
+| 通知常量 | 触发时机 | 弹窗逻辑用途 |
+|----------|----------|--------------|
+| `kJL_BLE_M_FOUND` | 发现设备 | 弹窗数据来源（携带 `JL_EntityM`） |
+| `kJL_BLE_M_FOUND_SINGLE` | 发现单个设备 | 弹窗数据来源（单设备场景） |
+| `kJL_BLE_M_ENTITY_CONNECTED` | 连接有更新 | 连接成功后刷新弹窗状态 |
+| `kJL_BLE_M_ENTITY_DISCONNECTED` | 断开连接 | 关闭弹窗 |
+| `kJL_BLE_M_OFF` | BLE 关闭 | 关闭弹窗 |
+| `kJL_BLE_M_ON` | BLE 开启 | 恢复扫描 |
+| `kJL_BLE_M_EDR_CHANGE` | 经典蓝牙输出通道变化 | 刷新 EDR 占用判断 |
+| `kJL_MANAGER_HEADSET_ADV` | 耳机广播数据 | 实时刷新电量/充电状态 |
+
+---
+
+## 2.22.2 接口使用指南
+
+### 2.22.2.1 弹窗数据链路
+
+```
+BLE 扫描发现设备
+    │  kJL_BLE_M_FOUND（携带 JL_EntityM）
+    ▼
+JL_EntityM（库自动填充 mScene / 电量 / EDR 等字段）
+    │
+    ├─ 若需自行解析原始广播：调用 [JLAdvParse bluetoothAdvParse:AdvData:]
+    │   └─ 或用各设备模型解析：[JLTwsAdv advertDataToModel:...]
+    ▼
+接入方弹窗视图读取 entity.mScene 路由展示：
+    0x00 → 不弹窗
+    0x01 → 提示手动连接经典蓝牙
+    0x02 → 判断 EDR 占用 → 显示电量
+    0x03 → 显示"设备正在自动回连"
+    0x04 → 显示配对操作引导
+    │
+    ▼
+用户点击按钮 → [bleMultiple connectEntity:Result:] → 状态回调
+    │
+    ▼
+连接成功 → 订阅 kJL_MANAGER_HEADSET_ADV → 实时刷新电量
+```
+
+### 2.22.2.2 mScene 场景值与弹窗行为对照
+
+| mScene | 场景名 | iOS 推荐行为 | Android 参考行为 |
+|--------|--------|--------------|------------------|
+| `0x00` | dismiss | 不显示弹窗 | 不显示弹窗 |
+| `0x01` | unconnected | 不显示电量，提示用户手动连接经典蓝牙 | 不显示电量，显示"连接"按钮 |
+| `0x02` | connected | 比对已连接经典蓝牙**名称**：未连接或名称不一致 → "设备已被占用"；一致 → 显示电量等信息 | 比对已连接经典蓝牙 **Mac**：未连接或 Mac 不一致 → "设备已被占用"；一致 → 显示电量 |
+| `0x03` | connecting | 显示"设备正在自动回连" | 显示"设备正在自动回连" |
+| `0x04` | connectionless | 显示配对操作方式（需按配对键） | 显示配对操作方式 |
+
+### 2.22.2.3 扫描与发现流程
+
+1. 创建 `JL_BLEMultiple` 实例（或复用 SDK 单例持有的实例），按需设置 `filterKey` / `authKey` / `BLE_FILTER_ENABLE` / `authEnable` / `BLE_TIMEOUT`。
+2. 调用 `[bleMultiple scanStart]` 开始扫描。
+3. 监听 `kJL_BLE_M_FOUND` 通知，从 `note.object` 取 `JL_EntityM`。
+4. 读取 `entity.mScene`：
+   - `0x00`：忽略，不弹窗。
+   - 其他值：按 2.22.2.2 节 路由弹窗内容。
+5. 弹窗展示期间持续接收广播刷新：每次 `kJL_BLE_M_FOUND` 到达，用新 `JL_EntityM` 更新弹窗内的电量/充电状态，并重置超时计时。
+
+### 2.22.2.4 连接流程
+
+用户点击弹窗按钮后的标准连接流程：
+
+1. 检查蓝牙状态：`bleMultiple.bleManagerState == CBManagerStatePoweredOff` 时直接提示并返回。
+2. 检查连接方式 `entity.mConnectWay`：
+   - `JLEntityConnectTypeATT`（GATT over BR/EDR）：引导用户先到系统设置完成经典蓝牙配对，再发起连接。
+3. 调用 `[bleMultiple connectEntity:entity Result:^(JL_EntityM_Status status){...}]`。
+4. 在回调中处理 `JL_EntityM_Status`：
+   - `JL_EntityM_StatusPaired`（8）：连接成功，关闭弹窗、订阅耳机广播。
+   - `JL_EntityM_StatusMasterChanging`（9）：正在主从切换，等待即可。
+   - `JL_EntityM_StatusConnectTimeout`（4）/ `ConnectRefuse`（5）/ `PairFail`（6）/ `PairTimeout`（7）：提示失败原因。
+   - `JL_EntityM_StatusBleOFF`（0）：提示开启蓝牙。
+5. 连接成功后建议停止扫描（`scanStop`），避免持续收到广播包干扰弹窗状态。
+
+### 2.22.2.5 电量实时刷新流程
+
+1. 连接成功（`JL_EntityM_StatusPaired`）后订阅 `kJL_MANAGER_HEADSET_ADV` 通知。
+2. 通知回调中，先用 `kJL_MANAGER_KEY_UUID` 比对当前设备 UUID（多设备连接时避免串数据），再用 `kJL_MANAGER_KEY_OBJECT` 取出字典。
+3. 从字典读取 `POWER_L` / `POWER_R` / `POWER_C` / `ISCHARGING_*` 字段，在主线程刷新弹窗 UI。
+4. 若需控制设备是否持续上报广播，可调用 `[twsManager cmdHeadsetAdvEnable:YES/NO]`。
+
+---
+
+## 2.22.3 示例代码
+
+> 以下示例仅使用 JL_BLEKit / JL_AdvParse 库公开接口。弹窗视图类为接入方实现，示例中以 `MyAlertView` 代指。
+
+### 2.22.3.1 示例一：解析广播包并驱动弹窗展示
+
+```objectivec
+#import <JL_BLEKit/JL_BLEKit.h>
+#import <JL_AdvParse/JL_AdvParse.h>
+
+@interface MyAlertManager : NSObject
+@property (nonatomic, strong) JL_BLEMultiple *bleMultiple;
+@end
+
+@implementation MyAlertManager
+
+- (instancetype)init {
+    self = [super init];
+    if (self) {
+        _bleMultiple = [[JL_BLEMultiple alloc] init];
+        _bleMultiple.BLE_FILTER_ENABLE = YES;
+        _bleMultiple.filterKey = nil;           // 默认过滤码，按需配置
+        _bleMultiple.BLE_TIMEOUT = 10;          // 连接超时10秒
+
+        // 监听设备发现
+        [JL_Tools add:kJL_BLE_M_FOUND action:@selector(onDeviceFound:) Own:self];
+        // 监听断开
+        [JL_Tools add:kJL_BLE_M_ENTITY_DISCONNECTED action:@selector(onDeviceDisconnected:) Own:self];
+        // 监听BLE关闭
+        [JL_Tools add:kJL_BLE_M_OFF action:@selector(onBleOff:) Own:self];
+    }
+    return self;
+}
+
+- (void)startScan {
+    [_bleMultiple scanStart];
+}
+
+- (void)onDeviceFound:(NSNotification *)note {
+    JL_EntityM *entity = note.object;
+    if (entity == nil) return;
+
+    // 方式一：直接使用库已填充的实体
+    [self routeAlertByScene:entity];
+
+    // 方式二（可选）：自行用 JLAdvParse 解析原始广播做校验/过滤
+    // NSDictionary *advDict = note.userInfo;  // 原始广播字典
+    // NSDictionary *parsed = [JLAdvParse bluetoothAdvParse:nil AdvData:advDict];
+    // NSLog(@"parsed: %@", parsed);
+}
+
+- (void)routeAlertByScene:(JL_EntityM *)entity {
+    switch (entity.mScene) {
+        case 0x00:   // dismiss
+            [MyAlertView dismissForEntity:entity];
+            break;
+        case 0x01:   // unconnected：经典蓝牙未连接
+            [MyAlertView showManualConnectTip:entity];   // iOS：提示手动连接，不显示电量
+            break;
+        case 0x02: { // connected：经典蓝牙已连接
+            // iOS 按设备名比对，Android 按 Mac 比对
+            NSDictionary *edrInfo = [JL_BLEMultiple outputEdrInfo];
+            NSString *currentEdr = edrInfo[@"ADDRESS"];
+            if ([entity.mEdr isEqualToString:currentEdr]) {
+                [MyAlertView showBatteryInfo:entity];     // EDR 一致：显示电量
+            } else {
+                [MyAlertView showOccupiedTip:entity];     // 不一致："设备已被占用"
+            }
+            break;
+        }
+        case 0x03:   // connecting：设备正在自动回连
+            [MyAlertView showRelinkingTip:entity];
+            break;
+        case 0x04:   // connectionless：设备不可连接，需按配对键
+            [MyAlertView showPairGuide:entity];
+            break;
+        default:
+            break;
+    }
+}
+
+- (void)onDeviceDisconnected:(NSNotification *)note {
+    [MyAlertView dismiss];
+}
+
+- (void)onBleOff:(NSNotification *)note {
+    [MyAlertView dismiss];
+}
+
+@end
+```
+
+### 2.22.3.2 示例二：弹窗按钮触发连接并处理结果
+
+```objectivec
+- (void)onConnectButtonTappedForEntity:(JL_EntityM *)entity {
+    // 1. 蓝牙状态检查
+    if (_bleMultiple.bleManagerState != CBManagerStatePoweredOn) {
+        [MyAlertView showText:@"请先开启蓝牙"];
+        return;
+    }
+
+    // 2. ATT 连接方式特殊处理（GATT over BR/EDR）
+    if (entity.mConnectWay == JLEntityConnectTypeATT) {
+        [MyAlertView showAttGuide];   // 引导去系统设置配对经典蓝牙
+        return;
+    }
+
+    // 3. 发起连接
+    __weak typeof(self) weakSelf = self;
+    [_bleMultiple connectEntity:entity Result:^(JL_EntityM_Status status) {
+        dispatch_async(dispatch_get_main_queue(), ^{
+            [weakSelf handleConnectStatus:status entity:entity];
+        });
+    }];
+}
+
+- (void)handleConnectStatus:(JL_EntityM_Status)status entity:(JL_EntityM *)entity {
+    switch (status) {
+        case JL_EntityM_StatusPaired: {
+            // 连接成功：停止扫描、关闭弹窗、订阅电量广播
+            [_bleMultiple scanStop];
+            [MyAlertView dismiss];
+            [MyAlertView showConnected:entity];
+            // 订阅耳机广播见 3.3 节
+            break;
+        }
+        case JL_EntityM_StatusMasterChanging:
+            // 主从切换中，保持弹窗，等待完成
+            [MyAlertView showRelinkingTip:entity];
+            break;
+        case JL_EntityM_StatusConnectTimeout:
+            [MyAlertView showText:@"连接超时"];
+            break;
+        case JL_EntityM_StatusConnectRefuse:
+            [MyAlertView showText:@"设备拒绝连接"];
+            break;
+        case JL_EntityM_StatusPairFail:
+        case JL_EntityM_StatusPairTimeout:
+            [MyAlertView showText:@"配对失败"];
+            break;
+        case JL_EntityM_StatusBleOFF:
+            [MyAlertView showText:@"蓝牙已关闭"];
+            break;
+        default:
+            [MyAlertView dismiss];
+            break;
+    }
+}
+```
+
+### 2.22.3.3 示例三：连接成功后订阅耳机广播刷新电量
+
+```objectivec
+- (void)subscribeHeadsetAdv {
+    [JL_Tools add:kJL_MANAGER_HEADSET_ADV action:@selector(onHeadsetAdv:) Own:self];
+}
+
+- (void)onHeadsetAdv:(NSNotification *)note {
+    NSDictionary *info = note.object;
+
+    // 多设备场景：校验 UUID 属于当前弹窗设备
+    NSString *uuid = info[kJL_MANAGER_KEY_UUID];
+    if (![uuid isEqualToString:_bleMultiple.connectingEntity.mPeripheral.identifier.UUIDString]) {
+        return;
+    }
+
+    NSDictionary *dict = info[kJL_MANAGER_KEY_OBJECT];
+    if (dict == nil) return;
+
+    dispatch_async(dispatch_get_main_queue(), ^{
+        uint8_t powerL  = [dict[@"POWER_L"] unsignedCharValue];
+        uint8_t powerR  = [dict[@"POWER_R"] unsignedCharValue];
+        uint8_t powerC  = [dict[@"POWER_C"] unsignedCharValue];
+        BOOL chargingL  = [dict[@"ISCHARGING_L"] boolValue];
+        BOOL chargingR  = [dict[@"ISCHARGING_R"] boolValue];
+        BOOL chargingC  = [dict[@"ISCHARGING_C"] boolValue];
+        uint8_t scene   = [dict[@"SCENE"] unsignedCharValue];
+
+        // 刷新弹窗：电量、充电图标、场景
+        [MyAlertView updatePowerLeft:powerL right:powerR box:powerC
+                          chargingL:chargingL chargingR:chargingR chargingC:chargingC
+                              scene:scene];
+    });
+}
+
+/// 控制设备是否上报广播（按需调用）
+- (void)enableHeadsetAdv:(BOOL)enable {
+    JL_EntityM *entity = _bleMultiple.connectingEntity;
+    [entity.mCmdManager.mTwsManager cmdHeadsetAdvEnable:enable];
+}
+```
+
+### 2.22.3.4 示例四：OTA 场景的广播地址解析
+
+```objectivec
+- (void)handleOtaAdvertisement:(NSDictionary *)advertisementData {
+    NSData *manufacturerData = advertisementData[CBAdvertisementDataManufacturerDataKey];
+    if (manufacturerData == nil) return;
+
+    // 1. 从广播包提取 OTA 蓝牙地址（'JLOTA' 标识）
+    NSString *otaMac = [JLAdvParse otaBleMacAddressFromCBAdvDataManufacturerData:manufacturerData];
+    if (otaMac == nil) {
+        NSLog(@"非 OTA 广播包");
+        return;
+    }
+
+    // 2. 与正在升级的设备地址比对，匹配则弹窗引导回连
+    NSString *upgradingMac = self.currentOtaDeviceMac;
+    BOOL matched = [JLAdvParse otaBleMacAddress:upgradingMac
+           isEqualToCBAdvDataManufacturerData:manufacturerData];
+    if (matched) {
+        [MyAlertView showOtaReconnectTip:otaMac];
+    }
+}
+
+/// 根据广播 Mac 发起回连
+- (void)relinkOtaDeviceWithMac:(NSString *)mac {
+    [_bleMultiple connectEntityWithAdvMac:mac Result:^(JL_EntityM_Status status) {
+        if (status == JL_EntityM_StatusPaired) {
+            NSLog(@"OTA 回连成功");
+        }
+    }];
+}
+```
+
+---
+
+## 2.22.4 注意事项
+
+### 2.22.4.1 调用限制条件
+
+| 限制项 | 说明 |
+|--------|------|
+| **主线程约束** | 通知回调默认不在主线程；涉及 UI 的弹窗更新须 `dispatch_async(dispatch_get_main_queue(), ...)` |
+| **mScene 0x00 过滤** | 设备广播为 `0x00` 时不弹窗；扫描首包即为 0x00 时应忽略 |
+| **单弹窗互斥** | 接入方应自行保证同一时刻仅展示一个弹窗，避免多设备广播同时触发 |
+| **EDR 比对口径** | `mScene == 0x02` 时 iOS 按经典蓝牙**名称**、Android 按 **Mac 地址**比对，两端接入方需按平台实现 |
+| **ATT 连接方式** | `mConnectWay == JLEntityConnectTypeATT` 时，需先完成系统级经典蓝牙配对，否则连接必然失败 |
+| **挂脖耳机** | `mProtocolType == 3`（PTLVersion）的 TWS 设备，广播字段与常规 TWS 不同，解析需走对应协议分支 |
+| **LE Audio 设备** | `mIsSupportLeAudio` 为真且 `mLeAudioConnected` 且 `mLeAudioIsReUseRCSPAddr` 时，建议跳过弹窗（避免与 LE Audio 连接流程冲突） |
+| **seq 用途** | `mSeq` 用于区分设备是否同一次开机，可用作弹窗重复抑制的判据（同一次开机只弹一次） |
+
+### 2.22.4.2 错误处理方式
+
+| 错误场景 | 处理建议 |
+|----------|----------|
+| `entity == nil` | `kJL_BLE_M_FOUND` 通知对象为空时直接返回 |
+| 蓝牙未开启 | 检查 `bleManagerState`，弹窗内引导开启蓝牙 |
+| 连接超时 / 拒绝 / 配对失败 | 依据 `JL_EntityM_Status` 展示对应文案；对超时/失败设备做冷却，避免用户连续点击 |
+| 经典蓝牙未连接（mScene=0x01） | 不展示电量数据；iOS 引导手动连接，Android 提供连接按钮 |
+| EDR 地址为空 | `mEdr` 为空时无法做占用判断，按"未连接"处理 |
+| OTA 广播无地址 | `otaBleMacAddress...` 返回 `nil`，按非 OTA 包处理 |
+| 设备广播数据缺失 | 使用 `JLDevicesAdv advertDataToModel:` 解析失败返回 `nil`，弹窗展示默认占位图 |
+
+### 2.22.4.3 性能优化建议
+
+1. **广播去重**：`kJL_BLE_M_FOUND` 高频触发（约每秒多次），接入方应按 `mSeq + mScene` 组合做去重，避免弹窗 UI 无意义重建。
+2. **电量刷新节流**：耳机广播 `kJL_MANAGER_HEADSET_ADV` 通知频繁，可对相同电量值做过滤，仅在数值变化时刷新 UI。
+3. **图片缓存**：设备产品图（按 UID/PID 下发）建议按 UUID 本地缓存，避免每次弹窗重复网络请求。
+4. **扫描与弹窗协调**：弹窗展示期间可保持扫描以持续刷新状态；连接成功后调用 `scanStop` 降低功耗。
+5. **通知生命周期**：遵守"谁注册谁移除"原则，在视图 `dealloc` 时移除所有 `JL_Tools` 通知观察者（传入 `Own:` 可自动回收）。
+
+### 2.22.4.4 兼容性说明
+
+| 项目 | 说明 |
+|------|------|
+| **最低 iOS 版本** | iOS 15.0（`JL_BLEKit.framework` 的 MinimumOSVersion；Demo 主工程同为 iOS 15.0） |
+| **库依赖** | `JL_BLEKit.framework`（主库）、`JL_AdvParse.framework`（广播解析）、`JLLogHelper`（日志） |
+| **协议版本** | 广播解析支持 V0~V6，通过 `protocolVersion` / `connectWay` / `supportLeAudio` 等字段区分，接入方需按版本分支处理 |
+| **设备类型** | 覆盖音箱 / 充电仓 / TWS / 普通耳机 / 声卡 / 手表 / Dongle / 传统设备 |
+| **平台差异** | `mScene` 语义双端一致，但 0x01/0x02 的交互（连接按钮 vs 手动引导、名称 vs Mac 比对）iOS/Android 不同 |
+| **多语言** | 弹窗文案建议使用 `LanguageCls` 本地化机制，覆盖中/英/日 |
+| **主题切换** | 若工程存在 `kJL_UI_SERIES` 主题宏，弹窗配色需适配两套主题 |
+| **弃用接口** | `mPairKey`/`mBLE_PAIR_ENABLE`/`mBLE_IS_PAIRED`/`mVID` 已标记 deprecated，应使用 `mAuthKey`/`mAuthEnable`/`mIsAuth`/`mUID` |
+---
+
+## 2.22.5 设备广播包解析详解（JL_AdvParse）
+
+> 本章基于 `JL_BLEKit/JL_AdvParse` 库的公开接口与实现，对杰理设备 BLE 广播包（`kCBAdvDataManufacturerData` 厂商数据段）做逐字节拆解，并给出**字典式**（`JLAdvParse`）与**模型式**（`JLDevicesAdv` 子类）两种解析用法。协议格式参考 `JL_BLEKit/JL_BLEKit.docc/JLBleKit/docs/TWS耳机类型的数据格式.md`。
+
+### 2.22.5.1 广播包总体结构
+
+杰理设备广播包携带在 CoreBluetooth 扫描回调的 `CBAdvertisementDataManufacturerDataKey`（即 `kCBAdvDataManufacturerData`）字段中。所有杰理广播包以 **VID 厂商识别码 `0xD605`** 开头（大端 2 字节），其后为通用头与设备特定数据段：
+
+```
+Offset 0-1 : VID（厂商识别码，固定 D6 05）
+Offset 2-3 : UID（客户唯一标识，2 字节）
+Offset 4-5 : PID（产品唯一标识，2 字节）
+Offset 6   : Bit7-4 设备类型(Type) + Bit3-0 协议版本(Version)
+Offset 7…  : 设备类型特定的可变数据段（见 5.3 ~ 5.9 各节）
+```
+
+其中 Offset 6 的字节拆解：
+
+| Bit7-4 值 | 设备类型（JL_DeviceType） | 对应解析模型 |
+|-----------|--------------------------|--------------|
+| `0x0` | SoundBox（AI 音箱） | `JLSoundBoxAdv` |
+| `0x1` | ChargingBin（充电仓） | `JLChargingBoxAdv` |
+| `0x2` | TWS（TWS 耳机） | `JLTwsAdv` |
+| `0x3` | Headset（普通耳机） | `JLEarphoneAdv` |
+| `0x4` | SoundCard（声卡） | `JLSoundCardAdv` |
+| `0x5` | Watch（手表） | `JLWatchAdv` |
+| `0x6` | Tradition（传统设备，无 D605 头走此分支） | 无（字典解析） |
+
+> **OTA 回连专供包**例外：当 Offset 2-6 为 ASCII `"JLOTA"`（hex `41 54 4F 4C 4A`）时，不再按通用头解析，而是走 OTA 地址解析，见 2.22.5.8 节。
+
+库提供两条解析入口：
+
+```objectivec
+// 入口一：字典式 —— 传入完整广播字典，返回统一字段的 NSDictionary
+NSDictionary *info = [JLAdvParse bluetoothAdvParse:nil AdvData:advertisementData];
+
+// 入口二：模型式 —— 传入厂商数据段，返回类型化模型（自动分派到具体子类）
+JLDevicesAdv *model = [JLDevicesAdv advertDataToModel:manufacturerData];
+```
+
+两者内部共用同一套字节布局；字典式适合快速路由（字段名与 `JL_EntityM` 对齐），模型式适合需要强类型字段的场景。
+
+### 2.22.5.2 通用头字段解析（JLDevicesAdv 基类）
+
+`JLDevicesAdv` 是所有设备模型的基类，负责解析通用头：
+
+| 字段 | 字节位置（厂商数据段内） | 解析方式 | 说明 |
+|------|------------------------|----------|------|
+| `uid` | Offset 2-3 | 小端 `uint16_t` | 客户唯一标识 |
+| `pid` | Offset 4-5 | 小端 `uint16_t` | 产品唯一标识 |
+| `type` | Offset 6 高 4 位 | `>> 4` | 设备类型 |
+| `version` | Offset 6 低 4 位 | `& 0x0F` | 协议版本 |
+| `variableData` | Offset 7 起 | 剩余全部字节 | 各子类解析的可变数据段 |
+
+基类工厂方法 `advertDataToModel:` 内部流程：校验前 2 字节是否为 `0xD605` → 校验 Offset 2-6 是否 `"JLOTA"`（是则返回 `JLOtaAdv`）→ 按 `type` 分派到具体子类模型。非杰理广播包返回 `nil`。
+
+```objectivec
+// 十六进制字符串同样支持（便于用抓包数据调试）
+JLDevicesAdv *model = [JLDevicesAdv advertDataHexStrToModel:@"d6050800050122..."];
+if (model == nil) {
+    NSLog(@"非杰理广播包");
+}
+```
+
+### 2.22.5.3 TWS 耳机广播包（JLTwsAdv）
+
+TWS 耳机（Type=2）协议版本 V0~V6 均在 Offset 6 低 4 位区分。电量字节统一格式：**Bit7 = 充电中（1 充电 / 0 未充电），Bit6-0 = 电量百分比（0~100）**；电量为 0 视为设备不在线。
+
+#### V0 ~ V5 数据段（Offset 7 起）
+
+| 数据段偏移 | 全局偏移 | 长度 | 字段 | 说明 |
+|-----------|---------|------|------|------|
+| 5-10 | 7-12 | 6 | 经典蓝牙地址 `edrAddr` | V4 且 LE Audio 已连接时，此字段为 LE Audio 通道地址 |
+| 11 | 13 | 1 | 设备状态 `status` | Bit0-3，见下方 mScene 对照 |
+| 12 | 14 | 1 | 左耳电量 | Bit7 充电位 + Bit6-0 电量；V3 挂脖耳机此位为整机电量 |
+| 13 | 15 | 1 | 右耳电量 | V3 挂脖耳机恒为 0 |
+| 14 | 16 | 1 | 充电仓电量 | V3 挂脖耳机恒为 0 |
+| 15 | 17 | 1 | 开机序列号 `seq` | 每次开机或断开后 +1，用于区分是否同一次开机 |
+| 16 | 18 | 1 | 配置标志 `flag` | 按版本位定义不同，见下表 |
+| 17-18 | 19-20 | 2 | 保留位 | — |
+| 19-26 | 21-28 | 8 | 加密 Hash 校验值 | 低位填入；由 Offset 0-15 加密后取奇数索引 8 字节生成 |
+
+> 数据段偏移从 Offset 5 开始（与协议文档一致，不含 VID）；全局偏移 = 数据段偏移 + 2。
+
+`flag` 字节（Offset 18）按版本位定义：
+
+| 版本 | Bit0 | Bit1 | Bit2 | Bit3 |
+|------|------|------|------|------|
+| V0 | —（保留，16-18 共 3 字节保留） | | | |
+| V1 | BLE 连接属性（0 可连 / 1 不可连） | 支持智能充电仓 | | |
+| V2 | 连接方式（0 BLE / 1 SPP） | 支持智能充电仓 | | |
+| V3 | 连接方式（0 BLE / 1 SPP，挂脖耳机） | | | |
+| V4 | 连接方式 | 支持智能充电仓 | 支持 LE Audio | LE Audio 已连接 |
+| V5 | Bit0-3 连接方式（iOS 端：0 BLE / 1 SPP / 2 GATT over BR/EDR） | | | |
+
+#### V6 数据段（Offset 7 起）
+
+V6 引入了「设备数量」扩展，可表示多设备集合（如耳机 + 充电仓分别广播）：
+
+| 全局偏移 | 长度 | 字段 | 说明 |
+|---------|------|------|------|
+| 7 | 1 | 状态字节 | Bit0-3 = `status`；Bit4-7 = 设备数量 `deviceQuantity` |
+| 8-13 | 6 | 经典蓝牙地址 | — |
+| 14… | n | 设备电量 | 按数量依次排列：≥1 左耳、≥2 右耳、≥3 充电仓，每字节 Bit7 充电位 + Bit6-0 电量 |
+| 14+n | 1 | 开机序列号 `seq` | — |
+| 15+n | 1 | Cfg1 配置区 | Bit0 是否需要加密校验；Bit1-3 Android 优先连接方式；Bit4-6 iOS 优先连接方式（0 BLE / 1 SPP / 2 GATT over BR/EDR）；Bit7 是否有后续配置区 |
+| 16+n | 1 | Cfg2 配置区（可选） | Bit0 支持 LE Audio；Bit1 LE Audio 已连接；Bit2 RCSP 是否复用 LE Audio 地址；Bit7 是否有后续配置区 |
+| … | 0/8 | Hash | 由 Cfg1 Bit0 决定是否存在，存在时在全部配置区之后 |
+
+#### 解析示例（V2 广播包）
+
+以广播包 hex `d60508000501227c9a1da7330e0250c830030000001122334455667788` 为例逐字节拆解：
+
+```
+d6 05                 → VID = 0xD605（杰理厂商识别码）
+08 00                 → UID = 0x0008
+05 01                 → PID = 0x0105
+22                    → Type = 0x2（TWS 耳机）, Version = 0x2
+7c 9a 1d a7 33 0e     → 经典蓝牙地址 EDR = "7c9a1da7330e"
+02                    → status = 0x02（经典蓝牙已连接）
+50                    → 左耳电量 = 0x50 = 80%，Bit7=0 未充电
+c8                    → 右耳电量 = 0x48 = 72%，Bit7=1 充电中
+30                    → 充电仓电量 = 0x30 = 48%，Bit7=0 未充电
+03                    → seq = 0x03（第 3 次开机）
+00                    → flag = 0x00（V2：BLE 通讯、不支持智能充电仓）
+00 00                 → 保留位
+11 22 33 44 55 66 77 88 → Hash 校验值
+```
+
+**字典式解析**：
+
+```objectivec
+NSDictionary *advDict = @{@"kCBAdvDataLocalName": @"JL-TWS",
+                          @"kCBAdvDataManufacturerData": [JL_Tools HexToData:@"d60508000501227c9a1da7330e0250c830030000001122334455667788"]};
+NSDictionary *info = [JLAdvParse bluetoothAdvParse:nil AdvData:advDict];
+if (info == nil) return;
+// info 关键字段：
+//   TYPE=2(NSNumber) UID=0008 PID=0105 EDR=7c9a1da7330e
+//   SCENE=2 ISLINKED=1 ISBOUND=1
+//   POWER_L=80 POWER_R=72 POWER_C=48
+//   ISCHARGING_L=0 ISCHARGING_R=1 ISCHARGING_C=0
+//   SEQ=3 CHIP_TYPE=2 PROTOCOL_TYPE=2
+```
+
+**模型式解析**：
+
+```objectivec
+JLDevicesAdv *model = [JLDevicesAdv advertDataHexStrToModel:@"d60508000501227c9a1da7330e0250c830030000001122334455667788"];
+if ([model isKindOfClass:[JLTwsAdv class]]) {
+    JLTwsAdv *tws = (JLTwsAdv *)model;
+    NSLog(@"UID:%d PID:%d type:%d version:%d", tws.uid, tws.pid, tws.type, tws.version);
+    NSLog(@"EDR:%@ status:%d", tws.edrAddr, tws.status);
+    NSLog(@"电量 左:%d%%(充电%d) 右:%d%%(充电%d) 仓:%d%%(充电%d)",
+          tws.batteryLeft, tws.isChargingLeft,
+          tws.batteryRight, tws.isChargingRight,
+          tws.batteryBox, tws.isChargingBox);
+    NSLog(@"seq:%d connectWay:%d", tws.seq, tws.connectWay);
+}
+```
+
+> 注意：`model.status` / `info[@"SCENE"]` 与 `JL_EntityM.mScene` 语义一致（0x00 不弹窗 / 0x01 未连接 / 0x02 已连接 / 0x03 回连中 / 0x04 不可连接）。
+
+### 2.22.5.4 充电仓广播包（JLChargingBoxAdv）
+
+充电仓（Type=1）广播包数据段：
+
+| 全局偏移 | 长度 | 字段 | 说明 |
+|---------|------|------|------|
+| 7-12 | 6 | 经典蓝牙地址 `edrAddr` | — |
+| 13 | 1 | 状态字节 | Bit7 已配对；Bit6 开盖；Bit0-3 耳机状态（0x00~0x04 同 mScene） |
+| 14 | 1 | 左耳电量 | Bit7 充电位 + Bit6-0 电量 |
+| 15 | 1 | 右耳电量 | 同上 |
+| 16 | 1 | 充电仓电量 | 同上 |
+| 17 | 1 | 开机序列号 `seq` | — |
+| 18 | 1 | 模式 `mode` | Bit0：0 充电模式 / 1 发射模式 |
+| 19-20 | 2 | 保留位 | — |
+| 21-28 | 8 | 加密 Hash 校验值 | — |
+
+#### 解析示例（V1 广播包）
+
+hex：`d60508000501117c9a1da7330ea150c830020100001122334455667788`
+
+```
+d6 05          → VID = 0xD605
+08 00          → UID = 0x0008
+05 01          → PID = 0x0105
+11             → Type = 0x1（充电仓）, Version = 0x1
+7c 9a 1d a7 33 0e → EDR = "7c9a1da7330e"
+a1             → 状态字节 = 1010 0001：Bit7=1 已配对, Bit6=0 关盖, status=0x01（经典蓝牙未连接）
+50             → 左耳 80%，未充电
+c8             → 右耳 72%，充电中
+30             → 仓 48%，未充电
+02             → seq = 0x02
+01             → mode = 0x01（发射模式）
+00 00          → 保留
+11 22 33 44 55 66 77 88 → Hash
+```
+
+**模型式解析**：
+
+```objectivec
+JLDevicesAdv *model = [JLDevicesAdv advertDataHexStrToModel:@"d60508000501117c9a1da7330ea150c830020100001122334455667788"];
+if ([model isKindOfClass:[JLChargingBoxAdv class]]) {
+    JLChargingBoxAdv *box = (JLChargingBoxAdv *)model;
+    NSLog(@"已配对:%d 开盖:%d status:%d mode:%d",
+          box.isParied, box.isOpen, box.status, box.mode);
+    NSLog(@"电量 左:%d%% 右:%d%% 仓:%d%%",
+          box.batteryLeft, box.batteryRight, box.batteryBox);
+}
+```
+
+> 库内部对充电仓 `status` 的位定义与字典解析保持一致（Bit0-3 为耳机状态），弹窗路由仍以 `SCENE`/`mScene` 为准。
+
+### 2.22.5.5 普通耳机广播包（JLEarphoneAdv）
+
+普通耳机（Type=3）广播包数据段：
+
+| 全局偏移 | 长度 | 字段 | 说明 |
+|---------|------|------|------|
+| 7 | 1 | 左耳电量 | Bit7 充电位 + Bit6-0 电量 |
+| 8 | 1 | 右耳电量 | 同上 |
+| 9 | 1 | 状态字节 | Bit7 已配对；Bit6 是否主机；Bit5 是否可连（0 可连 / 1 不可连）；Bit0-3 耳机状态 |
+
+#### 解析示例（V3 广播包）
+
+hex：`d605080005013350c8c1`
+
+```
+d6 05    → VID = 0xD605
+08 00    → UID = 0x0008
+05 01    → PID = 0x0105
+33       → Type = 0x3（普通耳机）, Version = 0x3
+50       → 左耳 80%，未充电
+c8       → 右耳 72%，充电中
+c1       → 状态字节 = 1100 0001：Bit7=1 已配对, Bit6=1 主机, Bit5=0 可连, status=0x01
+```
+
+```objectivec
+JLDevicesAdv *model = [JLDevicesAdv advertDataHexStrToModel:@"d605080005013350c8c1"];
+if ([model isKindOfClass:[JLEarphoneAdv class]]) {
+    JLEarphoneAdv *ep = (JLEarphoneAdv *)model;
+    NSLog(@"已配对:%d 主机:%d 可连:%d status:%d",
+          ep.isParied, ep.isMaster, ep.enableConnect, ep.status);
+    NSLog(@"电量 左:%d%% 右:%d%%", ep.batteryLeft, ep.batteryRight);
+}
+```
+
+### 2.22.5.6 AI 音箱 / 声卡广播包（JLSoundBoxAdv / JLSoundCardAdv）
+
+AI 音箱（Type=0）与声卡（Type=4）的数据段布局与 TWS 的 V0 起始结构一致（EDR / status / 三段电量 / seq / 保留 / Hash），并额外提供整体电量 `battery`（等价于 `batteryLeft`）：
+
+```objectivec
+JLDevicesAdv *model = [JLDevicesAdv advertDataToModel:manufacturerData];
+if ([model isKindOfClass:[JLSoundBoxAdv class]]) {
+    JLSoundBoxAdv *box = (JLSoundBoxAdv *)model;
+    NSLog(@"音箱整机电量:%d%% status:%d", box.battery, box.status);
+}
+// 声卡同理：isKindOfClass:[JLSoundCardAdv class]，字段一致
+```
+
+### 2.22.5.7 手表广播包（JLWatchAdv）
+
+手表（Type=5）广播包数据段：
+
+| 全局偏移 | 长度 | 字段 | 说明 |
+|---------|------|------|------|
+| 7-12 | 6 | 经典蓝牙地址 `edrAddr` | — |
+| 13 | 1 | 状态字节 | Bit7 连接方式（0 BLE / 1 SPP）；Bit6 是否需要先连 GATT over BR/EDR；Bit0-3 手表状态 |
+
+手表状态 `connectState`：`0x00` 经典蓝牙未连接 / `0x01` 已连接 / `0x02` 回连中 / `0x03` 不可连接（需手动配对）。
+
+#### 解析示例（V2 广播包）
+
+hex：`d60508000501527c9a1da7330e81`
+
+```
+d6 05    → VID = 0xD605
+08 00    → UID = 0x0008
+05 01    → PID = 0x0105
+52       → Type = 0x5（手表）, Version = 0x2
+7c 9a 1d a7 33 0e → EDR = "7c9a1da7330e"
+81       → 状态字节 = 1000 0001：Bit7=1 SPP 连接, Bit6=0 无需先连 BLE, state=0x01（已连接）
+```
+
+```objectivec
+JLDevicesAdv *model = [JLDevicesAdv advertDataHexStrToModel:@"d60508000501527c9a1da7330e81"];
+if ([model isKindOfClass:[JLWatchAdv class]]) {
+    JLWatchAdv *watch = (JLWatchAdv *)model;
+    NSLog(@"EDR:%@ 连接方式:%d 状态:%d 需先连BLE:%d",
+          watch.edrAddr, watch.connectWay, watch.connectState, watch.priorityConnection);
+}
+```
+
+### 2.22.5.8 OTA 回连广播包（JLOtaAdv）
+
+OTA 升级中的设备会广播带 `"JLOTA"` 标识的特殊包，用于告知其**升级后的新蓝牙地址**（升级前广播中带升级后地址，便于应用按地址回连）。格式：
+
+| 全局偏移 | 长度 | 字段 | 说明 |
+|---------|------|------|------|
+| 0-1 | 2 | VID | 固定 `D6 05` |
+| 2-6 | 5 | `"JLOTA"` 标识 | hex `41 54 4F 4C 4A` |
+| 7 | 1 | OTA 版本标识 | 当前解析流程中暂不使用 |
+| 8-13 | 6 | 目标蓝牙地址 | OTA 完成后设备的 BLE 地址 |
+| 14-15 | 2 | UID（V1 扩展，广播长度 > 14 字节时存在） | 客户唯一标识 |
+| 16-17 | 2 | PID（V1 扩展） | 产品唯一标识 |
+| 18 | 1 | 类型+版本（V1 扩展） | Bit7-4 类型 / Bit3-0 版本 |
+| 19 | 1 | 电量（V1 扩展） | — |
+
+#### 解析示例（V1 OTA 回连包）
+
+hex：`d60541544f4c4a007c9a1da7330e080005012250`
+
+```
+d6 05             → VID = 0xD605
+41 54 4F 4C 4A    → "JLOTA" 标识
+00                → OTA 版本标识（暂未使用）
+7c 9a 1d a7 33 0e → OTA 完成后目标蓝牙地址
+08 00             → UID = 0x0008
+05 01             → PID = 0x0105
+22                → 类型 0x2（TWS）, 版本 0x2
+50                → 电量 80%
+```
+
+**使用示范**（与 `JLOtaReConnectMgr` 的回连逻辑一致）：
+
+```objectivec
+// 1. 从扫描到的广播包中提取 OTA 设备的目标蓝牙地址
+NSString *otaMac = [JLAdvParse otaBleMacAddressFromCBAdvDataManufacturerData:manufacturerData];
+if (otaMac) {
+    // 2. 与正在 OTA 的设备地址比对，命中则说明该广播属于 OTA 中的设备
+    if ([JLAdvParse otaBleMacAddress:otaMac isEqualToCBAdvDataManufacturerData:manufacturerData]) {
+        // 3. 通过地址回连（升级完成前 BLE 会短暂断开，靠该地址重新连接）
+        [_bleMultiple connectEntityForMac:otaMac Result:^(JL_EntityM_Status status) {
+            NSLog(@"OTA 回连结果: %ld", (long)status);
+        }];
+    }
+}
+```
+
+### 2.22.5.9 传统设备广播包
+
+不携带 `0xD605` 头或无法归入上述类型的设备走传统设备解析。传统包在厂商数据段内以「段头 + 数据」形式分段存放：
+
+| 段结构 | 段头（2 字节） | 数据 | 说明 |
+|--------|--------------|------|------|
+| 过滤码段 | `0x08 0x00` | 8 字节 `"JLAISDK"`（默认过滤码，可用 `filterKey` 覆盖） | 用于确认设备归属 |
+| PID 段 | `0x04 0x03` | PID（2 字节，小端）+ 绑定标志（1 字节） | — |
+| EDR 段 | `0x09 0x04` | EDR（6 字节）+ 已连接标志（1 字节）+ 电量（1 字节） | 电量 Bit7 充电位 + Bit6-0 电量 |
+
+#### 解析示例
+
+hex：`d60508004a4c414953444b040305010109047c9a1da7330e0150`
+
+```
+d6 05                      → VID = 0xD605
+08 00                      → 过滤码段头（长度 8、类型 0）
+4a 4c 41 49 53 44 4b       → "JLAISDK"（7 字节 + 段头长度字节）
+04 03                      → PID 段头
+05 01                      → PID = 0x0105
+01                         → 已绑定
+09 04                      → EDR 段头
+7c 9a 1d a7 33 0e          → EDR 地址
+01                         → 经典蓝牙已连接
+50                         → 电量 80%（Bit7=0 未充电）
+```
+
+```objectivec
+NSDictionary *info = [JLAdvParse bluetoothAdvParse:filterKey AdvData:advertisementData];
+if (info && [info[@"TYPE"] intValue] == JL_DeviceTypeTradition) {
+    NSLog(@"传统设备 UID:%@ PID:%@ ISOK:%d EDR:%@ 电量:%d%% 充电:%d",
+          info[@"UID"], info[@"PID"], [info[@"ISOK"] boolValue],
+          info[@"EDR"], [info[@"POWER"] intValue], [info[@"ISCHARGING"] boolValue]);
+}
+```
+
+> 传统设备的过滤码参数 `key` 仅在传统设备分支生效；对带 `0xD605` 头的设备传 `nil` 即可。
+
+### 2.22.5.10 解析方式对比与综合使用示例
+
+**字典式 vs 模型式**：
+
+| 维度 | 字典式 `bluetoothAdvParse:` | 模型式 `advertDataToModel:` |
+|------|----------------------------|-----------------------------|
+| 输入 | 完整广播字典（`CBAdvertisementData*`） | 厂商数据段 `NSData` / hex 字符串 |
+| 输出 | 统一键名 `NSDictionary` | 类型化模型（按设备类型分派） |
+| 典型场景 | 快速路由（TYPE/SCENE/POWER 字段名与 `JL_EntityM` 对齐） | 需要 `edrAddr`/`connectWay`/`mode` 等强类型字段 |
+| Hash 校验 | 由上层 `JL_BLEAction` 通过 `IS_NEED_AUTH` 触发 | 模型不内建 Hash 校验 |
+
+**综合示例：扫描回调中解析广播并驱动弹窗**（对应第 2.22.3.1 节示例一的手动解析版）：
+
+```objectivec
+- (void)onDeviceFound:(NSNotification *)note {
+    JL_EntityM *entity = note.object;
+    if (entity == nil) return;
+
+    // 拿到原始广播字典（库通过 userInfo 透传）
+    NSDictionary *advertisementData = note.userInfo;
+    NSData *manufacturerData = advertisementData[CBAdvertisementDataManufacturerDataKey];
+    if (manufacturerData.length == 0) return;
+
+    // 1. 字典式快速路由
+    NSDictionary *info = [JLAdvParse bluetoothAdvParse:nil AdvData:advertisementData];
+    if (info == nil) return;
+    NSLog(@"发现设备 type=%@ scene=%@ power=%@", info[@"TYPE"], info[@"SCENE"], info[@"POWER_L"]);
+
+    // 2. 模型式获取强类型字段（如需要进一步区分版本行为时）
+    JLDevicesAdv *model = [JLDevicesAdv advertDataToModel:manufacturerData];
+    if ([model isKindOfClass:[JLTwsAdv class]]) {
+        JLTwsAdv *tws = (JLTwsAdv *)model;
+        if (tws.protocolVersion >= 4 && tws.supportLeAudio) {
+            NSLog(@"LE Audio 设备，连接状态:%d", tws.leAudioConnectedStatus);
+        }
+    }
+
+    // 3. 以 mScene 为最终路由依据（库已把广播 SCENE 同步到 entity.mScene）
+    [self routeAlertByScene:entity];
+}
+```
+
+> 弹窗路由仍以 `JL_EntityM.mScene` 为准（库在收到广播时已同步填充）；本章的 `SCENE` / `status` 字段用于自查、调试与二次校验。

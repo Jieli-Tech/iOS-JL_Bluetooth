@@ -79,7 +79,7 @@ struct _R {
       var cfBundleDisplayName: RswiftResources.StringResource { .init(key: "CFBundleDisplayName", tableName: "InfoPlist", source: source, developmentValue: "PiHome", comment: nil) }
     }
 
-    /// This `_R.string.localizable` struct is generated, and contains static references to 864 localization keys.
+    /// This `_R.string.localizable` struct is generated, and contains static references to 869 localization keys.
     struct localizable {
       let source: RswiftResources.StringResource.Source
 
@@ -951,7 +951,7 @@ struct _R {
       /// Locales: en, ja, zh-Hans
       var modify: RswiftResources.StringResource { .init(key: "Modify", tableName: "Localizable", source: source, developmentValue: "Modify", comment: nil) }
 
-      /// ja translation: もっと
+      /// zh-Hans translation: 更多
       ///
       /// Key: More
       ///
@@ -1839,6 +1839,13 @@ struct _R {
       ///
       /// Locales: en, ja, zh-Hans
       var unencrypted: RswiftResources.StringResource { .init(key: "Unencrypted", tableName: "Localizable", source: source, developmentValue: "Unencrypted", comment: nil) }
+
+      /// en translation: Unlimited upgrades are available, but you must first name the upgrade file update.ufw, pass it through the sandbox, and save it to the Document/ directory.
+      ///
+      /// Key: Unlimited upgrades are available, but you must first name the upgrade file update.ufw, pass it through the sandbox, and save it to the Document/ directory.
+      ///
+      /// Locales: en, ja, zh-Hans
+      var unlimitedUpgradesAreAvailableButYouMustFirstNameTheUpgradeFileUpdateUfwPassItThroughTheSandboxAndSaveItToTheDocumentDirectory: RswiftResources.StringResource { .init(key: "Unlimited upgrades are available, but you must first name the upgrade file update.ufw, pass it through the sandbox, and save it to the Document/ directory.", tableName: "Localizable", source: source, developmentValue: "Unlimited upgrades are available, but you must first name the upgrade file update.ufw, pass it through the sandbox, and save it to the Document/ directory.", comment: nil) }
 
       /// en translation: Update Successfully
       ///
@@ -3407,6 +3414,34 @@ struct _R {
       ///
       /// Locales: en, ja, zh-Hans
       var eq_user: RswiftResources.StringResource { .init(key: "eq_user", tableName: "Localizable", source: source, developmentValue: "Custom", comment: nil) }
+
+      /// en translation: Factory Reset
+      ///
+      /// Key: factory_reset
+      ///
+      /// Locales: en, ja, zh-Hans
+      var factory_reset: RswiftResources.StringResource { .init(key: "factory_reset", tableName: "Localizable", source: source, developmentValue: "Factory Reset", comment: nil) }
+
+      /// en translation: The device will be restored to factory settings and restart automatically. Custom settings will be cleared. Continue?
+      ///
+      /// Key: factory_reset_confirm
+      ///
+      /// Locales: en, ja, zh-Hans
+      var factory_reset_confirm: RswiftResources.StringResource { .init(key: "factory_reset_confirm", tableName: "Localizable", source: source, developmentValue: "The device will be restored to factory settings and restart automatically. Custom settings will be cleared. Continue?", comment: nil) }
+
+      /// en translation: Factory reset failed
+      ///
+      /// Key: factory_reset_failed
+      ///
+      /// Locales: en, ja, zh-Hans
+      var factory_reset_failed: RswiftResources.StringResource { .init(key: "factory_reset_failed", tableName: "Localizable", source: source, developmentValue: "Factory reset failed", comment: nil) }
+
+      /// en translation: Factory reset succeeded. The device will restart
+      ///
+      /// Key: factory_reset_success
+      ///
+      /// Locales: en, ja, zh-Hans
+      var factory_reset_success: RswiftResources.StringResource { .init(key: "factory_reset_success", tableName: "Localizable", source: source, developmentValue: "Factory reset succeeded. The device will restart", comment: nil) }
 
       /// en translation: Setting failed due to game mode
       ///
@@ -6195,7 +6230,7 @@ struct _R {
     var themeColor: RswiftResources.ColorResource { .init(name: "themeColor", path: [], bundle: bundle) }
   }
 
-  /// This `_R.image` struct is generated, and contains static references to 214 images.
+  /// This `_R.image` struct is generated, and contains static references to 215 images.
   struct image {
     let bundle: Foundation.Bundle
 
@@ -6405,6 +6440,9 @@ struct _R {
 
     /// Image `heart.gif`.
     var heartGif: RswiftResources.ImageResource { .init(name: "heart.gif", path: [], bundle: bundle, locale: LocaleReference.none, onDemandResourceTags: nil) }
+
+    /// Image `ic_factory_reset_40`.
+    var ic_factory_reset_40: RswiftResources.ImageResource { .init(name: "ic_factory_reset_40", path: [], bundle: bundle, locale: nil, onDemandResourceTags: nil) }
 
     /// Image `icon_both_sides`.
     var icon_both_sides: RswiftResources.ImageResource { .init(name: "icon_both_sides", path: [], bundle: bundle, locale: nil, onDemandResourceTags: nil) }

@@ -1,38 +1,41 @@
 1. SDK开发包介绍
 ================
 
-**开发资料文件结构** 
+**开发资料文件结构**
 
-- code  --- 参考Demo源码存 
-- doc   --- 开发文档 
+- code  --- 参考 Demo 源码（`Release/Code/JieLi_Home_Demo`）
+- doc   --- 开发文档（`Docs/Documents` 构建产物及离线资料）
+- libs  --- 核心开发库（`Release/Libs`）
 
-  - JieLi Bluetooth Control SDK Development Instructions (iOS).pdf
-  - tws耳机图片规范_V1.0.0.zip
-  - 杰理开放平台接入说明文档_V1.0.3.pdf
-  - 设备使用说明规范_V1.0.0.rar
-  - 音箱图片规范_V1.0.0.rar
-  
-- libs  --- 相关库 
+**PiHome 实际打包的核心库（共 8 个 xcframework）：**
 
- - **JL_BLEKit.framework** : 蓝牙功能库  
+- **JL_BLEKit.xcframework** : 蓝牙功能库
+- **JL_OTALib.xcframework** : OTA 升级业务库
+- **JL_AdvParse.xcframework** : 杰理蓝牙设备广播包解析业务库
+- **JL_HashPair.xcframework** : 设备认证业务库
+- **JLLogHelper.xcframework** : 日志打印管理库
+- **JLPackageResKit.xcframework** : 设备提示音/资源打包替换业务库
+- **JLBmpConvertKit.xcframework** : PNG/GIF 图片转换库
+  - 详细使用说明请参考 :doc:`JLBmpConvertKit`
+- **JLDialUnit.xcframework** : 屏幕/表盘操作库
 
- - **JL_OTALib.framework** : OTA升级业务库
+**依赖库（随 JLBmpConvertKit 一并导入，位于 `JL_BLEKit/` 子模块根目录）：**
 
- - **JL_AdvParse.framework** : 杰理蓝牙设备广播包解析业务库
-
- - **JL_HashPair.framework** ： 设备认证业务库
-
- - **JLLogHelper.framework** :日志打印管理库
+- **IMGKit.xcframework** : JLBmpConvertKit 依赖的图片编解码库
+- **libpng.xcframework** : PNG 处理库
+- 系统库 **libz.tbd**
 
 **可选配置库：**
 
-- **JLPackageResKit.framework**: 设备提示音/资源打包替换业务库
-
-- **JLBmpConvertKit.framework** : PNG/GIF图片转换库
-
-- **JLDialUnit.framework** ：屏幕/表盘操作库
- 
+- **JLVideoTool.xcframework** : APP 侧图片/视频处理工具库（JPEG 编码与解分离、JPEG→H264 转码、视频解码、流式预览、ANI/AVI/GIF 转换等）
+  - PiHome 默认不内置；接入流媒体时按需引入
+  - 详细使用说明请参考 :doc:`JLVideoTool`
 
 2. 功能实现参考
 ================
 请查看当前文档。
+
+.. _beta_warning:
+
+.. warning::
+   警告：所有带(🌟BETA🌟)的版本功能，不建议在生产环境中使用。

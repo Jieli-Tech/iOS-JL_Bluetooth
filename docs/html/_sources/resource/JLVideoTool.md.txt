@@ -1,0 +1,1333 @@
+# 4. 图片处理与视频编码工具库 (JLVideoTool)
+
+## 4.1 概述
+
+`JLVideoTool` 是 APP 侧的**图片处理 / 视频编解码工具库**，为流媒体传输、设备屏幕预览、表盘动画资源制作等场景提供图像编码、视频转码、解码、播放与格式转换能力。
+
+**功能入口速查：**
+
+| 能力 | 核心类 | 章节 |
+|------|--------|------|
+| JPEG 编码、头部/扫描数据分离、图像预处理 | `JLJPEGEncoder`、`JLJPEGCompressor`、`JLJPEGDataSeparator` | [4.3](sec-jpeg) |
+| JPEG 图像序列实时转 H264 | `JLJpegToH264Converter` | [4.4](sec-jpeg-h264) |
+| H.264 / JPEG 视频解码 | `JLVideoDecoder`、`JLH264Decoder`、`JLJPEGDecoder` | [4.5](sec-decoder) |
+| 流式播放与实时预览 | `JLPlayerView`、`JLPlayerCore`、`JLStreamRouter`、`JLDataValidator` | [4.6](sec-player) |
+| MP4 / ANI / AVI / GIF / Bin 资源转换 | `JLAniConverter` | [4.7](sec-ani) |
+| 图片序列合成视频、视频滤镜、信息与缩略图 | `JLImagesToVideoGenerator`、`JLVideoFilterProcessor`、`JLVideoThumbnailGenerator` | [4.8](sec-media) |
+| 本地文件播放 | `JLLocalFilePlayer`、`JLLocalFilePlayerView`、`JLLocalFilePlayerVM` | [4.9](sec-local-player) |
+| 性能监控、辅助工具与版本信息 | `JLJPEGPerformanceMonitor`、`JLVersionInfo` 等 | [4.10](sec-utils) |
+
+**与 SDK 的关系：** `JLVideoTool` 是独立工具库，不依赖 `JL_BLEKit`；其中 `JLAniConverter` 依赖 `JLBmpConvertKit`（GIF 转 Bin 相关类型）。它与流媒体传输库配合使用的完整示例见 [流媒体传输](../Development/JLStreamTransfer.md)（其中 4.3 节为 JPEG 帧解析、4.4 节为 H264 转码推送链路，4.5 节为接收端预览）。
+
+---
+
+## 4.2 环境要求与集成
+
+- **系统版本**：iOS 13.0+
+- **集成方式**：将 `JLVideoTool.xcframework` 添加到工程（PiHome 默认未内置，接入流媒体时按需引入）
+- **依赖说明**：基础编解码/播放能力仅依赖系统框架；使用 `JLAniConverter`（或直接 `#import <JLVideoTool/JLVideoTool.h>` 总头文件）时需同时引入 `JLBmpConvertKit.xcframework`（及其依赖 `IMGKit`、`libpng`）。
+- **导入头文件**：
+
+```objc
+// Objective-C：可单独导入子模块，或直接导入总头文件
+#import <JLVideoTool/JLVideoTool.h>            // 全量公开接口
+#import <JLVideoTool/JLJPEGEncoder.h>          // JPEG 编码模块
+#import <JLVideoTool/JLJpegToH264Converter.h>  // JPEG→H264 转码模块
+#import <JLVideoTool/JLPlayerView.h>           // 流式预览播放器视图
+#import <JLVideoTool/JLAniConverter.h>         // ANI/AVI/GIF 转换
+```
+
+```swift
+// Swift
+import JLVideoTool
+```
+
+---
+
+(sec-jpeg)=
+## 4.3 JPEG 编码模块
+
+基于 **libjpeg-turbo** 实现，提供高性能的 JPEG 编码、图像处理、数据分离和性能监控功能。
+
+### 4.3.1 模块结构
+
+```
+Jpeg/
+├── JLJPEGEncoder.h              # 主编码器接口
+├── JLJPEGCompressor.h           # TurboJPEG 压缩/解压封装
+├── JLJPEGImageProcessor.h       # 图像处理和 GPU 加速（Metal）
+├── JLJPEGDataSeparator.h        # JPEG 数据分离/合并
+└── JLJPEGPerformanceMonitor.h   # 性能统计监控
+```
+
+**核心能力：**
+
+- **图像编码**：支持 UIImage 和原始 RGB 数据编码为 JPEG
+- **GPU 加速**：基于 Metal 的 GPU 图像处理加速
+- **图像缩放**：编码时自动缩放图像到指定尺寸
+- **数据分离**：将 JPEG 数据分离为头部和扫描数据（流式传输的关键能力）
+- **格式转换**：支持 444/422/420 三种 YUV 采样格式
+- **性能监控**：详细的性能统计和对比
+
+### 4.3.2 JLJPEGEncoder 主接口
+
+`JLJPEGEncoder` 是 JPEG 编码模块的入口类，封装了所有编码和数据处理功能，支持 CPU/GPU 两种处理模式并可自动选择最优方案。
+
+**属性：**
+
+| 属性 | 类型 | 说明 |
+|------|------|------|
+| `isGPUSupported` | `BOOL`（只读） | 设备是否支持 GPU 加速 |
+| `currentProcessingMode` | `JLJPEGProcessingMode`（只读） | 当前实际使用的处理模式 |
+| `lastPerformanceMetrics` | `JLJPEGPerformanceMetrics`（只读） | 上次处理的性能统计 |
+| `globalTargetSize` | `CGSize` | 全局目标尺寸设置（总开关，`CGSizeZero` 为关闭） |
+
+**全局尺寸设置**——设置后，所有数据处理接口都会先自动缩放到目标尺寸：
+
+```objc
+JLJPEGEncoder *encoder = [[JLJPEGEncoder alloc] init];
+
+// 设置全局目标尺寸
+encoder.globalTargetSize = CGSizeMake(1920, 1080);
+
+// 以下操作都会自动缩放到 1920x1080
+JLJPEGSeparatedData *separated = [encoder separateJPEGData:jpegData error:nil];
+NSData *scanData   = [encoder extractScanData:jpegData error:nil];
+NSData *headerData = [encoder extractHeaderData:jpegData error:nil];
+
+// 关闭全局缩放
+encoder.globalTargetSize = CGSizeZero;
+```
+
+### 4.3.3 编码方法
+
+| 方法 | 说明 |
+|------|------|
+| `encodeImage:options:error:` | 编码 UIImage 为 JPEG |
+| `encodeImage:targetSize:options:error:` | 编码 UIImage 为指定尺寸的 JPEG（高质量双线性插值，保持宽高比） |
+| `encodeRawData:width:height:bytesPerRow:options:error:` | 编码原始 RGB 数据为 JPEG |
+| `reencodeJPEGData:options:error:` | 重新编码 JPEG（可用于转换采样格式或质量） |
+
+```objc
+JLJPEGEncoder *encoder = [[JLJPEGEncoder alloc] init];
+JLJPEGEncodeOptions *options = [JLJPEGEncodeOptions defaultOptions];
+
+// 基本编码
+NSData *jpegData = [encoder encodeImage:uiImage options:options error:&error];
+
+// 编码并缩放到 1920x1080
+NSData *scaled = [encoder encodeImage:uiImage
+                           targetSize:CGSizeMake(1920, 1080)
+                              options:options
+                                error:&error];
+
+// 转换为更高质量的 JPEG（444 采样）
+JLJPEGEncodeOptions *hq = [JLJPEGEncodeOptions optionsWithQuality:JLJPEGQualityBest
+                                                   samplingFormat:JLJPEGSampling444];
+NSData *highQuality = [encoder reencodeJPEGData:originalJPEG options:hq error:&error];
+```
+
+### 4.3.4 JPEG 数据分离与合并
+
+这是流式传输场景的**核心能力**——只需传输一次头部，后续帧只传扫描数据，显著节省带宽：
+
+| 方法 | 说明 |
+|------|------|
+| `separateJPEGData:error:` | 一次分离出头部与扫描数据 |
+| `extractHeaderData:error:` | 提取头部（SOI ~ DHT DC1） |
+| `extractScanData:error:` | 提取扫描数据（SOS ~ EOI） |
+| `combineHeaderData:scanData:error:` | 头部 + 扫描数据拼回完整 JPEG |
+
+```objc
+JLJPEGSeparatedData *separated = [encoder separateJPEGData:jpegData error:&error];
+NSLog(@"头部: %lu bytes, 扫描数据: %lu bytes",
+      (unsigned long)separated.headerSize, (unsigned long)separated.scanDataSize);
+
+// 接收端合并
+NSData *combined = [encoder combineHeaderData:receivedHeader
+                                     scanData:receivedScan
+                                        error:&error];
+```
+
+### 4.3.5 JLJPEGEncodeOptions 编码选项
+
+| 属性 | 类型 | 默认值 | 说明 |
+|------|------|--------|------|
+| `samplingFormat` | `JLJPEGSamplingFormat` | `JLJPEGSampling420` | YUV 采样格式 |
+| `quality` | `NSInteger` | `85` | 编码质量 (0-100) |
+| `colorSpace` | `JLJPEGColorSpace` | `YCrCb` | 色彩空间 |
+| `processingMode` | `JLJPEGProcessingMode` | `Auto` | 处理模式 |
+| `progressive` | `BOOL` | `NO` | 是否使用渐进式编码 |
+| `optimizeHuffman` | `BOOL` | `NO` | 是否优化哈夫曼表 |
+
+**枚举：**
+
+| 枚举 | 值 | 说明 |
+|------|----|------|
+| `JLJPEGSampling444` / `422` / `420` | — | 无下采样（最高质量）/ 水平 2:1 下采样 / 水平垂直均 2:1 下采样 |
+| `JLJPEGQualityLow` / `Medium` / `High` / `Best` | 30 / 60 / 85 / 95 | 低质量高压缩率 ~ 最佳质量 |
+| `JLJPEGProcessingModeCPU` / `GPU` / `Auto` | — | 纯 CPU / Metal GPU 加速 / 自动选择（按图像大小） |
+
+**便捷工厂方法：**
+
+```objc
++ (instancetype)defaultOptions;                                    // 420 采样、质量 85、Auto 模式
++ (instancetype)optionsWithSamplingFormat:(JLJPEGSamplingFormat)format;
++ (instancetype)optionsWithQuality:(JLJPEGQuality)quality
+                    samplingFormat:(JLJPEGSamplingFormat)format;
+```
+
+### 4.3.6 性能统计与错误码
+
+**`JLJPEGPerformanceMetrics`**（每帧处理的性能统计）：
+
+| 属性 | 说明 |
+|------|------|
+| `processingTime` | 处理耗时（秒） |
+| `imageWidth` / `imageHeight` | 图像尺寸 |
+| `inputDataSize` / `outputDataSize` | 输入/输出数据大小（字节） |
+| `megapixelsPerSecond` | 处理速度（百万像素/秒） |
+| `compressionRatio` | 压缩比率（输出/输入） |
+
+**CPU/GPU 性能对比：**
+
+```objc
+[encoder comparePerformanceWithImage:testImage
+                             options:options
+                          iterations:10
+                          completion:^(JLJPEGPerformanceMetrics *cpuMetrics,
+                                       JLJPEGPerformanceMetrics *gpuMetrics,
+                                       NSError *error) {
+    NSLog(@"CPU: %.2f ms, GPU: %.2f ms",
+          cpuMetrics.processingTime * 1000,
+          gpuMetrics.processingTime * 1000);
+}];
+```
+
+**错误码（`JLJPEGEncoderErrorDomain`）：**
+
+| 错误码 | 值 | 说明 |
+|--------|-----|------|
+| `JLJPEGEncoderErrorInvalidInput` | -2000 | 输入参数无效 |
+| `JLJPEGEncoderErrorInvalidImage` | -2001 | 图像数据无效 |
+| `JLJPEGEncoderErrorEncodingFailed` | -2002 | 编码失败 |
+| `JLJPEGEncoderErrorMemoryAllocation` | -2003 | 内存分配失败 |
+| `JLJPEGEncoderErrorGPUInitFailed` | -2004 | GPU 初始化失败 |
+| `JLJPEGEncoderErrorGPUProcessing` | -2005 | GPU 处理失败 |
+| `JLJPEGEncoderErrorInvalidSampling` | -2006 | 不支持的采样格式 |
+| `JLJPEGEncoderErrorInvalidColorSpace` | -2007 | 不支持的色彩空间 |
+| `JLJPEGEncoderErrorInitializationFailed` | -2008 | 初始化失败 |
+| `JLJPEGEncoderErrorDecodeFailed` | -2009 | 解码失败 |
+
+### 4.3.7 完整示例：JPEG 流播放器（头部复用）
+
+流式播放 JSTR 格式 JPEG 流文件的典型流程：
+
+1. **设置全局尺寸**：`jpegEncoder.globalTargetSize = targetSize`
+2. **处理第一帧**：`extractHeaderData:` 提取 JPEG 头部并保存
+3. **后续帧**：`extractScanData:` 提取扫描数据 → `combineHeaderData:scanData:` 与共享头部拼接
+4. **显示**：拼接数据转 `UIImage` 显示
+
+```swift
+import UIKit
+import JLVideoTool
+
+private func processFirstFrame(_ frameData: Data) {
+    // 提取头部（设置了 globalTargetSize 会自动先缩放再提取）
+    sharedHeader = jpegEncoder.extractHeaderData(frameData, error: nil)
+}
+
+private func displayFrame(_ frameData: Data) {
+    guard let header = sharedHeader,
+          let scan = jpegEncoder.extractScanData(frameData, error: nil) else { return }
+    // 共享头部 + 当前帧扫描数据 → 完整 JPEG
+    guard let combined = jpegEncoder.combineHeaderData(header, scanData: scan, error: nil),
+          let image = UIImage(data: combined) else { return }
+    imageView.image = image
+}
+```
+
+**优势**：头部复用节省带宽；`globalTargetSize` 批量自动缩放；所有帧格式一致。
+
+### 4.3.8 性能优化建议
+
+1. 使用 `JLJPEGProcessingModeAuto` 让编码器自动选择 CPU/GPU
+2. 大于 2MP 的图像自动使用 GPU 加速，小图像用 CPU 更高效
+3. 复用编码器实例，避免频繁创建/销毁
+4. 批量处理使用 `globalTargetSize`
+5. 流式传输场景复用 JPEG 头部，只传扫描数据
+
+---
+
+(sec-jpeg-h264)=
+## 4.4 JPEG→H264 转码模块
+
+实现 JPEG 图像序列**实时转换为 H264 视频流**，支持边输入边输出的流式处理。
+
+### 4.4.1 模块结构与架构
+
+```
+JpegToH264/
+├── JLJpegToH264Options.h/m         # 编码配置选项
+├── JLJpegToH264Converter.h/m       # 主转换器控制器
+├── JLConverterStatistics.h/m       # 运行时统计信息
+├── JLFrameTypeManager.h/m          # I/P 帧类型管理器
+├── Internal/
+│   ├── JLH264EncoderProtocol.h     # 编码器抽象协议
+│   ├── JLTurboJpegDecoder.h/m      # JPEGTurbo 解码器封装
+│   ├── JLOpenH264Encoder.h/m       # 软件编码器实现（OpenH264）
+│   └── JLVideoToolboxEncoder.h/m   # 硬件编码器实现（VideoToolbox）
+└── Utils/
+    └── JLEncoderFactory.h/m        # 编码器工厂
+```
+
+**处理管线：**
+
+```
++--------------+     +--------------+     +--------------+
+|  Input Queue |---->|  Decode      |---->|  Encode      |
+|  (JPEG)      |     |  JPEGTurbo   |     |  H264        |
++--------------+     +--------------+     +--------------+
+                                               |
+                                               v
++--------------+     +--------------+     +--------------+
+|  Output      |<----|  I/P Frame   |<----|  H264 NALU   |
+|  Callback    |     |  Decision    |     |              |
++--------------+     +--------------+     +--------------+
+```
+
+1. **输入**：JPEG 数据通过 `feedJpegData:timestamp:` 进入内部队列
+2. **解码**：JPEGTurbo 解码为 RGB，再转 NV12 像素缓冲
+3. **帧类型决策**：根据帧索引和场景变化检测决定 I 帧或 P 帧
+4. **编码**：送入编码器（硬件或软件）进行 H264 编码
+5. **输出**：代理回调输出 **Annex-B 格式** H264 NALU 数据
+
+### 4.4.2 JLJpegToH264Options 编码配置
+
+**输出视频尺寸：**
+
+| 属性 | 类型 | 默认值 | 说明 |
+|------|------|--------|------|
+| `outputWidth` / `outputHeight` | `NSInteger` | 1920 / 1080 | 目标输出尺寸（像素） |
+| `resizeMode` | `JLResizeMode` | `AspectFit` | Scale（可能变形）/ AspectFit（留黑边）/ AspectFill（裁剪）/ CropCenter（中心裁剪） |
+| `keepAspectRatio` | `BOOL` | YES | 是否保持原始宽高比 |
+| `decodeFormat` | — | — | 解码像素格式（如 `.YUV420P`） |
+
+**编码器与编码参数：**
+
+| 属性 | 类型 | 默认值 | 适用 | 说明 |
+|------|------|--------|------|------|
+| `encoderType` | `JLEncoderType` | `Auto` | — | Auto（优先硬件）/ Hardware / Software |
+| `bitrate` | `NSInteger` | 4,000,000 | 两者 | 目标码率（bps） |
+| `frameRate` | `NSInteger` | 30 | 两者 | 目标帧率（fps） |
+| `keyFrameInterval` | `NSInteger` | 30 | 两者 | I 帧间隔（帧数） |
+| `numRefFrames` | `NSInteger` | 1 | 两者 | SPS 参考帧数，0=编码器自动（3-4），1=降低解码端内存 |
+| `h264Profile` | `JLH264Profile` | `Baseline` | 两者 | Baseline / Main / High |
+| `preset` | `JLEncodingPreset` | `Medium` | 仅软件 | UltraFast ~ VerySlow（速度与质量平衡） |
+| `tune` | `JLEncodingTune` | `None` | 仅软件 | Animation（动画）/ Film（真人）/ ZeroLatency（零延迟实时） |
+| `enableCABAC` | `BOOL` | YES | 仅软件 | CABAC 熵编码，比 CAVLC 压缩率高 10-15% |
+| `iFrameQPOffset` | `NSInteger` | 0 | 仅软件 | I 帧 QP 偏移，正值 I 帧更小，推荐 4-8 |
+| `qpMin` / `qpMax` | `NSInteger` | 0 | 仅软件 | QP 范围限制（0-51，0=默认） |
+| `rcMaxRate` | `NSInteger` | 0 | 两者 | 瞬时码率上限 bps，0=不限，推荐 bitrate×1.2-1.5 |
+| `rcBufferSize` | `NSInteger` | 0 | 两者 | VBV 缓冲区 bits，0=自动 |
+
+**硬件编码参数（VideoToolbox）：**
+
+| 属性 | 类型 | 默认值 | 说明 |
+|------|------|--------|------|
+| `hardwareRealtimeEncoding` | `BOOL` | YES | 实时编码模式（延迟 < 50ms） |
+| `hardwareRateControlEnabled` | `BOOL` | YES | 码率控制 |
+| `hardwareQualityLevel` | `CGFloat` | 0.75 | 质量级别 0.0-1.0（仅 rateControl=NO 时有效） |
+
+**性能参数：**
+
+| 属性 | 类型 | 默认值 | 说明 |
+|------|------|--------|------|
+| `maxInputQueueSize` | `NSInteger` | 60 | 输入队列最大长度 |
+| `enableHardwareAcceleration` | `BOOL` | YES | 是否启用硬件加速 |
+| `workerThreadCount` | `NSInteger` | 2 | 软件编码工作线程数 |
+
+**便捷工厂方法：**
+
+```objc
++ (instancetype)defaultOptions;                                   // 1080p, 4Mbps, 30fps
++ (instancetype)hdOptions;                                        // 1080p, 8Mbps
++ (instancetype)sdOptions;                                        // 720p, 3Mbps
++ (instancetype)optionsWithWidth:(NSInteger)width height:(NSInteger)height;
+```
+
+**典型配置示例：**
+
+```objc
+// 实时直播（低延迟）
+JLJpegToH264Options *opts = [JLJpegToH264Options defaultOptions];
+opts.outputWidth = 1280;
+opts.outputHeight = 720;
+opts.bitrate = 2000000;               // 2 Mbps
+opts.keyFrameInterval = 60;           // 每 2 秒一个 I 帧
+opts.numRefFrames = 1;                // 降低解码延迟与 DPB 内存
+opts.encoderType = JLEncoderTypeHardware;
+opts.hardwareRealtimeEncoding = YES;  // 实时模式
+opts.maxInputQueueSize = 10;          // 小队列，低延迟
+```
+
+### 4.4.3 JLJpegToH264Converter 主转换器
+
+**代理协议 `JLJpegToH264ConverterDelegate`：**
+
+```objc
+// 必需：输出 H264 数据包（Annex-B 格式，含 0x00000001 起始码）
+- (void)jpegToH264Converter:(JLJpegToH264Converter *)converter
+          didOutputH264Data:(NSData *)h264Data
+                  timestamp:(CMTime)timestamp
+                 isKeyFrame:(BOOL)isKeyFrame;
+
+// 可选：状态变化 / 错误 / 输入队列变化（流量控制）/ 统计信息（每秒一次）
+- (void)jpegToH264Converter:(JLJpegToH264Converter *)converter
+             didChangeState:(JLConverterState)state;
+- (void)jpegToH264Converter:(JLJpegToH264Converter *)converter
+            didFailWithError:(NSError *)error;
+- (void)jpegToH264Converter:(JLJpegToH264Converter *)converter
+     inputQueueDidChangeSize:(NSInteger)queueSize
+                maxQueueSize:(NSInteger)maxQueueSize;
+- (void)jpegToH264Converter:(JLJpegToH264Converter *)converter
+        didUpdateStatistics:(JLConverterStatistics *)statistics;
+```
+
+**核心方法：**
+
+| 方法 | 说明 |
+|------|------|
+| `initWithOptions:` | 初始化转换器（建议后台线程创建，初始化可能耗时） |
+| `feedJpegData:timestamp:` | **异步**输入 JPEG（不阻塞调用线程，线程安全） |
+| `feedJpegDataSync:timestamp:` | 同步输入，返回是否成功入队（用于控制输入速率） |
+| `flush` | 刷新缓冲区，强制输出所有剩余数据 |
+| `stop` | 停止转换（清空队列，释放资源） |
+| `reset` | 重置状态（可开始新的转换任务） |
+| `actualEncoderType` | 实际使用的编码器类型（可能与配置不同） |
+| `isHardwareAccelerated` | 当前是否使用硬件加速 |
+| `encoderFallbackReason` | 硬件回退到软件的原因 |
+
+**基本使用（Swift / OC 对照）：**
+
+```swift
+// 1. 配置
+let options = JLJpegToH264Options()
+options.outputWidth = 1920
+options.outputHeight = 1080
+options.bitrate = 4_000_000
+options.frameRate = 30
+options.keyFrameInterval = 30
+options.numRefFrames = 0             // 0 = 编码器自动决定
+
+// 2. 创建转换器（Auto：真机 VideoToolbox / 模拟器 OpenH264 / 失败自动回退）
+let converter = JLJpegToH264Converter(options: options)
+converter.delegate = self
+
+// 3. 输入 JPEG 帧
+for (i, jpegData) in jpegFrames.enumerated() {
+    let ts = CMTime(value: CMTimeValue(i), timescale: CMTimeScale(options.frameRate))
+    converter.feedJpegData(jpegData, timestamp: ts)
+}
+
+// 4. 结束
+converter.flush()
+converter.stop()
+```
+
+```objc
+// Objective-C
+JLJpegToH264Converter *converter = [[JLJpegToH264Converter alloc] initWithOptions:options];
+converter.delegate = self;
+for (int i = 0; i < jpegFrames.count; i++) {
+    CMTime ts = CMTimeMake(i, 30);
+    [converter feedJpegData:jpegFrames[i] timestamp:ts];
+}
+[converter flush];
+[converter stop];
+```
+
+**输出回调处理：**
+
+```objc
+- (void)jpegToH264Converter:(JLJpegToH264Converter *)converter
+          didOutputH264Data:(NSData *)h264Data
+                  timestamp:(CMTime)timestamp
+                 isKeyFrame:(BOOL)isKeyFrame {
+    // 写入文件 / 推流 / 封装 MP4
+    [self.fileHandle writeData:h264Data];
+}
+
+// 流量控制（背压）：队列快满时降低输入速率
+- (void)jpegToH264Converter:(JLJpegToH264Converter *)converter
+     inputQueueDidChangeSize:(NSInteger)queueSize
+                maxQueueSize:(NSInteger)maxQueueSize {
+    if (queueSize > maxQueueSize * 0.8) {
+        [self throttleInput];      // 暂停输入
+    } else if (queueSize < maxQueueSize * 0.3) {
+        [self resumeInput];        // 恢复输入
+    }
+}
+```
+
+### 4.4.4 JLConverterStatistics 运行时统计
+
+| 分组 | 属性 | 说明 |
+|------|------|------|
+| 输入 | `totalInputFrames` / `droppedFrames` / `averageInputInterval` | 总输入帧数 / 队列满丢弃帧数 / 平均输入间隔 |
+| 输出 | `totalOutputFrames` / `iFrameCount` / `pFrameCount` / `totalOutputBytes` | 总输出帧数 / I 帧数 / P 帧数 / 总字节数 |
+| 性能 | `averageProcessingTime` / `currentFPS` / `currentBitrate` | 平均每帧处理时间 / 当前输出帧率 / 当前实际码率 |
+| 队列 | `currentQueueSize` / `maxQueueSizeReached` | 当前队列大小 / 历史最大队列 |
+
+### 4.4.5 I/P 帧决策 (JLFrameTypeManager)
+
+决策规则：**第一帧**始终为 I 帧；每 `forcedKeyframeInterval` 帧强制插入 I 帧；相邻帧 Y 平面差异超过 `sceneChangeThreshold` 时插入 I 帧（0=禁用）；其余为 P 帧。
+
+```objc
+JLFrameTypeManager *manager = [[JLFrameTypeManager alloc] init];
+manager.forcedKeyframeInterval = 30;
+manager.sceneChangeThreshold = 0.3;   // 启用场景变化检测
+
+JLFrameType type = [manager decideFrameTypeForFrameIndex:i
+                                           previousFrame:prevBuffer
+                                            currentFrame:currBuffer];
+// 开始新视频序列前需要 [manager reset];
+```
+
+### 4.4.6 编码器选择建议
+
+| 场景 | 推荐编码器 | 理由 |
+|------|-----------|------|
+| iOS 真机实时编码 | VideoToolbox | 硬件加速，低功耗，低延迟 |
+| 模拟器调试 | OpenH264 | 硬件编码器不可用 |
+| 低延迟实时流 | VideoToolbox | 实时模式延迟 < 50ms |
+| 高质量存档 | OpenH264 | 更多编码参数可调 |
+| 后台批量处理 | VideoToolbox | 不占用 CPU |
+| 4K 高分辨率 | VideoToolbox | 硬件性能远超软件 |
+
+### 4.4.7 错误码
+
+| 错误码 | 说明 | 错误码 | 说明 |
+|--------|------|--------|------|
+| 1000 | 无效输入 | 3000 | H264 编码失败 |
+| 1001 | 无效 JPEG 数据 | 3001 | 编码器初始化失败 |
+| 1002 | 输入队列已满 | 3002 | 编码器状态错误 |
+| 2000 | JPEG 解码失败 | 3100 | 硬件编码器不可用（已自动回退） |
+| 2001 | 不支持的 JPEG 格式 | 3101 | 硬件编码器初始化失败 |
+| 2002 | 缩放失败 | 3102 | 硬件编码失败 |
+| — | — | 4000 | 内存分配失败 |
+
+错误域：`JLJpegToH264ConverterErrorDomain`。收到 3100 时转换器已自动回退软件编码，可通过 `encoderFallbackReason` 查看原因。
+
+### 4.4.8 体积优化指南
+
+在**不改变输出尺寸**前提下，缩小 I/P 帧体积的参数（按收益排序）：
+
+| 参数 | 目标帧 | 预估收益 | 典型值 |
+|------|--------|---------|--------|
+| `h264Profile` = High | I + P | ~15% | `JLH264ProfileHigh` |
+| `enableCABAC` = YES | I + P | ~10-15% | `YES` |
+| `tune` = Animation | I + P | ~5-10% | `JLEncodingTuneAnimation` |
+| `iFrameQPOffset` = 4~8 | I 帧 | ~25-35% | `6` |
+| `rcMaxRate` = bitrate×1.25 | I 帧 | ~15-25% | `bitrate * 1.25` |
+| `keyFrameInterval` 加大 | 总量 | 减 I 帧总量 | `fps * 2` |
+| `preset` = Slow + 降码率 | I + P | ~5-8% | `JLEncodingPresetSlow` |
+| `sceneChangeThreshold` | I 帧总量 | ~30-50% | `0.25` |
+
+**推荐组合（平衡方案，预估总缩幅 ~35-45%）：**
+
+```objc
+opts.h264Profile       = JLH264ProfileHigh;
+opts.enableCABAC       = YES;
+opts.tune              = JLEncodingTuneAnimation;
+opts.iFrameQPOffset    = 6;
+opts.rcMaxRate         = opts.bitrate * 1.25;
+opts.qpMin             = 18;
+opts.qpMax             = 38;
+opts.keyFrameInterval  = opts.frameRate * 2;
+```
+
+> 注意：参数叠加效果非简单相加，实际缩幅取决于内容复杂度。建议先用轻量方案测一帧，再逐步加参数。
+
+---
+
+(sec-decoder)=
+## 4.5 视频解码模块
+
+`JLVideoTool` 提供基于 FFmpeg / VideoToolbox 的流式解码能力，支持 H.264 与 JPEG/MJPEG，可用于设备回传视频流预览或本地无容器裸流解码。
+
+### 4.5.1 类与职责
+
+| 类 / 类型 | 说明 |
+|-----------|------|
+| `JLDecoderOptions` | 解码参数：解码类型、硬件加速策略、尺寸、帧率、像素格式、线程数、低延迟、缓冲帧数 |
+| `JLVideoDecoder` | 解码器基类：配置、启动、流式喂入、flush、reset、stop 与统计 |
+| `JLH264Decoder` | H.264 解码器：支持 Annex-B / AVCC、SPS/PPS 注入、B 帧开关 |
+| `JLJPEGDecoder` | JPEG 解码器：支持同步单帧解码与快速解码模式 |
+| `JLVideoDecoderDelegate` | 状态、错误、解码帧（`JLVideoFrame` 或 `CVPixelBufferRef`）与 flush 完成回调 |
+| `JLVideoFrame` | 解码后的视频帧封装：`pixelBuffer`、PTS/DTS、帧类型、尺寸，可转 `UIImage` 或 RGBA |
+
+**解码状态（`JLDecoderState`）：** `Idle` → `Initializing` → `Ready` ↔ `Decoding` ↔ `Flushing` → `Stopped` / `Error`。
+
+**解码错误域（`JLVideoDecoderErrorDomain`）：**
+
+| 错误码 | 值 | 说明 |
+|--------|----|------|
+| `JLVideoDecoderErrorInvalidOptions` | -1000 | 配置参数无效 |
+| `JLVideoDecoderErrorCodecNotFound` | -1001 | 未找到指定编解码器 |
+| `JLVideoDecoderErrorInitializationFailed` | -1002 | 编解码器初始化失败 |
+| `JLVideoDecoderErrorDecoderNotReady` | -1003 | 解码器未就绪时喂入数据 |
+| `JLVideoDecoderErrorDecodeFailed` | -1004 | 解码失败 |
+| `JLVideoDecoderErrorHardwareAccelFailed` | -1005 | 硬件加速初始化/运行失败 |
+
+### 4.5.2 JLDecoderOptions 配置
+
+| 属性 | 类型 | 默认值 | 说明 |
+|------|------|--------|------|
+| `decoderType` | `JLDecoderType` | `H264` | `JLDecoderTypeH264` / `JLDecoderTypeJPEG` |
+| `hwAccelType` | `JLDecoderHWAccelType` | `Auto` | `Auto`（优先硬件，失败回退软件）/ `Software` / `VideoToolbox` |
+| `width` / `height` | `int32_t` | 0 | `<=0` 由解码器自动检测 |
+| `frameRate` | `int32_t` | 30 | 目标帧率，用于预分配资源 |
+| `bitRate` | `int64_t` | 0 | 码率（bps），0 表示不指定 |
+| `pixelFormat` | `OSType` | NV12 | 输出像素格式，默认 `kCVPixelFormatType_420YpCbCr8BiPlanarVideoRange` |
+| `threadCount` | `int` | 0 | 解码线程数，0 为自动 |
+| `lowLatencyMode` | `BOOL` | NO | 低延迟模式，跳过部分后处理 |
+| `maxBufferFrames` | `int` | 4 | 像素缓冲池最大帧数，范围 1 ~ 64 |
+
+```objc
+// 创建默认配置或指定类型配置
+JLDecoderOptions *opts = [JLDecoderOptions optionsWithType:JLDecoderTypeH264];
+opts.hwAccelType = JLDecoderHWAccelTypeAuto;
+opts.lowLatencyMode = YES;
+opts.maxBufferFrames = 4;
+NSError *error = nil;
+if (![opts isValid:&error]) {
+    NSLog(@"invalid decoder options: %@", error);
+}
+```
+
+### 4.5.3 JLVideoDecoder 生命周期与回调
+
+**核心方法：**
+
+| 方法 | 说明 |
+|------|------|
+| `initWithOptions:` | 使用配置初始化（内部 copy） |
+| `configure:` | 分配并打开编解码器、初始化 parser 与像素缓冲池；须在 `start:` 前调用 |
+| `start:` | 启动解码器，成功后触发 `decoderDidBecomeReady:` |
+| `decodeData:presentationTimeStamp:` | 异步喂入编码数据（H.264 NAL / JPEG），PTS 单位毫秒 |
+| `decodeData:presentationTimeStamp:decodeTimeStamp:` | 同时指定 DTS 的喂入方法 |
+| `flush` | 排空内部缓冲区，完成后触发 `decoderDidFlush:` |
+| `reset` | 回到 `Idle` 并清零统计，不释放编解码器资源 |
+| `stop` | 停止并释放编解码器资源 |
+| `statistics` | 返回帧数、状态、codec 名称等统计字典 |
+
+**属性：** `delegate`（弱引用）、`options`、`state`、`decodedFrameCount`、`droppedFrameCount`。
+
+**`JLVideoDecoderDelegate` 回调（主线程触发，均为 `@optional`）：**
+
+```objc
+- (void)decoderDidBecomeReady:(JLVideoDecoder *)decoder;
+- (void)decoder:(JLVideoDecoder *)decoder didOutputFrame:(JLVideoFrame *)frame;
+- (void)decoder:(JLVideoDecoder *)decoder
+    didOutputPixelBuffer:(CVPixelBufferRef)pixelBuffer
+    presentationTimeStamp:(CMTime)pts;
+- (void)decoderDidFlush:(JLVideoDecoder *)decoder;
+- (void)decoder:(JLVideoDecoder *)decoder didFailWithError:(NSError *)error;
+```
+
+> `didOutputFrame:` / `didOutputPixelBuffer:` 回调结束后底层 pixelBuffer 会被释放；如需继续持有，请自行 retain 或立即渲染/转换。
+
+**完整使用示例（H.264 Annex-B 裸流）：**
+
+```objc
+@interface VideoPreviewController : UIViewController <JLVideoDecoderDelegate>
+@property (nonatomic, strong) JLH264Decoder *decoder;
+@end
+
+@implementation VideoPreviewController
+
+- (void)setupDecoder {
+    JLDecoderOptions *opts = [JLDecoderOptions optionsWithType:JLDecoderTypeH264];
+    opts.hwAccelType = JLDecoderHWAccelTypeAuto;
+    opts.lowLatencyMode = YES;
+
+    self.decoder = [[JLH264Decoder alloc] initWithOptions:opts];
+    self.decoder.delegate = self;
+
+    NSError *error = nil;
+    if (![self.decoder configure:&error] || ![self.decoder start:&error]) {
+        NSLog(@"decoder start failed: %@", error);
+    }
+}
+
+- (void)feedH264Packet:(NSData *)nalData ptsMs:(int64_t)ptsMs {
+    // Annex-B 格式数据使用 decodeAnnexBData:；AVCC 格式使用 decodeAVCCData:
+    [self.decoder decodeAnnexBData:nalData presentationTimeStamp:ptsMs];
+}
+
+- (void)finishStreaming {
+    [self.decoder flush];
+}
+
+- (void)stopDecoding {
+    [self.decoder stop];
+    self.decoder = nil;
+}
+
+#pragma mark - JLVideoDecoderDelegate
+
+- (void)decoder:(JLVideoDecoder *)decoder didOutputFrame:(JLVideoFrame *)frame {
+    // 方式一：直接取 CVPixelBufferRef 渲染（推荐）
+    CVPixelBufferRef pixelBuffer = frame.pixelBuffer;
+    // 方式二：同步转成 UIImage 显示（有性能开销，注意在合适线程/复用转换）
+    UIImage *image = [frame toUIImage];
+    NSLog(@"decoded frame %@, pts=%.3f", image, CMTimeGetSeconds(frame.presentationTimeStamp));
+}
+
+- (void)decoder:(JLVideoDecoder *)decoder didFailWithError:(NSError *)error {
+    NSLog(@"decode error: %@", error);
+}
+
+@end
+```
+
+### 4.5.4 H.264 与 JPEG 专用接口
+
+**`JLH264Decoder`：**
+
+| 属性 / 方法 | 说明 |
+|-------------|------|
+| `supportsBFrames` | 是否支持 B 帧解码，默认 YES |
+| `setSPS:PPS:` | 手动注入 SPS/PPS（数据不含 start code），须在 `start:` 前调用；裸流不携带参数集时必需 |
+| `decodeAnnexBData:presentationTimeStamp:` | 解码 Annex-B 数据（`0x00000001` / `0x000001` 分隔 NAL） |
+| `decodeAVCCData:presentationTimeStamp:` | 解码 AVCC 数据（4 字节大端长度前缀 + NAL，常见于 MP4） |
+
+**`JLJPEGDecoder`：**
+
+| 属性 / 方法 | 说明 |
+|-------------|------|
+| `fastDecodeMode` | 快速解码模式，默认 NO；跳过部分 loop filter/IDCT 以降低延迟 |
+| `preserveEXIF` | 保留 EXIF 信息，默认 NO（当前版本预留） |
+| `decodeJPEGData:` | 同步解码单张 JPEG，返回 NV12 格式 `JLVideoFrame`，失败返回 nil |
+| `decodeJPEGData:presentationTimeStamp:` | 同步解码并写入指定 PTS（毫秒） |
+
+```objc
+// 单张 JPEG 同步解码为视频帧（内部自动初始化编解码器）
+JLDecoderOptions *jpegOpts = [JLDecoderOptions optionsWithType:JLDecoderTypeJPEG];
+JLJPEGDecoder *jpegDecoder = [[JLJPEGDecoder alloc] initWithOptions:jpegOpts];
+JLVideoFrame *frame = [jpegDecoder decodeJPEGData:jpegData];
+UIImage *image = [frame toUIImage];
+```
+
+---
+
+(sec-player)=
+## 4.6 播放器与流式预览
+
+播放器模块提供从裸流数据到画面/声音输出的完整链路，分为**一站式视图 `JLPlayerView`** 与**底层组合 `JLPlayerCore` + `JLStreamRouter` / `JLDataValidator`** 两种用法。设备屏幕回传（JPEG/H.264 + PCM）优先使用 `JLPlayerView`。
+
+### 4.6.1 JLPlayerOptions 播放配置
+
+| 分类 | 属性 | 默认值 | 说明 |
+|------|------|--------|------|
+| 模式 | `playerMode` | `Standard` | `Standard` 按帧率缓存播放；`Instant` 即来即播、零缓存低延迟 |
+| 模式 | `trackMode` | `Both` | `Both` / `AudioOnly` / `VideoOnly` |
+| 视频 | `videoWidth` / `videoHeight` | 0 | 目标尺寸，0 表示自适应 |
+| 视频 | `videoFrameRate` | 30 | 帧率，范围 1 ~ 120 |
+| 视频 | `videoMaxCacheFrames` | 8 | 最大视频缓存帧数 |
+| 音频 | `enableAudio` | YES | 是否启用音频播放 |
+| 音频 | `audioSampleRate` / `audioFormat` / `audioBitsPerChannel` / `audioChannels` | 16000 / S16 / 16 / 1 | PCM 音频参数 |
+| 音频 | `audioMaxCacheFrames` | 8 | 最大音频缓存帧数 |
+| 同步 | `audioVideoSyncOffset` | 0 | 音视频偏移（毫秒），正数表示音频超前 |
+| 同步 | `enableAutoSync` | YES | 以音频时钟为主时钟自动同步 |
+| 缓存 | `minCacheDuration` / `maxCacheDuration` | 100 / 500 ms | 低于/高于阈值触发缓冲或丢帧 |
+| 缓存 | `dropLateFrames` | YES | 缓存满时丢弃最旧帧 |
+| 调试 | `enableDebugMode` / `enableStatistics` / `statisticsInterval` | NO / NO / 5 s | 调试与统计输出 |
+
+```objc
+JLPlayerOptions *options = [JLPlayerOptions defaultOptions];
+options.playerMode = JLPlayerModeInstant;
+options.trackMode = JLPlayerTrackModeVideoOnly;
+options.videoWidth = 1280;
+options.videoHeight = 720;
+options.videoFrameRate = 30;
+options.videoMaxCacheFrames = 2;
+options.dropLateFrames = YES;
+
+// 也可按尺寸/帧率创建
+JLPlayerOptions *opts2 = [JLPlayerOptions optionsForVideoSize:CGSizeMake(1280, 720)
+                                                    frameRate:30];
+[opts2 setAudioFormatWithSampleRate:16000 channels:1 bitsPerChannel:16];
+```
+
+### 4.6.2 JLPlayerView 一站式播放（推荐）
+
+`JLPlayerView` 是 `UIView` 子类，内部封装 `JLPlayerCore`、`JLStreamRouter`、`JLDataValidator` 与调试系统，自动管理解码器生命周期。
+
+**播放控制：**
+
+| 方法 | 说明 |
+|------|------|
+| `initWithFrame:` / `initWithFrame:options:` | 创建播放器视图 |
+| `prepareWithCompletion:` | 初始化渲染器与解码器，完成后进入 `Ready` |
+| `playWithCompletion:` | 开始播放，进入 `Playing` |
+| `pause` / `resume` / `stop` / `reset` | 暂停 / 恢复 / 停止 / 重置 |
+| `updateOptions:` | 更新配置，仅 `Idle` 状态可调用 |
+| `updateRenderViewFrame:` | 屏幕旋转或 frame 变化时更新渲染尺寸 |
+
+**数据输入：**
+
+| 方法 | 说明 |
+|------|------|
+| `inputH264Data:presentationTimeStamp:format:` | 喂入 H.264 裸流（Annex-B / AVCC），返回是否入队成功 |
+| `inputJPEGData:presentationTimeStamp:` | 喂入 JPEG 帧，解码后送入渲染器显示 |
+| `inputPCMData:presentationTimeStamp:` | 喂入 PCM 音频数据，由 AudioQueue 播放 |
+
+**状态与调试：** `state`、`isPlaying`、`currentTime`、`bufferingProgress`、`currentFrameRate`、`volume`、`playbackRate`；调试能力包括 `debugEnabled`、`showDebugOverlayWithStyle:`、`hideDebugOverlay`、`setLogLevel:forCategories:`、`exportPerformanceReport:`。
+
+**`JLPlayerViewDelegate` 回调（主线程，均为 `@optional`）：**
+
+```objc
+- (void)playerViewDidBecomeReady:(JLPlayerView *)playerView;
+- (void)playerViewDidStartPlaying:(JLPlayerView *)playerView;
+- (void)playerViewDidPause:(JLPlayerView *)playerView;
+- (void)playerViewDidStop:(JLPlayerView *)playerView;
+- (void)playerView:(JLPlayerView *)playerView didFailWithError:(NSError *)error;
+- (void)playerView:(JLPlayerView *)playerView
+        stateChanged:(JLPlayerState)newState
+         fromState:(JLPlayerState)oldState;
+- (void)playerView:(JLPlayerView *)playerView bufferingProgress:(float)progress;
+- (void)playerView:(JLPlayerView *)playerView didUpdateStatistics:(NSDictionary *)statistics;
+```
+
+**完整示例（接收端播放 JPEG 帧流）：**
+
+```objc
+@interface StreamPreviewController : UIViewController <JLPlayerViewDelegate>
+@property (nonatomic, strong) JLPlayerView *playerView;
+@property (nonatomic, assign) BOOL playerReady;
+@end
+
+@implementation StreamPreviewController
+
+- (void)setupPlayerView {
+    JLPlayerOptions *options = [JLPlayerOptions defaultOptions];
+    options.playerMode = JLPlayerModeInstant;
+    options.trackMode = JLPlayerTrackModeVideoOnly;
+    options.videoWidth = 1280;
+    options.videoHeight = 720;
+    options.videoFrameRate = 30;
+    options.videoMaxCacheFrames = 2;
+    options.dropLateFrames = YES;
+
+    self.playerView = [[JLPlayerView alloc] initWithFrame:CGRectZero options:options];
+    self.playerView.delegate = self;
+    [self.view addSubview:self.playerView];
+}
+
+- (void)startPlayback {
+    [self.playerView prepareWithCompletion:^(BOOL success, NSError *error) {
+        if (!success) {
+            NSLog(@"prepare failed: %@", error);
+            return;
+        }
+        [self.playerView playWithCompletion:^(BOOL success, NSError *error) {
+            if (!success) {
+                NSLog(@"play failed: %@", error);
+                return;
+            }
+            self.playerReady = YES;
+        }];
+    }];
+}
+
+- (void)onReceiveFrameData:(NSData *)data ptsMs:(int64_t)ptsMs {
+    if (!self.playerReady) { return; }
+    if (![self.playerView inputJPEGData:data presentationTimeStamp:ptsMs]) {
+        NSLog(@"JPEG 帧入队失败（格式校验失败或状态不允许）");
+    }
+}
+
+- (void)viewDidLayoutSubviews {
+    [super viewDidLayoutSubviews];
+    [self.playerView updateRenderViewFrame:self.playerView.bounds];
+}
+
+- (void)stopPlayback {
+    [self.playerView stop];
+}
+
+@end
+```
+
+> H.264 接收端将 `inputJPEGData:` 替换为 `inputH264Data:presentationTimeStamp:format:`（`JLH264FormatAnnexB` 或 `JLH264FormatAVCC`）；带音频时额外调用 `inputPCMData:presentationTimeStamp:`，并启用 `options.enableAudio`。
+
+### 4.6.3 JLPlayerCore + JLStreamRouter 底层组合
+
+需要自行控制帧输入、自定义渲染或做数据校验时，可直接组合以下类：
+
+**`JLPlayerCore` 核心方法：**
+
+| 方法 | 说明 |
+|------|------|
+| `initWithOptions:` | 初始化播放器核心 |
+| `prepare:` / `play:` / `pause` / `resume` / `stop` / `reset` | 播放生命周期控制 |
+| `bindRenderView:` / `unbindRenderView` | 绑定/解绑视频渲染 `UIView`（内部创建 `JLVideoRenderer`） |
+| `inputVideoFrame:` | 直接输入解码后的 `JLVideoFrame` |
+| `inputVideoData:size:pts:pixelFormat:` | 输入原始像素数据（RGBA/BGRA 等），内部包装为 `CVPixelBuffer` |
+| `inputAudioData:pts:` | 输入 PCM 数据（使用配置中的音频参数） |
+| `inputAudioData:pts:sampleRate:channels:format:` | 输入 PCM 数据并指定音频参数 |
+| `setTrackMode:` | 播放中动态切换音视频轨道模式 |
+
+**属性：** `delegate`（`JLPlayerDelegate`）、`state`、`currentTime`、`duration`、`isPlaying`、`bufferingProgress`、`volume`、`playbackRate`、`currentTrackMode`。
+
+**`JLStreamRouter` 流数据路由：** 接收裸流并按格式路由到 H.264/JPEG 解码器，再将 `JLVideoFrame` 转发给绑定的 `JLPlayerCore`。
+
+| 方法 | 说明 |
+|------|------|
+| `initWithPlayerCore:options:` | 绑定播放器核心与解码配置 |
+| `configureH264WithSPS:PPS:` | 配置 H.264 参数集（SPS/PPS 不含 start code），在 `startDecoders:` 前调用 |
+| `startDecoders:` / `stopDecoders` | 启动/停止所有解码器 |
+| `routeData:format:pts:` | 路由数据，格式：`JLStreamFormatH264AnnexB` / `JLStreamFormatH264AVCC` / `JLStreamFormatJPEG` / `JLStreamFormatPCM` |
+| `flushDecoders` / `resetDecoders` | 排空/重置解码器 |
+
+```objc
+// 1. 创建播放器核心并绑定渲染视图
+JLPlayerOptions *pOpts = [JLPlayerOptions defaultOptions];
+JLPlayerCore *playerCore = [[JLPlayerCore alloc] initWithOptions:pOpts];
+playerCore.delegate = self;
+[playerCore bindRenderView:self.videoContainerView];
+NSError *error = nil;
+[playerCore prepare:&error];
+[playerCore play:&error];
+
+// 2. 创建路由器并启动解码器
+JLStreamRouter *router = [[JLStreamRouter alloc] initWithPlayerCore:playerCore
+                                                             options:[JLDecoderOptions defaultOptions]];
+[router configureH264WithSPS:spsData PPS:ppsData];
+[router startDecoders:&error];
+
+// 3. 路由设备回传的数据
+[router routeData:h264Data format:JLStreamFormatH264AnnexB pts:ptsMs];
+[router routeData:jpegData format:JLStreamFormatJPEG pts:ptsMs];
+
+// 4. 结束
+[router flushDecoders];
+[router stopDecoders];
+[playerCore stop];
+```
+
+### 4.6.4 JLDataValidator 数据校验
+
+数据进入解码器前可调用 `JLDataValidator` 校验格式与完整性：
+
+| 方法 | 说明 |
+|------|------|
+| `validateH264Data:expectedFormat:` | 校验 H.264 裸流（AnnexB start code / AVCC 长度前缀）与 NAL 完整性 |
+| `validateJPEGData:` | 校验 SOI（`0xFFD8`）/ EOI（`0xFFD9`）标记与长度 |
+| `validatePCMData:sampleRate:channels:bitsPerSample:` | 校验 PCM 长度与采样参数一致性 |
+| `detectFormat:` | 自动检测数据格式（JPEG → H.264 → PCM 优先级） |
+
+`validate*` 返回 `JLValidationResult`：`isValid`、`errorMessage`、`detectedFormat`、`metadata`。
+
+```objc
+JLDataValidator *validator = [[JLDataValidator alloc] init];
+JLValidationResult *result = [validator validateJPEGData:jpegData];
+if (!result.isValid) {
+    NSLog(@"invalid frame: %@", result.errorMessage);
+    return;
+}
+JLStreamFormat format = [validator detectFormat:frameData];
+```
+
+---
+
+(sec-ani)=
+## 4.7 动图与视频格式转换
+
+`JLAniConverter` 面向设备屏幕动画资源制作，基于 FFmpeg 提供 MP4/AVI/GIF/ANI/Res Bin 之间的转换，支持进度回调与质量/颜色参数控制。
+
+### 4.7.1 JLAniConvertOptions 配置
+
+| 属性 | 类型 | 说明 |
+|------|------|------|
+| `width` / `height` | `int` | 输出宽高（像素），`<=0` 沿用原始尺寸或默认值 |
+| `fps` | `int` | 输出帧率，建议 10 ~ 30 |
+| `quality` | `int` | 视频质量范围 2 ~ 31，数值越小质量越高、体积越大 |
+| `colors` | `int` | 仅 `convertGifToGif`：目标颜色数 2 ~ 256，推荐 2 的幂（16/32/64/128/256） |
+| `ditherMode` | `NSString` | 仅 `convertGifToGif`：抖动模式 `none` / `bayer` |
+| `bayerScale` | `int` | 仅 `convertGifToGif`：Bayer 抖动强度 0 ~ 5，默认 3 |
+
+```objc
+JLAniConvertOptions *opt = [JLAniConvertOptions defaultOptions];
+opt.width = 240;
+opt.height = 240;
+opt.fps = 15;
+opt.quality = 8;
+```
+
+### 4.7.2 JLAniConverter 方法
+
+| 方法 | 说明 |
+|------|------|
+| `convertMp4ToAni:outputPath:options:progress:completion:` | MP4 → ANI（带配置） |
+| `convertMp4ToAni:outputPath:width:height:fps:progress:completion:` | MP4 → ANI（指定尺寸/帧率） |
+| `convertMp4ToAVI:outputPath:options:progress:completion:` | MP4 → AVI（带配置） |
+| `convertMp4ToAVI:outputPath:width:height:fps:quality:progress:completion:` | MP4 → AVI（指定参数） |
+| `convertGifToAVI:outputPath:options:completion:` | GIF → AVI（带配置） |
+| `convertGifToAVI:outputPath:width:height:fps:quality:completion:` | GIF → AVI（指定参数） |
+| `convertGifToAni:outputPath:options:progress:completion:` | GIF → ANI（带配置） |
+| `convertGifToAni:outputPath:width:height:fps:quality:progress:completion:` | GIF → ANI（指定参数） |
+| `convertGifToGif:outputPath:options:completion:` | GIF 优化（严格颜色数、抖动、质量） |
+| `convertGifToRes:Level:ChipType:PackageType:Result:` | GIF → 芯片显示资源 Bin |
+
+> 所有 `completion` 回调的 `result` 为 `0` 表示成功，非 0 失败。`convertGifToRes` 依赖 `JLBmpConvertKit`，`PackageType` 使用 `JLGIFBinPackageTypeLVGL`（LVGL 公版 UI）/ `JLGIFBinPackageTypeJLVGL`（杰理定制 UI），`ChipType` 使用 `JLGIFBinChipJL_701N` / `JLGIFBinChipJL_707N`。
+
+**示例：GIF 转 ANI：**
+
+```objc
+JLAniConvertOptions *opt = [JLAniConvertOptions defaultOptions];
+opt.width = 240;
+opt.height = 240;
+opt.fps = 15;
+opt.quality = 8;
+
+[JLAniConverter convertGifToAni:gifPath
+                   outputPath:aniPath
+                      options:opt
+                     progress:^(float progress) {
+                         NSLog(@"progress: %.0f%%", progress * 100);
+                     }
+                   completion:^(int result) {
+                         NSLog(@"convert result: %d", result);
+                     }];
+```
+
+**示例：GIF 优化为指定颜色数的 GIF：**
+
+```objc
+JLAniConvertOptions *opt = [JLAniConvertOptions defaultOptions];
+opt.width = 240;
+opt.height = 240;
+opt.fps = 15;
+opt.colors = 64;
+opt.ditherMode = @"bayer";
+opt.bayerScale = 3;
+opt.quality = 8;
+
+[JLAniConverter convertGifToGif:inputGifPath
+                     outputPath:outputGifPath
+                        options:opt
+                     completion:^(int result) {
+                         NSLog(@"optimize result: %d", result);
+                     }];
+```
+
+**示例：GIF 转设备屏幕 Bin：**
+
+```objc
+[JLAniConverter convertGifToRes:gifData
+                          Level:1
+                       ChipType:JLGIFBinChipJL_701N
+                    PackageType:JLGIFBinPackageTypeJLVGL
+                         Result:^(int code, NSData * _Nullable binData) {
+                             if (code == 0 && binData.length > 0) {
+                                 // 将 binData 写入设备或缓存
+                             }
+                         }];
+```
+
+---
+
+(sec-media)=
+## 4.8 图片/视频合成、滤镜与缩略图
+
+### 4.8.1 JLImagesToVideoGenerator 图片合成视频
+
+将多张图片（jpg/png）合成 MP4，或将图片/视频素材混排合成 MP4/GIF，并支持 GIF 重定时。
+
+**`JLImageToVideoOptions` 配置：**
+
+| 属性 | 类型 | 默认值 | 说明 |
+|------|------|--------|------|
+| `targetSize` | `CGSize` | `CGSizeZero` | 目标尺寸；`CGSizeZero` 使用第一张图片尺寸 |
+| `contentMode` | `JLImageScaleMode` | `ScaleToFill` | `ScaleToFill` / `AspectFit` / `AspectFill` / `TopLeftCrop` |
+| `backgroundColor` | `UIColor` | 黑色 | 留白背景色 |
+| `quality` | `NSInteger` | 28 | 编码质量（数值越小质量越高） |
+| `adaptationMode` | `JLDurationAdaptationMode` | `SpeedUp` | 素材超过目标时长时：`SpeedUp` 抽帧加速 / `Trim` 尾部裁剪 |
+
+**`JLMediaItem`：** `itemWithImagePath:duration:`（图片时长必须 > 0）、`itemWithVideoPath:`（默认完整播放）；属性 `type`、`path`、`duration`。
+
+**核心方法：**
+
+| 方法 | 说明 |
+|------|------|
+| `generateVideoFromImages:outputPath:fps:duration:options:progress:completion:` | 图片路径数组 → MP4 |
+| `generateVideoFromAssets:outputPath:fps:duration:options:progress:completion:` | `JLMediaItem` 混合素材 → MP4，`duration<=0` 表示按素材自动累加 |
+| `generateGifFromImages:outputPath:duration:completion:` | 图片路径数组 → GIF（简单版） |
+| `generateGifFromImages:outputPath:duration:options:completion:` | 图片路径数组 → GIF（带配置） |
+| `generateGifFromGif:inputPath:outputPath:duration:completion:` | GIF 按目标总时长重定时后生成新 GIF |
+
+```objc
+// 图片序列合成 MP4
+JLImageToVideoOptions *opts = [JLImageToVideoOptions defaultOptions];
+opts.targetSize = CGSizeMake(480, 480);
+opts.contentMode = JLImageScaleModeAspectFit;
+opts.quality = 24;
+
+[JLImagesToVideoGenerator generateVideoFromImages:@[imgPath1, imgPath2, imgPath3]
+                                       outputPath:mp4Path
+                                              fps:30
+                                         duration:3.0
+                                          options:opts
+                                         progress:^(float progress) {
+                                             NSLog(@"progress: %.2f", progress);
+                                         }
+                                       completion:^(BOOL success, NSString * _Nullable errorMsg) {
+                                           if (!success) { NSLog(@"generate failed: %@", errorMsg); }
+                                       }];
+
+// 图片 + 视频混排合成
+JLMediaItem *imgItem = [JLMediaItem itemWithImagePath:imgPath duration:2.0];
+JLMediaItem *videoItem = [JLMediaItem itemWithVideoPath:videoPath];
+[JLImagesToVideoGenerator generateVideoFromAssets:@[imgItem, videoItem]
+                                       outputPath:mp4Path
+                                              fps:30
+                                         duration:0
+                                          options:opts
+                                         progress:nil
+                                       completion:^(BOOL success, NSString * _Nullable errorMsg) {
+                                           NSLog(@"mixed result: %d %@", success, errorMsg);
+                                       }];
+```
+
+### 4.8.2 JLVideoFilterProcessor 视频滤镜处理
+
+对视频文件执行裁剪、缩放、时长裁剪和帧率重置，直接输出新的视频文件。
+
+**配置模型（`JLVideoProcessingConfig`）：**
+
+| 模型 / 属性 | 说明 |
+|-------------|------|
+| `crop` (`JLCropRegion`) | 裁剪区域：`x`、`y`、`width`、`height`（像素，建议宽高为偶数） |
+| `scale` (`JLScaleRule`) | 缩放规则：`mode`（`KeepAspect` / `FixedResolution` / `Percentage`）、`ratio`、`targetSize`、`percentage` |
+| `duration` (`JLDurationControl`) | 时长控制：`startTime`、`endTime`、`duration`（秒） |
+| `outputFPS` | 输出帧率，`>0` 时应用 fps 滤镜重置帧率，`<=0` 沿用输入/编码器推导 |
+
+```objc
+// 创建裁剪 + 缩放 + 时长裁剪配置
+JLVideoProcessingConfig *config = [JLVideoProcessingConfig config];
+config.crop = [JLCropRegion regionWithX:0 y:0 width:480 height:480];
+config.scale = [JLScaleRule ruleWithResolution:CGSizeMake(240, 240)];
+config.duration = [JLDurationControl controlWithStart:0 duration:5.0];
+config.outputFPS = 15;
+
+[JLVideoFilterProcessor processVideo:inputVideoPath
+                              output:outputVideoPath
+                              config:config
+                            progress:^(float progress) {
+                                NSLog(@"progress: %.2f", progress);
+                            }
+                          completion:^(BOOL success, NSString * _Nullable errorMsg) {
+                              NSLog(@"process result: %d %@", success, errorMsg);
+                          }];
+```
+
+### 4.8.3 JLVideoThumbnailGenerator 视频信息与封面
+
+| 方法 | 说明 |
+|------|------|
+| `getVideoInfo:completion:` | 获取视频时长、封装、编码、fps、分辨率、码率、音频参数、文件大小等 |
+| `generateThumbnailFromVideo:completion:` | 获取视频第一帧作为封面 `UIImage` |
+| `getVideoInfoAndThumbnail:completion:` | 同时返回 `JLVideoInfo` 与封面图 |
+| `getVideoInfoWithThumbnail:completion:` | 返回包含封面图的 `JLVideoInfo` |
+
+**`JLVideoInfo` 主要属性：** `duration`、`containerFormat`、`videoCodec`、`audioCodec`、`fps`、`width`、`height`、`bitrate`、`audioSampleRate`、`audioChannels`、`fileSize`、`thumbnail`；便捷方法 `resolutionString`、`formattedDuration`。
+
+```objc
+[JLVideoThumbnailGenerator getVideoInfoAndThumbnail:videoPath
+                                         completion:^(JLVideoInfo * _Nullable info,
+                                                      UIImage * _Nullable image,
+                                                      NSError * _Nullable error) {
+    if (error) {
+        NSLog(@"read video failed: %@", error);
+        return;
+    }
+    NSLog(@"%@ %@ %@ %dx%d fps=%.1f",
+          info.containerFormat, info.videoCodec, [info resolutionString],
+          info.width, info.height, info.fps);
+}];
+```
+
+---
+
+(sec-local-player)=
+## 4.9 本地文件播放
+
+### 4.9.1 JLLocalFilePlayer 轻量播放器
+
+绑定渲染视图后加载本地视频文件播放，适合快速预览本地 MP4/AVI 等。
+
+| 方法 / 属性 | 说明 |
+|-------------|------|
+| `initWithRenderView:` | 创建播放器并绑定渲染 `UIView` |
+| `loadFile:` | 加载本地文件路径 |
+| `play` / `pause` / `resume` / `stop` | 播放控制 |
+| `seekTo:` | 跳转到指定时间（秒） |
+| `timeUpdateCallback` | 时间回调 `(currentTime, duration)` |
+| `volume` | 音量 0.0 ~ 1.0 |
+| `currentTime` / `duration` / `isPlaying` | 只读状态 |
+
+```objc
+JLLocalFilePlayer *player = [[JLLocalFilePlayer alloc] initWithRenderView:self.playerContainer];
+player.timeUpdateCallback = ^(NSTimeInterval currentTime, NSTimeInterval duration) {
+    NSLog(@"%.2f / %.2f", currentTime, duration);
+};
+[player loadFile:videoPath];
+[player play];
+```
+
+### 4.9.2 JLLocalFilePlayerView 带控制栏视图
+
+`JLLocalFilePlayerView` 是封装好的 `UIView`，支持内置播放控制条与状态代理：
+
+```objc
+JLLocalFilePlayerView *playerView = [[JLLocalFilePlayerView alloc] initWithFrame:self.view.bounds];
+playerView.playerDelegate = self;
+playerView.showControls = YES;
+playerView.timeUpdateCallback = ^(NSTimeInterval currentTime, NSTimeInterval duration) {
+    NSLog(@"time: %.2f/%.2f", currentTime, duration);
+};
+[self.view addSubview:playerView];
+[playerView loadFile:videoPath];
+[playerView play];
+```
+
+### 4.9.3 JLLocalFilePlayerVM 状态管理
+
+需要 MVVM 分层或更完整状态回调时使用 `JLLocalFilePlayerVM`：
+
+| 成员 | 说明 |
+|------|------|
+| `delegate` | `JLLocalFilePlayerDelegate`：状态变化、时间更新、缓冲进度、失败、播放完成 |
+| `openFile:` | 打开文件 |
+| `bindRenderView:` | 绑定渲染视图 |
+| `play` / `pause` / `resume` / `stop` | 播放控制 |
+| `seekToTime:` | 跳转到指定时间 |
+| `updateRenderViewFrame` | 更新渲染尺寸 |
+| `state` / `currentTime` / `duration` / `fileInfo` / `bufferProgress` / `volume` | 状态与配置 |
+
+```objc
+JLLocalFilePlayerVM *vm = [[JLLocalFilePlayerVM alloc] init];
+vm.delegate = self;
+[vm bindRenderView:self.playerContainer];
+[vm openFile:videoPath];
+[vm play];
+
+// JLLocalFilePlayerDelegate
+- (void)playerDidChangeState:(JLLocalFilePlayerState)state {}
+- (void)playerDidUpdateTime:(NSTimeInterval)currentTime duration:(NSTimeInterval)duration {}
+- (void)playerDidUpdateBufferProgress:(float)progress {}
+- (void)playerDidFailWithError:(NSError *)error {}
+- (void)playerDidFinishPlayback {}
+```
+
+---
+
+(sec-utils)=
+## 4.10 辅助工具与版本信息
+
+### 4.10.1 JLJPEGCompressor（TurboJPEG 压缩/解压封装）
+
+| 方法 | 说明 |
+|------|------|
+| `compressRGBBuffer:width:height:options:error:` | RGB 缓冲区编码为 JPEG |
+| `decompressJPEGData:width:height:error:` | JPEG 解码为 RGB（返回缓冲区，调用方负责释放） |
+| `getJPEGInfo:width:height:subsamp:colorspace:error:` | 不解压获取 JPEG 宽高、采样格式与色彩空间 |
+| `maxBufferSizeForWidth:height:sampling:` | 计算指定尺寸/采样下压缩后最大缓冲区大小 |
+
+```objc
+JLJPEGCompressor *compressor = [[JLJPEGCompressor alloc] init];
+NSError *error = nil;
+int width = 0, height = 0;
+if ([compressor getJPEGInfo:jpegData width:&width height:&height subsamp:NULL colorspace:NULL error:&error]) {
+    NSLog(@"JPEG %dx%d", width, height);
+}
+```
+
+### 4.10.2 JLJPEGImageProcessor（图像缩放与颜色转换）
+
+| 方法 | 说明 |
+|------|------|
+| `scaleImage:toSize:` | 缩放 `UIImage` 到目标尺寸（保持宽高比） |
+| `scaleRGBBuffer:origWidth:origHeight:targetWidth:targetHeight:` | 使用 vImage 缩放 RGB 数据（返回缓冲区，调用方释放） |
+| `processWithGPU:` | 使用 Metal GPU 做颜色空间转换（RGB → YUV） |
+| `convertImageToRGB:width:height:` | `UIImage` 转 RGB 数据（返回缓冲区，调用方释放） |
+| `calculateScaleSize:targetSize:` | 计算保持宽高比的缩放尺寸 |
+
+### 4.10.3 JLJPEGDataSeparator（JPEG 头/扫描数据分离）
+
+| 方法 | 说明 |
+|------|------|
+| `separateJPEGData:error:` | 一次分离出 `JLJPEGSeparatedData`（头部 + 扫描数据） |
+| `extractHeaderData:error:` / `extractScanData:error:` | 单独提取头部 / 扫描数据 |
+| `combineHeaderData:scanData:error:` | 头部 + 扫描数据合并为完整 JPEG |
+| `isValidJPEGData:` | 校验 JPEG 数据有效性 |
+| `findMarker:marker:` | 查找指定 JPEG 标记位置（如 `0xDA` 为 SOS） |
+
+### 4.10.4 JLJPEGPerformanceMonitor（编码性能监控）
+
+| 方法 / 属性 | 说明 |
+|-------------|------|
+| `startTiming` | 开始计时 |
+| `stopTimingAndRecord:width:height:inputSize:outputSize:` | 结束计时并记录性能数据，返回 `JLJPEGPerformanceMetrics` |
+| `recordMetrics:time:width:height:inputSize:outputSize:` | 直接记录一次性能数据 |
+| `clearMetrics` / `generateReport` | 清空记录 / 生成性能报告字符串 |
+| `lastMetrics` / `allMetrics` / `averageSpeed` / `averageCompressionRatio` | 统计结果 |
+
+### 4.10.5 JLVersionInfo（版本信息）
+
+```objc
+NSLog(@"%@", [JLVersionInfo fullVersionInfo]);       // JLVideoTool v2.0.0 (Build: ...)
+NSLog(@"FFmpeg: %@", [JLVersionInfo ffmpegVersionString]);
+BOOL compatible = [JLVersionInfo isVersionAtLeastMajor:2 minor:0 patch:0];
+```
+
+**常用方法：** `majorVersion` / `minorVersion` / `patchVersion`、`versionString`、`buildDateString`、`fullVersionInfo`、`ffmpegVersionString`、`ffmpegConfiguration`、`ffmpegFullVersionInfo`、`isVersionAtLeastMajor:minor:patch:`、`compareVersion:withVersion:`。
+
+### 4.10.6 帧数据封装
+
+- **`JLVideoFrame`**：`pixelBuffer`、`presentationTimeStamp`、`decodeTimeStamp`、`frameType`（`Key` / `Inter` / `B`）、`size`、`pixelFormat`；方法 `initWithPixelBuffer:presentationTimeStamp:`、`initWithPixelBuffer:presentationTimeStamp:decodeTimeStamp:frameType:`、`toUIImage`、`toRGBAData`、`releaseFrame`。
+- **`JLAudioFrame`**：`pcmData`、`presentationTimeStamp`、`sampleRate`、`channels`、`format`（`JLPlayerAudioFormatS16` / `S32` / `Float` / `Double`）、`bitsPerChannel`、`sampleCount`、`durationMs`；方法 `initWithPCMData:presentationTimeStamp:sampleRate:channels:format:`。
+
+---
+
+## 4.11 与流媒体传输的配合
+
+在 [流媒体传输](../Development/JLStreamTransfer.md) 中的实际用法：
+
+| 场景 | JLVideoTool 用法 | 说明 |
+|------|-----------------|------|
+| JPEG 推送 | `extractHeaderData:` / `extractScanData:` / `separateJPEGData:` | 第一帧提取 Header 缓存给 SDK（`setJPEGHeaderData`），后续帧自动分帧优化 |
+| JPEG 预览 | `extractScanData:` + `combineHeaderData:scanData:` | 共享头部 + 当前帧扫描数据拼回完整 JPEG 显示 |
+| H264 推送 | `JLJpegToH264Converter` | 每帧 JPEG 异步转 H264（Annex-B），`codec = 1`、MTU 1024 推送到设备 |
+| 接收端预览 | `JLPlayerView` / `JLPlayerCore` + `JLStreamRouter` | 解码 H.264/JPEG 与 PCM 音频并实时渲染，支持统计与背压 |
+
+具体实现见该文档 4.3（JPEGStreamParser）与 4.4（H264StreamConverter）。
+
+---
+
+## 4.12 注意事项
+
+1. **VideoToolbox 硬件编码仅 iOS 真机可用**，模拟器自动回退 OpenH264（可通过 `actualEncoderType` / `isHardwareAccelerated` 确认）
+2. **输入尺寸必须为偶数**（VideoToolbox 限制），奇数尺寸自动向下调整
+3. **编码器初始化可能耗时**，建议后台线程创建转换器实例
+4. **输出为 Annex-B 格式**（带 0x00000001 起始码），如需 AVCC 格式需自行转换
+5. **不支持 B 帧**（编码延迟更低）、**不支持音频**（仅纯视频转换）
+6. `feedJpegData:` 线程安全（内部锁保护队列），可多线程调用；**`JLJpegToH264ConverterDelegate` 的 `didOutputH264Data:` 回调在工作线程执行，更新 UI 需切主线程**
+7. 设置 `maxInputQueueSize` 防止内存无限增长，配合 `inputQueueDidChangeSize` 回调做背压
+8. 长时间运行建议定期 `reset` 释放内部状态
+9. iOS 13.0+ 可用
+10. `JLAniConverter` 依赖 `JLBmpConvertKit`（总头文件 `JLVideoTool.h` 包含其头文件），接入转换模块时需一并引入；其他子模块不依赖 `JL_BLEKit`
+11. `JLVideoDecoderDelegate` / `JLPlayerViewDelegate` 回调在主线程触发，避免在回调中做耗时转换；建议直接使用 `pixelBuffer` 渲染

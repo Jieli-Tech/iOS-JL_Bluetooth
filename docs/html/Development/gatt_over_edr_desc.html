@@ -6,7 +6,7 @@
   <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>6. GATT Over Edr 连接 &mdash; 杰理之家开发文档(IOS) 1.14.0 文档</title>
+  <title>6. GATT Over Edr 连接 &mdash; 杰理之家开发文档(iOS) 1.16.0 文档</title>
       <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=b86133f3" />
       <link rel="stylesheet" type="text/css" href="../_static/css/theme.css?v=9edc463e" />
       <link rel="stylesheet" type="text/css" href="../_static/graphviz.css?v=4ae1632d" />
@@ -15,7 +15,7 @@
   
       <script src="../_static/jquery.js?v=5d32c60e"></script>
       <script src="../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
-      <script src="../_static/documentation_options.js?v=5f634838"></script>
+      <script src="../_static/documentation_options.js?v=ba97674d"></script>
       <script src="../_static/doctools.js?v=fd6eb6e6"></script>
       <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
       <script src="../_static/translations.js?v=540d3cec"></script>
@@ -23,7 +23,7 @@
     <script src="../_static/js/theme.js"></script>
     <link rel="index" title="索引" href="../genindex.html" />
     <link rel="search" title="搜索" href="../search.html" />
-    <link rel="next" title="1. SDK开发包介绍" href="../resource/index.html" />
+    <link rel="next" title="7. 流媒体传输" href="JLStreamTransfer.html" />
     <link rel="prev" title="5. Auracast 设备广播与发射设置交互" href="auracast_desc.html" /> 
 </head>
 
@@ -52,9 +52,32 @@
 </ul>
 <p class="caption" role="heading"><span class="caption-text">开发说明</span></p>
 <ul class="current">
-<li class="toctree-l1"><a class="reference internal" href="import_desc.html">1.接入流程</a></li>
-<li class="toctree-l1"><a class="reference internal" href="function.html">2.功能模块说明</a></li>
-<li class="toctree-l1"><a class="reference internal" href="browse_desc.html">3 目录浏览</a></li>
+<li class="toctree-l1"><a class="reference internal" href="import_desc.html">1. 接入流程</a></li>
+<li class="toctree-l1"><a class="reference internal" href="function/index.html">2.功能模块开发说明</a></li>
+<li class="toctree-l1"><a class="reference internal" href="function/cmd_system_device_info.html">2.1. 设备信息与系统信息</a></li>
+<li class="toctree-l1"><a class="reference internal" href="function/cmd_device_volume.html">2.2. 音量控制功能</a></li>
+<li class="toctree-l1"><a class="reference internal" href="function/cmd_device_media_controller.html">2.3 设备音乐控制</a></li>
+<li class="toctree-l1"><a class="reference internal" href="function/cmd_device_eq.html">2.4 均衡器调试功能</a></li>
+<li class="toctree-l1"><a class="reference internal" href="function/cmd_device_alarm.html">2.5 闹钟功能</a></li>
+<li class="toctree-l1"><a class="reference internal" href="function/cmd_device_linein.html">2.6 外接设备控制功能（LineIn）</a></li>
+<li class="toctree-l1"><a class="reference internal" href="function/cmd_device_fm.html">2.7 FM 控制功能</a></li>
+<li class="toctree-l1"><a class="reference internal" href="function/cmd_device_light.html">2.8 灯光控制功能</a></li>
+<li class="toctree-l1"><a class="reference internal" href="function/cmd_device_id3.html">2.9 ID3 信息控制功能</a></li>
+<li class="toctree-l1"><a class="reference internal" href="function/cmd_device_tws.html">2.10 TWS 耳机功能</a></li>
+<li class="toctree-l1"><a class="reference internal" href="function/cmd_device_soundcard.html">2.11 声卡功能配置</a></li>
+<li class="toctree-l1"><a class="reference internal" href="function/cmd_device_find.html">2.12 查找设备功能</a></li>
+<li class="toctree-l1"><a class="reference internal" href="function/cmd_device_custom.html">2.13 用户自定义命令功能</a></li>
+<li class="toctree-l1"><a class="reference internal" href="function/cmd_device_ota.html">2.14 OTA 升级功能</a></li>
+<li class="toctree-l1"><a class="reference internal" href="function/cmd_device_tips_voice.html">2.15 设备提示音替换</a></li>
+<li class="toctree-l1"><a class="reference internal" href="function/cmd_device_screen.html">2.16 彩屏充电仓功能</a></li>
+<li class="toctree-l1"><a class="reference internal" href="function/cmd_device_spdif.html">2.17 SPDIF/PC 模式</a></li>
+<li class="toctree-l1"><a class="reference internal" href="function/cmd_device_pc_server.html">2.18 PC 从机模式</a></li>
+<li class="toctree-l1"><a class="reference internal" href="function/cmd_device_record.html">2.19 设备录音传输</a></li>
+<li class="toctree-l1"><a class="reference internal" href="function/cmd_device_file_transport.html">2.20 普通文件传输</a></li>
+<li class="toctree-l1"><a class="reference internal" href="function/cmd_device_dial_transport.html">2.21  表盘文件（资源文件）传输</a></li>
+<li class="toctree-l1"><a class="reference internal" href="function/cmd_device_popup.html">2.22 弹窗逻辑接口使用</a></li>
+<li class="toctree-l1"><a class="reference internal" href="function/cmd_device_pid_vid.html">2.23 PID/VID 设备产品图与配置接口</a></li>
+<li class="toctree-l1"><a class="reference internal" href="browse_desc.html">3. 目录浏览</a></li>
 <li class="toctree-l1"><a class="reference internal" href="translation_desc.html">4. 翻译传输功能使用</a></li>
 <li class="toctree-l1"><a class="reference internal" href="auracast_desc.html">5. Auracast 设备广播与发射设置交互</a></li>
 <li class="toctree-l1 current"><a class="current reference internal" href="#">6. GATT Over Edr 连接</a><ul>
@@ -68,17 +91,24 @@
 <li class="toctree-l3"><a class="reference internal" href="#id7">6.1.7 自定义蓝牙注意事项</a></li>
 </ul>
 </li>
+<li class="toctree-l2"><a class="reference internal" href="#id8">6.2 连接时序相关常见问题</a></li>
 </ul>
 </li>
+<li class="toctree-l1"><a class="reference internal" href="JLStreamTransfer.html">7. 流媒体传输</a></li>
+<li class="toctree-l1"><a class="reference internal" href="av_control_desc.html">8. 音视频控制（拍照 / 录像 / 录音）</a></li>
 </ul>
 <p class="caption" role="heading"><span class="caption-text">工程介绍</span></p>
 <ul>
 <li class="toctree-l1"><a class="reference internal" href="../resource/index.html">1. SDK开发包介绍</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../resource/index.html#id1">2. 功能实现参考</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../resource/JLBmpConvertKit.html">3. 资源处理框架 (JLBmpConvertKit)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../resource/JLVideoTool.html">4. 图片处理与视频编码工具库 (JLVideoTool)</a></li>
 </ul>
 <p class="caption" role="heading"><span class="caption-text">其他</span></p>
 <ul>
 <li class="toctree-l1"><a class="reference internal" href="../Other/debug.html">测试调试</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Other/faq.html">常见问题（FAQ）</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Other/AccessorySetupKit.html">AccessorySetupKit 接入指南(<span class="xref std std-ref">🌟BETA🌟</span>)</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../Other/version.html">发布记录</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../Other/openSourceCommunity.html">开源社区</a></li>
 </ul>
@@ -89,7 +119,7 @@
 
     <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="移动版导航菜单" >
           <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
-          <a href="../index.html">杰理之家开发文档(IOS)</a>
+          <a href="../index.html">杰理之家开发文档(iOS)</a>
       </nav>
 
       <div class="wy-nav-content">
@@ -106,7 +136,7 @@
           <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
            <div itemprop="articleBody">
              
-  <section id="gatt-over-edr">
+  <section class="tex2jax_ignore mathjax_ignore" id="gatt-over-edr">
 <h1>6. GATT Over Edr 连接<a class="headerlink" href="#gatt-over-edr" title="链接到此标题。"></a></h1>
 <p>在苹果生态中，“iOS GATT over EDR” 特指不需要 MFi 配件和 ExternalAccessory 框架来使用 EDR 通讯的一种模式。</p>
 <p>它的主要特点和目的是：</p>
@@ -134,17 +164,40 @@
 <li><p>若使用 JL_BLEKit.framework 所提供的蓝牙连接接口，则需要先进行特定的服务 ID 赋值，一般而言在公版的程序中我们使用的服务号是：</p>
 <p><strong>AE00</strong> 这个作为设备服务，既可用于 BLE 广播发现服务，也可用于 GATT over EDR 的发现服务。</p>
 <p>若需要修改成其他的服务号，需要在调用连接接口之前，先调用如下接口进行赋值：</p>
-<div class="highlight-objective-c notranslate"><div class="highlight"><pre><span></span><span class="n">JL_BLEMultiple</span><span class="w"> </span><span class="o">*</span><span class="n">bleMultiple</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">[[</span><span class="n">JL_BLEMultiple</span><span class="w"> </span><span class="n">alloc</span><span class="p">]</span><span class="w"> </span><span class="n">init</span><span class="p">];</span>
+</li>
+</ul>
+<div class="highlight-objc notranslate"><div class="highlight"><pre><span></span><span class="n">JL_BLEMultiple</span><span class="w"> </span><span class="o">*</span><span class="n">bleMultiple</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">[[</span><span class="n">JL_BLEMultiple</span><span class="w"> </span><span class="n">alloc</span><span class="p">]</span><span class="w"> </span><span class="n">init</span><span class="p">];</span>
 <span class="n">bleMultiple</span><span class="p">.</span><span class="n">BLE_FILTER_ENABLE</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nb">NO</span><span class="p">;</span>
 <span class="n">bleMultiple</span><span class="p">.</span><span class="n">JL_BLE_SERVICE</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">@&quot;XXXX&quot;</span><span class="p">;</span><span class="c1">// 这个XXXX就是你需要修改的服务号，它既作为GATT over EDR的服务号，也作为BLE广播发现服务的服务号（如果存在）。</span>
 </pre></div>
 </div>
-</li>
-</ul>
+<p><strong>关于 CTKD 连接参数（Transport Bridging）</strong></p>
+<p>iOS 13.0 及以上，<code class="docutils literal notranslate"><span class="pre">JL_BLEMultiple</span></code> 在连接设备时默认携带 <code class="docutils literal notranslate"><span class="pre">CBConnectPeripheralOptionEnableTransportBridgingKey</span></code>，用于支持 CTKD 协议的设备建立 GATT over EDR 链路。</p>
+<p>若设备或固件不支持该连接参数（表现为连接无回调、长时间无响应或直接失败），可在连接前关闭该参数：</p>
+<div class="highlight-objc notranslate"><div class="highlight"><pre><span></span><span class="n">bleMultiple</span><span class="p">.</span><span class="n">enableTransportBridging</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nb">NO</span><span class="p">;</span><span class="w"> </span><span class="c1">// 默认 YES，置为 NO 后连接仅携带 CBConnectPeripheralOptionNotifyOnDisconnectionKey</span>
+</pre></div>
+</div>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>属性</p></th>
+<th class="head"><p>默认值</p></th>
+<th class="head"><p>说明</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">enableTransportBridging</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">YES</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">YES</span></code>：连接携带 <code class="docutils literal notranslate"><span class="pre">CBConnectPeripheralOptionEnableTransportBridgingKey</span></code>；<code class="docutils literal notranslate"><span class="pre">NO</span></code>：不携带。修改后在下次搜索/连接时生效，不影响已建立的连接</p></td>
+</tr>
+</tbody>
+</table>
+<blockquote>
+<div><p>说明：该属性仅对 <code class="docutils literal notranslate"><span class="pre">JL_BLEMultiple</span></code> 提供的连接接口（<code class="docutils literal notranslate"><span class="pre">connectEntity:Result:</span></code> 等）生效。使用 <code class="docutils literal notranslate"><span class="pre">JL_Assist</span></code> 自建蓝牙管理器时，连接参数由开发者自行传入。</p>
+</div></blockquote>
 </section>
 <section id="id2">
 <h3>6.1.2 搜索与发现<a class="headerlink" href="#id2" title="链接到此标题。"></a></h3>
-<div class="highlight-objective-c notranslate"><div class="highlight"><pre><span></span><span class="p">[</span><span class="n">bleMultiple</span><span class="w"> </span><span class="n">scanStart</span><span class="p">];</span>
+<div class="highlight-objc notranslate"><div class="highlight"><pre><span></span><span class="p">[</span><span class="n">bleMultiple</span><span class="w"> </span><span class="n">scanStart</span><span class="p">];</span>
 <span class="c1">//@property (strong, nonatomic) NSArray&lt;CBPeripheral *&gt; *bleAttDevices;      //GATT over EDR发现的设备</span>
 <span class="c1">// 这里需要对这个属性进行 KVO 监听，当发现新设备时，会触发回调。</span>
 <span class="p">[</span><span class="n">bleMultiple</span><span class="w"> </span><span class="n">addObserver</span><span class="o">:</span><span class="nb">self</span><span class="w"> </span><span class="n">forKeyPath</span><span class="o">:</span><span class="s">@&quot;bleAttDevices&quot;</span><span class="w"> </span><span class="n">options</span><span class="o">:</span><span class="n">NSKeyValueObservingOptionNew</span><span class="w"> </span><span class="n">context</span><span class="o">:</span><span class="nb">nil</span><span class="p">];</span>
@@ -163,19 +216,19 @@
 </section>
 <section id="id3">
 <h3>6.1.3 SDK 蓝牙接口使用注意事项<a class="headerlink" href="#id3" title="链接到此标题。"></a></h3>
-<div class="admonition warning">
-<p class="admonition-title">警告</p>
+<blockquote>
+<div><p><strong>⚠️ 警告：</strong></p>
 <ol class="arabic simple">
 <li><p>GATT over EDR 发现的设备，与 BLE 发现的设备是分开的，互不干扰。</p></li>
-<li><p>若需要同时使用 BLE 和 GATT over EDR 发现设备，需要分别调用 <cite>scanStart</cite> 方法。</p></li>
+<li><p>若需要同时使用 BLE 和 GATT over EDR 发现设备，需要分别调用 <code class="docutils literal notranslate"><span class="pre">scanStart</span></code> 方法。</p></li>
 <li><p>GATT over EDR 的设备需要先 <strong>让用户对其进行配对，才能进行发现和连接。</strong></p></li>
 </ol>
-</div>
+</div></blockquote>
 </section>
 <section id="id4">
 <h3>6.1.4 自定义蓝牙连接管理<a class="headerlink" href="#id4" title="链接到此标题。"></a></h3>
 <p><strong>准备工作</strong></p>
-<p>在开始之前，请确保你的项目已经导入了 <cite>CoreBluetooth</cite> 框架，并且你已经在 Info.plist 文件中添加了必要的权限声明：</p>
+<p>在开始之前，请确保你的项目已经导入了 <code class="docutils literal notranslate"><span class="pre">CoreBluetooth</span></code> 框架，并且你已经在 Info.plist 文件中添加了必要的权限声明：</p>
 <div class="highlight-xml notranslate"><div class="highlight"><pre><span></span><span class="nt">&lt;key&gt;</span>NSBluetoothAlwaysUsageDescription<span class="nt">&lt;/key&gt;</span>
 <span class="nt">&lt;string&gt;</span>我们需要您的许可来使用蓝牙功能。<span class="nt">&lt;/string&gt;</span>
 </pre></div>
@@ -184,7 +237,7 @@
 </section>
 <section id="id5">
 <h3>6.1.5 注册连接事件监听器<a class="headerlink" href="#id5" title="链接到此标题。"></a></h3>
-<p>首先，你需要创建一个 <cite>CBCentralManager</cite> 实例，并设置其代理。然后调用 <cite>registerForConnectionEvents(options:)</cite> 方法注册对连接事件的兴趣。以下是如何实现这一点的示例代码片段：</p>
+<p>首先，你需要创建一个 <code class="docutils literal notranslate"><span class="pre">CBCentralManager</span></code> 实例，并设置其代理。然后调用 <code class="docutils literal notranslate"><span class="pre">registerForConnectionEvents(options:)</span></code> 方法注册对连接事件的兴趣。以下是如何实现这一点的示例代码片段：</p>
 <div class="highlight-swift notranslate"><div class="highlight"><pre><span></span><span class="n">cbManager</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="bp">CBCentralManager</span><span class="p">(</span><span class="n">delegate</span><span class="p">:</span><span class="w"> </span><span class="kc">self</span><span class="p">,</span><span class="w"> </span><span class="n">queue</span><span class="p">:</span><span class="w"> </span><span class="kc">nil</span><span class="p">)</span>
 <span class="c1">// 在 centralManagerDidUpdateState(_:) 回调中检查中央管理器的状态是否为 poweredOn</span>
 <span class="k">if</span><span class="w"> </span><span class="n">cbManager</span><span class="p">.</span><span class="n">state</span><span class="w"> </span><span class="p">==</span><span class="w"> </span><span class="p">.</span><span class="n">poweredOn</span><span class="w"> </span><span class="p">{</span>
@@ -197,7 +250,7 @@
 </section>
 <section id="id6">
 <h3>6.1.6 监听连接事件<a class="headerlink" href="#id6" title="链接到此标题。"></a></h3>
-<p>一旦注册完成，每当有蓝牙设备连接或断开时，系统会调用 <cite>centralManager(_:connectionEventDidOccur:for:)</cite> 方法。下面是一个简单的实现例子：</p>
+<p>一旦注册完成，每当有蓝牙设备连接或断开时，系统会调用 <code class="docutils literal notranslate"><span class="pre">centralManager(_:connectionEventDidOccur:for:)</span></code> 方法。下面是一个简单的实现例子：</p>
 <div class="highlight-swift notranslate"><div class="highlight"><pre><span></span><span class="kd">func</span><span class="w"> </span><span class="nf">centralManager</span><span class="p">(</span><span class="kc">_</span><span class="w"> </span><span class="n">central</span><span class="p">:</span><span class="w"> </span><span class="bp">CBCentralManager</span><span class="p">,</span><span class="w"> </span><span class="n">connectionEventDidOccur</span><span class="w"> </span><span class="n">event</span><span class="p">:</span><span class="w"> </span><span class="n">CBConnectionEvent</span><span class="p">,</span><span class="w"> </span><span class="k">for</span><span class="w"> </span><span class="n">peripheral</span><span class="p">:</span><span class="w"> </span><span class="bp">CBPeripheral</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
 <span class="w">    </span><span class="k">switch</span><span class="w"> </span><span class="n">event</span><span class="w"> </span><span class="p">{</span>
 <span class="w">    </span><span class="k">case</span><span class="w"> </span><span class="p">.</span><span class="n">peerConnected</span><span class="p">:</span>
@@ -213,7 +266,7 @@
 <span class="w">    </span><span class="p">@</span><span class="n">unknown</span><span class="w"> </span><span class="k">default</span><span class="p">:</span>
 <span class="w">        </span><span class="bp">fatalError</span><span class="p">(</span><span class="s">&quot;Unhandled event type&quot;</span><span class="p">)</span>
 <span class="w">    </span><span class="p">}</span>
-
+<span class="w">    </span>
 <span class="w">    </span><span class="n">tableView</span><span class="p">.</span><span class="n">reloadData</span><span class="p">()</span>
 <span class="p">}</span>
 </pre></div>
@@ -226,16 +279,46 @@
 <li><p><strong>性能影响</strong>：频繁地接收连接事件可能会影响应用性能，因此应该谨慎选择监听哪些设备的连接事件。</p></li>
 <li><p><strong>后台模式</strong>：如果你的应用程序需要在后台处理蓝牙连接事件，记得在项目的 Info.plist 文件中配置适当的后台模式权限。</p></li>
 </ul>
-<div class="admonition warning">
-<p class="admonition-title">警告</p>
+<blockquote>
+<div><p><strong>⚠️ 警告：</strong></p>
 <p>苹果对于后台运行的程序有着严格的限制，就算用户打开了后台运行模式， <strong>系统也会对传输速率进行限制（不超过 30kb/s）</strong>，建议在后台运行时，只进行必要的操作，避免对用户体验造成影响。</p>
-</div>
+</div></blockquote>
 <p>杰理提供的蓝牙连接示例：<a class="reference external" href="https://gitee.com/Jieli-Tech/ios-bt-demo/tree/main/UsingCoreBluetoothClassic">demo</a></p>
-<div class="admonition note">
-<p class="admonition-title">备注</p>
-<p>Note: This sample code project is associated with WWDC 2019 session <a class="reference external" href="https://developer.apple.com/videos/play/wwdc19/901/">901: What's New in Core Bluetooth</a>.</p>
-</div>
+<blockquote>
+<div><p><strong>Note:</strong> Note: This sample code project is associated with WWDC 2019 session <a class="reference external" href="https://developer.apple.com/videos/play/wwdc19/901/">901: What’s New in Core Bluetooth</a>.</p>
+</div></blockquote>
 </section>
+</section>
+<section id="id8">
+<h2>6.2 连接时序相关常见问题<a class="headerlink" href="#id8" title="链接到此标题。"></a></h2>
+<p>GATT Over BR/EDR 的连接依赖系统经典蓝牙链路，以下两个问题在「改名 → 重启 → 回连」流程中最常见，
+V1.15.0 起均已由 SDK 内部处理，<strong>业务侧无需改动调用方式</strong>：</p>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>问题</p></th>
+<th class="head"><p>现象</p></th>
+<th class="head"><p>SDK 处理</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>改名重启后再连接超时</p></td>
+<td><p>一直收不到连接回调，最终 <code class="docutils literal notranslate"><span class="pre">JL_EntityM_StatusConnectTimeout</span></code></p></td>
+<td><p>经典蓝牙链路恢复后等待约 500ms 再自动补发一次连接（每连接周期一次，不计入 <code class="docutils literal notranslate"><span class="pre">BLE_TIMEOUT</span></code>）</p></td>
+</tr>
+<tr class="row-odd"><td><p>改名后回连仍显示旧名</p></td>
+<td><p>回连列表显示旧名字</p></td>
+<td><p>记录改名后的名称，扫描解析与实体构造均以该名称优先</p></td>
+</tr>
+</tbody>
+</table>
+<p>业务侧只需注意两点：</p>
+<ol class="arabic simple">
+<li><p><strong>不要</strong>在收到 <code class="docutils literal notranslate"><span class="pre">kJL_BLE_M_ENTITY_DISCONNECTED</span></code> 的同一时刻密集重发 <code class="docutils literal notranslate"><span class="pre">connectEntity:Result:</span></code>，
+以回调状态为准决定是否重试；需要重试时加 1s 以上退避；</p></li>
+<li><p>改名流程为「下发改名命令 → 收到成功回调 → <code class="docutils literal notranslate"><span class="pre">updateHistoryRename:withUuid:</span></code> 写入本地历史 → 等待设备重启回连」。</p></li>
+</ol>
+<p>完整的现象 / 原因 / 处理方式 / 相关接口，以及 <code class="docutils literal notranslate"><span class="pre">JL_Assist</span></code> 自建蓝牙管理器的注意事项，
+见《<a class="reference internal" href="../Other/faq.html"><span class="std std-doc">常见问题（FAQ）</span></a>》第 1 章「连接与配对」。</p>
 </section>
 </section>
 
@@ -244,14 +327,14 @@
           </div>
           <footer><div class="rst-footer-buttons" role="navigation" aria-label="页脚">
         <a href="auracast_desc.html" class="btn btn-neutral float-left" title="5. Auracast 设备广播与发射设置交互" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> 上一页</a>
-        <a href="../resource/index.html" class="btn btn-neutral float-right" title="1. SDK开发包介绍" accesskey="n" rel="next">下一页 <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+        <a href="JLStreamTransfer.html" class="btn btn-neutral float-right" title="7. 流媒体传输" accesskey="n" rel="next">下一页 <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
     </div>
 
   <hr/>
 
   <div role="contentinfo">
-    <p>&#169; 版权所有 2024, 珠海市杰理科技股份有限公司。
-      <span class="lastupdated">最后更新于 1月 27, 2026.
+    <p>&#169; 版权所有 2026, 珠海市杰理科技股份有限公司。
+      <span class="lastupdated">最后更新于 12月 28, 2026.
       </span></p>
   </div>
 

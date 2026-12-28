@@ -1,0 +1,259 @@
+# 2.23 PID/VID 设备产品图与配置接口
+> 通过 **PID + VID** 获取设备产品图、按键设置配置。核心方法由 `JL_ManagerM` 提供，内部自动处理网络请求与本地缓存，调用方只需传入 pid/vid 和需要的 scene 列表即可。
+
+- **核心方法**：`cmdRequestDeviceImageVid:Pid:ItemArray:Result:`
+- **调用前提**：设备已通过 BLE 连接，可通过 `JL_EntityM` 获取 `mUID`（VID）和 `mPID`（PID）
+
+---
+
+## 2.23.1 概述
+
+通过 **PID + VID** 获取设备产品图、按键设置配置。核心方法由 `JL_ManagerM` 提供，内部自动处理网络请求与本地缓存，调用方只需传入 pid/vid 和需要的 scene 列表即可。
+
+- **核心方法**：`cmdRequestDeviceImageVid:Pid:ItemArray:Result:`
+- **调用前提**：设备已通过 BLE 连接，可通过 `JL_EntityM` 获取 `mUID`（VID）和 `mPID`（PID）
+
+---
+
+## 2.23.2 获取 pid/vid
+
+```objectivec
+JL_EntityM *entity = bleSDK.mBleEntityM;  // 或从扫描列表获取
+JL_ManagerM *cmdManager = entity.mCmdManager;
+
+// 从 BLE entity 提取 16 进制 pid/vid
+NSString *uid = entity.mUID;   // 16进制 VID
+NSString *pid = entity.mPID;   // 16进制 PID
+
+// 转为10进制字符串
+NSNumber *vidNumber = [NSNumber numberWithLong:strtoul(uid.UTF8String, 0, 16)];
+NSString *vidStr = [vidNumber stringValue];
+
+NSNumber *pidNumber = [NSNumber numberWithLong:strtoul(pid.UTF8String, 0, 16)];
+NSString *pidStr = [pidNumber stringValue];
+
+if (vidStr.length == 0) vidStr = @"0000";
+if (pidStr.length == 0) pidStr = @"0000";
+```
+
+---
+
+## 2.23.3 API 签名
+
+### 2.23.3.1 回调类型
+
+```objectivec
+typedef void(^JL_IMAGE_RT)(NSMutableDictionary* __nullable dict);
+```
+
+回调字典结构：`{ "SCENE_NAME": { "TYPE": "png"|"jpg", "IMG": <NSData> } }`
+
+### 2.23.3.2 方法一：下载所有 scene（无过滤）
+
+```objectivec
+-(void)cmdRequestDeviceImageVid:(NSString*)vid
+                            Pid:(NSString*)pid
+                         Result:(JL_IMAGE_RT __nullable)result;
+```
+
+### 2.23.3.3 方法二：按需下载指定 scene（推荐）
+
+```objectivec
+-(void)cmdRequestDeviceImageVid:(NSString*)vid
+                            Pid:(NSString*)pid
+                      ItemArray:(NSArray *__nullable)itemArray
+                         Result:(JL_IMAGE_RT __nullable)result;
+```
+
+### 2.23.3.4 辅助方法：读取本地 bundle JSON
+
+```objectivec
+-(NSDictionary*)localDeviceImage:(NSString*)jsonFile;
+```
+
+---
+
+## 2.23.4 Scene 清单
+
+| Scene 名称 | 内容类型 | 说明 |
+|:-----------|:---------|:-----|
+| `PRODUCT_LOGO` | 图片 | 产品 Logo |
+| `DOUBLE_HEADSET` | 图片 | 双耳机展示图 |
+| `LEFT_DEVICE_CONNECTED` | 图片 | 左耳连接态图标 |
+| `RIGHT_DEVICE_CONNECTED` | 图片 | 右耳连接态图标 |
+| `CHARGING_BIN_IDLE` | 图片 | 充电盒待机态图标 |
+| `DOUBLE_HEADSET_LOCATION` | 图片 | 双耳定位示意图 |
+| `LEFT_DEVICE_LOCATION` | 图片 | 左耳定位示意图 |
+| `RIGHT_DEVICE_LOCATION` | 图片 | 右耳定位示意图 |
+| `PRODUCT_MESSAGE` | JSON | **设备配置信息**（含 key_settings） |
+| `PRODUCT_SOUND_CARD` | JSON | 声卡/K歌配置 |
+| `PRODUCT_INSTRUCTIONS_EN` | 图片 | 英文产品说明书 |
+| `PRODUCT_INSTRUCTIONS_CN` | 图片 | 中文产品说明书 |
+
+> **注意**：`PRODUCT_MESSAGE` 和 `PRODUCT_SOUND_CARD` 的 IMG 字段返回的不是图片，而是 **JSON 字节流**，需用 `NSJSONSerialization` 解析。
+
+---
+
+## 2.23.5 内部流程
+
+```
+cmdRequestDeviceImageVid:Pid:ItemArray:
+│
+├─ 1. 根据 vid/pid 向服务端请求 product design 配置
+│     返回 JSON: { "code": 200, "data": [{ "scene": "...", "url": "...", "hash": "...", "type": "..." }] }
+│
+├─ 2. 服务端响应缓存至本地
+│     文件路径: NSLibraryDirectory/DEV_SETTING_{vid}_{pid}
+│     ├─ 有缓存 → 直接读本地（跳过网络）
+│     └─ 无缓存 → 请求服务端 → 写入本地
+│
+├─ 3. 遍历 data[] 按 scene 下载
+│     本地文件名: {vid}_{pid}_{hash}.{type}
+│     ├─ 本地已有 → 直接读
+│     └─ 本地没有 → 下载并保存到 NSLibraryDirectory
+│
+└─ 4. 回调 JL_IMAGE_RT
+     返回 { "PRODUCT_LOGO": {"TYPE":"png","IMG":<data>}, ... }
+```
+
+---
+
+## 2.23.6 代码示例
+
+### 2.23.6.1 下载产品图
+
+```objectivec
+NSArray *scenes = @[@"PRODUCT_LOGO",
+                    @"DOUBLE_HEADSET",
+                    @"LEFT_DEVICE_CONNECTED",
+                    @"RIGHT_DEVICE_CONNECTED",
+                    @"CHARGING_BIN_IDLE"];
+
+[entity.mCmdManager cmdRequestDeviceImageVid:vidStr
+                                         Pid:pidStr
+                                   ItemArray:scenes
+                                      Result:^(NSMutableDictionary *dict) {
+    // ⚠️ 回调在子线程，更新 UI 需切主线程
+    if (dict == nil) {
+        // 下载失败 → 使用本地默认图
+        return;
+    }
+
+    NSData *logoData = dict[@"PRODUCT_LOGO"][@"IMG"];
+    UIImage *logo = [UIImage imageWithData:logoData];
+
+    dispatch_async(dispatch_get_main_queue(), ^{
+        self.logoImageView.image = logo;
+    });
+}];
+```
+
+### 2.23.6.2 查询设备配置（key_settings）
+
+```objectivec
+[entity.mCmdManager cmdRequestDeviceImageVid:vidStr
+                                         Pid:pidStr
+                                   ItemArray:@[@"PRODUCT_MESSAGE"]
+                                      Result:^(NSMutableDictionary *dict) {
+    if (dict == nil) {
+        // 服务器无配置 → fallback 到本地 JSON
+        return;
+    }
+
+    // PRODUCT_MESSAGE 的 IMG 是 JSON 数据，不是图片
+    NSData *jsonData = dict[@"PRODUCT_MESSAGE"][@"IMG"];
+    NSDictionary *totalDict = [DFTools jsonWithData:jsonData];
+    NSDictionary *deviceConfig = totalDict[@"device"];
+
+    // 按键设置
+    NSDictionary *keySettings = deviceConfig[@"key_settings"];
+    NSArray *keyFunction = keySettings[@"key_function"];  // 功能值映射表
+    NSArray *keyNum      = keySettings[@"key_num"];       // 按键编号表
+    NSArray *keyAction   = keySettings[@"key_action"];    // 按键动作表
+
+    // keyFunction 单个元素结构：
+    // { "value": 0, "title": { "zh": "无功能", "en": "None" } }
+}];
+```
+
+### 2.23.6.3 读取已缓存的 setting（无网络）
+
+```objectivec
+NSString *settingFile = [NSString stringWithFormat:@"DEV_SETTING_%@_%@", vidStr, pidStr];
+NSString *settingPath = [JL_Tools findPath:NSLibraryDirectory
+                                MiddlePath:@""
+                                      File:settingFile];
+if (settingPath) {
+    NSData *cached = [NSData dataWithContentsOfFile:settingPath];
+    NSDictionary *dict = [NSJSONSerialization JSONObjectWithData:cached
+                                                         options:NSJSONReadingMutableLeaves
+                                                           error:nil];
+    // 手动遍历 data[] 构建 scene → {TYPE, IMG} 字典
+}
+```
+
+### 2.23.6.4 保存下载的图片到本地
+
+```objectivec
+-(void)saveProductImage:(NSData*)data UUID:(NSString*)uuid Name:(NSString*)name {
+    if (data.length == 0) return;
+
+    NSString *imageName = [NSString stringWithFormat:@"%@_%@", name, uuid];
+    NSString *path = [JL_Tools findPath:NSLibraryDirectory MiddlePath:@"" File:imageName];
+    if (path) {
+        [JL_Tools writeData:data fillFile:path];
+    } else {
+        NSString *newPath = [JL_Tools createOn:NSLibraryDirectory MiddlePath:@"" File:imageName];
+        [JL_Tools writeData:data fillFile:newPath];
+    }
+}
+```
+
+### 2.23.6.5 读取本地缓存的图片
+
+```objectivec
++(UIImage *)getEarphoneImageUUID:(NSString*)uuid Name:(NSString*)name Default:(NSString*)def {
+    NSString *imageName = [NSString stringWithFormat:@"%@_%@", name, uuid];
+    NSString *path = [JL_Tools findPath:NSLibraryDirectory MiddlePath:@"" File:imageName];
+    NSData *imgData = nil;
+    if (path) {
+        imgData = [NSData dataWithContentsOfFile:path options:NSDataReadingMappedIfSafe error:nil];
+    }
+    if (imgData == nil) {
+        return [UIImage imageNamed:[NSString stringWithFormat:@"Theme.bundle/%@", def]];
+    }
+    return [UIImage imageWithData:imgData];
+}
+```
+
+### 2.23.6.6 用 pid/vid 查询声卡配置
+
+```objectivec
+[entity.mCmdManager cmdRequestDeviceImageVid:vidStr
+                                         Pid:pidStr
+                                   ItemArray:@[@"PRODUCT_SOUND_CARD"]
+                                      Result:^(NSMutableDictionary *dict) {
+    if (dict == nil) return;
+
+    NSData *jsonData = dict[@"PRODUCT_SOUND_CARD"][@"IMG"];
+    NSDictionary *config = [DFTools jsonWithData:jsonData];
+    // 声卡 EQ、混响、功能开关等配置
+    NSArray *eqList    = config[@"eq"];
+    NSArray *funcList  = config[@"function"];
+}];
+```
+
+---
+
+## 2.23.7 注意事项
+
+| 项目 | 说明 |
+|:-----|:-----|
+| **线程安全** | `JL_IMAGE_RT` 回调在子线程执行，更新 UI 必须 `dispatch_async` 到主线程 |
+| **缓存不自动刷新** | `DEV_SETTING_{vid}_{pid}` 下载后永久缓存。如需刷新，先删除该文件再调用接口 |
+| **场景名大小写** | Scene 名称严格区分大小写，必须与服务端定义一致（全大写 + 下划线） |
+| **PRODUCT_MESSAGE 特殊性** | 该 scene 的 IMG 字段是 JSON 字节流，不是图片数据 |
+| **pid/vid 来源** | pid/vid 来自设备 BLE 广播包，接口不依赖 BLE 连接态 |
+| **vid/pid 为 0 的处理** | 代码中会做 `length == 0 → @"0000"` 的兜底处理 |
+| **nil 回调处理** | 服务端返回异常或网络故障时回调 nil，调用方需处理降级逻辑 |
+

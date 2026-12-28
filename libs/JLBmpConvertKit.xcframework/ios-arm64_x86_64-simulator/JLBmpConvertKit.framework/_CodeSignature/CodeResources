@@ -6,15 +6,15 @@
 	<dict>
 		<key>Headers/JLBmpConvert.h</key>
 		<data>
-		5urDCSjpqHBbBhVbnkpZDUAqfUQ=
+		S3bJ4oWbePblSBiO5xQusiv+MyE=
 		</data>
 		<key>Headers/JLBmpConvertKit.h</key>
 		<data>
-		rJo680NKOdjmobcOdHzU3oQ05lQ=
+		Y5iiZ54wjO1d+dkEUVgnOYbqx8M=
 		</data>
 		<key>Headers/JLBmpConvertOption.h</key>
 		<data>
-		bPMnU/cb1ZNEvx+6wLH+tNggsWM=
+		Dna1qFvWiU/plHR6wzYAw9GLrls=
 		</data>
 		<key>Headers/JLGifBin.h</key>
 		<data>
@@ -24,56 +24,60 @@
 		<data>
 		oTrRd0HS6yuPr1JxLpx1Qgr6sKw=
 		</data>
+		<key>Headers/JLJPEGConvert.h</key>
+		<data>
+		OU2xeJsBI1PUyC2TpoPtq2/hhuk=
+		</data>
+		<key>Headers/JLJPEGConvertOption.h</key>
+		<data>
+		w3mUYsWyASE9REHMb69esimLHlo=
+		</data>
+		<key>Headers/JLJPEGConvertResult.h</key>
+		<data>
+		/tjUpg/LdJ/p/wkD1S5Shx4oVYk=
+		</data>
+		<key>Headers/JLJPEGConvertTypes.h</key>
+		<data>
+		FJUSnnQ8+Ri7Flk/MPyP7BdGn3s=
+		</data>
 		<key>Info.plist</key>
 		<data>
-		yF0Q5ofGeBGl7TtNvUrICUVzXe8=
+		wYLVVxlR5eIPBK/gDkGpe+5X89I=
 		</data>
 		<key>Modules/module.modulemap</key>
 		<data>
 		VG59AHi+XKWb6IYCdGbZKHPgBbA=
+		</data>
+		<key>PrivacyInfo.xcprivacy</key>
+		<data>
+		ThwIGa4z1VNRIN6Gp4Ac8tIgvAk=
 		</data>
 	</dict>
 	<key>files2</key>
 	<dict>
 		<key>Headers/JLBmpConvert.h</key>
 		<dict>
-			<key>hash</key>
-			<data>
-			5urDCSjpqHBbBhVbnkpZDUAqfUQ=
-			</data>
 			<key>hash2</key>
 			<data>
-			Ps103art4k9gGQecTWk7WrWV5o2nY38Acp7pydnv0oc=
+			ToWYN3secjWi64AacMqeMVLCVlR9sWL3cZj2L7tTvsI=
 			</data>
 		</dict>
 		<key>Headers/JLBmpConvertKit.h</key>
 		<dict>
-			<key>hash</key>
-			<data>
-			rJo680NKOdjmobcOdHzU3oQ05lQ=
-			</data>
 			<key>hash2</key>
 			<data>
-			9kChXiw3D4JFaLjgBlaq+/2FazTsVCbA3kfmrYQ+9/A=
+			bEP/RpYORBOElkX4ihW8FTuCvYy4UFR6r4mNL3k69Ak=
 			</data>
 		</dict>
 		<key>Headers/JLBmpConvertOption.h</key>
 		<dict>
-			<key>hash</key>
-			<data>
-			bPMnU/cb1ZNEvx+6wLH+tNggsWM=
-			</data>
 			<key>hash2</key>
 			<data>
-			4rgpTV2uvjOrNb0Bx7HOxoqBCtJjHaA7CcNBjIImXzY=
+			BuBSpFqUrnxrG3D7J54W9PKjPJLhAEM7Lg0z2uGTQqE=
 			</data>
 		</dict>
 		<key>Headers/JLGifBin.h</key>
 		<dict>
-			<key>hash</key>
-			<data>
-			+UKivjyP0JG0+mVZPKUAWwhParQ=
-			</data>
 			<key>hash2</key>
 			<data>
 			A8LhdAy5NiJx3J5nKUE53rzYmIKX6Cp9oTpGfJJk+tQ=
@@ -81,24 +85,51 @@
 		</dict>
 		<key>Headers/JLImageConvertResult.h</key>
 		<dict>
-			<key>hash</key>
-			<data>
-			oTrRd0HS6yuPr1JxLpx1Qgr6sKw=
-			</data>
 			<key>hash2</key>
 			<data>
 			vacF3oh76vh4n8lafP3hAi/fYXjU4YoqA6CbjC05MYw=
 			</data>
 		</dict>
+		<key>Headers/JLJPEGConvert.h</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			e4FXJ3gaGsYGrqHI3HWsH/2J9GMAOkYiqFwWEBM0Ayg=
+			</data>
+		</dict>
+		<key>Headers/JLJPEGConvertOption.h</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			nU8bhxUto5XQi4+FEH7fzKfqV6W7LN6+vv01jkVx0Zg=
+			</data>
+		</dict>
+		<key>Headers/JLJPEGConvertResult.h</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			N5BOpwRhdLd5YjpMKFZQvJMYTJHXFi9YAyl6r0uln6k=
+			</data>
+		</dict>
+		<key>Headers/JLJPEGConvertTypes.h</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			ofmc35aVNIrWhqAK8btfZ9ogR01awwSjezREjfXBTXA=
+			</data>
+		</dict>
 		<key>Modules/module.modulemap</key>
 		<dict>
-			<key>hash</key>
-			<data>
-			VG59AHi+XKWb6IYCdGbZKHPgBbA=
-			</data>
 			<key>hash2</key>
 			<data>
 			nU2jpsOghgGuDPwpIFZ+hGnZ5Xj24fG1pjw1H8vpwEs=
+			</data>
+		</dict>
+		<key>PrivacyInfo.xcprivacy</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			FiyglQKXEwJ9zfy9GDSopTTlVUHn85pk7JAKKd2aNj0=
 			</data>
 		</dict>
 	</dict>

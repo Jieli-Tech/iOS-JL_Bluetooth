@@ -1,0 +1,693 @@
+# 2.21  表盘文件（资源文件）传输
+
+## 2.21.1 功能描述
+
+> **术语说明**：虽然类名包含 "Dial"（表盘），但 `DialManager` 和 `JLDialUnitMgr` 实际上是**通用的资源文件传输管理类**。除了表盘文件外，它们还支持传输字体、图片、配置文件等各种资源文件到设备的 Flash 存储中。
+
+`DialManager` 和 `JLDialUnitMgr` 是杰理蓝牙 SDK 中专用于**资源文件传输**的管理类，基于 FATFS 文件系统操作设备的 Flash 存储。与普通文件传输不同，资源文件传输需要预先打开专用的文件系统，并提供更高级的资源管理功能。
+
+**主要功能：**
+- **资源文件系统管理**：初始化和管理设备资源文件系统
+- **资源文件传输**：上传、下载、删除资源文件（表盘、字体、图片等）
+- **资源批量更新**：批量更新设备资源包
+- **资源背景设置**：自定义资源背景（如表盘背景）传输
+- **当前资源管理**：获取和设置当前使用的资源（如当前表盘）
+- **存储空间管理**：查询 Flash 剩余空间
+
+**涉及的核心类：**
+- `DialManager`: 资源文件系统管理类（单例）
+- `JLDialUnitMgr`: 资源单元管理类
+- `JLDialSourceModel`: 资源数据模型
+
+**支持传输的资源类型：**
+
+| 资源类型 | 文件示例 | 说明 |
+|---------|---------|------|
+| 表盘文件 | `/WATCH1.bin`, `/DIAL2.bin` | 智能手表/手环表盘 |
+| 字体文件 | `/FONT.bin`, `/FONT_CN.bin` | 设备显示字体 |
+| 图片资源 | `/BG_IMAGE.bin`, `/ICON_PACK.bin` | 背景图片、图标包 |
+| 配置文件 | `/CONFIG.bin`, `/SETTINGS.bin` | 设备配置数据 |
+| 其他资源 | `/RESOURCE.bin` | 自定义资源文件 |
+
+**与普通文件传输的区别：**
+
+| 特性 | 资源文件传输 | 普通文件传输 |
+|------|-------------|-------------|
+| 存储位置 | Flash 句柄 | SD/USB/Flash 等 |
+| 文件系统 | FATFS 文件系统 | 普通文件系统 |
+| 使用场景 | 表盘、字体、图片等资源文件 | 通用文件操作 |
+| 初始化要求 | 需先打开资源文件系统 | 直接操作 |
+| 专用接口 | `DialManager` | `JL_FileManager` |
+
+---
+
+## 2.21.2 使用步骤
+
+### 2.21.2.1 初始化表盘文件系统
+
+在设备连接成功后，**必须**先调用此方法初始化表盘文件系统：
+
+```objc
+#import <JLDialUnit/DialManager.h>
+
+// 连接成功后初始化
+[DialManager openDialFileSystemWithCmdManager:manager
+                                     withResult:^(DialOperateType type, float progress) {
+    switch (type) {
+        case DialOperateTypeSuccess:
+            NSLog(@"资源文件系统打开成功");
+            break;
+        case DialOperateTypeNoSpace:
+            NSLog(@"空间不足");
+            break;
+        case DialOperateTypeFail:
+            NSLog(@"打开失败");
+            break;
+        case DialOperateTypeUnnecessary:
+            NSLog(@"无需重复打开");
+            break;
+        default:
+            break;
+    }
+}];
+```
+
+### 2.21.2.2 查询 Flash 剩余空间
+
+```objc
+// 方式一：同步获取（需要在异步线程调用）
+dispatch_async(dispatch_get_global_queue(DISPATCH_QUEUE_PRIORITY_DEFAULT, 0), ^{
+    uint32_t freeSize = [DialManager getFatfsFree];
+    NSLog(@"剩余空间: %u bytes", freeSize);
+});
+
+// 方式二：异步回调
+[DialManager getFatfsFree:^(uint32_t freeSize) {
+    NSLog(@"剩余空间: %u bytes", freeSize);
+}];
+```
+
+### 2.21.2.3 使用 JLDialUnitMgr 进行高级操作
+
+```objc
+#import <JLDialUnit/JLDialUnitMgr.h>
+
+// 初始化
+JLDialUnitMgr *dialMgr = [[JLDialUnitMgr alloc] initWithManager:manager 
+                                                     completion:^(NSError *error) {
+    if (error) {
+        NSLog(@"初始化失败: %@", error);
+    } else {
+        NSLog(@"初始化成功");
+    }
+}];
+
+// 获取文件列表
+[dialMgr getFileList:JL_CardTypeFLASH 
+               count:100 
+          completion:^(NSArray<JLDialSourceModel *> *fileList, NSError *error) {
+    if (!error) {
+        for (JLDialSourceModel *model in fileList) {
+            NSLog(@"文件名: %@", model.fileName);
+        }
+    }
+}];
+
+// 获取剩余空间
+[dialMgr getFlashRemainingSpace:^(int freeSize, NSError *error) {
+    if (!error) {
+        NSLog(@"Flash 剩余空间: %d bytes", freeSize);
+    }
+}];
+```
+
+---
+
+## 2.21.3 使用示例
+
+### 2.21.3.1 场景一：传输表盘文件到设备
+
+```objc
+// 1. 准备表盘文件数据
+NSString *filePath = @"/path/to/watch/dial.bin";
+NSData *fileData = [NSData dataWithContentsOfFile:filePath];
+NSString *fileName = @"/WATCH1";  // 注意：文件名需要加斜杠
+
+// 2. 检查剩余空间
+uint32_t freeSize = [DialManager getFatfsFree];
+if (freeSize < fileData.length) {
+    NSLog(@"空间不足");
+    return;
+}
+
+// 3. 传输文件
+[DialManager addFile:fileName 
+             Content:fileData 
+              Result:^(DialOperateType type, float progress) {
+    switch (type) {
+        case DialOperateTypeDoing:
+            NSLog(@"传输进度: %.2f%%", progress * 100);
+            break;
+        case DialOperateTypeSuccess:
+            NSLog(@"传输成功");
+            // 设置为当前表盘
+            [self setCurrentDial:fileName];
+            break;
+        case DialOperateTypeNoSpace:
+            NSLog(@"空间不足");
+            break;
+        case DialOperateTypeFail:
+            NSLog(@"传输失败");
+            break;
+        default:
+            break;
+    }
+}];
+```
+
+### 2.21.3.2 场景二：删除设备表盘文件
+
+```objc
+// 删除单个文件
+NSString *fileName = @"/WATCH1";
+[DialManager deleteFile:fileName 
+                 Result:^(DialOperateType type, float progress) {
+    if (type == DialOperateTypeSuccess) {
+        NSLog(@"删除成功");
+    } else if (type == DialOperateTypeFail) {
+        NSLog(@"删除失败");
+    }
+}];
+
+// 使用 JLDialUnitMgr 删除
+[dialMgr deleteFile:@"/WATCH1" 
+        getFileList:YES  // 删除后是否刷新文件列表
+         Completion:^(BOOL state, NSError *error) {
+    if (state) {
+        NSLog(@"删除成功");
+    }
+}];
+
+// 批量删除
+NSArray *filePaths = @[@"/WATCH1", @"/WATCH2"];
+[dialMgr deleteFiles:filePaths 
+          Completion:^(BOOL state, NSError *error) {
+    if (state) {
+        NSLog(@"批量删除成功");
+    }
+}];
+```
+
+### 2.21.3.3 场景三：查询设备表盘列表
+
+```objc
+// 使用 DialManager
+[DialManager listFile:^(DialOperateType type, NSArray *array) {
+    if (type == DialOperateTypeSuccess) {
+        for (NSString *fileName in array) {
+            NSLog(@"表盘文件: %@", fileName);
+            
+            // 获取文件大小
+            uint32_t fileSize = [DialManager getSizeOfFileName:fileName];
+            NSLog(@"文件大小: %u", fileSize);
+        }
+    }
+}];
+
+// 使用 JLDialUnitMgr
+[dialMgr getFileList:JL_CardTypeFLASH 
+               count:100 
+          completion:^(NSArray<JLDialSourceModel *> *fileList, NSError *error) {
+    if (!error) {
+        for (JLDialSourceModel *model in fileList) {
+            NSLog(@"文件名: %@, 大小: %d", model.fileName, model.fileSize);
+        }
+    }
+}];
+```
+
+### 2.21.3.4 场景四：设置当前表盘
+
+> **重要提示**：传输表盘文件到设备后，**必须**调用 `dialSetCurrent:` 方法将其设置为当前表盘，否则设备不会显示该表盘。
+
+```objc
+// 获取当前使用的表盘
+[dialMgr dialGetCurrent:^(JLDialSourceModel *model) {
+    if (model) {
+        NSLog(@"当前表盘: %@", model.fileName);
+    }
+}];
+
+// 设置当前表盘（传输后必须调用才能生效）
+JLDialSourceModel *targetDial = ...; // 从文件列表中获取
+[dialMgr dialSetCurrent:targetDial 
+             Completion:^(BOOL state, NSError *error) {
+    if (state) {
+        NSLog(@"设置当前表盘成功，设备将显示该表盘");
+    } else {
+        NSLog(@"设置失败: %@", error);
+    }
+}];
+```
+
+**完整流程示例**：
+
+```objc
+// 1. 传输表盘文件
+NSString *dialFileName = @"/WATCH_NEW.bin";
+NSData *dialData = [NSData dataWithContentsOfFile:@"/path/to/dial.bin"];
+
+[DialManager addFile:dialFileName Content:dialData Result:^(DialOperateType type, float progress) {
+    if (type == DialOperateTypeSuccess) {
+        NSLog(@"表盘文件传输完成");
+        
+        // 2. 刷新文件列表获取最新的 JLDialSourceModel
+        [self.dialMgr getFileList:JL_CardTypeFLASH count:100 completion:^(NSArray<JLDialSourceModel *> *fileList, NSError *error) {
+            if (!error) {
+                // 3. 找到刚传输的表盘并设置为当前表盘
+                for (JLDialSourceModel *model in fileList) {
+                    if ([model.fileName isEqualToString:dialFileName]) {
+                        [self.dialMgr dialSetCurrent:model Completion:^(BOOL state, NSError *error) {
+                            if (state) {
+                                NSLog(@"表盘已激活并显示");
+                            }
+                        }];
+                        break;
+                    }
+                }
+            }
+        }];
+    }
+}];
+```
+
+### 2.21.3.5 场景五：传输并激活自定义表盘背景
+
+> **重要提示**：传输自定义表盘背景文件到设备后，**必须**调用 `dialActiveCustomBackground:` 方法激活，否则设备不会应用该背景。
+
+```objc
+// 1. 选择背景图片并转换为表盘格式
+// 使用 JLBmpConvertKit 转换图片为设备支持的格式
+
+// 2. 传输背景文件到设备
+NSString *bgFileName = @"/CUSTOM_BG.bin";
+NSData *bgData = ...; // 转换后的背景数据
+
+[DialManager addFile:bgFileName 
+             Content:bgData 
+              Result:^(DialOperateType type, float progress) {
+    if (type == DialOperateTypeSuccess) {
+        NSLog(@"背景文件传输完成");
+        
+        // 3. 创建 JLDialSourceModel 并激活背景
+        JLDialSourceModel *bgModel = [[JLDialSourceModel alloc] init];
+        bgModel.fileName = bgFileName;
+        bgModel.fileSize = (uint32_t)bgData.length;
+        
+        // 激活自定义背景（必须调用才能生效）
+        [self.dialMgr dialActiveCustomBackground:bgModel Completion:^(BOOL state, NSError *error) {
+            if (state) {
+                NSLog(@"自定义背景已激活，设备将显示该背景");
+            } else {
+                NSLog(@"激活失败: %@", error);
+            }
+        }];
+    }
+}];
+```
+
+**使用 JLDialUnitMgr 获取背景信息**：
+
+```objc
+// 获取指定路径的表盘背景信息
+[dialMgr dialGetDial:@"/WATCH" BackgroundInfo:^(JLDialSourceModel *model, NSError *error) {
+    if (!error && model) {
+        NSLog(@"当前背景文件: %@", model.fileName);
+        NSLog(@"是否为自定义背景: %@", model.isCustomBg ? @"是" : @"否");
+    }
+}];
+
+// 重置为默认背景（取消自定义背景）
+[dialMgr dialResetCustomBackground:^(BOOL state, NSError *error) {
+    if (state) {
+        NSLog(@"已恢复默认背景");
+    }
+}];
+```
+
+### 2.21.3.6 场景六：批量更新表盘资源
+
+```objc
+// 更新设备表盘资源包（ZIP 格式）
+NSString *resourcePath = @"/path/to/dial_resource.zip";
+NSArray *currentDialList = ...; // 当前表盘列表
+
+[DialManager updateResourcePath:resourcePath 
+                           List:currentDialList 
+                         Result:^(DialUpdateResult updateResult, 
+                                 NSArray *array, 
+                                 NSString *filePath, 
+                                 NSInteger index, 
+                                 float progress) {
+    switch (updateResult) {
+        case DialUpdateResultFinished:
+            NSLog(@"资源更新完成");
+            break;
+        case DialUpdateResultNewest:
+            NSLog(@"资源已是最新");
+            break;
+        case DialUpdateResultNoSpace:
+            NSLog(@"空间不足");
+            break;
+        case DialUpdateResultZipError:
+            NSLog(@"ZIP 文件错误");
+            break;
+        default:
+            break;
+    }
+}];
+```
+
+---
+
+## 2.21.4 Swift 完整示例
+
+```swift
+import UIKit
+import JLDialUnit
+import JL_BLEKit
+import JLLogHelper
+
+class DialTransportViewController: UIViewController {
+    
+    private var dialMgr: JLDialUnitMgr?
+    private var filePath: String = ""
+    private var isDial: Bool = true
+    
+    // UI 组件
+    private let progressView = UIProgressView()
+    private let progressLabel = UILabel()
+    private let statusLabel = UILabel()
+    
+    override func viewDidLoad() {
+        super.viewDidLoad()
+        setupUI()
+        initDialSystem()
+    }
+    
+    // MARK: - 初始化表盘系统
+    private func initDialSystem() {
+        guard let manager = BleManager.shared.currentCmdMgr else {
+            JLLogManager.logLevel(.ERROR, content: "BLE 未连接")
+            return
+        }
+        
+        // 打开表盘文件系统
+        DialManager.openDialFileSystem(withCmdManager: manager) { [weak self] type, progress in
+            DispatchQueue.main.async {
+                self?.handleOpenResult(type: type, progress: progress)
+            }
+        }
+    }
+    
+    private func handleOpenResult(type: DialOperateType, progress: Float) {
+        switch type {
+        case .success:
+            statusLabel.text = "表盘文件系统已打开"
+            initDialUnitMgr()
+        case .noSpace:
+            statusLabel.text = "空间不足"
+        case .fail:
+            statusLabel.text = "打开失败"
+        case .unnecessary:
+            statusLabel.text = "文件系统已打开"
+            initDialUnitMgr()
+        default:
+            break
+        }
+    }
+    
+    // MARK: - 初始化 JLDialUnitMgr
+    private func initDialUnitMgr() {
+        guard let manager = BleManager.shared.currentCmdMgr else { return }
+        
+        dialMgr = JLDialUnitMgr(manager: manager) { [weak self] error in
+            if let error = error {
+                JLLogManager.logLevel(.ERROR, content: "初始化失败: \(error)")
+            } else {
+                JLLogManager.logLevel(.INFO, content: "JLDialUnitMgr 初始化成功")
+                self?.loadFileList()
+                self?.checkRemainingSpace()
+            }
+        }
+    }
+    
+    // MARK: - 加载文件列表
+    private func loadFileList() {
+        guard let dialMgr = dialMgr else { return }
+        
+        // 获取设备型号以确定当前存储类型
+        let deviceModel = BleManager.shared.currentCmdMgr?.outputDeviceModel()
+        let cardType = deviceModel?.currentCardType ?? .FLASH
+        
+        dialMgr.getFileList(cardType, count: 100) { [weak self] fileList, error in
+            guard let self = self else { return }
+            
+            if let error = error {
+                JLLogManager.logLevel(.ERROR, content: "获取文件列表失败: \(error)")
+                return
+            }
+            
+            guard let files = fileList else { return }
+            
+            for file in files {
+                JLLogManager.logLevel(.DEBUG, content: "文件: \(file.fileName), 大小: \(file.fileSize)")
+            }
+        }
+    }
+    
+    // MARK: - 检查剩余空间
+    private func checkRemainingSpace() {
+        dialMgr?.getFlashRemainingSpace { [weak self] size, error in
+            if let error = error {
+                JLLogManager.logLevel(.ERROR, content: "获取空间失败: \(error)")
+            } else {
+                self?.statusLabel.text = "剩余空间: \(size) bytes"
+            }
+        }
+    }
+    
+    // MARK: - 传输表盘文件
+    private func transportDialFile() {
+        guard let data = try? Data(contentsOf: URL(fileURLWithPath: filePath)) else {
+            JLLogManager.logLevel(.ERROR, content: "读取文件失败")
+            return
+        }
+        
+        let fileName = "/" + (filePath as NSString).lastPathComponent.uppercased()
+        
+        DialManager.addFile(fileName, content: data) { [weak self] type, progress in
+            DispatchQueue.main.async {
+                self?.handleTransportResult(type: type, progress: progress)
+            }
+        }
+    }
+    
+    private func handleTransportResult(type: DialOperateType, progress: Float) {
+        switch type {
+        case .doing:
+            progressView.progress = progress
+            progressLabel.text = String(format: "%.0f%%", progress * 100)
+            statusLabel.text = "传输中..."
+            
+        case .success:
+            statusLabel.text = "传输成功"
+            setCurrentDial()
+            
+        case .noSpace:
+            statusLabel.text = "空间不足"
+            
+        case .fail:
+            statusLabel.text = "传输失败"
+            
+        default:
+            break
+        }
+    }
+    
+    // MARK: - 设置为当前表盘
+    private func setCurrentDial() {
+        guard let currentDial = dialMgr?.currentFileSource else { return }
+        
+        dialMgr?.dialSetCurrent(currentDial) { [weak self] state, error in
+            if state {
+                self?.statusLabel.text = "已设置为当前表盘"
+            }
+        }
+    }
+    
+    // MARK: - 删除表盘文件
+    private func deleteDialFile(fileName: String) {
+        DialManager.deleteFile("/" + fileName) { [weak self] type, _ in
+            if type == .success {
+                self?.statusLabel.text = "删除成功"
+                self?.loadFileList()
+            }
+        }
+    }
+    
+    // MARK: - 取消传输
+    private func cancelTransport() {
+        BleManager.shared.currentCmdMgr?.mFileManager.cmdStopBigFileData()
+        statusLabel.text = "已取消"
+    }
+    
+    // MARK: - UI Setup
+    private func setupUI() {
+        // 配置 UI 组件...
+    }
+}
+```
+
+---
+
+## 2.21.5 API 参考
+
+### 2.21.5.1 DialManager 类方法
+
+| 方法 | 说明 |
+|------|------|
+| `openDialFileSystemWithCmdManager:withResult:` | 打开表盘文件系统（**必须首先调用**） |
+| `resetDialFileSystemWithCmdManager:withResult:` | 重置表盘文件系统 |
+| `listFile:` | 查询文件列表 |
+| `addFile:Content:Result:` | 添加/传输文件 |
+| `deleteFile:Result:` | 删除文件 |
+| `deleteDialResourceWithFileModel:Result:` | 通过文件模型删除 |
+| `repaceFile:Content:Result:` | 替换文件 |
+| `formatFlash:Result:` | 格式化外部 Flash |
+| `updateResourcePath:List:Result:` | 更新表盘资源包 |
+| `getFatfsFree` | 获取 FATFS 剩余空间（同步） |
+| `getFatfsFree:` | 获取 FATFS 剩余空间（异步） |
+| `getSizeOfFileName:` | 获取指定文件大小 |
+| `resetTimeout:` | 重置超时时间 |
+
+### 2.21.5.2 JLDialUnitMgr 实例方法
+
+#### 基础管理方法
+
+| 方法 | 说明 |
+|------|------|
+| `initWithManager:completion:` | 初始化管理器，传入蓝牙管理对象 |
+| `getFileList:count:completion:` | 获取指定存储类型的文件列表，`count`为请求数量 |
+| `cleanFileList` | 清空当前文件列表缓存 |
+| `updateFileSources:completion:` | 将 `JLModel_File` 数组转换为 `JLDialSourceModel` 数组 |
+
+#### 文件操作方法
+
+| 方法 | 说明 |
+|------|------|
+| `updateFileToDevice:Data:FilePath:completion:` | 传输文件到设备，`state`: 0成功/1传输中/-1失败，`progress`: 0~100 |
+| `deleteFile:getFileList:Completion:` | 删除单个文件，`isGet`: 删除后是否刷新文件列表 |
+| `deleteFiles:Completion:` | 批量删除多个文件 |
+
+#### 空间查询方法
+
+| 方法 | 说明 |
+|------|------|
+| `getRemainingSpace:` | 获取剩余空间（通用方法） |
+| `getFlashRemainingSpace:` | 获取 Flash 剩余空间（V1版本，推荐使用） |
+
+#### 表盘专用方法
+
+| 方法 | 说明 |
+|------|------|
+| `dialGetCurrent:` | 获取当前正在使用的表盘 |
+| `dialSetCurrent:Completion:` | **设置当前表盘**，传输后必须调用才能显示 |
+| `dialActiveCustomBackground:Completion:` | **激活自定义表盘背景**，传输后必须调用才能生效 |
+| `dialResetCustomBackground:` | 重置为默认背景，取消自定义背景 |
+| `dialGetDial:BackgroundInfo:` | 获取指定路径的表盘背景信息 |
+
+---
+
+## 2.21.6 数据模型
+
+### 2.21.6.1 操作类型枚举 (DialOperateType)
+
+| 枚举值 | 说明 |
+|--------|------|
+| `DialOperateTypeNoSpace` | 空间不足 |
+| `DialOperateTypeDoing` | 正在操作 |
+| `DialOperateTypeFail` | 操作失败 |
+| `DialOperateTypeSuccess` | 操作成功 |
+| `DialOperateTypeUnnecessary` | 无需重复打开文件系统 |
+| `DialOperateTypeResetFial` | 重置文件系统失败 |
+| `DialOperateTypeNormal` | 文件系统正常 |
+| `DialOperateTypeCmdFail` | 流程命令执行失败 |
+
+### 2.21.6.2 更新结果枚举 (DialUpdateResult)
+
+| 枚举值 | 说明 |
+|--------|------|
+| `DialUpdateResultFinished` | 更新资源完成 |
+| `DialUpdateResultNewest` | 资源已最新 |
+| `DialUpdateResultInvalid` | 资源无效 |
+| `DialUpdateResultEmpty` | 资源为空 |
+| `DialUpdateResultReplace` | 资源替换 |
+| `DialUpdateResultAdd` | 资源新增 |
+| `DialUpdateResultNoSpace` | 空间不足 |
+| `DialUpdateResultZipError` | ZIP 资源文件错误 |
+| `DialUpdateResultCompareFail` | 资源对比失败 |
+| `DialUpdateResultUpdateUfw` | 更新固件 ufw |
+
+### 2.21.6.3 JLDialSourceModel 属性
+
+| 属性 | 类型 | 说明 |
+|------|------|------|
+| `fileName` | `NSString *` | 文件名 |
+| `fileSize` | `uint32_t` | 文件大小 |
+| `fileClus` | `uint32_t` | 文件簇号 |
+| `fileType` | `JL_FileType` | 文件类型 |
+| `isCurrentDial` | `BOOL` | 是否为当前表盘 |
+| `isCustomBg` | `BOOL` | 是否为自定义背景 |
+
+---
+
+## 2.21.7 注意事项
+
+1. **必须先初始化**：在使用任何资源文件功能前，**必须**先调用 `openDialFileSystemWithCmdManager:withResult:` 打开资源文件系统。
+
+2. **文件名格式**：资源文件名需要以斜杠开头，如 `/WATCH1`、 `/FONT.bin`，而不是 `WATCH1`。
+
+3. **存储位置**：资源文件通常存储在设备的 Flash 中，使用 `JL_CardTypeFLASH` 类型。
+
+4. **空间检查**：传输大文件前，建议先检查剩余空间，避免传输过程中空间不足。
+
+5. **超时设置**：可通过 `resetTimeout:` 方法设置操作超时时间，默认 10 秒。
+
+6. **线程安全**：`getFatfsFree` 同步方法需要在异步线程调用，避免阻塞主线程。
+
+7. **文件系统状态**：
+   - 设备连接成功后，资源文件系统可能需要一定时间初始化
+   - 如果返回 `DialOperateTypeUnnecessary`，表示文件系统已打开，可直接使用
+
+8. **表盘激活机制**（重要）：
+   - 传输表盘文件后，**必须**调用 `dialSetCurrent:` 设置为当前表盘，否则设备不会显示
+   - 传输自定义背景后，**必须**调用 `dialActiveCustomBackground:` 激活，否则不会生效
+   - 仅完成文件传输是不够的，激活步骤不可省略
+
+9. **资源更新**：
+   - 批量更新资源时，资源包需要是 ZIP 格式
+   - 更新过程中会对比设备端和包内的资源差异
+
+10. **与普通文件传输的区别**：
+    - 资源文件传输使用专用的 `DialManager`，不是 `JL_FileManager`
+    - 资源文件系统基于 FATFS，有专门的文件系统管理
+    - 操作前必须先打开文件系统，普通文件传输不需要
+
+11. **类名说明**：
+    - `DialManager` 和 `JLDialUnitMgr` 虽然类名包含 "Dial"，但支持传输任意类型的资源文件
+    - 不仅限于表盘，还包括字体、图片、配置文件等
+
+12. **相关文档**：
+    - 普通文件传输请参考 [普通文件传输](./cmd_device_file_transport.md)
+    - 目录浏览请参考 [目录浏览模块](../browse_desc.md)

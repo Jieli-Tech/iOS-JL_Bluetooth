@@ -1,0 +1,326 @@
+# 2.2. 音量控制功能
+
+## 2.2.1 概述
+
+SDK 提供了设备音量控制功能，支持两种模式：
+
+1. **系统音量同步模式** ([`isSyncVoice = true`](cmd_system_device_info.md#issyncvoice)) - 设备音量与手机系统音量同步
+2. **独立音量模式** ([`isSyncVoice = false`](cmd_system_device_info.md#issyncvoice)) - 设备音量独立控制，通过蓝牙协议下发到设备
+
+> 注：`isSyncVoice` 属性从 [设备信息 - isSyncVoice](cmd_system_device_info.md#issyncvoice) 获取
+
+## 2.2.2 核心功能
+
+- 读取并显示当前音量
+- 监听系统音量变化（侧键调节）
+- 通过 Slider 设置音量
+- 自动适配不同的音量控制模式
+
+## 2.2.3 技术栈
+
+- **AVFoundation** - 获取和监听系统音量
+- **MediaPlayer** - 设置系统音量（MPVolumeView）
+- **KVO** - 监听音量变化
+- **RxSwift** - 响应式数据流
+- **SnapKit** - 自动布局
+
+## 2.2.4 实现步骤
+
+### 2.2.4.1 导入必要的框架
+
+```swift
+import UIKit
+import JL_BLEKit
+import AVFoundation
+import MediaPlayer
+import RxSwift
+import RxCocoa
+import SnapKit
+```
+
+### 2.2.4.2 定义音量控制属性
+
+```swift
+class VolumeSetViewController: BaseViewController {
+    // KVO 观察者
+    private var volumeObserver: NSKeyValueObservation?
+    
+    // 设备音量相关属性
+    private var currentDeviceVolume: UInt8 = 0
+    private var maxDeviceVolume: UInt8 = 100
+    private var isSyncVoiceMode: Bool = false
+    
+    // UI 组件
+    private lazy var volumeSlider: UISlider = {
+        let slider = UISlider()
+        slider.minimumValue = 0
+        slider.maximumValue = 100
+        slider.value = 50
+        slider.tintColor = .systemBlue  // 进度条颜色
+        return slider
+    }()
+    
+    private lazy var volumeLabel: UILabel = {
+        let label = UILabel()
+        label.textAlignment = .center
+        label.font = .systemFont(ofSize: 16, weight: .medium)
+        return label
+    }()
+}
+```
+
+### 2.2.4.3 设置系统音量监听
+
+用于监听用户通过侧键调节系统音量，仅在音量同步模式下启用。
+
+```swift
+private func setupVolumeObserver() {
+    removeVolumeObserver()
+    
+    do {
+        let audioSession = AVAudioSession.sharedInstance()
+        try audioSession.setActive(true)
+        
+        volumeObserver = audioSession.observe(outputVolume, options: [.new]) { [weak self] _, change in
+            guard let newValue = change.newValue else { return }
+            let volumePercent = Int(newValue * 100)
+            
+            DispatchQueue.main.async {
+                if self?.isSyncVoiceMode == true {
+                    self?.volumeSlider.value = Float(volumePercent)
+                    self?.updateVolumeUI(volumePercent)
+                }
+            }
+        }
+    } catch {
+        JLLogManager.logLevel(.ERROR, content: "[Volume] 设置音量监听失败")
+    }
+}
+
+private func removeVolumeObserver() {
+    volumeObserver?.invalidate()
+    volumeObserver = nil
+}
+```
+
+### 2.2.4.4 处理音量变化事件
+
+当用户拖动 Slider 时调用，根据当前模式决定如何设置音量。
+
+```swift
+@objc private func sliderValueChanged(_ sender: UISlider) {
+    let volume = Int(sender.value)
+    updateVolumeUI(volume)
+    
+    if isSyncVoiceMode {
+        // 音量同步模式：设置手机系统音量
+        setPhoneSystemVolume(volume)
+    } else {
+        // 独立音量模式：按设备 maxVol 比例下发
+        let deviceVolume = Int(volume * Int(maxDeviceVolume) / 100)
+        setDeviceVolume(UInt8(deviceVolume))
+    }
+}
+
+private func setPhoneSystemVolume(_ volume: Int) {
+    let volumeView = MPVolumeView()
+    if let slider = volumeView.subviews.first(where: { $0 is UISlider }) as? UISlider {
+        DispatchQueue.main.asyncAfter(deadline: .now() + 0.1) {
+            slider.value = Float(volume) / 100.0
+        }
+    }
+}
+
+private func setDeviceVolume(_ volume: UInt8) {
+    guard let manager = BleManager.shared.currentCmdMgr else { return }
+    
+    let clampedVolume = min(volume, maxDeviceVolume)
+    currentDeviceVolume = clampedVolume
+    
+    manager.mSystemVolume.cmdSetSystemVolume(clampedVolume) { status, _, _ in
+        DispatchQueue.main.async {
+            if status == .success {
+                // 设置成功
+            } else {
+                // 设置失败
+            }
+        }
+    }
+}
+```
+
+### 2.2.4.5 刷新音量显示
+
+在设备连接或模式切换时调用，初始化 Slider 显示。
+
+```swift
+private func refreshVolumeDisplay() {
+    guard let manager = BleManager.shared.currentCmdMgr else {
+        // 无设备连接时的默认显示
+        volumeSlider.value = 50
+        updateVolumeUI(50)
+        modeLabel.text = R.localStr.deviceNotConnected()
+        removeVolumeObserver()
+        return
+    }
+    
+    let deviceModel = manager.outputDeviceModel()
+    isSyncVoiceMode = deviceModel.isSyncVoice
+    maxDeviceVolume = UInt8(deviceModel.maxVol)
+    currentDeviceVolume = UInt8(deviceModel.currentVol)
+    
+    if isSyncVoiceMode {
+        // 音量同步模式
+        let systemVolume = getPhoneSystemVolume()
+        volumeSlider.value = Float(systemVolume)
+        updateVolumeUI(systemVolume)
+        modeLabel.text = R.localStr.volumeSyncMode()
+        setupVolumeObserver()
+    } else {
+        // 独立音量模式
+        let displayVolume = Int(currentDeviceVolume) * 100 / max(Int(maxDeviceVolume), 1)
+        volumeSlider.value = Float(displayVolume)
+        updateVolumeUI(displayVolume)
+        modeLabel.text = R.localStr.volumeIndependentMode()
+        removeVolumeObserver()
+    }
+}
+
+private func getPhoneSystemVolume() -> Int {
+    do {
+        let audioSession = AVAudioSession.sharedInstance()
+        try audioSession.setActive(true)
+        let volume = audioSession.outputVolume
+        return Int(volume * 100)
+    } catch {
+        return 50
+    }
+}
+
+private func updateVolumeUI(_ volume: Int) {
+    volumeLabel.text = "\(volume)%"
+}
+```
+
+### 2.2.4.6 内存管理
+
+在视图销毁时清理监听器。
+
+```swift
+deinit {
+    cleanup()
+}
+
+private func cleanup() {
+    removeVolumeObserver()
+}
+```
+
+## 2.2.5 相关 API
+
+### 2.2.5.1 设置设备音量
+
+```objc
+// Objective-C
+JL_EntityM *entity = [[JL_RunSDK sharedMe] mBleEntityM];
+[entity.mCmdManager.mSystemVolume cmdSetSystemVolume:10 Result:^(JL_CMDStatus status, uint8_t sn, NSData * _Nullable data) {
+    if(status == JL_CMDStatusSuccess) {
+        // 设置成功
+    } else {
+        // 设置失败
+    }
+}];
+```
+
+```swift
+// Swift
+manager.mSystemVolume.cmdSetSystemVolume(volume) { status, _, _ in
+    if status == .success {
+        // 设置成功
+    } else {
+        // 设置失败
+    }
+}
+```
+
+### 2.2.5.2 获取设备音量信息
+
+```swift
+let deviceModel = manager.outputDeviceModel()
+let isSyncVoice = deviceModel.isSyncVoice  // 是否音量同步
+let currentVol = deviceModel.currentVol    // 当前音量
+let maxVol = deviceModel.maxVol            // 最大音量
+```
+
+### 2.2.5.3 多通道音量（媒体音量 / 通话音量）
+
+V1.15.0 起支持「媒体音量 + 通话音量」分通道设置。是否支持由设备配置信息（0xD9）中的
+`audioFunc.supportMultiSceneTuning` 决定，SDK 内部自动获取，业务侧通过只读属性判断：
+
+```objc
+// JL_SystemVolume
+/// 是否支持多通道音量（媒体音量 + 通话音量）
+@property (readonly, assign, nonatomic) BOOL supportMultiChannelVolume;
+
+// 设置媒体音量（设备不支持多通道音量时不执行）
+-(void)cmdSetMediaVolume:(UInt8)volume;
+-(void)cmdSetMediaVolume:(UInt8)volume Result:(JL_CMD_RESPOND __nullable)result;
+
+// 设置通话音量（设备不支持多通道音量时不执行）
+-(void)cmdSetCallVolume:(UInt8)volume;
+-(void)cmdSetCallVolume:(UInt8)volume Result:(JL_CMD_RESPOND __nullable)result;
+```
+
+```swift
+let volume = manager.mSystemVolume   // 非可空属性
+if volume.supportMultiChannelVolume {
+    // 通话中调通话音量，其余情况调媒体音量
+    if isCalling {
+        volume.cmdSetCallVolume(volumeValue) { status, _, _ in
+            // 处理结果
+        }
+    } else {
+        volume.cmdSetMediaVolume(volumeValue) { status, _, _ in
+            // 处理结果
+        }
+    }
+} else {
+    // 单通道设备沿用系统音量
+    volume.cmdSetSystemVolume(volumeValue) { status, _, _ in
+        // 处理结果
+    }
+}
+```
+
+| 接口 | 说明 |
+|------|------|
+| `supportMultiChannelVolume` | 只读；设备是否支持多通道音量，内部由设备配置信息自动刷新 |
+| `cmdSetSystemVolume:Result:` | 设置系统总音量（等价于媒体音量，兼容旧版本） |
+| `cmdSetMediaVolume:Result:` | 设置媒体音量；`supportMultiChannelVolume == NO` 时不执行 |
+| `cmdSetCallVolume:Result:` | 设置通话音量；`supportMultiChannelVolume == NO` 时不执行 |
+
+> **读取当前值**：媒体/通话音量分别对应设备模型的 `mediaVol` 与 `callVol`，
+> 通过 `[[manager outputDeviceModel] mediaVol]` / `callVol` 获取，可用 KVO 监听变化。
+
+## 2.2.6 注意事项
+
+1. **权限要求**
+   - 无需特殊权限即可读取系统音量
+   - 设置系统音量需要在主线程执行
+
+2. **线程安全**
+   - UI 更新必须在主线程执行
+   - KVO 回调可能在后台线程，需要切换到主线程
+
+3. **内存管理**
+   - 及时移除 KVO 观察者，避免内存泄漏
+   - 在视图销毁时调用 cleanup()
+
+4. **设备兼容性**
+   - 通过 `deviceModel.isSyncVoice` 判断设备是否支持音量同步
+   - 独立音量模式下需要按设备最大音量比例计算实际下发值
+
+5. **用户体验**
+   - Slider 拖动时实时更新 UI
+   - 系统音量监听只在同步模式下启用，避免干扰
+

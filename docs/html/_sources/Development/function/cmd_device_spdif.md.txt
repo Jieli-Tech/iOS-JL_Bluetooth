@@ -1,0 +1,194 @@
+# 2.17 SPDIF/PC 模式
+
+## 2.17.1 功能描述
+
+该功能可调用功能设置相关 RCSP 的底层接口，通过 0x07/0x08/0x09 等命令进行获取/设置和推送等，其功能在于控制设备端的播放状态以及音源切换，诸如 HDMI/光纤/同轴等切换。
+
+---
+
+## 2.17.2 更新 SPDIF 模式
+
+### 接口说明
+
+```objectivec
+/// 更新SPDIF模式
+/// - Parameter spdifModel: SPDIF模式
+- (void)updateSpdifModel:(JLModelSpdif *)spdifModel;
+```
+
+### ViewModel 调用代码示例
+
+```swift
+let spdifModelListen = PublishSubject<JLModelSpdif>()
+
+extension SpdifPcViewModel: JLSpdifPCProtocol {
+    func updateSpdifModel(_ spdifModel: JLModelSpdif) {
+        self.spdifModelListen.onNext(spdifModel)
+    }
+}
+```
+
+### UI 层调用代码示例
+
+```swift
+SpdifPcViewModel.share.spdifModelListen.subscribe() { [weak self] model in
+    guard let `self` = self else { return }
+    
+    if model.playStatus {
+        // 更新播放暂停按钮，播放状态下的图片
+    } else {
+        // 更新播放暂停按钮，暂停状态下的图片
+    }
+    
+    switch model.audioType {
+    case .HDMI:
+        // 当前是HDMI类型，更新HDMI按钮的选中状态
+    case .FO:
+        // 当前是光纤类型，更新光纤按钮的选中状态
+    case .coaxial:
+        // 当前是同轴类型，更新同轴按钮的选中状态
+    default:
+        break
+    }
+}.disposed(by: disposeBag)
+```
+
+---
+
+## 2.17.3 获取 SPDIF 模式的状态
+
+### 接口说明
+
+```objectivec
+/// 获取SPDIF模式的状态
+/// - Parameter manager: 设备对象
+/// - Parameter callBack: 回调
+- (void)getSpdifStatus:(JL_ManagerM *)manager callBack:(JL_CMD_RESPOND)callBack;
+```
+
+### ViewModel 调用代码示例
+
+```swift
+func getSpdifStatus(_ mgr: JL_EntityM? = nil) {
+    if mgr == nil {
+        guard let mgr = JL_RunSDK.sharedMe().mBleEntityM?.mCmdManager else { return }
+        manager.getSpdifStatus(mgr) { _, _, _ in
+        }
+    } else {
+        manager.getSpdifStatus(mgr!.mCmdManager) { _, _, _ in
+        }
+    }
+}
+```
+
+### UI 层调用代码示例
+
+```objectivec
+JL_EntityM *entity = [[JL_RunSDK sharedMe] mBleEntityM];
+[entity.mCmdManager cmdFunction:JL_FunctionCodeCOMMON Command:code Extend:0x00 Result:^(JL_CMDStatus status, uint8_t sn, NSData * _Nullable data) {
+    if (code == JL_FunctionCodeSPDIF) {
+        [[SpdifPcViewModel share] getSpdifStatus:entity];
+        [self showToolViewWithBit:0x0080];
+    }
+}];
+```
+
+---
+
+## 2.17.4 设置 SPDIF 模式的播放状态
+
+### 接口说明
+
+```objectivec
+/// 设置SPDIF模式的播放状态
+/// - Parameter status: 播放状态
+/// - Parameter manager: 设备对象
+/// - Parameter callBack: 回调
+- (void)setSpdifPlayStatus:(BOOL)status Manager:(JL_ManagerM *)manager callBack:(JL_CMD_RESPOND)callBack;
+```
+
+### ViewModel 调用代码示例
+
+```swift
+func setSpdifPlayStatus() {
+    guard let mgr = JL_RunSDK.sharedMe().mBleEntityM?.mCmdManager else { return }
+    let status = manager.spdifModel.playStatus
+    manager.setSpdifPlayStatus(!status, manager: mgr) { status, _, _ in
+        if status == .success {
+            self.manager.spdifModel.playStatus = !self.manager.spdifModel.playStatus
+            self.spdifModelListen.onNext(self.manager.spdifModel)
+        }
+    }
+}
+```
+
+### UI 层调用代码示例
+
+```swift
+ppBtn.rx.tap.subscribe { _ in
+    SpdifPcViewModel.share.setSpdifPlayStatus()
+}.disposed(by: disposeBag)
+```
+
+---
+
+## 2.17.5 设置 SPDIF 模式音源
+
+### 接口说明
+
+```objectivec
+/// 设置SPDIF模式音源
+/// - Parameter type: 音源类型
+/// - Parameter manager: 设备对象
+/// - Parameter callBack: 回调
+- (void)setSpdifAction:(JLSpdifAudioType)type Manager:(JL_ManagerM *)manager callBack:(JL_CMD_RESPOND)callBack;
+```
+
+### 音源类型
+
+| 类型 | 说明 |
+|------|------|
+| `HDMI` | HDMI 音源 |
+| `FO` | 光纤音源 |
+| `coaxial` | 同轴音源 |
+
+### ViewModel 调用代码示例
+
+```swift
+func setSpdifAudioType(_ type: JLSpdifAudioType) {
+    guard let mgr = JL_RunSDK.sharedMe().mBleEntityM?.mCmdManager else { return }
+    manager.setSpdifAction(type, manager: mgr, callBack: { status, _, _ in
+        if status == .success {
+            self.manager.spdifModel.audioType = type
+            self.spdifModelListen.onNext(self.manager.spdifModel)
+        }
+    })
+}
+```
+
+### UI 层调用代码示例
+
+```swift
+hdmiBtn.rx.tap.subscribe { _ in
+    SpdifPcViewModel.share.setSpdifAudioType(.HDMI)
+}.disposed(by: disposeBag)
+
+foBtn.rx.tap.subscribe { [weak self] _ in
+    guard let `self` = self else { return }
+    SpdifPcViewModel.share.setSpdifAudioType(.FO)
+}.disposed(by: disposeBag)
+
+coaxialBtn.rx.tap.subscribe { [weak self] _ in
+    guard let `self` = self else { return }
+    SpdifPcViewModel.share.setSpdifAudioType(.coaxial)
+}.disposed(by: disposeBag)
+```
+
+---
+
+## 2.17.6 注意事项
+
+1. **RCSP 命令**：使用 0x07/0x08/0x09 等命令进行获取/设置和推送
+2. **音源切换**：支持 HDMI、光纤、同轴等多种音源类型切换
+3. **播放状态**：可以控制设备端的播放/暂停状态
+4. **状态监听**：通过 `JLSpdifPCProtocol` 协议监听状态变化

@@ -1,0 +1,405 @@
+# 常见问题（FAQ）
+
+> 本页汇总接入与联调过程中实际遇到过的问题，按功能域分类，共 7 章。
+> **文档分工**：接口页的「注意事项」保留在原页，方便开发者直接看到；
+> 本页只收录「真实发生过、需要排查路径」的问题，不拆解正文的注意事项。
+>
+> **维护约定**：每次版本更新后，把新确认的问题**追加到对应分类末尾**，并在标题后标注引入版本（如 `V1.15.0`）；
+> 问题修复后不要删除条目，改为在条目内补充「已修复」及版本，便于客户按版本对照。
+>
+> 各条目格式统一为：**现象 → 原因 → 处理方式 → 相关接口**。
+
+## 1. 连接与配对
+
+### 1.1 设备改名重启后再连接超时（V1.15.0 修复）
+
+**现象**：设备改名成功后自动重启，App 重新连接时一直收不到回调，最终返回 `JL_EntityM_StatusConnectTimeout`。
+
+**原因**：GATT Over BR/EDR 的连接依赖系统经典蓝牙链路。设备重启期间经典蓝牙链路会短暂断开，
+若 App 在收到「已断开」通知后立刻重发连接请求，就会因为链路尚未恢复而收不到任何连接回调。
+
+**处理方式**：V1.15.0 起 SDK 已内置处理，业务侧无需改动：
+
+- 系统通知经典蓝牙链路恢复后，SDK 会等待约 **500ms** 让链路真正就绪，再**自动补发一次**连接请求；
+- 每个连接周期最多补发一次，等待时间**不计入** `BLE_TIMEOUT` 预算。
+
+业务侧注意事项：
+
+1. **不要**在收到 `kJL_BLE_M_ENTITY_DISCONNECTED` 的同一时刻密集重复调用 `connectEntity:Result:`，
+   以连接回调返回的状态为准决定是否重试；
+2. 需要重试时建议加 1s 以上的退避间隔，避免与 SDK 的自动补发形成竞争；
+3. 使用 `JL_Assist` 自建蓝牙管理器时，SDK 无法感知经典蓝牙链路状态，需要业务侧自行等待链路恢复后再发起连接。
+
+**相关接口**：`connectEntity:Result:`、`connectEntityForMac:Result:`、`BLE_TIMEOUT`
+（详见《6. GATT Over Edr 连接》与《1.4.2 SDK内部蓝牙管理》）
+
+### 1.2 改名后回连仍显示旧名字（V1.15.0 修复）
+
+**现象**：设备改名成功并重启后，重新回连时列表里显示的仍是旧名字。
+
+**原因**：设备重启后广播包中的名称在一段时间内可能仍是**旧名**。此前该广播名会覆盖实体名称并回写历史缓存，
+导致改名结果丢失。
+
+**处理方式**：V1.15.0 起 SDK 记录了每台设备**改名后的名称**，扫描解析与实体构造均以该名称优先，业务侧无需改动调用方式。
+建议的改名流程为「下发改名命令 → 收到成功回调 → 调用 `updateHistoryRename:withUuid:` 写入本地历史 → 等待设备重启回连」，
+**不要**在收到成功回调前清理历史缓存。
+
+**相关接口**：`updateHistoryRename:withUuid:`、`cleanHistoryDeviceCache`、`refreshSystemAttDevices`
+
+### 1.3 删除绑定设备后回连信息为空
+
+**现象**：用户在 App 内删除绑定设备，再次回连时设备名、UID/PID 等字段为空。
+
+**原因**：删除绑定后没有清理历史缓存，历史回连读到的是残缺记录。
+
+**处理方式**：删除绑定设备后调用 `cleanHistoryDeviceCache` 清理历史缓存，再重新扫描绑定；
+改名过的设备记得用 `updateHistoryRename:withUuid:` 同步。
+
+**相关接口**：`cleanHistoryDeviceCache`、`updateHistoryRename:withUuid:`
+
+### 1.4 连接无响应，设备不支持 CTKD
+
+**现象**：调用连接接口后长时间无回调或直接失败，设备侧也无反应。
+
+**原因**：SDK 连接默认携带 `CBConnectPeripheralOptionEnableTransportBridgingKey`（CTKD），
+部分设备/固件不支持该连接参数。
+
+**处理方式**：将 `enableTransportBridging` 置为 `NO` 后重新搜索连接。该属性仅对 `JL_BLEMultiple`
+提供的连接接口生效，使用 `JL_Assist` 自建蓝牙管理器时连接参数由业务侧自行传入。
+
+```objc
+bleMultiple.enableTransportBridging = NO;   // 默认 YES
+```
+
+**相关接口**：`enableTransportBridging`
+
+### 1.5 扫描不到目标设备
+
+**现象**：`scanStart` 之后 `blePeripheralArr` 一直为空。
+
+**原因**：多为过滤条件过严，按下列顺序逐项排查：
+
+1. `BLE_FILTER_ENABLE` 是否过滤掉了非杰理广播；
+2. `bleDeviceTypeArr` 是否包含了目标 `JL_DeviceType`（注意 `Dongle`、`AIGlasses` 是新增类型）；
+3. 设备广播名是否为空而 `allowEmptyBleName` 为 `NO`；
+4. `minRSSIThreshold` 是否设置得过高；
+5. 是否收到 `kJL_BLE_M_OFF`（蓝牙未开启）。
+
+**相关接口**：`BLE_FILTER_ENABLE`、`bleDeviceTypeArr`、`allowEmptyBleName`、`minRSSIThreshold`
+
+### 1.6 连接成功但设备列表里找不到（V1.15.0 新增接口）
+
+**现象**：设备已经在系统蓝牙里连上，App 的已连接列表却是空的；或 App 从后台回前台后列表缺失设备。
+
+**原因**：iOS 只能用 `retrieveConnectedPeripheralsWithServices:` 拿到系统侧「已连接」的外设快照，
+设备在 App 之外完成连接、或连接事件被系统丢弃时，`bleAttDevices` 不会自动补齐。
+
+**处理方式**：调用 `refreshSystemAttDevices` 主动刷新，结果通过 `bleAttDevices` 的 KVO 通知。
+适合在页面重新进入、App 回到前台、用户从系统蓝牙页面手动连接设备后调用一次。
+
+**相关接口**：`refreshSystemAttDevices`、`bleAttDevices`
+
+## 2. 设备信息与音量
+
+### 2.1 调用媒体/通话音量设置没有反应
+
+**现象**：调用 `cmdSetMediaVolume:Result:` 或 `cmdSetCallVolume:Result:` 后设备音量不变，回调也可能不触发。
+
+**原因**：多通道音量是**设备能力**，由设备配置信息（0xD9）中的 `audioFunc.supportMultiSceneTuning` 决定。
+设备不支持时，这两个接口**不执行**。
+
+**处理方式**：先判断只读属性 `supportMultiChannelVolume`，不支持时回落到 `cmdSetSystemVolume:Result:`。
+
+```objc
+JL_SystemVolume *volume = manager.mSystemVolume;
+if (volume.supportMultiChannelVolume) {
+    [volume cmdSetMediaVolume:value Result:nil];
+} else {
+    [volume cmdSetSystemVolume:value Result:nil];
+}
+```
+
+当前值读取设备模型的 `mediaVol` / `callVol`，可 KVO 监听变化。
+
+**相关接口**：`supportMultiChannelVolume`、`cmdSetMediaVolume:Result:`、`cmdSetCallVolume:Result:`
+
+### 2.2 PC 从机模式的 USB 在线状态怎么判断
+
+**现象**：需要在 USB 接入/拔出时切换 PC 从机模式相关 UI，但找不到通知。
+
+**处理方式**：状态挂在设备模型 `JLModel_Device` 的 `pcSlaveUSBOnline` 上（V1.15.0 新增），
+用 KVO 监听即可。同批上报的还有 `usbVid` / `usbPid`，为 0 时应视为「未上报」，不要用来判断设备能力。
+
+**相关接口**：`pcSlaveUSBOnline`、`usbVid`、`usbPid`
+
+## 3. 翻译
+
+### 3.1 翻译音频发一会儿就静音 / 断续
+
+**现象**：进入翻译模式后音频能播一小段，随后就没声音，或出现明显断续。
+
+**原因**：翻译音频下发依赖设备端缓存空间，额度必须由设备反馈驱动。常见错误是把
+**缓存查询应答**里的 `cacheSize` 直接当作可用额度——查询是异步的，应答抵达前队列可能已经又发出一批数据，
+这样会把已消费的空间再次授予，造成**超发丢包**。
+
+**处理方式**：
+
+- 优先采信**设备主动推送**的额度（`continueSendByDeviceNotify:cacheSize:`，权威值）；
+- 使用查询应答时（`continueSendByQueryResponse:cacheSize:`），必须扣减「查询发出后已发送的字节数」；
+- 高频小包下发场景可实现可选方法 `translatQueueCanSendNow:`，返回 `NO` 时队列按 50ms 轮询等待
+  BLE 发送窗口，避免盲目出队。
+
+**相关接口**：`continueSendByDeviceNotify:cacheSize:`、`continueSendByQueryResponse:cacheSize:`、
+`translatQueueCanSendNow:`
+
+### 3.2 面对面翻译（左耳+右耳）主从两条链路数据串了
+
+**现象**：主、从两只耳机都进入面对面翻译后，其中一只耳机的声音/缓存状态被算到了另一只头上。
+
+**原因**：两条 BLE 链路的缓存空间**各自独立**。若回调里只按 `sourceType` 区分，
+两条链路填入相同 `sourceType` 时会把额度错记到另一条链路的队列上。
+
+**处理方式**：实现带来源管理器的重载 `translateNoteCacheInfo:cacheSize:fromManager:`，SDK 会按 `manager`
+精确分流；未实现时回退到不带 `manager` 的旧方法（行为与旧版本一致）。
+
+**相关接口**：`translateNoteCacheInfo:cacheSize:fromManager:`、`translateNoteCacheInfo:cacheSize:`
+
+### 3.3 从机断开后，怎么区分「正在回连」和「彻底断开」
+
+**现象**：收到 `slaveDidDisconnect` 后无法决定是提示「正在重连」还是直接清理 UI。
+
+**处理方式**：读取只读属性 `isSlaveReconnecting`：
+
+- `YES`：SDK 正在尝试回连，回连成功会再次回调 `slaveDidReady`；
+- `NO`：不会再有回连动作，随后 `simultaneousStateChanged` 会收敛到 Idle。
+
+自动重连在每个同声翻译会话内**只执行一次**，不会无限重试；重新进入模式后配额重置。
+另外，断开后 `slaveManager` 立即返回 `nil`，不要再向从机下发命令。
+
+**相关接口**：`isSlaveReconnecting`、`slaveManager`、`slaveDidDisconnect:error:`
+
+## 4. 文件与目录浏览
+
+### 4.1 增量刷新看不到设备端删除的文件
+
+**现象**：设备端删除了录音文件，App 用 `Refresh:YES` 增量刷新后列表里仍然有该文件。
+
+**原因**：增量刷新**只做追加**，按设计不主动感知设备端删除。
+
+**处理方式**：目录结构发生变化、设备格式化或目录重建后，先调用 `cmdCleanCacheWithModel:`
+清理目标目录缓存，再发起普通浏览做全量重读。缓存按「存储卡 + 目录」隔离，清理一个目录不影响其他目录。
+
+**相关接口**：`cmdBrowseModel:Number:Refresh:Result:`、`cmdCleanCacheWithModel:`
+
+## 5. OTA
+
+> 接口签名、枚举定义与单备份回连时序见《[2.14 OTA 升级](../Development/function/cmd_device_ota.md)》；
+> 本章负责「出了问题怎么查」，按「结果码 → 回连 → 失败分阶段 → 自查 → 求助」顺序排列。
+
+> **维护约定**：结果码对照表（5.3）与单备份回连说明（5.4）只在本章维护，
+> 《2.14 OTA 升级》只保留结论与链接；新增结果码或新确认的故障，追加到本章末尾。
+
+### 5.1 日志里看到的数字是什么错误码
+
+**现象**：日志打印 `OTA result: 241` / `252`，头文件里却只有 `0xF1` / `0xFC`，对不上。
+
+**原因**：`JL_OTAResult` 是 `NS_ENUM(UInt16)`，用 `@(result)` 或 `rawValue` 打印出来是**十进制**；
+头文件、协议文档、抓包工具里写的是**十六进制**。
+
+**处理方式**：按十进制直接查下面 5.3 的对照表。
+常用的几个记住就行：`9` = `0x09` = 需 UUID 回连；`252` = `0xFC` = 需 MAC 回连；
+`254` = `0xFE` = 资源更新需回连；`241` = `0xF1` = 数据校验失败；`225` = `0xE1` = 用户取消。
+
+### 5.2 升级进度卡住不动，最后超时失败
+
+**现象**：单备份设备升级到某个百分比后进度条不再变化，等一会儿直接报失败或超时，日志里出现过 `9`（或 `252` / `254`）。
+
+**原因**：**单备份升级设备会主动断开蓝牙**，这是预期行为，它在等 App 连回来继续。
+收到这三个码时如果没做回连，升级就永远停在这里，最终被当成超时。
+
+**处理方式**：按本章 5.4 的「回连纪律」逐条核对即可，核心是三条——升级前存好 UUID、
+收到 9 / 252 / 254 就发起重连、回连后用 `cmdOtaDataIIResult:` 续传。
+
+### 5.3 结果码对照表（十进制 / 十六进制 / 符号）
+
+`JL_OTAResult` 是 `NS_ENUM(UInt16)`。用 `NSLog(@"%@", @(result))` 或 Swift 的 `"\(result.rawValue)"`
+打日志时拿到的是**十进制**，而头文件、协议文档和抓包工具里写的都是**十六进制**，
+两边对不上是排查 OTA 问题时最常见的第一个坎。下表按数值排序，直接按十进制查即可。
+
+| 十进制 | 十六进制 | 枚举符号 | 含义 | 处理方向 |
+|-------:|---------|----------|------|----------|
+| 0 | `0x00` | `JL_OTAResultSuccess` | 升级成功 | 无需处理 |
+| 1 | `0x01` | `JL_OTAResultFail` | 升级失败（通用） | 看后续更具体的码，或抓 0xE1/0xE2 交互 |
+| 2 | `0x02` | `JL_OTAResultDataIsNull` | 升级数据为空 | 检查文件路径、`NSData` 是否为空 |
+| 3 | `0x03` | `JL_OTAResultCommandFail` | OTA 指令失败（读文件信息失败） | 检查 OTA 文件是否完整、与设备是否匹配 |
+| 4 | `0x04` | `JL_OTAResultSeekFail` | 标示偏移查找失败 | 文件格式异常，重新下载升级文件 |
+| 5 | `0x05` | `JL_OTAResultInfoFail` | 固件信息错误 | 文件与设备型号不对应 |
+| 6 | `0x06` | `JL_OTAResultLowPower` | 设备电压低 | 提示充电后再升级 |
+| 7 | `0x07` | `JL_OTAResultEnterFail` | 未能进入 OTA 升级模式 | 重新 `cmdTargetFeature` → 重发升级请求 |
+| 8 | `0x08` | `JL_OTAResultUpgrading` | 升级中（进度回调） | 正常状态，刷新 UI |
+| **9** | **`0x09`** | **`JL_OTAResultReconnect`** | **需重连设备（UUID 方式）** | **必须回连，见 5.4** |
+| 10 | `0x0A` | `JL_OTAResultReboot` | 需设备重启 | 等待设备重启后回连 |
+| 11 | `0x0B` | `JL_OTAResultPreparing` | 准备中 | 正常状态 |
+| 15 | `0x0F` | `JL_OTAResultPrepared` | 准备完成 | 正常状态，即将进入数据传输 |
+| 16 | `0x10` | `JL_OTAResultStatusIsUpdating` | 设备已在升级中 | 断开重连，或等本次升级结束 |
+| 17 | `0x11` | `JL_OTAResultFailedConnectMore` | 多台设备同时连接 | 断开其它设备后重试 |
+| 224 | `0xE0` | `JL_OTAResultFailSameSN` | 数据校验失败，SN 多次重复 | 重启设备与 App 后重试 |
+| 225 | `0xE1` | `JL_OTAResultCancel` | 升级被取消 | 业务主动取消，非错误 |
+| 241 | `0xF1` | `JL_OTAResultFailVerification` | 数据校验失败 | 重新下载升级文件 |
+| 242 | `0xF2` | `JL_OTAResultFailCompletely` | 升级失败（彻底） | 重新走完整流程 |
+| 243 | `0xF3` | `JL_OTAResultFailKey` | 加密 Key 不对 | 升级文件与设备加密方式不匹配 |
+| 244 | `0xF4` | `JL_OTAResultFailErrorFile` | 升级文件出错 | 文件损坏，重新获取 |
+| 245 | `0xF5` | `JL_OTAResultFailUboot` | uboot 不匹配 | 使用匹配的 uboot 版本 |
+| 246 | `0xF6` | `JL_OTAResultFailLenght` | 升级过程长度出错 | 检查文件完整性（注意符号本身拼写为 `Lenght`） |
+| 247 | `0xF7` | `JL_OTAResultFailFlash` | 升级过程 Flash 读写失败 | 检查设备 Flash 状态 |
+| 248 | `0xF8` | `JL_OTAResultFailCmdTimeout` | 升级过程指令超时 | 缩短距离、避开干扰；可调 `cmdTimeOut:` |
+| 249 | `0xF9` | `JL_OTAResultFailSameVersion` | 版本相同 | 提示已是最新版本 |
+| 250 | `0xFA` | `JL_OTAResultFailTWSDisconnect` | TWS 耳机未全部连接 | 先连接另一只耳机 |
+| 251 | `0xFB` | `JL_OTAResultFailNotInBin` | 耳机未在充电仓 | 放入充电仓后重试 |
+| **252** | **`0xFC`** | **`JL_OTAResultReconnectWithMacAddr`** | **需重连设备（MAC 方式）** | **必须回连，见 5.4** |
+| 253 | `0xFD` | `JL_OTAResultDisconnect` | 设备断开 | 按回连流程处理，不要当普通断连 |
+| **254** | **`0xFE`** | **`JL_OTAResultReconnectUpdateSource`** | **需重连设备（更新资源）** | **必须回连，见 5.4** |
+
+> **快速换算**：十六进制 → 十进制用「高位 × 16 + 低位」，例如 `0xF1` = `15 × 16 + 1` = **241**。
+> 日志里看到 241～254 基本都是 `0xF1`～`0xFE` 区间；看到 224/225 则是 `0xE0`/`0xE1`。
+
+> **最容易踩的坑**：日志里出现 **9**、**252**、**254** 时，
+> 这不是「失败」，而是**设备在等你回连**——单备份升级设备断开后重新广播，
+> App 不主动连回去，升级就会永远停在这里，最终被误判为超时失败。详见 5.4。
+
+### 5.3.1 结果分类速查
+
+| 分类 | 数值 | 说明 |
+|------|------|------|
+| 成功 | `0` | `JL_OTAResultSuccess` |
+| 过程状态（正常，不当作错误弹窗） | `8`、`11`、`15` | 升级中 / 准备中 / 准备完成 |
+| **需要回连（关键）** | `9`、`252`、`254` | **必须主动重连设备，否则升级中断** |
+| 需要重启 | `10` | 设备自行重启，App 等待后回连 |
+| 用户取消 | `225` | 业务主动调用 `cmdOTACancelResult` |
+| 前置条件不满足 | `6`、`16`、`17`、`250`、`251` | 电量 / 已在升级 / 多设备 / TWS / 充电仓 |
+| 文件类失败 | `2`、`3`、`4`、`5`、`224`、`241`～`246` | 重新获取升级文件、确认型号与加密方式 |
+| 链路类失败 | `247`、`248`、`253` | Flash 异常 / 指令超时 / 掉线，排查链路与设备状态 |
+| 通用失败 | `1`、`242` | 信息不足，需结合日志与后续具体码定位 |
+
+### 5.4 单备份升级为什么会自己断开、必须回连
+
+这是 OTA 接入里**最容易漏掉的一步**：单备份设备升级到一半会**主动断开蓝牙**，
+不是异常、不是失败，而是它在等 App 连回来继续。如果业务侧没有回连逻辑，
+表现只是「进度卡住不动」，最后通常被当成超时，非常难查。
+
+**为什么会断**
+
+单备份设备没有 A/B 两份固件空间，升级时需要先把 App 侧数据搬进设备再自更新，
+这个阶段设备会重启蓝牙协议栈，链路必然断开。双备份设备可以直接在另一份空间写入，不涉及断开，
+所以**只有单备份需要回连**（通过 `otaPartition == JL_PartitionSingle` 判断）。
+
+**断开时你会收到什么**
+
+| 回调 `JL_OTAResult` | 十进制 | 触发条件 | 你要做的事 |
+|----------------------|-------:|----------|------------|
+| `JL_OTAResultReconnect` | **9** | 单备份断开，按 UUID 回连 | 用保存的 `mBLE_UUID` 重新连接，再 `cmdOtaDataIIResult:` 续传 |
+| `JL_OTAResultReconnectWithMacAddr` | **252** | 按 MAC 地址回连 | 用 `bleAddr` / `setOtaReconnectBleAddr:` 扫描回连 |
+| `JL_OTAResultReconnectUpdateSource` | **254** | 资源更新需回连 | 同 UUID 回连处理 |
+| `JL_OTAResultDisconnect` | 253 | 升级中断线 | 按回连流程处理，**不要**当普通断连清理会话 |
+
+> **这三个码不是错误。** 收到 9 / 252 / 254 时弹「升级失败」是最常见的误报，
+> 正确做法是展示「正在重连设备…」，然后发起重连。完整时序图与三种回连方式见
+> 《[2.14.8 单备份回连详解](../Development/function/cmd_device_ota.md)》。
+
+**回连纪律（务必遵守）**
+
+1. **升级前**就把 UUID / MAC 存下来，断开后 `otaManager` 已随会话销毁，取不到值。
+2. 收到 9 / 252 / 254 **不要**清理升级 UI、不要 `resetOTAManager`，那等于放弃本次升级。
+3. 回连后**必须**先 `cmdTargetFeature`，等它回调完成后再读 `otaStatus`——`otaStatus` 由该指令的应答刷新，
+   读得太早会拿到上一次会话的旧值（通常表现为「明明该续传却判断成 Normal」）。
+4. 续传用 `cmdOtaDataIIResult:`；重新调 `cmdOTAData:` 会让升级从头开始并可能失败。
+5. 回连期间不要同时发起文件同步、流媒体等大吞吐业务。
+6. 断开后重连建议给 1～2 秒等待，设备重启完成前连接会失败。
+7. 若 `cmdOtaIsRelinking` 返回 `YES`，说明 SDK 内部正在处理回连，不要重复发起连接。
+
+**相关接口**：`cmdOTAData:Result:`、`cmdOtaDataIIResult:`、`cmdUpgrade:Option:Result:`、
+`otaStatus`、`cmdOtaIsRelinking`、`setOtaReconnectBleAddr:`
+
+### 5.5 回连后继续升级失败
+
+**现象**：回连成功了，但升级没有继续，或者又从 0% 开始。
+
+**原因**：三种常见写法错误——回连后没先 `cmdTargetFeature` 就读 `otaStatus`（读到旧值判断成 Normal）；
+判断成 Normal 后重新调用 `cmdOTAData:`（从头开始而不是续传）；或者收到回连码时就调用了 `resetOTAManager`。
+
+**处理方式**：回连成功后固定按「`cmdTargetFeature` → 读 `otaStatus` → `== .force` 则 `cmdOtaDataIIResult:`」执行；
+资源类升级还要检查 `isSupportReuseSpaceOTA` 与 `otaSourceMode`。
+
+**相关接口**：`cmdTargetFeature`、`otaStatus`、`cmdOtaDataIIResult:`、`isSupportReuseSpaceOTA`、`otaSourceMode`
+
+### 5.6 MAC 方式回连失败
+
+**现象**：收到 252（`ReconnectWithMacAddr`）后按 MAC 扫描重连，一直连不上。
+
+**原因**：① 升级前没有设置 `bleAddr` / `setOtaReconnectBleAddr:`；② 没有集成 `JL_AdvParse.xcframework`，
+拿不到广播里的 MAC；③ 设备开启了认证但没集成 `JL_HashPair`。
+
+**处理方式**：升级前赋值地址并确认两个库都在链接列表里；能走 UUID 回连的场景优先用 UUID（不依赖广播解析）。
+
+**相关接口**：`bleAddr`、`setOtaReconnectBleAddr:`、`JL_AdvParse`、`JL_HashPair`
+
+### 5.7 升级前自查清单
+
+1. **是否调用了 `cmdTargetFeature`？** 必须在升级前调用，并等待回调完成。
+2. **是否设置了 `mBLE_UUID` 和 `mBLE_NAME`？** 单备份升级回连时需要使用。
+3. **OTA 文件是否正确读取？** 检查文件路径和 `NSData` 是否为空。
+4. **是否处理了回连逻辑？** 单备份升级必须实现回连。
+5. **回连后是否继续升级？** 使用 `cmdOtaDataIIResult:` 续传。
+6. **是否设置了超时检测？** 建议在升级过程中增加超时检测（`cmdTimeOut:`）。
+7. **是否处理了所有错误码？** 参考 5.3 对照表。
+8. **是否引入了必要的库？** `JL_HashPair` / `JL_AdvParse`（MAC 回连需要）。
+
+### 5.8 可以外部调用 `setOTARelink:` 吗
+
+**不可以。** 该方法已标记 `deprecated("Can't be used externally.")`，仅供内部状态机使用。
+外部干扰回连状态会导致升级流程异常，需要控制回连时请走 `cmdUpgrade:Option:Result:` 的回连策略。
+
+**相关接口**：`setOTARelink:`（已废弃）、`cmdUpgrade:Option:Result:`
+
+### 5.9 HID 通道升级时 0xE1 返回 seek:0 len:0
+
+**现象**：按 HID 方式升级，0xE1 返回 `seek:0 len:0`，后续 0xE2 命令被设备忽略。
+
+**原因**：AC693x 特殊场景下，0xE2 命令需要携带**通道标识**，默认是 BLE 通道。
+
+**处理方式**：发起升级前把 `otaTransportType` 置为 `JL_OTATransportTypeHID`，其余流程与 BLE 方式一致。
+
+| 枚举 | 值 | 说明 |
+|------|----|------|
+| `JL_OTATransportTypeBLE` | 0x00 | BLE 通道（默认） |
+| `JL_OTATransportTypeSPP` | 0x01 | SPP 通道 |
+| `JL_OTATransportTypeHID` | 0x02 | HID 通道 |
+
+**相关接口**：`otaTransportType`、`bleOnly`
+
+## 6. 图像转换（JLBmpConvertKit）
+
+### 6.1 文档里的 `380N` 和代码里的 `681N` 是同一个东西吗
+
+**是同一个。** V1.15.0 起该芯片适配统一改名为 **681N**：
+
+- 枚举 `JLBmpConvertType380N_IMAGE` → `JLBmpConvertType681N_IMAGE`（值仍为 `10`）；
+- 相关注释、日志中的「380N」均应读作「681N」。
+
+**约束（改名前后一致）**：
+
+- 681N 支持 **16 种**像素格式、4 种压缩策略、5 种调色板格式、3 种打包方式（None/JLUI/LVGL）；
+- 707N 系列仅支持 `888` / `565` / `Auto` 三种像素格式；
+- `compressStrategy`、`paletteFormat` 仅 681N 有效，其他芯片类型设置无效。
+
+**相关接口**：`JLBmpConvertType681N_IMAGE`、`JLBmpPixelformat`、`JLBmpCompressStrategy`、`JLBmpPaletteFormat`
+
+## 7. 反馈问题需要提供什么
+
+为便于定位，提交问题时请附上：
+
+1. **问题现象**（必填）：发生在哪个功能、能否稳定复现、涉及哪类设备；
+2. **日志文件**（必填）：取最接近故障时间戳的日志，日志开关与文件位置见《测试调试》；
+3. **SDK 版本**：`[JL_BLEMultiple versionOfSDK]` 的输出；
+4. **设备信息**：设备类型、固件版本、`deviceType` / `sdkType`；
+5. 现象截图或录屏（可选，但对 UI 类问题很有帮助）。

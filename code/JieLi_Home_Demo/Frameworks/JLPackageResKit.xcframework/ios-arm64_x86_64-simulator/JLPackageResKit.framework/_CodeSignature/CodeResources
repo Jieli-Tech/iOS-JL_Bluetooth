@@ -10,7 +10,7 @@
 		</data>
 		<key>Headers/JLPackageSourceMgr.h</key>
 		<data>
-		olIJ5vwreBtqSMoN5b4a4RRcUyI=
+		RKVTx0vHIcr5WMUX0hYIUZ+hxwY=
 		</data>
 		<key>Headers/JLPcmToWts.h</key>
 		<data>
@@ -30,21 +30,21 @@
 		</data>
 		<key>Info.plist</key>
 		<data>
-		yXrlu2gHIrhBkMciWNVOUwLLmlU=
+		XZrzK+JorsGecXX+814dY7M/sJg=
 		</data>
 		<key>Modules/module.modulemap</key>
 		<data>
 		TrKfgSNU2x6QJTo3He1Horza5No=
+		</data>
+		<key>PrivacyInfo.xcprivacy</key>
+		<data>
+		ThwIGa4z1VNRIN6Gp4Ac8tIgvAk=
 		</data>
 	</dict>
 	<key>files2</key>
 	<dict>
 		<key>Headers/JLPackageResKit.h</key>
 		<dict>
-			<key>hash</key>
-			<data>
-			Zn+ogIz2zOnYs97Pie6cIg0gX5s=
-			</data>
 			<key>hash2</key>
 			<data>
 			f8vCb+BR9ICqRELJes+w7AW/6Jh1sjjQI7rIQALdStE=
@@ -52,21 +52,13 @@
 		</dict>
 		<key>Headers/JLPackageSourceMgr.h</key>
 		<dict>
-			<key>hash</key>
-			<data>
-			olIJ5vwreBtqSMoN5b4a4RRcUyI=
-			</data>
 			<key>hash2</key>
 			<data>
-			fsZVvqbG86eqRGOnIE/0ZmZuDQ70TY4mirIQQkhBKuI=
+			RfenfDJxYm1Rg7W+DQeOMc5f/EyvI0fz3taDK836ad8=
 			</data>
 		</dict>
 		<key>Headers/JLPcmToWts.h</key>
 		<dict>
-			<key>hash</key>
-			<data>
-			sLvB3Fo/zOnvwkFlAIBmE93XWg4=
-			</data>
 			<key>hash2</key>
 			<data>
 			GFVQ2EhEki3UZiQ+QUO76lInl9a68ww/0vB9KG6WIgI=
@@ -74,10 +66,6 @@
 		</dict>
 		<key>Headers/JLToneCfgModel.h</key>
 		<dict>
-			<key>hash</key>
-			<data>
-			K6S94ANWmClkwIx8dpcsqPIQlD4=
-			</data>
 			<key>hash2</key>
 			<data>
 			D7E+i4SccjZT20HMTBlAl9/w9WXKQRUEJ6nF/bj+ve4=
@@ -85,10 +73,6 @@
 		</dict>
 		<key>Headers/JLVoicePackageManager.h</key>
 		<dict>
-			<key>hash</key>
-			<data>
-			ZtAJcNPi5eVQpZEHCfwjVLot738=
-			</data>
 			<key>hash2</key>
 			<data>
 			asbhQigHJseKba2YZMOVUzmQHLdFkaTqUyqBZw0uyU0=
@@ -96,10 +80,6 @@
 		</dict>
 		<key>Headers/JLVoiceReplaceInfo.h</key>
 		<dict>
-			<key>hash</key>
-			<data>
-			1emvE9YE7Ia6O/z3mnV5RZ6UpI8=
-			</data>
 			<key>hash2</key>
 			<data>
 			/Fs5x+A6tm3gTNBeg/uBESk8MmF9u3OSLfui/uZLc0E=
@@ -107,13 +87,16 @@
 		</dict>
 		<key>Modules/module.modulemap</key>
 		<dict>
-			<key>hash</key>
-			<data>
-			TrKfgSNU2x6QJTo3He1Horza5No=
-			</data>
 			<key>hash2</key>
 			<data>
 			4PLXenv/w9G5pReCdRzQ2n5+LDT59uMegJDgTHA/c/Q=
+			</data>
+		</dict>
+		<key>PrivacyInfo.xcprivacy</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			FiyglQKXEwJ9zfy9GDSopTTlVUHn85pk7JAKKd2aNj0=
 			</data>
 		</dict>
 	</dict>
